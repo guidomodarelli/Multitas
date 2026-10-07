@@ -67,7 +67,9 @@ Escrito forense de unas 5 páginas, con el nivel técnico de una presentación j
 
 **Correcto:**
 
-> **NOMBRE APELLIDO**, DNI N° …, con domicilio real en …, por derecho propio, en la causa de referencia, a V.S. respetuosamente se presenta y dice:
+> **NOMBRE APELLIDO**, DNI N° …, con domicilio real en …, por derecho propio, en la causa de referencia a acta de infracción número <N° de acta>, a V.S. respetuosamente se presenta y dice:
+
+- La mención de la causa siempre dice **"en la causa de referencia a acta de infracción número <N° de acta>"**, con el número de acta completo, con dígito verificador, tal como figura en el acta analizada. Por ejemplo: "en la causa de referencia a acta de infracción número 123-123-000489024-3". Nunca queda solo "en la causa de referencia".
 
 ### Estructura obligatoria
 
