@@ -63,7 +63,7 @@ Por ejemplo: "en la causa de referencia a acta de infracción número 123-123-00
 - Los argumentos van del más fuerte al más débil. Ninguno puede contradecir a otro: por ejemplo, no reconocer la autoría del hecho mientras se plantea la nulidad.
 - No admitir hechos. Usar formulaciones como "sin que ello implique reconocimiento alguno".
 - Lenguaje forense argentino, en tercera persona, claro y sin relleno. Nada de párrafos de plantilla que sirvan para cualquier acta.
-- Si un dato no figura en los documentos, no inventarlo: dejar un marcador `[COMPLETAR: …]` (salvo en el encabezado).
+- Si un dato relevante no figura en los documentos y el usuario puede aportarlo, consultarlo con la herramienta de preguntas correspondiente a Claude Code o Codex (ver `AGENTS.md`). No inventarlo ni reemplazar la consulta por un marcador. Si después de consultar sigue pendiente, dejar `[COMPLETAR: …]` fuera del encabezado; si es necesario para el encabezado, esperar la respuesta antes de entregar el escrito listo para presentar.
 
 ## Links oficiales
 

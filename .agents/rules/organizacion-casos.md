@@ -15,18 +15,26 @@ Ejemplo: `juzgados/faltas-3-avellaneda/anriquez-hernan/123-123-000489024-3/desca
 
 Los patrones exactos (regex) de cada nivel están en la tabla **"Rutas y nombres de los casos"** de `AGENTS.md`, que es la referencia, y los controla `.agents/scripts/verificar_rutas.py`. Si se cambia un patrón, actualizar los tres lugares: esta regla, la tabla y el script.
 
-- **Carpeta raíz de casos: `juzgados/`.** Todas las carpetas de juzgado van adentro de ella. La carpeta reservada `por-identificar` reúne provisionalmente los casos sin titular o autoridad de juzgamiento confirmados, conservando los niveles `<persona>/<acta>/<archivo>`.
+- **Carpeta raíz de casos: `juzgados/`.** Todas las carpetas de juzgado van adentro de ella. La carpeta reservada `por-identificar` se usa exclusivamente al organizar documentación existente de casos ya resueltos sin titular o autoridad de juzgamiento confirmados, conservando los niveles `<persona>/<acta>/<archivo>`. No se usa para casos nuevos.
 - **Juzgado: `<tipo>-<número>-<partido>`; si el documento no indica número, `<tipo>-<partido>`.** Es el juzgado donde radica la causa según la notificación. No se repite la palabra "juzgado", porque ya está en la carpeta raíz. Tipos:
   - `faltas`: Juzgado de Faltas Municipal. Por ejemplo, "Juzgado de Faltas Municipal N° 3" de Avellaneda corresponde a `faltas-3-avellaneda`.
   - `jait`: Juzgado Administrativo de Infracciones de Tránsito provincial. Por ejemplo, `jait-1-la-plata`.
   - Para otro tipo de juzgado, usar una abreviatura corta y clara, y agregarla a esta lista.
-  - No inventar el número del juzgado: omitirlo cuando no esté informado (por ejemplo, `jait-azul`). Si tampoco se puede identificar la autoridad de juzgamiento, usar el archivo por identificar indicado abajo, sin deducirla solo del lugar de la infracción.
+  - No inventar el número del juzgado: omitirlo cuando no esté informado (por ejemplo, `jait-azul`). Si tampoco se puede identificar la autoridad de juzgamiento de un caso nuevo, consultarla al usuario con la herramienta de preguntas y esperar su respuesta, sin deducirla solo del lugar de la infracción. El archivo por identificar indicado abajo se limita a documentación existente de casos ya resueltos.
 - **Persona: `<apellido>-<primer nombre>`.** Es la persona a quien se le imputa el acta. Por ejemplo, "Hernán Mauricio Anriquez" corresponde a `anriquez-hernan`. Si ya existe otra persona con el mismo apellido y primer nombre en ese juzgado, agregar el segundo nombre o la inicial (`anriquez-hernan-m`).
 - **Acta: el número de acta completo, con dígito verificador, sin prefijo.** Por ejemplo, `123-123-000489024-3`. Esa carpeta es el expediente del caso y reúne todo lo que se vaya sumando:
   - documentos de entrada: acta, notificación, sobre o acuse;
   - entregables: `descargo.md` y `analisis.md`, y sus PDF (`descargo.pdf`, `analisis.pdf`) si se generaron;
   - actuaciones posteriores: constancia de presentación con cargo, resolución del juzgado, recursos;
   - prueba aportada: fotos, constancias.
+
+## Datos faltantes en casos nuevos
+
+- Revisar primero el acta, la notificación y la información aportada. Consultar al usuario los datos relevantes que falten para organizar o preparar el caso, sin volver a pedir lo que ya esté confirmado.
+- Usar `AskUserQuestion` en Claude Code y `request_user_input_async` en Codex, o `request_user_input` cuando esté disponible y permita la consulta. Aplicar la equivalencia y la alternativa en texto de `AGENTS.md` si no hay una herramienta apropiada.
+- Si falta identificar el juzgado, la persona o el número de acta, esperar la respuesta antes de crear la carpeta o mover los originales. Conservarlos mientras tanto en su ubicación de entrada y continuar solo con tareas independientes. Esta espera es la excepción temporal a la regla de no dejar documentos en la raíz.
+- No usar `juzgados/por-identificar/`, `sin-titular` ni datos inventados para un caso nuevo. La falta de respuesta, incluso con una herramienta asíncrona, no autoriza a clasificarlo por suposición.
+- Distinguir los datos que el usuario puede aportar de las omisiones del acta: una aclaración del usuario no subsana ni borra una omisión documental que deba registrarse como `[FALTA]`.
 
 ## Nombres
 
@@ -55,6 +63,6 @@ Solo quedan `AGENTS.md`, `.gitignore`, `.agents/`, `.claude/` (Claude Code), `.c
 
 - Si el usuario pide solo organizar casos ya resueltos, conservar los escritos y documentos en sus formatos originales, sin revisarlos jurídicamente, reescribirlos ni crear análisis nuevos. Las carpetas que el usuario excluya permanecen en su ubicación original, sin modificaciones.
 - Modelos, capacitación y referencias generales se archivan en `.agents/materiales/`, separados de los expedientes. Se conservan sus contenidos y se acortan los nombres cuando lo exige el máximo de 100 caracteres.
-- Documentos cuyo titular o juzgado no pueda identificarse se archivan provisionalmente en `juzgados/por-identificar/<persona>/<acta>/`. Esto indica falta de datos de clasificación, no que el caso esté sin resolver. Se registra qué dato falta para reubicarlos.
+- Solo los documentos existentes de casos ya resueltos cuyo titular o juzgado no pueda identificarse se archivan provisionalmente en `juzgados/por-identificar/<persona>/<acta>/`. Esto indica falta de datos de clasificación, no que el caso esté sin resolver. Se registra qué dato falta para reubicarlos.
 - Un informe que reúne varias actas y no pertenece a un expediente único puede guardarse en `.agents/archivo/documentacion-comun/<persona>/`. La documentación compartida que sí acompaña un expediente se conserva junto a un acta de referencia y se registra su carácter compartido, sin duplicarla ni atribuirla automáticamente a todos los titulares.
 - En una importación se registra el origen y destino de cada archivo y se comprueba su integridad antes y después del traslado. No se sobrescriben ni eliminan documentos repetidos.

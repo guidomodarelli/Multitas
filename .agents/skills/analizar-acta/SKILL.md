@@ -31,7 +31,7 @@ Paso previo a `redactar-descargo`. Los comandos se ejecutan desde la raíz del p
    ```
    Usarlo para leyendas sobreimpresas (fecha, hora, tiempos de luz roja y amarilla, velocidad), contadores de semáforo, patentes y la ubicación del vehículo respecto de la línea de detención.
 
-4. **Crear la carpeta del caso** según `organizacion-casos.md` (juzgado, persona y acta) y mover allí el acta, conservando el nombre original.
+4. **Consultar los datos faltantes y crear la carpeta del caso.** Revisar lo extraído del acta y la notificación junto con lo que ya aportó el usuario. Si faltan datos relevantes para el caso (por ejemplo, identidad del presentante, DNI, domicilio real, autoridad de juzgamiento, número de acta o fecha de recepción), agrupar las dudas y consultarlas con `AskUserQuestion` en Claude Code o `request_user_input_async` en Codex; usar `request_user_input` solo cuando esté disponible y permita la consulta (ver `AGENTS.md`). Esperar la respuesta para las tareas que dependan de esos datos. Si falta identificar juzgado, persona o acta, no crear la carpeta ni mover los originales: conservarlos en su ubicación de entrada y continuar solo con tareas independientes. No usar `juzgados/por-identificar/` ni `sin-titular` para casos nuevos; esa ubicación se reserva al archivo de casos ya resueltos. Con los datos de clasificación confirmados, crear o reutilizar la carpeta según `organizacion-casos.md` y mover allí los originales, conservando sus nombres.
 
 5. **Identificar la infracción en el nomenclador.** Con la skill `verificar-normativa`, buscar el artículo que cita el acta en el Anexo V del Decreto 532/09 (el que dice "refiere al artículo … de la Ley Nacional") y su norma sustantiva en la Ley 24.449. Anotar la escala de UF y la calificación de la falta (leve o grave).
 
@@ -47,9 +47,9 @@ Paso previo a `redactar-descargo`. Los comandos se ejecutan desde la raíz del p
    - fecha de emisión y fecha de notificación, y medio de notificación;
    - plazo y vía para presentar el descargo.
 
-   Marcar con **[FALTA]** cada dato que el acta debería tener y no tiene: son insumo directo para la nulidad. Si un dato no figura en los documentos, no inventarlo: usar `[COMPLETAR: …]`.
+   Marcar con **[FALTA]** cada dato que el acta debería tener y no tiene: son insumo directo para la nulidad. Si un dato relevante no figura en los documentos y el usuario puede aportarlo, consultarlo según el paso 4 y registrar el origen de la respuesta. La información aportada no subsana ni borra las omisiones del acta. No inventar datos; usar `[COMPLETAR: …]` solo para datos que sigan pendientes después de la consulta.
 
-7. **Calcular los plazos** con la norma verificada (por ejemplo, el art. 35 inc. G del Decreto 532/09 y el art. 35 inc. g de la Ley 13.927). Comparar el cómputo correcto con el que informa la notificación, y si la fecha de recepción es desconocida, dejarla como `[COMPLETAR]`. Si hay que contar días hábiles, avisar que se deben verificar los feriados.
+7. **Calcular los plazos** con la norma verificada (por ejemplo, el art. 35 inc. G del Decreto 532/09 y el art. 35 inc. g de la Ley 13.927). Comparar el cómputo correcto con el que informa la notificación, y si la fecha de recepción es desconocida, preguntarla al usuario según el paso 4. Si tras la consulta sigue sin conocerse, dejarla como `[COMPLETAR]` y no dar un vencimiento por confirmado. Si hay que contar días hábiles, avisar que se deben verificar los feriados.
 
 8. **Listar los vicios** ordenados de más fuerte a más débil, cada uno con el dato concreto del acta que lo sustenta.
 
