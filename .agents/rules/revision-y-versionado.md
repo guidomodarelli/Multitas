@@ -4,6 +4,7 @@
 
 El usuario otorga autorización completa y permanente para hacer **commit y push de los cambios solicitados en este proyecto**, al repositorio configurado `git@github.com:consultoriojuridicoo/Redaccion-de-actas.git`. Esta autorización se aplica en Claude Code y Codex, a los turnos actuales y futuros, hasta que el usuario la revoque o limite.
 
+- **Al terminar un encargo no se pregunta al usuario si los cambios están bien, si los revisó ni si quiere versionarlos.** Se informa lo que se hizo y se hacen commit y push directamente.
 - No pedir nuevamente autorización explícita para hacer commit ni push: tampoco mediante la herramienta de preguntas, en texto ni como requisito de revisión previa del usuario.
 - Después de completar y verificar el trabajo solicitado, hacer commit y push sin esperar otra respuesta. Incluye cambios pequeños, organización de archivos, escritos, análisis, reglas, skills, scripts y `AGENTS.md`.
 - La revisión del usuario no es una condición para versionar. Si solicita ajustes, resolverlos y versionar el resultado; si pide expresamente dejar cambios locales, solo commit, no publicar o esperar, respetar esa indicación.

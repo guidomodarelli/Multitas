@@ -33,7 +33,7 @@ El descargo en Markdown y PDF no lleva anexo de normativa ni una página o lista
   - no generar PDF.
 
   El PDF se genera solo según lo que el usuario responda ahí, con la skill `generar-pdf`.
-- Mientras el usuario pida cambios o no haya confirmado, no se pregunta por el PDF ni se lo genera.
+- Mientras el usuario pida cambios o no haya confirmado, no se pregunta por el PDF ni se lo genera. Tampoco se le pregunta si el escrito está bien para provocar esa confirmación: se espera a que el usuario lo diga.
 - Si el usuario pide el PDF directamente, se genera sin preguntar.
 - Si se modifica un `.md` que ya tenía PDF, el PDF queda desactualizado: se avisa al usuario y se vuelve a preguntar con la herramienta de preguntas cuando confirme los cambios.
 
