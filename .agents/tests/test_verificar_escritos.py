@@ -1,4 +1,4 @@
-"""Tests del verificador de descargos (regla redaccion-escrito.md)."""
+"""Tests del verificador de descargos (regla redaccion-escrito.md: sin anexo; fuentes en analisis.md)."""
 import tempfile
 import unittest
 from pathlib import Path
@@ -24,27 +24,41 @@ Según el art. 28 de la [Ley 13.927]({LEY_13927}#:~:text=ART%C3%8DCULO%2028.), e
 
 A la espera de una resolución favorable a lo solicitado.
 Saluda a Ud. Atentamente
+"""
+ANALYSIS = f"""# Análisis
 
-## ANEXO — Normativa citada: textos oficiales consultados (07/10/2026)
+## 4. Fuentes normativas verificadas
+
+| Norma | Artículos usados | Fuente oficial |
+|---|---|---|
+| Ley 13.927 | 28 | {LEY_13927} |
+"""
+ANNEX = f"""
+**ANEXO — Normativa citada: textos oficiales consultados (07/10/2026)**
 
 | Norma | Artículos citados | Fuente oficial |
 |---|---|---|
-| Ley 13.927 | 28 | {LEY_13927}#:~:text=ART%C3%8DCULO%2028. |
+| Ley 13.927 | 28 | {LEY_13927} |
 """
 
 
 class CheckDescargoTest(unittest.TestCase):
-    def check(self, content):
+    def check(self, content, analysis=ANALYSIS):
         with tempfile.TemporaryDirectory() as directory:
-            descargo = Path(directory) / ACTA / "descargo.md"
-            descargo.parent.mkdir()
-            descargo.write_text(content, encoding="utf-8")
-            return verificar_escritos.check_descargo(descargo)
+            case_directory = Path(directory) / ACTA
+            case_directory.mkdir()
+            (case_directory / "descargo.md").write_text(content, encoding="utf-8")
+            if analysis is not None:
+                (case_directory / "analisis.md").write_text(analysis, encoding="utf-8")
+            return verificar_escritos.check_descargo(case_directory / "descargo.md")
 
     def test_valid_descargo_passes(self):
-        problems, notices = self.check(VALID_DESCARGO)
-        self.assertEqual(problems, [])
-        self.assertEqual(notices, [])
+        self.assertEqual(self.check(VALID_DESCARGO), ([], []))
+
+    def test_annex_is_rejected(self):
+        problems, _ = self.check(VALID_DESCARGO + ANNEX)
+        self.assertTrue(any("no lleva anexo" in problem for problem in problems))
+        self.assertTrue(any("debe terminar con el cierre" in problem for problem in problems))
 
     def test_header_with_procedural_domicile_or_sponsorship_fails(self):
         content = VALID_DESCARGO.replace("por derecho propio", "constituyendo domicilio procesal en X, con el patrocinio letrado de Y, por derecho propio")
@@ -56,23 +70,33 @@ class CheckDescargoTest(unittest.TestCase):
         problems, _ = self.check(VALID_DESCARGO.replace(f"**{ACTA}**", "**00-000-00000000-0**"))
         self.assertTrue(any("en la causa de referencia a acta de infracción número" in problem for problem in problems))
 
-    def test_old_closing_fails_even_after_the_annex(self):
-        problems, _ = self.check(VALID_DESCARGO + "\nSERÁ JUSTICIA\n")
+    def test_old_closing_formulas_fail(self):
+        problems, _ = self.check(VALID_DESCARGO.replace("A la espera", "Proveer de conformidad.\n\nSERÁ JUSTICIA\n\nA la espera"))
         self.assertTrue(any("SERÁ JUSTICIA" in problem for problem in problems))
+        self.assertTrue(any("Proveer de conformidad" in problem for problem in problems))
 
     def test_missing_closing_lines_fail(self):
         problems, _ = self.check(VALID_DESCARGO.replace("Saluda a Ud. Atentamente", ""))
         self.assertTrue(any("el cierre debe tener" in problem for problem in problems))
 
-    def test_annex_and_body_norms_must_match(self):
-        extra = "| Ley 24.449 | 44 | https://servicios.infoleg.gob.ar/infolegInternet/anexos/0-4999/818/texact.htm |\n"
-        problems, _ = self.check(VALID_DESCARGO + extra)
-        self.assertTrue(any("norma del anexo sin link en el cuerpo" in problem for problem in problems))
+    def test_linked_norm_must_be_registered_in_analysis_sources(self):
+        problems, _ = self.check(VALID_DESCARGO, analysis=ANALYSIS.replace(LEY_13927, "https://normas.gba.gob.ar/documentos/otra.html"))
+        self.assertTrue(any("Fuentes normativas verificadas" in problem for problem in problems))
 
-    def test_long_text_fragment_is_rejected(self):
-        long_fragment = "Toda%20infracci%C3%B3n%20que%20se%20detecte%20en%20la%20v%C3%ADa%20p%C3%BAblica%20deber%C3%A1%20ser%20notificada"
-        problems, _ = self.check(VALID_DESCARGO.replace("ART%C3%8DCULO%2028.", long_fragment))
-        self.assertTrue(any("debe ser solo el encabezado" in problem for problem in problems))
+    def test_missing_analysis_is_reported(self):
+        problems, _ = self.check(VALID_DESCARGO, analysis=None)
+        self.assertTrue(any("falta analisis.md" in problem for problem in problems))
+
+    def test_heading_fragment_with_reference_is_accepted(self):
+        heading = "ART%C3%8DCULO%2028%20(refiere%20a%20los%20art%C3%ADculos%2051%20y%2052%20de%20la%20Ley%20Nacional%20N%C2%BA%2024.449)"
+        self.assertEqual(self.check(VALID_DESCARGO.replace("ART%C3%8DCULO%2028.", heading))[0], [])
+
+    def test_quoted_passage_and_ranges_are_rejected(self):
+        passage = "Toda%20infracci%C3%B3n%20que%20se%20detecte%20en%20la%20v%C3%ADa%20p%C3%BAblica%20excepto%20que%20sea%20obtenida%20a%20trav%C3%A9s%20de%20instrumentos%20cinem%C3%B3metros%20fijos%20autom%C3%A1ticos"
+        for fragment in (passage, "ART%C3%8DCULO%2028.,ART%C3%8DCULO%2029."):
+            with self.subTest(fragment=fragment[:30]):
+                problems, _ = self.check(VALID_DESCARGO.replace("ART%C3%8DCULO%2028.", fragment))
+                self.assertTrue(any("debe ser solo el encabezado" in problem for problem in problems))
 
     def test_unofficial_domain_is_rejected(self):
         problems, _ = self.check(VALID_DESCARGO.replace(LEY_13927, "https://example.com/ley.html"))

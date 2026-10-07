@@ -14,7 +14,7 @@ LEY_24449 = "https://servicios.infoleg.gob.ar/infolegInternet/anexos/0-4999/818/
 SAMPLE = f"""Según la [Ley 24.449]({LEY_24449}), en un párrafo largo que obliga a cortar renglones varias veces para
 que el link pueda caer al final de una línea y comprobar que no queda partido en varios rectángulos.
 
-**ANEXO — Normativa citada**
+## 4. Fuentes normativas verificadas
 
 | Norma | Artículos citados | Fuente oficial |
 |---|---|---|

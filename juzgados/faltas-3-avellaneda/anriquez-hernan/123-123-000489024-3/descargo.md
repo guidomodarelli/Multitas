@@ -169,22 +169,3 @@ Por todo lo expuesto, solicita a V.S.:
 
 A la espera de una resolución favorable a lo solicitado.  
 Saluda a Ud. Atentamente
-
-&nbsp;
-
----
-
-**ANEXO — Normativa citada: textos oficiales consultados (03/10/2026)**
-
-| Norma | Artículos citados | Fuente oficial |
-|---|---|---|
-| Constitución Nacional | 18, 75 inc. 22 | https://servicios.infoleg.gob.ar/infolegInternet/anexos/0-4999/804/norma.htm |
-| Constitución de la Provincia de Buenos Aires | 15 | https://normas.gba.gob.ar/dijl/constitucion/cpppal.htm |
-| Convención Americana sobre Derechos Humanos (Ley 23.054) | 8 | https://servicios.infoleg.gob.ar/infolegInternet/anexos/25000-29999/28152/norma.htm |
-| Ley 24.449 (texto actualizado) | 44 inc. a, 51, 69 inc. a, 70, 75 inc. c, 77 inc. o, 78 inc. b, 79, 89 inc. b | https://servicios.infoleg.gob.ar/infolegInternet/anexos/0-4999/818/texact.htm |
-| Decreto 779/95, Anexo 1 (texto según Dec. 1716/08) | 70 | https://servicios.infoleg.gob.ar/infolegInternet/anexos/30000-34999/30389/texactdto779-1995-anexo1.htm |
-| Ley 13.927 (texto actualizado) | 22, 28, 28 bis, 35 incs. c, f y g, 40 | https://normas.gba.gob.ar/documentos/0YqDnfd0.html |
-| Decreto 532/09 (texto actualizado) | 7, 28 incs. a y b, 35 inc. G, Anexo V art. 22 | https://normas.gba.gob.ar/documentos/B3yPzhj0.html |
-| Decreto-Ley 8751/77 (Código de Faltas Municipales) | 38, 41 | https://normas.gba.gob.ar/documentos/DxaMGF4x.html |
-| Ley 25.506 (Firma Digital) | 2, 5 | https://servicios.infoleg.gob.ar/infolegInternet/anexos/70000-74999/70749/texact.htm |
-| Ley 48 | 14 | https://servicios.infoleg.gob.ar/infolegInternet/anexos/115000-119999/116296/texact.htm |
