@@ -203,18 +203,49 @@ juzgados/<juzgado>/<persona-afectada>/acta-<N° de acta>/
 - **Documentos de entrada:** cuando el usuario deja un acta o una notificación en la raíz del proyecto, el agente la mueve a la carpeta del acta correspondiente, conservando el nombre original del archivo.
 - **Formato de los nombres de carpeta:** minúsculas, palabras separadas con guiones, sin tildes ni eñes (`ñ` pasa a `n`), sin símbolos como `°` o `N°`, y sin palabras de relleno ("de", "del", "la"). Para los juzgados, siempre se incluye el número y el partido o la localidad.
 - **Reutilizar carpetas existentes:** antes de crear una carpeta, revisar si ya existe una para ese juzgado, esa persona o esa acta, y usarla. No crear variantes del mismo nombre.
-- **Qué queda en la raíz del proyecto:** solo `AGENTS.md`, `scripts/` y `juzgados/`. Ningún documento de un caso queda fuera de su carpeta de acta.
+- **Qué queda en la raíz del proyecto:** solo `AGENTS.md`, `requirements.txt`, `.gitignore`, `scripts/`, `juzgados/` y el entorno virtual `.venv/` (excluido de git). Ningún documento de un caso queda fuera de su carpeta de acta.
 
 ## Generación de PDF
 
-Cuando corresponda generar el PDF (ver **Entregables y formato de salida**), convertir cada `.md` elegido con **PyMuPDF** usando el script del proyecto:
+Cuando corresponda generar el PDF (ver **Entregables y formato de salida**), convertir cada `.md` elegido con **PyMuPDF** usando el script del proyecto y el Python del entorno virtual `.venv`.
+
+### Entorno: no asumir nada instalado
+
+El PDF tiene que poder generarse en cualquier máquina. **No asumir que nada está instalado**: ni Python, ni pip, ni los paquetes, ni gestores como winget, Homebrew o apt, ni utilidades como curl, wget o sudo. Hay que comprobar cada herramienta antes de usarla.
+
+- **Autorización:** el agente tiene autorización completa para instalar lo que falte (Python, pip, el entorno virtual y los paquetes de `requirements.txt`) sin preguntar.
+- **Siempre preparar el entorno antes de convertir** con el script de instalación. Se puede ejecutar varias veces sin efectos adversos: si ya está todo, solo lo verifica.
+
+  Windows (funciona con el PowerShell 5.1 que trae Windows):
+  ```powershell
+  powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup.ps1
+  ```
+
+  macOS y Linux (en Git Bash delega en `setup.ps1`):
+  ```bash
+  bash scripts/setup.sh
+  ```
+- **Qué hacen los scripts:** buscan Python 3.10 o superior. Si no lo encuentran, lo instalan con la primera vía disponible:
+  - **Windows:** winget, o el instalador oficial de python.org para el usuario, sin permisos de administrador.
+  - **macOS:** Homebrew, o el paquete oficial de python.org.
+  - **Linux:** el gestor del sistema (apt, dnf, yum, zypper, apk o pacman) si hay permisos de administrador; si no, `uv` en el directorio del usuario.
+
+  Después crean `.venv`, aseguran pip e instalan `requirements.txt`.
+- **Dependencias:** las versiones probadas están fijadas en `requirements.txt`. Si se agrega o actualiza un paquete, actualizar ese archivo y volver a ejecutar el script de instalación.
+- **Mantenimiento de los scripts:** `setup.ps1` se guarda en UTF-8 con BOM y sin comillas dobles dentro del código Python que pasa como argumento, porque Windows PowerShell 5.1 rompe las tildes sin BOM y elimina esas comillas. `setup.sh` debe seguir siendo compatible con el bash 3.2 de macOS.
+
+### Conversión
 
 ```bash
-pip install pymupdf markdown   # solo la primera vez
-python scripts/md_to_pdf.py juzgados/<juzgado>/<persona-afectada>/acta-<N° de acta>/Descargo_<N° de acta>.md juzgados/<juzgado>/<persona-afectada>/acta-<N° de acta>/Descargo_<N° de acta>.pdf
+# Windows
+.venv/Scripts/python.exe scripts/md_to_pdf.py juzgados/<juzgado>/<persona-afectada>/acta-<N° de acta>/Descargo_<N° de acta>.md juzgados/<juzgado>/<persona-afectada>/acta-<N° de acta>/Descargo_<N° de acta>.pdf
+# macOS y Linux
+.venv/bin/python scripts/md_to_pdf.py juzgados/<juzgado>/<persona-afectada>/acta-<N° de acta>/Descargo_<N° de acta>.md juzgados/<juzgado>/<persona-afectada>/acta-<N° de acta>/Descargo_<N° de acta>.pdf
 ```
 
-Detalles técnicos del script `scripts/md_to_pdf.py`:
+Si se ejecuta con un Python sin las dependencias, el script termina con un mensaje que indica preparar el entorno.
+
+### Detalles técnicos del script `scripts/md_to_pdf.py`
 
 - Convierte Markdown a HTML con `markdown`, usando las extensiones `tables` y `nl2br`.
 - Maqueta en A4 con `pymupdf.Story`.
@@ -222,7 +253,7 @@ Detalles técnicos del script `scripts/md_to_pdf.py`:
 - Normaliza el Markdown antes de convertir: agrega una línea en blanco antes de las listas pegadas a un párrafo y escapa la línea de firma (`_____`) para que no se convierta en una raya horizontal.
 - Convierte en links las URL sueltas, como las del anexo.
 
-Antes de entregar:
+### Antes de entregar
 
 - Confirmar en la salida del script la cantidad de URL únicas enlazadas.
 - Revisar visualmente la primera página, la del petitorio y la última. Para renderizar páginas a PNG se puede usar `page.get_pixmap(dpi=70).save(...)`.
