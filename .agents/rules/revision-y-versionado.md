@@ -1,0 +1,28 @@
+# Regla: revisión de cambios, commit y push
+
+Cada vez que el agente modifica archivos del proyecto (escritos, análisis, reglas, skills, scripts o `AGENTS.md`), al cerrar el turno **pregunta al usuario con la herramienta `AskUserQuestion`**:
+
+1. **Si ya revisó los cambios solicitados.** Opciones, por ejemplo:
+   - "Sí, están bien";
+   - "Todavía no los revisé";
+   - "Necesito ajustes".
+2. **Si quiere hacer commit y push.** Opciones, por ejemplo:
+   - "Commit y push";
+   - "Solo commit";
+   - "Ni commit ni push por ahora".
+
+Las dos preguntas van en una misma llamada a `AskUserQuestion`. Si en el mismo turno corresponde preguntar por el PDF (ver `formato-salida.md`), esa pregunta se suma a la misma llamada.
+
+## Qué hacer con la respuesta
+
+- **"Necesito ajustes" o "Todavía no los revisé":** no se hace commit ni push, aunque se haya elegido esa opción en la segunda pregunta. Se esperan las indicaciones del usuario.
+- **"Sí, están bien" + "Commit y push" o "Solo commit":**
+  - Antes del commit, si se modificó código (scripts `.py`, `.ps1` o `.sh`), ejecutar la simplificación del código cambiado. No hace falta para documentos ni tests.
+  - Commit con un mensaje en español: un título en imperativo y una descripción con el motivo, los detalles relevantes y el impacto.
+  - Push solo si se eligió "Commit y push". Nunca hacer `push --force`. Si el push falla (por ejemplo, porque la clave SSH no tiene acceso al repositorio remoto), informar el error y no reintentar con otra clave ni con otra configuración.
+- **"Ni commit ni push por ahora":** dejar los cambios sin commitear.
+
+## Cuándo no se pregunta
+
+- Si en el turno no se modificó ningún archivo del proyecto (consultas, explicaciones, análisis sin cambios en archivos).
+- Si el usuario ya pidió el commit o el push de forma explícita en ese mismo mensaje: se hace lo pedido sin volver a preguntar.
