@@ -1,6 +1,6 @@
 ---
 name: redactar-descargo
-description: Redacta o corrige el escrito de descargo (descargo.md, en la carpeta del acta) contra un acta de infracción de tránsito de la Provincia de Buenos Aires, a partir del análisis del acta, con la estructura obligatoria, argumentos según el tipo de infracción (velocidad o semáforo), citas verificadas en fuentes oficiales y anexo de normativa con links. Usar siempre que el usuario pida redactar, armar, completar, corregir o mejorar un descargo, o agregar o quitar argumentos de un escrito.
+description: Redacta o corrige el escrito de descargo (descargo.md, en la carpeta del acta) contra un acta de infracción de tránsito de la Provincia de Buenos Aires, a partir del análisis del acta, con la estructura obligatoria, argumentos según el tipo de infracción (velocidad o semáforo), citas verificadas e hipervínculos a fuentes oficiales en el cuerpo, sin anexo de enlaces. Usar siempre que el usuario pida redactar, armar, completar, corregir o mejorar un descargo, o agregar o quitar argumentos de un escrito.
 ---
 
 # Redactar descargo
@@ -24,7 +24,7 @@ Tiene que existir el análisis del acta (`analisis.md` en la carpeta del acta). 
    - Ordenarlos del más fuerte al más débil dentro de cada sección y verificar que ninguno contradiga a otro ni reconozca la autoría.
    - Los argumentos que se presentan "a todo evento" (por ejemplo, la fase amarilla) van como hipótesis subsidiarias, con la salvedad "sin reconocer hecho alguno".
 4. **Verificar cada cita** con la skill `verificar-normativa`, aunque el argumento venga del catálogo: el catálogo indica dónde buscar, no reemplaza la verificación. Si la norma no respalda el argumento, se descarta y se anota en el análisis.
-5. **Aplicar el cierre y agregar los links:** sustituir todo bloque de despedida y firma por las dos líneas fijadas en la regla de redacción: "A la espera de una resolución favorable a lo solicitado." y "Saluda a Ud. Atentamente"; colocar el anexo después del cierre. Agregar hipervínculo en la primera mención de cada norma y el anexo final "ANEXO — Normativa citada: textos oficiales consultados (<fecha>)", con los artículos que efectivamente se citan.
+5. **Aplicar el cierre y agregar los links:** sustituir todo bloque de despedida y firma por las dos líneas fijadas en la regla de redacción: "A la espera de una resolución favorable a lo solicitado." y "Saluda a Ud. Atentamente"; el escrito termina con ese cierre. Agregar hipervínculos en la primera mención de cada norma y en las referencias a otros artículos, siguiendo `formato-salida.md`. No agregar anexo de normativa, página de enlaces ni tabla final de fuentes; registrar las fuentes únicamente en el análisis interno.
 6. **Actualizar el análisis y notas** del caso: argumentos descartados, notas para el presentante (máximo 10) y tabla de fuentes verificadas.
 7. **Revisar antes de entregar** (ver la lista de abajo).
 8. **No generar PDF.** Aplicar `formato-salida.md`: el PDF solo se ofrece, con la herramienta de preguntas, cuando el usuario confirma que el escrito está bien. Si el `.md` ya tenía PDF, avisar que quedó desactualizado.
@@ -35,7 +35,7 @@ Tiene que existir el análisis del acta (`analisis.md` en la carpeta del acta). 
 - [ ] Dice "en la causa de referencia a acta de infracción número <N° de acta>", con el número completo.
 - [ ] Están las secciones I a X; la VII (prescripción) se omite o queda como reserva si no aplica.
 - [ ] Ninguna cita queda sin verificar y no aparece "[VERIFICAR]".
-- [ ] Cada norma tiene link en su primera mención, y el anexo lista exactamente los artículos citados.
+- [ ] Cada norma tiene link en su primera mención y las fuentes quedan registradas en el análisis interno. El descargo no tiene anexo de normativa ni página o listado final de enlaces.
 - [ ] Ningún argumento reconoce hechos ni la autoría.
-- [ ] El cierre contiene únicamente las dos líneas obligatorias antes del anexo, sin fórmula judicial, línea de firma ni bloque final de nombre y DNI.
+- [ ] El escrito termina con las dos líneas obligatorias del cierre, sin fórmula judicial, línea de firma ni bloque final de nombre y DNI.
 - [ ] Los `[COMPLETAR]` restantes (fuera del encabezado) se informan al usuario.

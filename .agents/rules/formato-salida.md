@@ -11,6 +11,8 @@
   - las notas para el presentante, en un máximo de 10 viñetas: qué datos faltan completar, el plazo para presentar, qué documentación conviene adjuntar y los riesgos de algún argumento;
   - la tabla "Fuentes normativas verificadas".
 
+El descargo en Markdown y PDF no lleva anexo de normativa ni una página o listado final de enlaces. Se conservan los hipervínculos en el cuerpo; la tabla de fuentes queda en el análisis interno.
+
 ## Enlaces y referencias
 
 - Los enlaces deben apuntar al pasaje citado: usar primero `#<nombre-de-seccion>` con el `id` o ancla real del destino, verificado en la página. No deducir ni inventar el fragmento solo a partir del título.
@@ -19,11 +21,12 @@
   - El fragmento debe identificar un único lugar. Si el encabezado aparece varias veces en el documento (por ejemplo, el "art. 22" del Decreto 532/09 está en el texto principal y en los anexos), extenderlo solo con la parte del **propio encabezado** que lo distingue, como el sufijo (`ARTÍCULO 28 Bis`) o la referencia que trae el encabezado (`ARTÍCULO 22 (refiere al artículo 44`). No agregar frases del cuerpo del artículo ni usar rangos (`texto1,texto2`), que resaltan todo lo que hay entre los dos textos.
   - Conservar la URL base del documento externo antes del fragmento. Para enlaces dentro del mismo documento, basta el fragmento.
 - Si hay varias referencias a textos, se pueden usar índices correlativos en superíndice (`<sup>1</sup>`, `<sup>2</sup>`, etc.) junto al pasaje correspondiente, vinculados a sus fuentes. Cada índice debe permitir identificar sin ambigüedad el texto y su enlace; en Markdown con HTML, usar `<sup>[1](<URL-con-fragmento>)</sup>`.
-- Aplicar esta precisión también a los enlaces de las tablas y anexos, conservando la URL completa visible cuando las reglas del escrito la exijan. Si no se puede verificar un destino preciso, informar la limitación sin fabricar un ancla ni un texto.
+- Aplicar esta precisión también a las tablas de fuentes del análisis interno, donde se conserva la URL completa visible. No agregar esas tablas ni un anexo de enlaces al descargo. Si no se puede verificar un destino preciso, informar la limitación sin fabricar un ancla ni un texto.
 
 ## PDF
 
 - No se generan PDF ni otros formatos por iniciativa propia.
+- En los PDF, los títulos y subtítulos se alinean a la izquierda, sin justificación. Esta regla no cambia la alineación del cuerpo del escrito.
 - **El PDF solo se ofrece cuando el usuario confirma que todo está bien.** Por ejemplo: "está todo ok", "quedó bien", "aprobado". En ese momento, y no antes, el agente pregunta con la **herramienta de preguntas** (`AskUserQuestion` en Claude Code; en Codex, `request_user_input_async` o `request_user_input` si está disponible; ver `AGENTS.md`) si quiere generar el PDF de los `.md` del caso. Las opciones son, por ejemplo:
   - solo el descargo;
   - el descargo y el análisis;

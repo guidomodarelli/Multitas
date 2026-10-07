@@ -2,6 +2,7 @@
 import re
 import sys
 from pathlib import Path
+from html import escape, unescape
 
 try:
     import markdown
@@ -15,18 +16,22 @@ except ImportError as import_error:
 
 CSS = """
 body { font-family: serif; font-size: 11pt; line-height: 1.45; text-align: justify; }
+h1, h2, h3, h4, h5, h6 { text-align: left; }
+h1 { font-size: 13pt; line-height: 1.25; margin-bottom: 12pt; }
 h2 { font-size: 12pt; margin-top: 12pt; }
 table { border-collapse: collapse; width: 100%; font-size: 8pt; }
 td, th { border: 1px solid #555; padding: 3px; text-align: left; vertical-align: top; }
 th { font-weight: bold; } a { color: #0b4f9c; } li { margin-bottom: 2pt; }
 .fuente { font-size: 8pt; margin: 0 0 5pt 0; text-align: left; }
 """
-# Última columna de las tablas de fuentes (anexo del escrito y "Fuentes normativas verificadas").
+# Última columna de la tabla "Fuentes normativas verificadas" del análisis interno.
 SOURCE_COLUMN_HEADER = "fuente oficial"
 TABLE_SEPARATOR_PATTERN = re.compile(r"^\|?\s*:?-{3,}")
 LIST_ITEM_PATTERN = re.compile(r"^\s*([-*]|\d+\.)\s")
 SIGNATURE_LINE_PATTERN = re.compile(r"(?m)^_{5,}$")
 BARE_URL_PATTERN = re.compile(r'(?<!href=")(?<!">)(https?://[^\s<"]+)')
+VISIBLE_URL_PATTERN = re.compile(r">(https?://[^<]+)</a>")
+URL_BREAK_INTERVAL = 16
 # Link de Markdown: [texto](url).
 MARKDOWN_LINK_PATTERN = re.compile(r"\[([^\]\n]+)\]\((https?://[^)\s]+)\)")
 NON_BREAKING_SPACE = " "
@@ -133,12 +138,20 @@ def merge_link_rectangles(document):
     return total_before, total_after
 
 
+def wrap_visible_url(match):
+    """Permite cortar URL largas sin modificar su destino clicable."""
+    url = unescape(match.group(1))
+    pieces = [escape(url[index:index + URL_BREAK_INTERVAL]) for index in range(0, len(url), URL_BREAK_INTERVAL)]
+    return ">" + "\u200b".join(pieces) + "</a>"
+
+
 def main(source_path, output_path):
     raw_markdown = normalize_markdown(Path(source_path).read_text(encoding="utf-8"))
     raw_markdown = keep_short_link_texts_together(raw_markdown)
     raw_markdown = source_tables_to_blocks(raw_markdown)
     html = markdown.markdown(raw_markdown, extensions=["tables", "nl2br", "md_in_html"])
     html = BARE_URL_PATTERN.sub(r'<a href="\1">\1</a>', html)
+    html = VISIBLE_URL_PATTERN.sub(wrap_visible_url, html)
     story = pymupdf.Story(html=html, user_css=CSS)
     page = pymupdf.paper_rect(PAGE_FORMAT)
     left, top, right, bottom = PAGE_MARGINS_PT
