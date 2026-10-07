@@ -1,0 +1,5 @@
+# Dependencias de los scripts de las skills (versiones probadas):
+#   - .agents/skills/generar-pdf/scripts/md_to_pdf.py
+#   - .agents/skills/analizar-acta/scripts/extraer_acta.py
+pymupdf==1.28.2
+markdown==3.11

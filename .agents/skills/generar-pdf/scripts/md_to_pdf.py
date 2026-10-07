@@ -9,7 +9,7 @@ try:
 except ImportError as import_error:
     raise SystemExit(
         f"md_to_pdf.py: falta la dependencia '{import_error.name}'. Preparar el entorno con "
-        "scripts/setup.ps1 (Windows) o scripts/setup.sh (macOS/Linux) y ejecutar este script "
+        ".agents/scripts/setup.ps1 (Windows) o .agents/scripts/setup.sh (macOS/Linux) y ejecutar este script "
         "con el Python de .venv."
     ) from import_error
 

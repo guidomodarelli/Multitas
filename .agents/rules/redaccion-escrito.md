@@ -1,0 +1,73 @@
+# Regla: redacción del escrito de descargo
+
+Aplica a todo descargo. La skill `redactar-descargo` explica el procedimiento; esta regla fija lo que el escrito debe cumplir siempre.
+
+## Alcance
+
+Escrito forense de unas 5 páginas, con el nivel técnico de una presentación judicial. No debe ser un modelo genérico: cada argumento se apoya en un dato concreto del acta o de la notificación.
+
+## Encabezado
+
+- Título: "Formula descargo. Plantea nulidad. Ofrece prueba" (con "Hace reserva" si corresponde).
+- Número de causa y número de acta, y el juzgado al que se dirige.
+- Datos del presentante: nombre, DNI y domicilio real, por derecho propio, solo con lo que consta en el acta o lo que aportó el usuario.
+- **Nunca** se incluyen cláusulas de domicilio procesal (constituido), domicilio electrónico ni patrocinio letrado. La prohibición es independiente del contenido: rige tanto si la cláusula lleva marcadores como `[COMPLETAR…]` como si tiene datos reales. Aunque el usuario aporte esos datos, no se agregan al escrito. Si conviene constituir domicilio o contar con patrocinio, se lo menciona solo en las notas para el presentante.
+- La mención de la causa siempre dice **"en la causa de referencia a acta de infracción número <N° de acta>"**, con el número de acta completo, con dígito verificador, tal como figura en el acta analizada. Nunca queda solo "en la causa de referencia".
+- En el encabezado no se dejan marcadores `[COMPLETAR: …]`.
+
+**Prohibido** (ni este texto, ni variantes parecidas, ni la misma cláusula completada con datos reales):
+
+> …, constituyendo domicilio procesal en **[COMPLETAR: domicilio constituido dentro del radio del Juzgado]** y domicilio electrónico en **[COMPLETAR: casilla de correo / domicilio electrónico]**, por derecho propio **[COMPLETAR, si corresponde: con el patrocinio letrado de Dr./Dra. …, T° … F° … C.A. …]**, en la causa de referencia…
+
+**Correcto:**
+
+> **NOMBRE APELLIDO**, DNI N° …, con domicilio real en …, por derecho propio, en la causa de referencia a acta de infracción número <N° de acta>, a V.S. respetuosamente se presenta y dice:
+
+Por ejemplo: "en la causa de referencia a acta de infracción número 123-123-000489024-3".
+
+## Estructura obligatoria
+
+- **I. Objeto.**
+- **II. Nulidad del procedimiento.** Vicios formales del acta frente a los requisitos de la Ley 24.449, la Ley 13.927, el Decreto 532/09 y el Decreto-Ley 8751/77 (art. 38). Pueden ser la omisión de requisitos esenciales, la falta de firma o de identificación del agente, o datos erróneos o incompletos. Explicar por qué cada vicio es esencial y no subsanable.
+- **III. Afectación del debido proceso y del derecho de defensa (art. 18 CN).** Conectarla con el art. 15 de la Constitución provincial, el art. 8 de la CADH y el principio de inocencia, que también rige en el derecho administrativo sancionador.
+- **IV. Deficiencias de la notificación.** Analizar:
+  - si se respetó el plazo legal entre la constatación y la notificación;
+  - el medio usado y si la recepción está acreditada;
+  - si la notificación trae el contenido mínimo: la imagen o prueba de la infracción, los datos del equipo y la información sobre cómo defenderse;
+  - si los plazos informados para el pago voluntario y el descargo se computan como manda la norma.
+- **V. Falta de acreditación de la legalidad de la constatación.** Revisar:
+  - si hay autorización y convenio vigentes para operar el sistema en ese lugar;
+  - la competencia de la autoridad;
+  - la señalización previa del control y, si corresponde, de la velocidad máxima;
+  - la intervención de un agente público cuando hay operadores privados.
+- **VI. Cuestionamiento del registro del equipo.** Adaptarlo al tipo de infracción:
+  - **Cinemómetro (velocidad):** calcular cuánto supera la velocidad registrada al límite, en valor absoluto y en porcentaje. Analizar el margen de error y las tolerancias del equipo, y desarrollar el principio *in dubio pro administrado* frente a una diferencia marginal. Exigir que la autoridad acredite la aprobación de modelo (homologación) y las verificaciones primitiva y periódica vigentes a la fecha del hecho, emitidas por el INTI o el organismo competente.
+  - **Detector de luz roja (semáforo):** verificar la sincronización entre los datos que sobreimprime el equipo y la señal visible en las imágenes. Analizar la duración de la fase amarilla. Exigir la homologación y la autorización del art. 28 de la Ley 13.927.
+  - **En todos los casos:** las condiciones de instalación y operación del equipo, la cadena de custodia del registro y la integridad de la imagen digital. La carga de la prueba es de la Administración: sin esa documentación, el registro no prueba nada.
+- **VII. Prescripción.** Solo si corresponde según las fechas y la calificación de la falta. Si no aplica, omitir la sección o dejarla como reserva, y explicar el motivo en las notas.
+- **VIII. Prueba.** Ofrecer la prueba y pedir que la Administración agregue:
+  - la aprobación de modelo u homologación del equipo;
+  - los certificados de verificación vigentes;
+  - el convenio o la autorización de instalación;
+  - el registro original con sus metadatos;
+  - la identificación del agente constatador;
+  - la constancia de notificación.
+
+  Agregar prueba informativa al INTI y a la autoridad de aplicación (Dirección Provincial de Política y Seguridad Vial).
+- **IX. Reserva del caso federal y de recurrir.**
+- **X. Petitorio.** En este orden: nulidad del acta; en subsidio, absolución; en subsidio, aplicación del mínimo legal; costas si corresponde.
+
+## Calidad
+
+- **No inventar normas, artículos, fallos ni números de resolución.** Todo lo citado debe estar verificado según `verificacion-normativa.md`. No se deja ninguna cita marcada como "a verificar".
+- Los argumentos van del más fuerte al más débil. Ninguno puede contradecir a otro: por ejemplo, no reconocer la autoría del hecho mientras se plantea la nulidad.
+- No admitir hechos. Usar formulaciones como "sin que ello implique reconocimiento alguno".
+- Lenguaje forense argentino, en tercera persona, claro y sin relleno. Nada de párrafos de plantilla que sirvan para cualquier acta.
+- Si un dato no figura en los documentos, no inventarlo: dejar un marcador `[COMPLETAR: …]` (salvo en el encabezado).
+
+## Links oficiales
+
+1. **Primera mención de cada norma con hipervínculo** al texto oficial; por ejemplo, `[Ley 13.927](https://normas.gba.gob.ar/documentos/0YqDnfd0.html)`. Las menciones siguientes van sin link, para que el texto se lea limpio.
+2. **Anexo final**, después de la firma, titulado **"ANEXO — Normativa citada: textos oficiales consultados (<fecha de consulta>)"**. Es una tabla con las columnas *Norma*, *Artículos citados* y *Fuente oficial*, con la URL completa visible, para que se conserve si el escrito se imprime o se pega en Word.
+3. Usar solo URL de `.agents/skills/verificar-normativa/references/fuentes-oficiales.md`, o de InfoLEG y Normas GBA.
+4. La columna *Artículos citados* debe coincidir con los artículos que efectivamente cita el escrito.

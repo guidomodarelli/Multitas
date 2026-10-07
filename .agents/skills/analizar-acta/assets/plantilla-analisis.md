@@ -1,0 +1,51 @@
+# Análisis previo y notas internas — NO PRESENTAR
+
+**Acta N° <N° de acta> · Causa <N° de causa>**
+
+> **Advertencia:** <solo si el acta no coincide con lo que anticipó el usuario: tipo de infracción, juzgado, etc. Si coincide, borrar este bloque.>
+
+## 1. Datos del acta
+
+| Dato | Valor según acta / notificación |
+|---|---|
+| N° de acta / causa | |
+| Fecha y hora del hecho | |
+| Lugar | |
+| Dominio / vehículo | |
+| Conductor | |
+| "Infractor" consignado | |
+| Titular registral | |
+| Licencia / categoría / otorgante | |
+| Infracción (nomenclador y Ley 24.449) | |
+| Datos de la medición | <velocidad registrada, límite y diferencia; o tiempos de luz roja y amarilla y lo que muestran las imágenes> |
+| Equipo (marca, modelo, serie) | |
+| Homologación / autorización | |
+| Verificación primitiva / periódica | |
+| Autoridad constatante (nombre, cargo, legajo) | |
+| Firma | |
+| Fecha de emisión | |
+| Notificación (medio y fecha de recepción) | |
+| Multa | |
+| Juzgado | |
+| Plazos (pago voluntario y descargo) | |
+
+## 2. Vicios detectados (de más fuerte a más débil)
+
+1. **<Vicio>:** <dato concreto del acta> (<norma verificada>).
+
+**Argumentos descartados por la verificación:**
+- *<Argumento>:* <qué dice la norma y por qué no aplica>.
+
+## 3. Notas para el presentante
+
+<Máximo 10 viñetas: plazo para presentar, qué completar, qué documentación adjuntar, riesgos de algún argumento, domicilio constituido o patrocinio si conviene (nunca dentro del escrito).>
+
+1. **Plazo:** …
+
+## 4. Fuentes normativas verificadas
+
+| Norma | Artículos usados | Fuente oficial |
+|---|---|---|
+| | | |
+
+Consulta realizada el <fecha>.

@@ -1,0 +1,40 @@
+---
+name: verificar-normativa
+description: Verifica en fuentes oficiales (InfoLEG, Normas GBA) el texto literal de cada ley, artículo e inciso que se cita en un descargo o análisis de infracción de tránsito, y arma la tabla de fuentes verificadas. Usar siempre antes de citar una norma, al revisar citas de un escrito existente, al identificar en el nomenclador (Anexo V del Decreto 532/09) la infracción que imputa un acta, o cuando el usuario pregunte qué dice un artículo.
+---
+
+# Verificar normativa
+
+Aplica la regla `.agents/rules/verificacion-normativa.md`. Los comandos se ejecutan desde la raíz del proyecto.
+
+## Pasos
+
+1. **Ubicar la fuente oficial** de la norma en `.agents/skills/verificar-normativa/references/fuentes-oficiales.md`. Si no está:
+   - buscarla solo en InfoLEG (`servicios.infoleg.gob.ar`, `argentina.gob.ar/normativa`) o en Normas GBA (`normas.gba.gob.ar`);
+   - preferir la versión de texto actualizado (`texact` en InfoLEG);
+   - si se encuentra y es de uso frecuente, agregarla a ese archivo.
+2. **Extraer el artículo literal** con el script. Usa solo la biblioteca estándar, así que funciona con cualquier Python 3.10 o superior, sin `.venv`:
+   ```bash
+   python .agents/skills/verificar-normativa/scripts/extraer_articulo.py <url-oficial> <articulo>
+   python .agents/skills/verificar-normativa/scripts/extraer_articulo.py https://normas.gba.gob.ar/documentos/0YqDnfd0.html "28 bis"
+   ```
+   - El script muestra **todas** las apariciones de ese número de artículo, cada una con el contexto previo, porque una misma norma puede repetir la numeración. Por ejemplo, el Decreto 532/09 tiene varios "art. 22" (texto principal, anexos, nomenclador); el del nomenclador se reconoce porque dice "(refiere al artículo 44 de la Ley Nacional…)".
+   - Solo reconoce encabezados reales de artículo, no referencias cruzadas como "artículo 22 de la Ley…".
+   - Para artículos largos, usar `--max-caracteres` con un valor alto.
+   - Si devuelve "No se encontró", probar el número con otro formato ("28 bis", "35") y revisar la URL antes de concluir que el artículo no existe.
+3. **Comparar** lo que dice el texto con lo que el escrito le atribuye: inciso, alcance, excepciones y plazos. Prestar atención a las excepciones que restringen el argumento. Por ejemplo, el art. 28 de la Ley 13.927 exceptúa a los "cinemómetros fijos automáticos" de la notificación a menos de 10 km.
+4. **Decidir:**
+   - si el texto respalda el argumento, se cita con su link oficial en la primera mención;
+   - si lo contradice o no lo respalda, se corrige o se elimina el argumento y se registra en "Argumentos descartados" del análisis, con el motivo;
+   - si la fuente es secundaria (nota de prensa, sitio municipal), se aclara que no es una norma.
+5. **Registrar** cada norma usada en la tabla "Fuentes normativas verificadas" del análisis: norma, artículos usados, URL oficial y fecha de consulta (la que imprime el script). La misma información alimenta el anexo de normativa del escrito.
+
+## Jurisprudencia
+
+Solo se cita si se verifica en una fuente oficial: CSJN en `sj.csjn.gov.ar` y SCBA en `juba.scba.gov.ar`. Si no se puede verificar, no se incluye.
+
+## Errores frecuentes
+
+- **Confiar en un catálogo o en un caso anterior.** El texto puede haber cambiado: cada caso se verifica de nuevo.
+- **Tomar el primer "art. N" que aparece** sin mirar el contexto, cuando la norma tiene anexos con su propia numeración.
+- **Citar una norma por su número sin precisar el cuerpo normativo.** Por ejemplo, "art. 22" sin aclarar si es de la Ley 13.927 o del Anexo V del Decreto 532/09.

@@ -3,13 +3,15 @@
 # No asume nada instalado: comprueba cada herramienta antes de usarla y elige la primera vía disponible.
 #   - macOS: Homebrew si existe; si no, el paquete oficial de python.org.
 #   - Linux: el gestor de paquetes del sistema si hay permisos de administrador; si no, uv en el directorio del usuario.
-#   - Git Bash, MSYS o Cygwin en Windows: delega en scripts/setup.ps1.
+#   - Git Bash, MSYS o Cygwin en Windows: delega en .agents/scripts/setup.ps1.
 # Compatible con el bash 3.2 de macOS. Se puede ejecutar varias veces sin efectos adversos.
 set -euo pipefail
 
-PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# Este script vive en <proyecto>/.agents/scripts/.
+AGENTS_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+PROJECT_ROOT="$(cd "$AGENTS_ROOT/.." && pwd)"
 VENV_PATH="$PROJECT_ROOT/.venv"
-REQUIREMENTS_PATH="$PROJECT_ROOT/requirements.txt"
+REQUIREMENTS_PATH="$AGENTS_ROOT/requirements.txt"
 MINIMUM_PYTHON_VERSION="3.10"
 PYTHON_INSTALL_VERSION="3.12.10"
 PYTHON_INSTALL_MINOR="3.12"
@@ -28,8 +30,8 @@ has_command() {
 
 case "$(uname -s)" in
   MINGW* | MSYS* | CYGWIN*)
-    has_command powershell.exe || fail "en Windows se necesita powershell.exe para ejecutar scripts/setup.ps1."
-    exec powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$PROJECT_ROOT/scripts/setup.ps1"
+    has_command powershell.exe || fail "en Windows se necesita powershell.exe para ejecutar .agents/scripts/setup.ps1."
+    exec powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$AGENTS_ROOT/scripts/setup.ps1"
     ;;
 esac
 

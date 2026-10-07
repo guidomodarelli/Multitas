@@ -3,10 +3,12 @@
 # Compatible con Windows PowerShell 5.1 (incluido en Windows) y PowerShell 7. Se puede ejecutar varias veces sin efectos adversos.
 $ErrorActionPreference = 'Stop'
 
-$ProjectRoot = Split-Path -Parent $PSScriptRoot
+# Este script vive en <proyecto>/.agents/scripts/.
+$AgentsRoot = Split-Path -Parent $PSScriptRoot
+$ProjectRoot = Split-Path -Parent $AgentsRoot
 $VenvPath = Join-Path $ProjectRoot '.venv'
 $VenvPython = Join-Path $VenvPath 'Scripts\python.exe'
-$RequirementsPath = Join-Path $ProjectRoot 'requirements.txt'
+$RequirementsPath = Join-Path $AgentsRoot 'requirements.txt'
 $MinimumPythonVersion = [version]'3.10'
 $PythonInstallVersion = '3.12.10'
 $WingetPythonPackageId = 'Python.Python.3.12'
