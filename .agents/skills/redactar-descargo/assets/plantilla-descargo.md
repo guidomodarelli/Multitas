@@ -72,11 +72,3 @@ Por todo lo expuesto, solicita a V.S.:
 
 A la espera de una resolución favorable a lo solicitado.  
 Saluda a Ud. Atentamente
-
----
-
-**ANEXO — Normativa citada: textos oficiales consultados (<fecha de consulta>)**
-
-| Norma | Artículos citados | Fuente oficial |
-|---|---|---|
-| | | |

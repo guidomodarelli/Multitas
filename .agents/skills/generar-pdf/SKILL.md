@@ -20,15 +20,17 @@ Los comandos se ejecutan desde la raíz del proyecto. Antes de empezar, leer y a
    # macOS y Linux
    .venv/bin/python .agents/skills/generar-pdf/scripts/md_to_pdf.py <carpeta del acta>/descargo.md <carpeta del acta>/descargo.pdf
    ```
-   El script imprime la cantidad de páginas y de URL únicas enlazadas. Esa cantidad tiene que coincidir con la cantidad de normas del anexo del escrito.
+   El script imprime la cantidad de páginas y de URL únicas enlazadas. Comprobar que los destinos únicos coincidan con los enlaces del Markdown: una misma norma puede tener varios enlaces a artículos o pasajes distintos.
 4. **Revisar visualmente.** Renderizar la primera página, la del petitorio y la última, y mirarlas:
    ```bash
    <python de .venv> .agents/skills/generar-pdf/scripts/previsualizar_pdf.py <archivo.pdf>
    ```
    Para el análisis, que no tiene petitorio, usar `--buscar "Fuentes normativas"`. Revisar que:
    - las listas no queden pegadas al párrafo anterior;
-   - la firma no quede partida entre dos páginas;
-   - las tablas del anexo se lean completas;
+   - los títulos y subtítulos estén alineados a la izquierda, sin justificar;
+   - el cierre no quede partido entre dos páginas;
+   - el descargo termine con el cierre, sin anexo de normativa ni página de enlaces;
+   - las tablas del análisis interno se lean completas;
    - los links se vean como links.
 5. **Informar** al usuario la ruta del PDF, la cantidad de páginas y de links, y cualquier problema visual que no se haya podido corregir.
 
@@ -38,9 +40,9 @@ Los comandos se ejecutan desde la raíz del proyecto. Antes de empezar, leer y a
 - Maqueta en A4 con `pymupdf.Story`.
 - Genera el PDF con `Story.write_with_links()`, que es lo que preserva los hipervínculos clicables. `DocumentWriter` los pierde.
 - Normaliza el Markdown antes de convertir: agrega una línea en blanco antes de las listas pegadas a un párrafo y escapa la línea de firma (`_____`) para que no se convierta en una raya horizontal.
-- Convierte en links las URL sueltas, como las del anexo.
+- Convierte en links las URL sueltas, como las de la tabla de fuentes del análisis interno, y permite cortar visualmente las URL largas sin alterar el destino clicable.
 - **Cada link es un solo rectángulo por renglón.** PyMuPDF crea un rectángulo por palabra y otro por cada espacio, y así un mismo link parece varios distintos. El script los une después de generar el PDF (`merge_link_rectangles`) e informa cuántos rectángulos tenía y cuántos quedaron.
 - **El texto de los links cortos no se corta entre renglones:** en textos de hasta 60 caracteres ("Ley 13.927") usa espacios indivisibles.
-- **Las tablas de fuentes se presentan como bloques**, solo en el PDF. Son las tablas cuya última columna es "Fuente oficial": el anexo del escrito y "Fuentes normativas verificadas". MuPDF ignora los anchos de columna, así que en una columna angosta las URL se cortaban en varios renglones. Cada fila pasa a ser la norma y sus artículos en un renglón, con la URL completa debajo, a todo el ancho de la página. El `.md` conserva la tabla.
+- **Las tablas de fuentes se presentan como bloques**, solo en el PDF. Son las tablas cuya última columna es "Fuente oficial": "Fuentes normativas verificadas" del análisis interno. MuPDF ignora los anchos de columna, así que en una columna angosta las URL se cortaban en varios renglones. Cada fila pasa a ser la norma y sus artículos en un renglón, con la URL completa debajo, a todo el ancho de la página. El `.md` conserva la tabla.
 - Al revisar el PDF, cada URL debería tener un rectángulo por aparición. Si una URL muy larga ocupa dos renglones, son dos rectángulos con el mismo destino.
 - Si se ejecuta con un Python sin las dependencias, termina con un mensaje que indica preparar el entorno.

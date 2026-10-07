@@ -27,7 +27,7 @@ Aplica la regla `.agents/rules/verificacion-normativa.md`. Los comandos se ejecu
    - si el texto respalda el argumento, se cita con su link oficial en la primera mención;
    - si lo contradice o no lo respalda, se corrige o se elimina el argumento y se registra en "Argumentos descartados" del análisis, con el motivo;
    - si la fuente es secundaria (nota de prensa, sitio municipal), se aclara que no es una norma.
-5. **Registrar** cada norma usada en la tabla "Fuentes normativas verificadas" del análisis: norma, artículos usados, URL oficial y fecha de consulta (la que imprime el script). La misma información alimenta el anexo de normativa del escrito.
+5. **Registrar** cada norma usada en la tabla "Fuentes normativas verificadas" del análisis: norma, artículos usados, URL oficial y fecha de consulta (la que imprime el script). Este registro queda en el análisis interno. El escrito conserva las citas con hipervínculos en el cuerpo, sin anexo de normativa ni página de enlaces.
 
 ## Jurisprudencia
 

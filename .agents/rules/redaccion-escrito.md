@@ -65,7 +65,7 @@ Por ejemplo: "en la causa de referencia a acta de infracción número 123-123-00
   > Saluda a Ud. Atentamente
 
 - No incluir "Proveer de conformidad", "SERÁ JUSTICIA", línea de firma ni un bloque final con nombre y DNI. Los datos personales permanecen en el encabezado.
-- El anexo de normativa se coloca después de este cierre.
+- El escrito termina con este cierre. No se agrega anexo de normativa ni una página o listado de enlaces; las fuentes se registran en el análisis interno.
 - En Markdown, separar las dos líneas con un salto de línea explícito (dos espacios al final de la primera línea), sin barras visibles al final.
 
 ## Calidad
@@ -79,6 +79,6 @@ Por ejemplo: "en la causa de referencia a acta de infracción número 123-123-00
 ## Links oficiales
 
 1. **Primera mención de cada norma con hipervínculo** al pasaje citado del texto oficial, siguiendo la regla de enlaces y referencias de `formato-salida.md`: ancla real verificada o, si no existe, un fragmento `#:~:text=` con solo el encabezado del pasaje (nombre del artículo, inciso o ley), no con el texto citado. Las menciones siguientes de la misma norma van sin link cuando remiten al mismo pasaje; si se cita otro artículo o texto, agregar su enlace específico, pudiendo usar índices en `<sup>` para mantener una lectura limpia.
-2. **Anexo final**, después del cierre, titulado **"ANEXO — Normativa citada: textos oficiales consultados (<fecha de consulta>)"**. Es una tabla con las columnas *Norma*, *Artículos citados* y *Fuente oficial*, con la URL completa visible, para que se conserve si el escrito se imprime o se pega en Word.
+2. **Sin anexo de enlaces.** El descargo, tanto en Markdown como en PDF, conserva los hipervínculos en el cuerpo y no incluye un anexo de normativa, una página de enlaces ni una tabla final de fuentes. El registro de normas, artículos, URL oficiales y fechas de consulta queda exclusivamente en la tabla "Fuentes normativas verificadas" de `analisis.md`.
 3. Usar solo URL de `.agents/skills/verificar-normativa/references/fuentes-oficiales.md`, o de InfoLEG y Normas GBA.
-4. La columna *Artículos citados* debe coincidir con los artículos que efectivamente cita el escrito.
+4. La tabla de fuentes del análisis interno debe identificar los artículos que efectivamente cita el escrito.
