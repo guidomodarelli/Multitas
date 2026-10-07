@@ -151,7 +151,16 @@ En el encabezado del escrito **nunca** se incluyen cláusulas de domicilio proce
 - **La salida final es siempre en Markdown (`.md`).** Entregar como mínimo:
   - `Descargo_<N° de acta>.md`: el escrito listo para presentar.
   - `Analisis_y_notas_<N° de acta>.md`: la tabla del análisis, los vicios, las notas y las fuentes verificadas. Es de uso interno y no se presenta.
-- No generar PDF ni otros formatos salvo pedido expreso del usuario.
+- **Siempre se generan los `.md`.** No se generan PDF ni otros formatos por iniciativa propia.
+- **El PDF solo se ofrece cuando el usuario confirma que todo está bien.** Por ejemplo: "está todo ok", "quedó bien", "aprobado". En ese momento, y no antes, el agente pregunta con la herramienta **`AskUserQuestion`** si quiere generar el PDF de los `.md` del caso. Las opciones son, por ejemplo:
+  - solo el descargo;
+  - el descargo y el análisis;
+  - no generar PDF.
+
+  El PDF se genera solo según lo que el usuario responda ahí.
+- Mientras el usuario pida cambios o no haya confirmado, no se pregunta por el PDF ni se lo genera.
+- Si el usuario pide el PDF directamente, se genera sin preguntar.
+- Si se modifica un `.md` que ya tenía PDF, el PDF queda desactualizado: se avisa al usuario y se vuelve a preguntar con `AskUserQuestion` cuando confirme los cambios.
 
 ## Organización de los casos: juzgado, persona y acta
 
@@ -186,9 +195,9 @@ Todo escrito debe incluir los links a los textos oficiales verificados de las no
 3. Usar solo URL de la tabla de fuentes oficiales de la sección de verificación normativa, o de InfoLEG y Normas GBA.
 4. La columna *Artículos citados* debe coincidir con los artículos que efectivamente cita el escrito.
 
-## Generación de PDF (solo a pedido del usuario)
+## Generación de PDF (solo tras la confirmación del usuario)
 
-Cuando el usuario pida PDF, convertir el `.md` con **PyMuPDF** usando el script del proyecto:
+El PDF se genera solo si el usuario lo eligió en la pregunta de `AskUserQuestion` (ver **Formato de salida**) o si lo pidió directamente. En ese caso, convertir cada `.md` elegido con **PyMuPDF** usando el script del proyecto:
 
 ```bash
 pip install pymupdf markdown   # solo la primera vez
