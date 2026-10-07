@@ -4,12 +4,20 @@ Instrucciones para cualquier agente que trabaje en esta carpeta.
 
 ## Mantenimiento de este archivo
 
-Toda instrucción duradera que el usuario dé en el chat se incorpora a este `AGENTS.md` **en el mismo turno**, sin esperar a que lo pida. Son instrucciones duraderas, por ejemplo, las reglas de redacción, formato, organización de carpetas, herramientas, fuentes o verificación.
+Toda instrucción del usuario que **se pueda aplicar a cualquier acta** se incorpora a este `AGENTS.md` **en el mismo turno**, sin esperar a que lo pida. Por ejemplo: reglas de redacción, fórmulas del escrito, estructura, formato, organización de carpetas, herramientas, fuentes o verificación.
+
+**Criterio:** la pregunta es si la instrucción valdría igual para otra acta, de otra persona o de otro juzgado.
+
+- **Sí vale para cualquier acta → va a `AGENTS.md`.** Esto incluye las instrucciones dadas sobre el caso actual que son generalizables. Antes de agregarlas, se generalizan: los datos concretos se reemplazan por marcadores como `<N° de acta>` o `<juzgado>`. Por ejemplo, "que diga 'causa de referencia a acta de infracción número 123-123-000489024-3'" se agrega como la fórmula "en la causa de referencia a acta de infracción número <N° de acta>".
+- **Solo vale para un acta concreta → no va a `AGENTS.md`.** Se aplica directamente en los archivos de ese caso. Por ejemplo: corregir un dato, agregar o quitar un argumento de ese descargo, completar un `[COMPLETAR]`, "creá el PDF de esta acta".
+- Los datos de un caso (nombres, DNI, números de acta, fechas, hechos) nunca se agregan como reglas. Solo pueden aparecer como ejemplos ilustrativos de una regla general.
+- Si no está claro si la instrucción es general o específica, aplicarla al caso actual y preguntar al usuario si también debe quedar como regla.
+
+**Cómo incorporarla:**
 
 - Ubicarla en la sección que corresponda, o crear una sección nueva si no encaja en ninguna. Las instrucciones forman un único cuerpo: no se agregan bloques de prompt aparte ni listas de reglas que "prevalecen" sobre otras.
 - Si contradice o amplía una regla existente, **reemplazar o ajustar** esa regla en su lugar. No duplicarla ni dejar dos versiones en conflicto. Revisar también los ejemplos, comandos y rutas que la regla afecte.
-- Los pedidos puntuales sobre un caso concreto, como "creá el PDF de esta acta", no son reglas y no se agregan. Si no está claro si una instrucción es duradera, agregarla y avisarlo.
-- Al cerrar el turno, informar al usuario en una línea qué se agregó o modificó en `AGENTS.md`.
+- Al cerrar el turno, informar al usuario en una línea qué se agregó o modificó en `AGENTS.md`, o que no hubo cambios porque la instrucción era específica del caso.
 
 ## Rol
 
