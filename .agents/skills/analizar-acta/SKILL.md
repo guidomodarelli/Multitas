@@ -1,6 +1,6 @@
 ---
 name: analizar-acta
-description: Analiza un acta de infracción de tránsito de la Provincia de Buenos Aires (PDF de acta y notificación) antes de redactar el descargo. Extrae texto, metadatos e imágenes, amplía fotos y campos del formulario, arma la tabla de datos con [FALTA], ordena los vicios, crea la carpeta del caso y escribe Analisis_y_notas_<N° de acta>.md. Usar siempre que el usuario aporte un acta o notificación nueva, pida analizarla o pregunte qué vicios tiene.
+description: Analiza un acta de infracción de tránsito de la Provincia de Buenos Aires (PDF de acta y notificación) antes de redactar el descargo. Extrae texto, metadatos e imágenes, amplía fotos y campos del formulario, arma la tabla de datos con [FALTA], ordena los vicios, crea la carpeta del caso y escribe analisis.md. Usar siempre que el usuario aporte un acta o notificación nueva, pida analizarla o pregunte qué vicios tiene.
 ---
 
 # Analizar acta
@@ -53,7 +53,7 @@ Paso previo a `redactar-descargo`. Los comandos se ejecutan desde la raíz del p
 
 8. **Listar los vicios** ordenados de más fuerte a más débil, cada uno con el dato concreto del acta que lo sustenta.
 
-9. **Escribir el análisis** con `.agents/skills/analizar-acta/assets/plantilla-analisis.md` en la carpeta del acta: `Analisis_y_notas_<N° de acta>.md`.
+9. **Escribir el análisis** con `.agents/skills/analizar-acta/assets/plantilla-analisis.md` en la carpeta del acta: `analisis.md`. Después de crear la carpeta y los archivos, ejecutar `python .agents/scripts/verificar_rutas.py` (ver `organizacion-casos.md`).
 
 10. **Avisar al usuario de forma explícita** si el acta no coincide con lo que anticipó (otro tipo de infracción, otro juzgado).
 

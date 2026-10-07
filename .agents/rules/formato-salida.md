@@ -4,8 +4,8 @@
 
 **Siempre se generan los `.md`.** Por cada acta se entregan como mínimo, dentro de su carpeta de acta (ver `organizacion-casos.md`):
 
-- `Descargo_<N° de acta>.md`: el escrito listo para presentar.
-- `Analisis_y_notas_<N° de acta>.md`: uso interno, no se presenta. Contiene:
+- `descargo.md`: el escrito listo para presentar.
+- `analisis.md`: uso interno, no se presenta. Contiene:
   - la tabla del análisis previo y los vicios detectados, ordenados;
   - los argumentos descartados por la verificación normativa y el motivo;
   - las notas para el presentante, en un máximo de 10 viñetas: qué datos faltan completar, el plazo para presentar, qué documentación conviene adjuntar y los riesgos de algún argumento;

@@ -1,6 +1,6 @@
 ---
 name: redactar-descargo
-description: Redacta o corrige el escrito de descargo (Descargo_<N° de acta>.md) contra un acta de infracción de tránsito de la Provincia de Buenos Aires, a partir del análisis del acta, con la estructura obligatoria, argumentos según el tipo de infracción (velocidad o semáforo), citas verificadas en fuentes oficiales y anexo de normativa con links. Usar siempre que el usuario pida redactar, armar, completar, corregir o mejorar un descargo, o agregar o quitar argumentos de un escrito.
+description: Redacta o corrige el escrito de descargo (descargo.md, en la carpeta del acta) contra un acta de infracción de tránsito de la Provincia de Buenos Aires, a partir del análisis del acta, con la estructura obligatoria, argumentos según el tipo de infracción (velocidad o semáforo), citas verificadas en fuentes oficiales y anexo de normativa con links. Usar siempre que el usuario pida redactar, armar, completar, corregir o mejorar un descargo, o agregar o quitar argumentos de un escrito.
 ---
 
 # Redactar descargo
@@ -13,11 +13,11 @@ Los archivos de esta skill están en `.agents/skills/redactar-descargo/`. Antes 
 
 ## Requisito previo
 
-Tiene que existir el análisis del acta (`Analisis_y_notas_<N° de acta>.md`). Si no existe, ejecutar primero la skill `analizar-acta`.
+Tiene que existir el análisis del acta (`analisis.md` en la carpeta del acta). Si no existe, ejecutar primero la skill `analizar-acta`.
 
 ## Pasos
 
-1. **Partir de la plantilla** `.agents/skills/redactar-descargo/assets/plantilla-descargo.md` y guardarla en la carpeta del acta como `Descargo_<N° de acta>.md`. Si el descargo ya existe, editarlo en lugar de rehacerlo.
+1. **Partir de la plantilla** `.agents/skills/redactar-descargo/assets/plantilla-descargo.md` y guardarla en la carpeta del acta como `descargo.md`. Si el descargo ya existe, editarlo en lugar de rehacerlo.
 2. **Completar el encabezado** solo con nombre, DNI y domicilio real, con la fórmula "en la causa de referencia a acta de infracción número <N° de acta>". Sin domicilio procesal, domicilio electrónico ni patrocinio.
 3. **Elegir los argumentos** en `.agents/skills/redactar-descargo/references/argumentos.md` según el tipo de infracción y los vicios del análisis:
    - Cada argumento tiene que apoyarse en un dato concreto del acta. Si el acta no tiene el dato que el argumento necesita, no se usa.

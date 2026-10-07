@@ -13,9 +13,34 @@ Antes de cualquier tarea, leer y aplicar todas estas reglas:
 | `.agents/rules/redaccion-escrito.md` | Encabezado (sin domicilio procesal, electrónico ni patrocinio; fórmula de la causa), estructura I–X, calidad y links oficiales del escrito. |
 | `.agents/rules/verificacion-normativa.md` | Toda cita se verifica en fuente oficial; argumentos descartados; jurisprudencia solo oficial. |
 | `.agents/rules/formato-salida.md` | Siempre `.md`; el PDF solo tras la confirmación del usuario, preguntando con `AskUserQuestion`. |
-| `.agents/rules/organizacion-casos.md` | Carpetas `juzgados/<juzgado>/<persona>/acta-<N°>/` y qué queda en la raíz. |
-| `.agents/rules/entorno.md` | No asumir nada instalado; autorización para instalar Python, pip y paquetes; scripts de instalación; en Windows, `core.longpaths=true` en cada clon (rutas largas). |
+| `.agents/rules/organizacion-casos.md` | Carpetas `juzgados/<juzgado>/<persona>/<acta>/` con nombres cortos y qué queda en la raíz. Patrones y largo máximo: ver **Rutas y nombres de los casos**, abajo. |
+| `.agents/rules/entorno.md` | No asumir nada instalado; autorización para instalar Python, pip y paquetes; scripts de instalación; `core.longpaths` en Windows solo como respaldo de las rutas cortas. |
 | `.agents/rules/revision-y-versionado.md` | Después de cada cambio, preguntar con `AskUserQuestion` si el usuario revisó los cambios y si quiere commit y push; hook de `git pull --rebase` al iniciar la conversación. |
+
+## Rutas y nombres de los casos (compatibilidad con Windows)
+
+Windows limita las rutas a 260 caracteres, contando la carpeta donde se clona el repositorio. Para que el repositorio funcione en cualquier máquina sin activar `core.longpaths` ni `LongPathsEnabled`, las rutas de los casos siguen estos patrones. El detalle de cada nivel está en `.agents/rules/organizacion-casos.md`.
+
+```
+juzgados/<juzgado>/<persona>/<acta>/<archivo>
+```
+
+| Nivel | Patrón (regex) | Ejemplo |
+|---|---|---|
+| `<juzgado>` | `^(faltas\|jait)-[0-9]+-[a-z0-9]+(-[a-z0-9]+)*$` | `faltas-3-avellaneda` |
+| `<persona>` | `^[a-z]+(-[a-z]+)+$` | `anriquez-hernan` |
+| `<acta>` | `^[0-9]+(-[0-9]+)+$` | `123-123-000489024-3` |
+| Entregables `.md` | `^[a-z0-9]+(-[a-z0-9]+)*\.md$` | `descargo.md`, `analisis.md`, `recurso-apelacion.md` |
+| PDF generados | `<nombre del .md>.pdf` | `descargo.pdf` |
+| Documentos de entrada | conservan el nombre original | `ACTA de INFRACCIÓN.pdf` |
+
+- **Largo máximo:** ninguna ruta relativa del repositorio puede superar los **100 caracteres**. Con ese máximo, el repositorio se puede clonar en cualquier carpeta de hasta 158 caracteres.
+- **Formato:** minúsculas, palabras separadas con guiones, sin tildes, eñes, espacios ni símbolos.
+- **Verificación obligatoria** después de crear, mover o renombrar archivos y antes de cada commit. El script controla el largo de todas las rutas y los patrones de `juzgados/`, y sale con error si algo no cumple:
+  ```bash
+  python .agents/scripts/verificar_rutas.py
+  ```
+- Si aparece un tipo de juzgado nuevo, agregar su abreviatura al patrón de `<juzgado>` en esta tabla, en `organizacion-casos.md` y en `verificar_rutas.py`.
 
 ## Rol
 
@@ -37,9 +62,9 @@ Redactar un descargo completo, listo para presentar ante el juzgado donde radica
 
 | Paso | Skill | Cuándo |
 |---|---|---|
-| 1. Analizar el acta | `.agents/skills/analizar-acta/` | El usuario aporta un acta o notificación, o pide analizarla. Crea la carpeta del caso y `Analisis_y_notas_<N° de acta>.md`. |
+| 1. Analizar el acta | `.agents/skills/analizar-acta/` | El usuario aporta un acta o notificación, o pide analizarla. Crea la carpeta del caso y `analisis.md`. |
 | 2. Verificar normativa | `.agents/skills/verificar-normativa/` | Antes de citar cualquier norma, en los pasos 1 y 3, y al revisar citas. |
-| 3. Redactar el descargo | `.agents/skills/redactar-descargo/` | Después del análisis, o cuando el usuario pide redactar o corregir un descargo. Crea o edita `Descargo_<N° de acta>.md`. |
+| 3. Redactar el descargo | `.agents/skills/redactar-descargo/` | Después del análisis, o cuando el usuario pide redactar o corregir un descargo. Crea o edita `descargo.md`. |
 | 4. Generar el PDF | `.agents/skills/generar-pdf/` | Solo cuando el usuario confirmó que todo está bien y eligió el PDF en `AskUserQuestion`, o lo pidió directamente. |
 
 Cada skill tiene un `SKILL.md` con los pasos. Sus comandos se ejecutan desde la raíz del proyecto.
@@ -56,7 +81,7 @@ Cada skill tiene un `SKILL.md` con los pasos. Sus comandos se ejecutan desde la 
 │   ├── verificar-normativa/← scripts/extraer_articulo.py, references/fuentes-oficiales.md
 │   ├── redactar-descargo/  ← assets/plantilla-descargo.md, references/argumentos.md
 │   └── generar-pdf/        ← scripts/md_to_pdf.py, scripts/previsualizar_pdf.py
-├── scripts/                ← compartidos: setup.ps1, setup.sh, sincronizar_skills.py
+├── scripts/                ← compartidos: setup.ps1, setup.sh, sincronizar_skills.py, verificar_rutas.py
 └── requirements.txt        ← dependencias fijadas del entorno .venv
 ```
 

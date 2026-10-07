@@ -17,6 +17,7 @@ Las dos preguntas van en una misma llamada a `AskUserQuestion`. Si en el mismo t
 
 - **"Necesito ajustes" o "Todavía no los revisé":** no se hace commit ni push, aunque se haya elegido esa opción en la segunda pregunta. Se esperan las indicaciones del usuario.
 - **"Sí, están bien" + "Commit y push" o "Solo commit":**
+  - Antes del commit, ejecutar `python .agents/scripts/verificar_rutas.py`: si alguna ruta supera los 100 caracteres, acortarla antes de commitear (ver `organizacion-casos.md`).
   - Antes del commit, si se modificó código (scripts `.py`, `.ps1` o `.sh`), ejecutar la simplificación del código cambiado. No hace falta para documentos ni tests.
   - Commit con un mensaje en español: un título en imperativo y una descripción con el motivo, los detalles relevantes y el impacto.
   - Push solo si se eligió "Commit y push". Nunca hacer `push --force`. Si el push falla (por ejemplo, porque la clave SSH no tiene acceso al repositorio remoto), informar el error y no reintentar con otra clave ni con otra configuración.

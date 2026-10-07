@@ -1,23 +1,51 @@
 # Regla: organización de los casos (juzgado, persona y acta)
 
-Cada caso (documentos de entrada y entregables) se guarda dentro de la carpeta `juzgados/`, en tres niveles: juzgado, persona afectada y acta.
+Cada caso (documentos de entrada y entregables) se guarda dentro de la carpeta `juzgados/`, en tres niveles: juzgado, persona afectada y acta. Los nombres son cortos a propósito para que el repositorio funcione en Windows sin configuración extra (ver **Largo máximo de las rutas**).
 
 ```
-juzgados/<juzgado>/<persona-afectada>/acta-<N° de acta>/
+juzgados/<juzgado>/<persona>/<N° de acta>/
 ├── <acta y notificación originales>.pdf
-├── Descargo_<N° de acta>.md
-└── Analisis_y_notas_<N° de acta>.md
+├── descargo.md
+└── analisis.md
 ```
+
+Ejemplo: `juzgados/faltas-3-avellaneda/anriquez-hernan/123-123-000489024-3/descargo.md`.
+
+## Niveles
+
+Los patrones exactos (regex) de cada nivel están en la tabla **"Rutas y nombres de los casos"** de `AGENTS.md`, que es la referencia, y los controla `.agents/scripts/verificar_rutas.py`. Si se cambia un patrón, actualizar los tres lugares: esta regla, la tabla y el script.
 
 - **Carpeta raíz de casos: `juzgados/`.** Todas las carpetas de juzgado van adentro de ella.
-- **Nivel de juzgado.** Es el juzgado donde radica la causa según la notificación. Por ejemplo, "Juzgado de Faltas Municipal N° 3" de Avellaneda corresponde a `juzgados/juzgado-faltas-municipal-3-avellaneda/`.
-- **Nivel de persona afectada.** Es la persona a quien se le imputa el acta. Por ejemplo, "Hernán Mauricio Anriquez" corresponde a `juzgados/juzgado-faltas-municipal-3-avellaneda/hernan-mauricio-anriquez/`.
-- **Nivel de acta.** Hay una carpeta por cada acta, con el prefijo `acta-` seguido del número de acta completo, con dígito verificador. Por ejemplo, el acta 123-123-000489024-3 corresponde a `.../hernan-mauricio-anriquez/acta-123-123-000489024-3/`. Esa carpeta es el expediente del caso y reúne todo lo que se vaya sumando:
+- **Juzgado: `<tipo>-<número>-<partido>`.** Es el juzgado donde radica la causa según la notificación. No se repite la palabra "juzgado", porque ya está en la carpeta raíz. Tipos:
+  - `faltas`: Juzgado de Faltas Municipal. Por ejemplo, "Juzgado de Faltas Municipal N° 3" de Avellaneda corresponde a `faltas-3-avellaneda`.
+  - `jait`: Juzgado Administrativo de Infracciones de Tránsito provincial. Por ejemplo, `jait-1-la-plata`.
+  - Para otro tipo de juzgado, usar una abreviatura corta y clara, y agregarla a esta lista.
+- **Persona: `<apellido>-<primer nombre>`.** Es la persona a quien se le imputa el acta. Por ejemplo, "Hernán Mauricio Anriquez" corresponde a `anriquez-hernan`. Si ya existe otra persona con el mismo apellido y primer nombre en ese juzgado, agregar el segundo nombre o la inicial (`anriquez-hernan-m`).
+- **Acta: el número de acta completo, con dígito verificador, sin prefijo.** Por ejemplo, `123-123-000489024-3`. Esa carpeta es el expediente del caso y reúne todo lo que se vaya sumando:
   - documentos de entrada: acta, notificación, sobre o acuse;
-  - entregables: descargo, análisis y notas, y PDF si se generó;
+  - entregables: `descargo.md` y `analisis.md`, y sus PDF (`descargo.pdf`, `analisis.pdf`) si se generaron;
   - actuaciones posteriores: constancia de presentación con cargo, resolución del juzgado, recursos;
   - prueba aportada: fotos, constancias.
-- **Documentos de entrada:** cuando el usuario deja un acta o una notificación en la raíz del proyecto, el agente la mueve a la carpeta del acta correspondiente, conservando el nombre original del archivo.
-- **Formato de los nombres de carpeta:** minúsculas, palabras separadas con guiones, sin tildes ni eñes (`ñ` pasa a `n`), sin símbolos como `°` o `N°`, y sin palabras de relleno ("de", "del", "la"). Para los juzgados, siempre se incluye el número y el partido o la localidad.
+
+## Nombres
+
+- **Archivos de los entregables:** `descargo.md` y `analisis.md`, sin el número de acta: la carpeta ya lo identifica. Si se generan otros escritos del mismo caso, usar nombres cortos y descriptivos (`recurso-apelacion.md`).
+- **Formato de los nombres de carpeta y archivo:** minúsculas, palabras separadas con guiones, sin tildes ni eñes (`ñ` pasa a `n`), sin espacios, sin símbolos como `°` o `N°`, y sin palabras de relleno ("de", "del", "la").
+- **Documentos de entrada:** cuando el usuario deja un acta o una notificación en la raíz del proyecto, el agente la mueve a la carpeta del acta correspondiente, conservando el nombre original del archivo, salvo que su ruta supere el largo máximo: en ese caso se acorta el nombre.
 - **Reutilizar carpetas existentes:** antes de crear una carpeta, revisar si ya existe una para ese juzgado, esa persona o esa acta, y usarla. No crear variantes del mismo nombre.
-- **Qué queda en la raíz del proyecto:** solo `AGENTS.md`, `.gitignore`, `.agents/`, `.claude/`, `juzgados/` y el entorno virtual `.venv/` (excluido de git). Ningún documento de un caso queda fuera de su carpeta de acta.
+
+## Largo máximo de las rutas (compatibilidad con Windows)
+
+Windows limita las rutas a 260 caracteres, contando la carpeta donde se clona el repositorio. Para que el repositorio funcione en cualquier máquina sin activar `core.longpaths`:
+
+- **Ninguna ruta relativa del repositorio puede superar los 100 caracteres.** Con ese máximo, el repositorio se puede clonar en cualquier carpeta de hasta 158 caracteres.
+- **Verificarlo** después de crear, mover o renombrar archivos, y siempre antes de un commit:
+  ```bash
+  python .agents/scripts/verificar_rutas.py
+  ```
+  El script revisa los archivos versionados y los nuevos no ignorados. Si alguna ruta se pasa del máximo, la informa y sale con error: hay que acortarla antes de commitear.
+- `core.longpaths` (ver `entorno.md`) queda solo como respaldo, no como solución.
+
+## Raíz del proyecto
+
+Solo quedan `AGENTS.md`, `.gitignore`, `.agents/`, `.claude/`, `juzgados/` y el entorno virtual `.venv/` (excluido de git). Ningún documento de un caso queda fuera de su carpeta de acta.

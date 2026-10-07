@@ -16,9 +16,9 @@ Los comandos se ejecutan desde la raíz del proyecto. Antes de empezar, leer y a
 3. **Convertir cada `.md` elegido.** El PDF queda junto al `.md`, con el mismo nombre:
    ```bash
    # Windows
-   .venv/Scripts/python.exe .agents/skills/generar-pdf/scripts/md_to_pdf.py <carpeta del acta>/Descargo_<N° de acta>.md <carpeta del acta>/Descargo_<N° de acta>.pdf
+   .venv/Scripts/python.exe .agents/skills/generar-pdf/scripts/md_to_pdf.py <carpeta del acta>/descargo.md <carpeta del acta>/descargo.pdf
    # macOS y Linux
-   .venv/bin/python .agents/skills/generar-pdf/scripts/md_to_pdf.py <carpeta del acta>/Descargo_<N° de acta>.md <carpeta del acta>/Descargo_<N° de acta>.pdf
+   .venv/bin/python .agents/skills/generar-pdf/scripts/md_to_pdf.py <carpeta del acta>/descargo.md <carpeta del acta>/descargo.pdf
    ```
    El script imprime la cantidad de páginas y de URL únicas enlazadas. Esa cantidad tiene que coincidir con la cantidad de normas del anexo del escrito.
 4. **Revisar visualmente.** Renderizar la primera página, la del petitorio y la última, y mirarlas:

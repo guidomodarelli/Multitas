@@ -22,7 +22,7 @@ Los scripts de las skills tienen que poder ejecutarse en cualquier máquina. **N
 
   Después crean `.venv` en la raíz del proyecto, aseguran pip e instalan `.agents/requirements.txt`.
 - **Dependencias:** las versiones probadas están fijadas en `.agents/requirements.txt`. Si se agrega o actualiza un paquete, actualizar ese archivo y volver a ejecutar el script de instalación.
-- **Rutas largas en Windows (`core.longpaths`):** las rutas de `juzgados/<juzgado>/<persona>/acta-<N°>/` son largas y Windows limita las rutas a 260 caracteres. Sin `core.longpaths`, git falla con "Filename too long" al clonar o al hacer checkout. En Windows:
+- **Rutas largas en Windows (`core.longpaths`), solo como respaldo:** la solución principal es que ninguna ruta del repositorio supere los 100 caracteres (ver "Largo máximo de las rutas" en `organizacion-casos.md`), así el repositorio funciona sin configuración extra. `core.longpaths` solo hace falta si se clona en una carpeta de más de 158 caracteres o si alguna ruta se pasó del máximo. Sin esa opción, git falla con "Filename too long" al clonar o al hacer checkout. En ese caso, en Windows:
   - **Al clonar,** activarlo para ese clon, ejecutando el comando desde la carpeta padre:
     ```bash
     git clone -c core.longpaths=true git@github.com:consultoriojuridicoo/Redaccion-de-actas.git
@@ -33,5 +33,4 @@ Los scripts de las skills tienen que poder ejecutarse en cualquier máquina. **N
     git config core.longpaths true
     ```
   - Se configura a nivel del repositorio (`--local`), no global, para no cambiar el comportamiento de otros repositorios. Si el usuario lo prefiere global, lo configura él con `git config --global core.longpaths true`.
-  - Al crear carpetas o archivos de casos, no alargar sin necesidad los nombres que ya fija `organizacion-casos.md`.
 - **Mantenimiento de los scripts de instalación:** `setup.ps1` se guarda en UTF-8 con BOM y sin comillas dobles dentro del código Python que pasa como argumento, porque Windows PowerShell 5.1 rompe las tildes sin BOM y elimina esas comillas. `setup.sh` debe seguir siendo compatible con el bash 3.2 de macOS.
