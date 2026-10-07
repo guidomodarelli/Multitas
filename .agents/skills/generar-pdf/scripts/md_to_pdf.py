@@ -19,10 +19,22 @@ h2 { font-size: 12pt; margin-top: 12pt; }
 table { border-collapse: collapse; width: 100%; font-size: 8pt; }
 td, th { border: 1px solid #555; padding: 3px; text-align: left; vertical-align: top; }
 th { font-weight: bold; } a { color: #0b4f9c; } li { margin-bottom: 2pt; }
+.fuente { font-size: 8pt; margin: 0 0 5pt 0; text-align: left; }
 """
+# Última columna de las tablas de fuentes (anexo del escrito y "Fuentes normativas verificadas").
+SOURCE_COLUMN_HEADER = "fuente oficial"
+TABLE_SEPARATOR_PATTERN = re.compile(r"^\|?\s*:?-{3,}")
 LIST_ITEM_PATTERN = re.compile(r"^\s*([-*]|\d+\.)\s")
 SIGNATURE_LINE_PATTERN = re.compile(r"(?m)^_{5,}$")
 BARE_URL_PATTERN = re.compile(r'(?<!href=")(?<!">)(https?://[^\s<"]+)')
+# Link de Markdown: [texto](url).
+MARKDOWN_LINK_PATTERN = re.compile(r"\[([^\]\n]+)\]\((https?://[^)\s]+)\)")
+NON_BREAKING_SPACE = " "
+# Hasta este largo, el texto de un link no se corta entre renglones (por ejemplo, "Ley 13.927").
+MAX_NON_BREAKING_LINK_TEXT_LENGTH = 60
+# Tolerancias para unir los rectángulos de un mismo link: misma línea y huecos de hasta un espacio.
+SAME_LINE_TOLERANCE_PT = 2.0
+MAX_WORD_GAP_PT = 8.0
 PAGE_FORMAT = "a4"
 # Márgenes en puntos: izquierdo, superior, derecho, inferior.
 PAGE_MARGINS_PT = (70, 60, 60, 60)
@@ -40,18 +52,105 @@ def normalize_markdown(raw_markdown):
     return "\n".join(normalized_lines)
 
 
+def table_cells(line):
+    """Celdas de una fila de tabla Markdown ("| a | b |" -> ["a", "b"])."""
+    return [cell.strip() for cell in line.strip().strip("|").split("|")]
+
+
+def source_tables_to_blocks(raw_markdown):
+    """Presenta las tablas de fuentes como bloques a todo el ancho de la página.
+
+    En una columna angosta, las URL largas se cortan en varios renglones y parecen links distintos.
+    MuPDF ignora los anchos de columna, así que cada fila se convierte en un párrafo: la norma y sus
+    artículos en un renglón y la URL completa debajo. Solo cambia el PDF; el .md conserva la tabla.
+    """
+    lines = raw_markdown.split("\n")
+    output = []
+    index = 0
+    while index < len(lines):
+        line = lines[index]
+        is_source_table = (
+            line.lstrip().startswith("|")
+            and table_cells(line)[-1].lower() == SOURCE_COLUMN_HEADER
+            and index + 1 < len(lines)
+            and TABLE_SEPARATOR_PATTERN.match(lines[index + 1].strip())
+        )
+        if not is_source_table:
+            output.append(line)
+            index += 1
+            continue
+        headers = table_cells(line)
+        index += 2
+        while index < len(lines) and lines[index].lstrip().startswith("|"):
+            cells = table_cells(lines[index])
+            details = "; ".join(f"{header}: {cell}" for header, cell in zip(headers[1:-1], cells[1:-1]) if cell)
+            title = f"**{cells[0]}**" + (f" — {details}" if details else "")
+            output.extend(["", '<div class="fuente" markdown="1">', title, cells[-1], "</div>", ""])
+            index += 1
+    return "\n".join(output)
+
+
+def keep_short_link_texts_together(raw_markdown):
+    """Usa espacios indivisibles en los textos de link cortos para que no se partan entre dos renglones."""
+    def join_words(match):
+        text, url = match.group(1), match.group(2)
+        if len(text) <= MAX_NON_BREAKING_LINK_TEXT_LENGTH:
+            text = text.replace(" ", NON_BREAKING_SPACE)
+        return f"[{text}]({url})"
+
+    return MARKDOWN_LINK_PATTERN.sub(join_words, raw_markdown)
+
+
+def merge_link_rectangles(document):
+    """Une los rectángulos de un mismo link en un solo rectángulo por renglón.
+
+    PyMuPDF crea un rectángulo por palabra y otro por cada espacio, así que un link como "Ley 13.927"
+    queda partido y parece varios links distintos. Devuelve la cantidad de rectángulos antes y después.
+    """
+    total_before = total_after = 0
+    for page in document:
+        uri_links = [link for link in page.get_links() if link.get("uri")]
+        uri_links.sort(key=lambda link: (link["uri"], round(link["from"].y0), link["from"].x0))
+        merged = []
+        for link in uri_links:
+            rect = link["from"]
+            if merged:
+                last_uri, last_rect = merged[-1]
+                same_line = (
+                    abs(last_rect.y0 - rect.y0) <= SAME_LINE_TOLERANCE_PT
+                    and abs(last_rect.y1 - rect.y1) <= SAME_LINE_TOLERANCE_PT
+                )
+                if last_uri == link["uri"] and same_line and rect.x0 - last_rect.x1 <= MAX_WORD_GAP_PT:
+                    merged[-1] = (last_uri, last_rect | rect)
+                    continue
+            merged.append((link["uri"], pymupdf.Rect(rect)))
+        for link in uri_links:
+            page.delete_link(link)
+        for uri, rect in merged:
+            page.insert_link({"kind": pymupdf.LINK_URI, "from": rect, "uri": uri})
+        total_before += len(uri_links)
+        total_after += len(merged)
+    return total_before, total_after
+
+
 def main(source_path, output_path):
     raw_markdown = normalize_markdown(Path(source_path).read_text(encoding="utf-8"))
-    html = markdown.markdown(raw_markdown, extensions=["tables", "nl2br"])
+    raw_markdown = keep_short_link_texts_together(raw_markdown)
+    raw_markdown = source_tables_to_blocks(raw_markdown)
+    html = markdown.markdown(raw_markdown, extensions=["tables", "nl2br", "md_in_html"])
     html = BARE_URL_PATTERN.sub(r'<a href="\1">\1</a>', html)
     story = pymupdf.Story(html=html, user_css=CSS)
     page = pymupdf.paper_rect(PAGE_FORMAT)
     left, top, right, bottom = PAGE_MARGINS_PT
     content = page + (left, top, -right, -bottom)
     document = story.write_with_links(lambda rect_number, filled: (page, content, None))
+    rectangles_before, rectangles_after = merge_link_rectangles(document)
     document.save(output_path)
     unique_urls = {link["uri"] for pdf_page in document for link in pdf_page.get_links() if link.get("uri")}
-    print(output_path, document.page_count, "páginas;", len(unique_urls), "URLs únicas enlazadas")
+    print(
+        output_path, document.page_count, "páginas;", len(unique_urls), "URLs únicas enlazadas;",
+        f"rectángulos de link unidos: {rectangles_before} -> {rectangles_after}",
+    )
 
 
 if __name__ == "__main__":

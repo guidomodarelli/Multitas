@@ -1,6 +1,6 @@
 ---
 name: generar-pdf
-description: Genera el PDF A4 de los .md de un caso (descargo y/o análisis) con PyMuPDF, conservando los hipervínculos a las normas, después de preparar el entorno de Python en cualquier máquina, y revisa visualmente las páginas clave. Usar solo cuando el usuario confirmó que el escrito está bien y eligió generar el PDF en la herramienta de preguntas (AskUserQuestion o request_user_input), o cuando pide el PDF directamente.
+description: Genera el PDF A4 de los .md de un caso (descargo y/o análisis) con PyMuPDF, conservando los hipervínculos a las normas, después de preparar el entorno de Python en cualquier máquina, y revisa visualmente las páginas clave. Usar solo cuando el usuario confirmó que el escrito está bien y eligió generar el PDF en la herramienta de preguntas (AskUserQuestion en Claude Code; request_user_input_async o request_user_input en Codex), o cuando pide el PDF directamente.
 ---
 
 # Generar PDF
@@ -39,4 +39,8 @@ Los comandos se ejecutan desde la raíz del proyecto. Antes de empezar, leer y a
 - Genera el PDF con `Story.write_with_links()`, que es lo que preserva los hipervínculos clicables. `DocumentWriter` los pierde.
 - Normaliza el Markdown antes de convertir: agrega una línea en blanco antes de las listas pegadas a un párrafo y escapa la línea de firma (`_____`) para que no se convierta en una raya horizontal.
 - Convierte en links las URL sueltas, como las del anexo.
+- **Cada link es un solo rectángulo por renglón.** PyMuPDF crea un rectángulo por palabra y otro por cada espacio, y así un mismo link parece varios distintos. El script los une después de generar el PDF (`merge_link_rectangles`) e informa cuántos rectángulos tenía y cuántos quedaron.
+- **El texto de los links cortos no se corta entre renglones:** en textos de hasta 60 caracteres ("Ley 13.927") usa espacios indivisibles.
+- **Las tablas de fuentes se presentan como bloques**, solo en el PDF. Son las tablas cuya última columna es "Fuente oficial": el anexo del escrito y "Fuentes normativas verificadas". MuPDF ignora los anchos de columna, así que en una columna angosta las URL se cortaban en varios renglones. Cada fila pasa a ser la norma y sus artículos en un renglón, con la URL completa debajo, a todo el ancho de la página. El `.md` conserva la tabla.
+- Al revisar el PDF, cada URL debería tener un rectángulo por aparición. Si una URL muy larga ocupa dos renglones, son dos rectángulos con el mismo destino.
 - Si se ejecuta con un Python sin las dependencias, termina con un mensaje que indica preparar el entorno.
