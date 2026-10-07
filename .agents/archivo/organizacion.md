@@ -45,7 +45,7 @@ Estos casos se consideran resueltos por instrucción del usuario; solo falta inf
 
 ## Documentación compartida y materiales
 
-Los modelos, la capacitación y las referencias generales quedaron en `.agents/materiales/`. La documentación compartida se archivó junto a un acta de referencia de su carpeta original; el informe de varias actas del dominio AB922DF quedó en `.agents/archivo/documentacion-comun/aguilar-juan/`. El registro CSV permite localizar cada archivo por su nombre original.
+Los modelos y las referencias generales permanecen en `.agents/materiales/modelos/` y `.agents/materiales/referencias/`. Por pedido del usuario, la capacitación se devolvió a `C:\Users\Administrador\Desktop\Foto MULTAS\CAPACITACION INFRACCIONES`, con los nombres originales de sus archivos. La documentación compartida se archivó junto a un acta de referencia de su carpeta original; el informe de varias actas del dominio AB922DF quedó en `.agents/archivo/documentacion-comun/aguilar-juan/`. El registro CSV permite localizar cada archivo por su nombre original.
 
 Se conservó la documentación aportada de Karina Amoroso junto al expediente de OIS412, cuya notificación identifica a María Mastantuono. No se modificaron los documentos ni se atribuyó la infracción a otra persona. Se respetó el número de acta de la notificación de Anriquez y la carpeta preexistente, conservando el DOCX original.
 
