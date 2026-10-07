@@ -60,10 +60,10 @@ def orphan_stub_directories(skill_names):
     return orphans
 
 
-def main():
+def main(command_line=None):
     parser = argparse.ArgumentParser(description="Sincroniza los stubs de .claude/skills/ con .agents/skills/.")
     parser.add_argument("--verificar", action="store_true", help="Solo informa diferencias, sin escribir.")
-    arguments = parser.parse_args()
+    arguments = parser.parse_args(command_line)
 
     stubs = expected_stubs()
     differences = []

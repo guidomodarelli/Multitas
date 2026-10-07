@@ -3,14 +3,27 @@
   "hooks": {
     "SessionStart": [
       {
-        "matcher": "startup|clear",
+        "matcher": "startup|resume|clear",
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"$(git rev-parse --show-toplevel)/.agents/hooks/pull-rebase-al-iniciar.sh\"",
-            "commandWindows": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"& (Join-Path (git rev-parse --show-toplevel) '.agents/hooks/ejecutar-hook.ps1') pull-rebase-al-iniciar.sh\"",
+            "command": "bash \"$(git rev-parse --show-toplevel)/.agents/hooks/sincronizar-remoto.sh\" SessionStart",
+            "commandWindows": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"& (Join-Path (git rev-parse --show-toplevel) '.agents/hooks/ejecutar-hook.ps1') sincronizar-remoto.sh SessionStart\"",
             "timeout": 90,
-            "statusMessage": "Trayendo cambios del remoto (git pull --rebase)..."
+            "statusMessage": "Sincronizando con el remoto (git fetch y rebase)..."
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$(git rev-parse --show-toplevel)/.agents/hooks/sincronizar-remoto.sh\" UserPromptSubmit",
+            "commandWindows": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"& (Join-Path (git rev-parse --show-toplevel) '.agents/hooks/ejecutar-hook.ps1') sincronizar-remoto.sh UserPromptSubmit\"",
+            "timeout": 30,
+            "statusMessage": "Revisando cambios del remoto..."
           }
         ]
       }

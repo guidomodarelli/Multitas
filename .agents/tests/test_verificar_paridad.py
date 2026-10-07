@@ -8,7 +8,7 @@ from soporte import load_script
 
 verificar_paridad = load_script(".agents/scripts/verificar_paridad.py", "verificar_paridad")
 
-SCRIPT = "pull-rebase-al-iniciar.sh"
+SCRIPT = "sincronizar-remoto.sh"
 
 
 def hooks_file(directory, name, handler):

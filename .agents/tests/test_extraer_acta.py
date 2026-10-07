@@ -1,0 +1,88 @@
+"""Tests de la extracción de actas en PDF (texto, metadatos, páginas, imágenes y ampliación de regiones)."""
+import contextlib
+import io
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from soporte import load_script
+
+try:
+    extraer_acta = load_script(".agents/skills/analizar-acta/scripts/extraer_acta.py", "extraer_acta")
+    pymupdf = extraer_acta.pymupdf
+except SystemExit:  # Sin el entorno .venv el script sale con un mensaje de instalación.
+    extraer_acta = None
+
+ACTA_TEXT = "ACTA DE INFRACCION 123-123-000489024-3"
+IMAGE_WIDTH, IMAGE_HEIGHT = 200, 100
+# Mitad izquierda roja y mitad derecha azul, para comprobar que se recorta la región pedida en píxeles.
+RED, BLUE = (255, 0, 0), (0, 0, 255)
+
+
+def quiet(function, *arguments):
+    with contextlib.redirect_stdout(io.StringIO()):
+        return function(*arguments)
+
+
+@unittest.skipUnless(extraer_acta, "falta el entorno .venv (PyMuPDF)")
+class ExtractActaTest(unittest.TestCase):
+    def setUp(self):
+        # En Windows, PyMuPDF puede retener el archivo de un PDF que no pudo abrir: no se falla por la limpieza.
+        directory = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+        self.addCleanup(directory.cleanup)
+        self.directory = Path(directory.name)
+        self.image_path = self.directory / "foto.png"
+        image = pymupdf.Pixmap(pymupdf.csRGB, pymupdf.IRect(0, 0, IMAGE_WIDTH, IMAGE_HEIGHT), False)
+        image.set_rect(pymupdf.IRect(0, 0, IMAGE_WIDTH // 2, IMAGE_HEIGHT), RED)
+        image.set_rect(pymupdf.IRect(IMAGE_WIDTH // 2, 0, IMAGE_WIDTH, IMAGE_HEIGHT), BLUE)
+        image.save(self.image_path)
+
+        self.pdf_path = self.directory / "acta.pdf"
+        document = pymupdf.open()
+        page = document.new_page()
+        page.insert_text((72, 72), ACTA_TEXT)
+        page.insert_image(pymupdf.Rect(72, 100, 272, 200), filename=str(self.image_path))
+        document.new_page().insert_text((72, 72), "NOTIFICACION")
+        document.set_metadata({"creator": "Sistema de prueba"})
+        document.save(self.pdf_path)
+        document.close()
+
+    def test_extracts_text_metadata_pages_and_images(self):
+        output = self.directory / "salida"
+        quiet(extraer_acta.extract_acta, self.pdf_path, output)
+        text = (output / "texto.txt").read_text(encoding="utf-8")
+        self.assertIn("===== Página 1 =====", text)
+        self.assertIn(ACTA_TEXT, text)
+        self.assertIn("NOTIFICACION", text)
+        metadata = json.loads((output / "metadatos.json").read_text(encoding="utf-8"))
+        self.assertEqual(metadata["paginas"], 2)
+        self.assertEqual(metadata["creator"], "Sistema de prueba")
+        self.assertTrue((output / "pagina-1.png").is_file())
+        self.assertTrue((output / "pagina-2.png").is_file())
+        embedded = pymupdf.Pixmap(str(output / "imagen-1-1.png"))
+        self.assertEqual((embedded.width, embedded.height), (IMAGE_WIDTH, IMAGE_HEIGHT))
+
+    def test_unreadable_pdf_fails_with_clear_message(self):
+        broken = self.directory / "roto.pdf"
+        broken.write_text("no es un PDF", encoding="utf-8")
+        with self.assertRaises(SystemExit) as raised:
+            quiet(extraer_acta.extract_acta, broken, self.directory / "salida")
+        self.assertIn("no se pudo abrir el PDF", str(raised.exception))
+
+    def test_zoom_uses_pixel_coordinates_of_the_original_image(self):
+        output = self.directory / "ampliada.png"
+        quiet(extraer_acta.zoom_region, self.image_path, (IMAGE_WIDTH // 2, 0, IMAGE_WIDTH, IMAGE_HEIGHT // 2), 2.0, output)
+        zoomed = pymupdf.Pixmap(str(output))
+        self.assertAlmostEqual(zoomed.width, IMAGE_WIDTH, delta=2)
+        self.assertAlmostEqual(zoomed.height, IMAGE_HEIGHT, delta=2)
+        self.assertEqual(tuple(zoomed.pixel(zoomed.width // 2, zoomed.height // 2))[:3], BLUE)
+
+    def test_region_outside_the_image_is_rejected(self):
+        with self.assertRaises(SystemExit) as raised:
+            quiet(extraer_acta.zoom_region, self.image_path, (0, 0, IMAGE_WIDTH + 50, IMAGE_HEIGHT), 2.0, self.directory / "x.png")
+        self.assertIn(f"{IMAGE_WIDTH}x{IMAGE_HEIGHT}", str(raised.exception))
+
+
+if __name__ == "__main__":
+    unittest.main()

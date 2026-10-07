@@ -22,17 +22,24 @@ El usuario otorga autorización completa y permanente para hacer **commit y push
 
 Si no hubo cambios, no crear un commit vacío. Las preguntas exigidas por otras reglas (por ejemplo, para datos faltantes de un caso o para generar un PDF) conservan su alcance, pero nunca se usan para pedir permiso de commit o push.
 
-## Sincronización al iniciar la conversación
+## Sincronización con el remoto
 
-Al iniciar una conversación nueva (o después de `/clear`), el hook `SessionStart` ejecuta `.agents/hooks/pull-rebase-al-iniciar.sh`, que hace `git pull --rebase` sobre la rama actual. Está configurado para los dos agentes:
+El hook `.agents/hooks/sincronizar-remoto.sh` mantiene la rama al día aunque el usuario continúe una conversación sin abrir otra. Se registra en dos eventos, con el nombre del evento como argumento:
+
+- **`SessionStart`** (matcher `startup|resume|clear`: al abrir, retomar o limpiar una conversación): hace `git fetch` en el momento, integra los commits nuevos e informa siempre el resultado.
+- **`UserPromptSubmit`** (en cada mensaje del usuario): no espera a la red. Integra lo que trajo el fetch anterior y lanza un `git fetch` nuevo en segundo plano, desacoplado del agente, para el mensaje siguiente. Solo informa si integró commits o si no pudo hacerlo. Los commits remotos se detectan, por lo tanto, con un mensaje de demora.
+
+El fetch en segundo plano no toca el árbol de trabajo. El `rebase` siempre es sincrónico y local, para no cambiar archivos mientras el agente los edita. No se usan opciones asíncronas propias de un solo agente.
+
+Está configurado para los dos agentes:
 
 - **Claude Code:** `.claude/settings.json`.
-- **Codex:** `.codex/hooks.json`. En Windows lo ejecuta a través de `.agents/hooks/ejecutar-hook.ps1`, que busca el bash de Git para Windows.
+- **Codex:** `.codex/hooks.json`. En Windows lo ejecuta a través de `.agents/hooks/ejecutar-hook.ps1`, que busca el bash de Git para Windows y le reenvía los argumentos.
 
 El hook nunca bloquea la sesión y no deja el repositorio a medio rebase:
 
-- si hay cambios sin commitear, un rebase en curso o la rama no tiene remoto, no hace el pull;
-- si el rebase tiene conflictos o el remoto no responde, lo aborta y la rama queda como estaba;
-- informa el resultado al usuario y al agente.
+- si hay cambios sin commitear, un rebase en curso o la rama no tiene remoto, no integra nada y avisa cuántos commits remotos faltan;
+- si el rebase tiene conflictos, lo aborta y la rama queda como estaba;
+- si el remoto no responde al iniciar la sesión, sigue con la copia local y lo informa.
 
-Si el hook avisa que no pudo sincronizar, el agente lo menciona al usuario al empezar y **no hace push** hasta que la rama esté al día con el remoto. El script solo depende de git y bash; si se modifica, debe seguir sin depender de `jq` ni de Python (ver `entorno.md`). Funciona con cualquier directorio de trabajo dentro del repositorio, porque Codex ejecuta el hook en el directorio de la sesión.
+Si el hook avisa que no pudo sincronizar, el agente lo menciona al usuario y **no hace push** hasta que la rama esté al día con el remoto (paso 5). El script solo depende de git y bash; si se modifica, debe seguir sin depender de `jq` ni de Python (ver `entorno.md`). Funciona con cualquier directorio de trabajo dentro del repositorio, porque Codex ejecuta el hook en el directorio de la sesión.

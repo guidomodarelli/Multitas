@@ -36,6 +36,28 @@ Los patrones exactos (regex) de cada nivel están en la tabla **"Rutas y nombres
 - No usar `juzgados/por-identificar/`, `sin-titular` ni datos inventados para un caso nuevo. La falta de respuesta, incluso con una herramienta asíncrona, no autoriza a clasificarlo por suposición.
 - Distinguir los datos que el usuario puede aportar de las omisiones del acta: una aclaración del usuario no subsana ni borra una omisión documental que deba registrarse como `[FALTA]`.
 
+## Seguimiento de estado y vencimientos
+
+Cada `analisis.md` empieza con un bloque de datos de seguimiento entre líneas `---`. No se imprime en el PDF. Lo lee `python .agents/scripts/estado_casos.py`, que lista los casos activos ordenados por vencimiento y marca los vencidos, los urgentes (5 días hábiles o menos) y los que no tienen fecha.
+
+```
+---
+estado: en-preparacion
+tipo_infraccion: semaforo
+fecha_hecho: 2026-07-02
+fecha_notificacion:
+vencimiento_pago_voluntario:
+vencimiento_descargo:
+observaciones: falta la fecha de recepción de la notificación
+---
+```
+
+- `estado`: `en-preparacion`, `presentado`, `resuelto` o `archivado`. Se actualiza cuando el usuario informa que presentó el escrito o que hubo resolución.
+- `tipo_infraccion`: `velocidad`, `semaforo` u `otra`.
+- Fechas en formato `AAAA-MM-DD`. Un dato desconocido queda vacío; nunca se inventa. Los vencimientos se calculan con la skill `calcular-plazos` y solo se completan cuando la fecha de notificación fehaciente es conocida.
+- `observaciones`: una línea con lo que falta para controlar el plazo o con el dato relevante del estado.
+- Al empezar a trabajar en un caso, o cuando el usuario pregunta qué está pendiente, ejecutar `python .agents/scripts/estado_casos.py` (con `--todos` incluye los casos cerrados; con `--alertas` muestra solo los vencidos, urgentes y sin fecha) e informar las alertas.
+
 ## Nombres
 
 - **Archivos de los entregables:** `descargo.md` y `analisis.md`, sin el número de acta: la carpeta ya lo identifica. Si se generan otros escritos del mismo caso, usar nombres cortos y descriptivos (`recurso-apelacion.md`).

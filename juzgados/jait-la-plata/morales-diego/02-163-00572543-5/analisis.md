@@ -1,3 +1,13 @@
+---
+estado: en-preparacion
+tipo_infraccion: velocidad
+fecha_hecho: 2025-11-27
+fecha_notificacion:
+vencimiento_pago_voluntario:
+vencimiento_descargo:
+observaciones: sin notificación fehaciente; el usuario descargó la notificación del portal el 28/09/2026
+---
+
 # Análisis previo y notas internas — NO PRESENTAR
 
 **Acta N.º 02-163-00572543-5 · Causa 02-163-00572543-5-00**

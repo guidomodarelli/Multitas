@@ -13,9 +13,9 @@ Antes de cualquier tarea, leer y aplicar todas estas reglas:
 | `.agents/rules/redaccion-escrito.md` | Encabezado (sin domicilio procesal, electrónico ni patrocinio; fórmula de la causa), estructura I–X, calidad y links oficiales del escrito. |
 | `.agents/rules/verificacion-normativa.md` | Toda cita se verifica en fuente oficial; argumentos descartados; jurisprudencia solo oficial. |
 | `.agents/rules/formato-salida.md` | Siempre `.md`; el PDF solo tras la confirmación del usuario, preguntando con la herramienta de preguntas. |
-| `.agents/rules/organizacion-casos.md` | Carpetas `juzgados/<juzgado>/<persona>/<acta>/` con nombres cortos y qué queda en la raíz. Patrones y largo máximo: ver **Rutas y nombres de los casos**, abajo. |
+| `.agents/rules/organizacion-casos.md` | Carpetas `juzgados/<juzgado>/<persona>/<acta>/` con nombres cortos y qué queda en la raíz; datos de seguimiento (estado y vencimientos) al comienzo de `analisis.md`. Patrones y largo máximo: ver **Rutas y nombres de los casos**, abajo. |
 | `.agents/rules/entorno.md` | No asumir nada instalado; autorización para instalar Python, pip y paquetes; scripts de instalación; `core.longpaths` en Windows solo como respaldo de las rutas cortas. |
-| `.agents/rules/revision-y-versionado.md` | Commit y push automáticos al terminar cada encargo, con autorización permanente: no se pregunta si los cambios están bien ni se pide permiso para versionar; hook de `git pull --rebase` al iniciar la conversación (Claude Code y Codex). |
+| `.agents/rules/revision-y-versionado.md` | Commit y push automáticos al terminar cada encargo, con autorización permanente: no se pregunta si los cambios están bien ni se pide permiso para versionar; hook que sincroniza con el remoto al iniciar la conversación y en cada mensaje (Claude Code y Codex). |
 
 ## Rutas y nombres de los casos (compatibilidad con Windows)
 
@@ -68,6 +68,7 @@ Redactar un descargo completo, listo para presentar ante el juzgado donde radica
 | 2. Verificar normativa | `.agents/skills/verificar-normativa/` | Antes de citar cualquier norma, en los pasos 1 y 3, y al revisar citas. |
 | 3. Redactar el descargo | `.agents/skills/redactar-descargo/` | Después del análisis, o cuando el usuario pide redactar o corregir un descargo. Crea o edita `descargo.md`. |
 | — Calcular plazos | `.agents/skills/calcular-plazos/` | Cada vez que haya que calcular, controlar o informar un vencimiento (en el paso 1 y en las notas para el presentante). Usa los feriados oficiales por año. |
+| — Estado de los casos | `.agents/scripts/estado_casos.py` | Al empezar a trabajar en un caso o cuando el usuario pregunta qué está pendiente. Lista los casos activos por vencimiento con los datos de seguimiento de `analisis.md` (ver `organizacion-casos.md`). |
 | 4. Generar el PDF | `.agents/skills/generar-pdf/` | Solo cuando el usuario confirmó que todo está bien y eligió el PDF en la herramienta de preguntas, o lo pidió directamente. |
 
 Cada skill tiene un `SKILL.md` con los pasos. Sus comandos se ejecutan desde la raíz del proyecto.
@@ -86,7 +87,7 @@ Cada skill tiene un `SKILL.md` con los pasos. Sus comandos se ejecutan desde la 
 
 - **Herramienta de preguntas.** Cuando una regla o skill dice "la herramienta de preguntas", se usa `AskUserQuestion` en Claude Code y la herramienta apropiada disponible en Codex: `request_user_input_async`, o `request_user_input` cuando esté disponible y permita ese tipo de consulta, con las mismas preguntas y opciones. No cambiar de modo para forzar una herramienta. Si ninguna herramienta apropiada está disponible, se hacen las mismas preguntas en texto, con opciones numeradas, se explica la limitación y se espera la respuesta antes de ejecutar la acción pendiente. Con una herramienta asíncrona, la falta de respuesta no autoriza ninguna acción. La herramienta de preguntas no se usa para commit ni push: se hacen automáticamente al terminar cada encargo, sin preguntar si los cambios están bien (ver `revision-y-versionado.md`).
 - **Nombres exclusivos de un agente.** Las reglas y skills no nombran herramientas o rutas de un solo agente sin dar también el equivalente del otro.
-- **Hooks actuales:** `SessionStart` (`pull-rebase-al-iniciar.sh`: trae los cambios del remoto al iniciar) y `PreToolUse` con matcher `Bash` (`verificar-antes-de-commit.sh`: antes de un `git commit` ejecuta `verificar_rutas.py`, `verificar_paridad.py`, `verificar_escritos.py` y los tests de `.agents/tests/`, y bloquea el commit con `permissionDecision: "deny"` si algo falla; los dos agentes aceptan ese formato).
+- **Hooks actuales:** `SessionStart` y `UserPromptSubmit` (`sincronizar-remoto.sh`: trae los cambios del remoto al iniciar o retomar la conversación y en cada mensaje, con el fetch en segundo plano; ver `revision-y-versionado.md`) y `PreToolUse` con matcher `Bash` (`verificar-antes-de-commit.sh`: antes de un `git commit` ejecuta `verificar_rutas.py`, `verificar_paridad.py`, `verificar_escritos.py` y los tests de `.agents/tests/`, y bloquea el commit con `permissionDecision: "deny"` si algo falla; los dos agentes aceptan ese formato).
 - **Hooks.** La lógica vive una sola vez en `.agents/hooks/` (bash, sin depender de `jq` ni de Python). Cada hook se registra en `.claude/settings.json` y en `.codex/hooks.json` con el mismo evento y el mismo matcher. Los scripts resuelven la raíz con `git rev-parse --show-toplevel`, porque Codex los ejecuta en el directorio de la sesión.
 - **Confianza en Codex.** Codex solo carga `.codex/` (hooks y features) si el proyecto está marcado como *trusted*. Es una decisión del usuario: al abrir Codex por primera vez en la raíz del proyecto, aceptar la confianza en la carpeta. Los agentes no la modifican.
 - **Verificación obligatoria** después de crear o cambiar una skill, un hook o la configuración de un agente, y antes de cada commit:
@@ -106,9 +107,10 @@ Cada skill tiene un `SKILL.md` con los pasos. Sus comandos se ejecutan desde la 
 │   ├── redactar-descargo/  ← assets/plantilla-descargo.md, references/argumentos.md
 │   ├── calcular-plazos/    ← scripts/calcular_plazo.py, references/feriados-<año>.json
 │   └── generar-pdf/        ← scripts/md_to_pdf.py, scripts/previsualizar_pdf.py
-├── hooks/                  ← scripts de hooks compartidos por Claude Code y Codex (pull-rebase-al-iniciar.sh, ejecutar-hook.ps1)
-├── scripts/                ← compartidos: setup.ps1, setup.sh, sincronizar_skills.py, verificar_rutas.py, verificar_paridad.py, verificar_escritos.py
+├── hooks/                  ← scripts de hooks compartidos por Claude Code y Codex (sincronizar-remoto.sh, verificar-antes-de-commit.sh, comun.sh, ejecutar-hook.ps1)
+├── scripts/                ← compartidos: setup.ps1, setup.sh, sincronizar_skills.py, verificar_rutas.py, verificar_paridad.py, verificar_escritos.py, estado_casos.py
 ├── tests/                  ← tests de los scripts (python -m unittest discover -s .agents/tests)
+├── decisiones.md           ← registro fechado de las decisiones generales del usuario
 └── requirements.txt        ← dependencias fijadas del entorno .venv
 .claude/                    ← Claude Code: settings.json (hooks) y stubs de skills
 .codex/                     ← Codex: config.toml (features) y hooks.json
@@ -141,4 +143,5 @@ Toda instrucción del usuario que **se pueda aplicar a cualquier acta** se incor
 - Las instrucciones forman un único cuerpo: no se agregan bloques de prompt aparte ni listas de reglas que "prevalecen" sobre otras.
 - Si se crea, renombra o elimina una skill, o cambia su `name` o su `description`, ejecutar `python .agents/scripts/sincronizar_skills.py` para actualizar los stubs de `.claude/skills/`. Con `--verificar` solo informa si están desincronizados.
 - Si se agrega o cambia una skill, un hook, una pregunta al usuario o la configuración de un agente, aplicarlo en Claude Code y en Codex (ver **Compatibilidad entre Claude Code y Codex**) y ejecutar `python .agents/scripts/verificar_paridad.py`.
+- Registrar cada decisión general en `.agents/decisiones.md` (fecha, decisión, archivo, commit y qué reemplaza). Antes de cambiar o eliminar una regla, consultarlo: lo que fijó una instrucción del usuario no se revierte sin una instrucción nueva suya.
 - Al cerrar el turno, informar al usuario en una línea qué se agregó o modificó y en qué archivo, o que no hubo cambios porque la instrucción era específica del caso.

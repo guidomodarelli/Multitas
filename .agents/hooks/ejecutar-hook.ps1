@@ -1,8 +1,11 @@
 ﻿# Lanzador de hooks .sh en Windows para agentes que no ejecutan los comandos con bash (por ejemplo, Codex).
 # Busca el bash.exe que trae Git para Windows (git ya es requisito del proyecto) y le pasa el script del hook.
 # No usa el bash.exe de C:\Windows\System32, que corresponde a WSL y no ve las rutas de Windows del proyecto.
-# Uso: powershell -NoProfile -ExecutionPolicy Bypass -File .agents/hooks/ejecutar-hook.ps1 <nombre-del-hook.sh>
-param([Parameter(Mandatory = $true)][string]$HookScriptName)
+# Uso: powershell -NoProfile -ExecutionPolicy Bypass -File .agents/hooks/ejecutar-hook.ps1 <nombre-del-hook.sh> [argumentos del hook...]
+param(
+    [Parameter(Mandatory = $true, Position = 0)][string]$HookScriptName,
+    [Parameter(ValueFromRemainingArguments = $true)][string[]]$HookArguments = @()
+)
 
 $ErrorActionPreference = 'Stop'
 $HooksDirectory = $PSScriptRoot
@@ -47,8 +50,8 @@ if (-not $bash) {
 if ([Console]::IsInputRedirected) {
     $hookInput = [Console]::In.ReadToEnd()
     $OutputEncoding = [System.Text.UTF8Encoding]::new($false)
-    $hookInput | & $bash $hookScript
+    $hookInput | & $bash $hookScript @HookArguments
 } else {
-    & $bash $hookScript
+    & $bash $hookScript @HookArguments
 }
 exit 0

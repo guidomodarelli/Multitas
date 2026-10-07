@@ -24,6 +24,13 @@ que el link pueda caer al final de una línea y comprobar que no queda partido e
 
 @unittest.skipUnless(md_to_pdf, "falta el entorno .venv (PyMuPDF y markdown)")
 class MarkdownPreparationTest(unittest.TestCase):
+    def test_front_matter_is_not_printed(self):
+        raw = "---\nestado: en-preparacion\nvencimiento_descargo: 2026-10-13\n---\n\n# Análisis\n\nTexto.\n\n---\n\nFinal."
+        normalized = md_to_pdf.normalize_markdown(raw)
+        self.assertTrue(normalized.startswith("# Análisis"))
+        self.assertNotIn("estado:", normalized)
+        self.assertIn("---\n\nFinal.", normalized)  # Las reglas horizontales del cuerpo se conservan.
+
     def test_short_link_texts_use_non_breaking_spaces(self):
         prepared = md_to_pdf.keep_short_link_texts_together(f"[Ley 24.449]({LEY_24449})")
         self.assertEqual(prepared, f"[Ley 24.449]({LEY_24449})")

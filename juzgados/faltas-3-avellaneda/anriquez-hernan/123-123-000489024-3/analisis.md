@@ -1,3 +1,13 @@
+---
+estado: en-preparacion
+tipo_infraccion: semaforo
+fecha_hecho: 2026-07-02
+fecha_notificacion:
+vencimiento_pago_voluntario:
+vencimiento_descargo:
+observaciones: notificación emitida el 07/08/2026; falta la fecha de recepción (sobre, acuse o correo)
+---
+
 # Análisis previo y notas internas — NO PRESENTAR
 
 **Acta N° 123-123-000489024-3 · Causa 123-123-000489024-3-00**

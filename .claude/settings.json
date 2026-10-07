@@ -2,13 +2,25 @@
   "hooks": {
     "SessionStart": [
       {
-        "matcher": "startup|clear",
+        "matcher": "startup|resume|clear",
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"$CLAUDE_PROJECT_DIR/.agents/hooks/pull-rebase-al-iniciar.sh\"",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.agents/hooks/sincronizar-remoto.sh\" SessionStart",
             "timeout": 90,
-            "statusMessage": "Trayendo cambios del remoto (git pull --rebase)..."
+            "statusMessage": "Sincronizando con el remoto (git fetch y rebase)..."
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.agents/hooks/sincronizar-remoto.sh\" UserPromptSubmit",
+            "timeout": 30,
+            "statusMessage": "Revisando cambios del remoto..."
           }
         ]
       }

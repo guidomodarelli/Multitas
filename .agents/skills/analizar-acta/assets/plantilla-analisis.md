@@ -1,3 +1,13 @@
+---
+estado: en-preparacion            # en-preparacion | presentado | resuelto | archivado
+tipo_infraccion: <velocidad | semaforo | otra>
+fecha_hecho: <AAAA-MM-DD>
+fecha_notificacion:               # AAAA-MM-DD de la notificación fehaciente; vacío si no consta
+vencimiento_pago_voluntario:      # calculado con la skill calcular-plazos; vacío si falta la notificación
+vencimiento_descargo:
+observaciones: <qué falta para controlar el plazo, o vacío>
+---
+
 # Análisis previo y notas internas — NO PRESENTAR
 
 **Acta N° <N° de acta> · Causa <N° de causa>**

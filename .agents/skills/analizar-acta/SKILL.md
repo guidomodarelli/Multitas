@@ -49,11 +49,11 @@ Paso previo a `redactar-descargo`. Los comandos se ejecutan desde la raíz del p
 
    Marcar con **[FALTA]** cada dato que el acta debería tener y no tiene: son insumo directo para la nulidad. Si un dato relevante no figura en los documentos y el usuario puede aportarlo, consultarlo según el paso 4 y registrar el origen de la respuesta. La información aportada no subsana ni borra las omisiones del acta. No inventar datos; usar `[COMPLETAR: …]` solo para datos que sigan pendientes después de la consulta.
 
-7. **Calcular los plazos** con la skill `calcular-plazos` y la norma verificada (por ejemplo, el art. 35 inc. G del Decreto 532/09 y el art. 35 inc. g de la Ley 13.927). Comparar el cómputo correcto con el que informa la notificación, y si la fecha de recepción es desconocida, preguntarla al usuario según el paso 4. Si tras la consulta sigue sin conocerse, dejarla como `[COMPLETAR]` y no dar un vencimiento por confirmado. Si hay que contar días hábiles, avisar que se deben verificar los feriados.
+7. **Calcular los plazos** con la skill `calcular-plazos` y la norma verificada (por ejemplo, el art. 35 inc. G del Decreto 532/09 y el art. 35 inc. g de la Ley 13.927). Comparar el cómputo correcto con el que informa la notificación, y si la fecha de recepción es desconocida, preguntarla al usuario según el paso 4. Si tras la consulta sigue sin conocerse, dejarla como `[COMPLETAR]` y no dar un vencimiento por confirmado. Si hay que contar días hábiles, avisar que se deben verificar los feriados. Registrar las fechas y los vencimientos confirmados en el bloque de seguimiento del comienzo de `analisis.md` (ver `organizacion-casos.md`); lo que no se conoce queda vacío, con el motivo en `observaciones`.
 
 8. **Listar los vicios** ordenados de más fuerte a más débil, cada uno con el dato concreto del acta que lo sustenta.
 
-9. **Escribir el análisis** con `.agents/skills/analizar-acta/assets/plantilla-analisis.md` en la carpeta del acta: `analisis.md`. Después de crear la carpeta y los archivos, ejecutar `python .agents/scripts/verificar_rutas.py` (ver `organizacion-casos.md`).
+9. **Escribir el análisis** con `.agents/skills/analizar-acta/assets/plantilla-analisis.md` en la carpeta del acta: `analisis.md`. Completar el bloque de seguimiento del comienzo (estado, tipo de infracción, fechas y vencimientos). Después de crear la carpeta y los archivos, ejecutar `python .agents/scripts/verificar_rutas.py` (ver `organizacion-casos.md`) y `python .agents/scripts/estado_casos.py` para confirmar que el caso aparece con su vencimiento o con el motivo por el que falta.
 
 10. **Avisar al usuario de forma explícita** si el acta no coincide con lo que anticipó (otro tipo de infracción, otro juzgado).
 

@@ -24,6 +24,8 @@ td, th { border: 1px solid #555; padding: 3px; text-align: left; vertical-align:
 th { font-weight: bold; } a { color: #0b4f9c; } li { margin-bottom: 2pt; }
 .fuente { font-size: 8pt; margin: 0 0 5pt 0; text-align: left; }
 """
+# Delimitador del bloque inicial de datos de seguimiento de analisis.md (ver organizacion-casos.md).
+FRONT_MATTER_DELIMITER = "---"
 # Última columna de la tabla "Fuentes normativas verificadas" del análisis interno.
 SOURCE_COLUMN_HEADER = "fuente oficial"
 TABLE_SEPARATOR_PATTERN = re.compile(r"^\|?\s*:?-{3,}")
@@ -45,8 +47,19 @@ PAGE_FORMAT = "a4"
 PAGE_MARGINS_PT = (70, 60, 60, 60)
 
 
+def strip_front_matter(raw_markdown):
+    """Quita el bloque inicial "---" de datos de seguimiento (estado, vencimientos), que no se imprime."""
+    lines = raw_markdown.split("\n")
+    if lines and lines[0].strip() == FRONT_MATTER_DELIMITER:
+        for index, line in enumerate(lines[1:], start=1):
+            if line.strip() == FRONT_MATTER_DELIMITER:
+                return "\n".join(lines[index + 1:]).lstrip("\n")
+    return raw_markdown
+
+
 def normalize_markdown(raw_markdown):
-    """Separa listas pegadas a párrafos y evita que la línea de firma se vuelva <hr>."""
+    """Quita los datos de seguimiento, separa listas pegadas a párrafos y evita que la línea de firma se vuelva <hr>."""
+    raw_markdown = strip_front_matter(raw_markdown)
     raw_markdown = SIGNATURE_LINE_PATTERN.sub(lambda match: "\\_" * len(match.group(0)), raw_markdown)
     normalized_lines = []
     for line in raw_markdown.split("\n"):
