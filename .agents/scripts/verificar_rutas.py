@@ -66,6 +66,11 @@ def case_path_problems(path):
     file_name = parts[4]
     if file_name.endswith(DELIVERABLE_EXTENSION) and not DELIVERABLE_NAME_PATTERN.match(file_name):
         problems.append(f"el entregable '{file_name}' no cumple {DELIVERABLE_NAME_PATTERN.pattern}")
+    if file_name.lower().endswith(".pdf") and (PROJECT_ROOT / path).with_suffix(DELIVERABLE_EXTENSION).is_file():
+        problems.append(
+            f"'{file_name}' es un PDF generado a partir de un .md: no se versiona (agregarlo a .gitignore; "
+            "ver organizacion-casos.md)"
+        )
     return problems
 
 

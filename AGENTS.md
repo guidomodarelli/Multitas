@@ -31,8 +31,8 @@ juzgados/<juzgado>/<persona>/<acta>/<archivo>
 | `<persona>` | `^[a-z]+(-[a-z]+)+$` | `anriquez-hernan` |
 | `<acta>` | `^[0-9]+(-[0-9]+)+$` | `123-123-000489024-3` |
 | Entregables `.md` | `^[a-z0-9]+(-[a-z0-9]+)*\.md$` | `descargo.md`, `analisis.md`, `recurso-apelacion.md` |
-| PDF generados | `<nombre del .md>.pdf` | `descargo.pdf` |
-| Documentos de entrada | conservan el nombre original | `ACTA de INFRACCIÓN.pdf` |
+| PDF generados (no se versionan) | `<nombre del .md>.pdf` | `descargo.pdf` |
+| Documentos de entrada (se versionan) | conservan el nombre original | `ACTA de INFRACCIÓN.pdf` |
 
 - **Casos nuevos: consultar los datos faltantes.** Antes de crear o mover el expediente, revisar el acta y la notificación. Si faltan datos relevantes, preguntar al usuario con la herramienta de preguntas correspondiente a Claude Code o Codex (ver **Compatibilidad entre Claude Code y Codex**). Si falta identificar el juzgado, la persona o el número de acta, esperar la respuesta antes de crear la carpeta o trasladar los documentos. No inventar datos ni usar `juzgados/por-identificar/` o `sin-titular` para casos nuevos. Mientras se espera, conservar los originales en su ubicación de entrada y continuar únicamente con tareas que no dependan de la respuesta. Todos los documentos del expediente se organizan después en `juzgados/<juzgado>/<persona>/<acta>/`.
 - **Archivo de casos ya resueltos:** `juzgados/por-identificar/<persona>/<acta>/<archivo>` se reserva exclusivamente para organizar documentación existente de casos ya resueltos cuyo titular o autoridad de juzgamiento no pueda identificarse. El nombre reservado `por-identificar` ocupa el nivel de juzgado; los otros niveles respetan sus patrones y `sin-titular` identifica provisionalmente a una persona desconocida. Registrar qué dato falta y, cuando se confirme, mover el expediente a la carpeta correspondiente. No guardar estos expedientes en `.agents/archivo/por-identificar/` ni fuera de `juzgados/`.

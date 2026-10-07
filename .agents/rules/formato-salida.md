@@ -24,7 +24,7 @@
 ## PDF
 
 - No se generan PDF ni otros formatos por iniciativa propia.
-- **El PDF solo se ofrece cuando el usuario confirma que todo está bien.** Por ejemplo: "está todo ok", "quedó bien", "aprobado". En ese momento, y no antes, el agente pregunta con la **herramienta de preguntas** (`AskUserQuestion` en Claude Code, `request_user_input` en Codex; ver `AGENTS.md`) si quiere generar el PDF de los `.md` del caso. Las opciones son, por ejemplo:
+- **El PDF solo se ofrece cuando el usuario confirma que todo está bien.** Por ejemplo: "está todo ok", "quedó bien", "aprobado". En ese momento, y no antes, el agente pregunta con la **herramienta de preguntas** (`AskUserQuestion` en Claude Code; en Codex, `request_user_input_async` o `request_user_input` si está disponible; ver `AGENTS.md`) si quiere generar el PDF de los `.md` del caso. Las opciones son, por ejemplo:
   - solo el descargo;
   - el descargo y el análisis;
   - no generar PDF.

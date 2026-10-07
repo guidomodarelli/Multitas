@@ -1,4 +1,9 @@
+# PDF: los documentos de entrada de los casos (actas, notificaciones) se versionan, porque son la prueba
+# original y el repositorio es privado. Los PDF generados a partir de un .md no se versionan: se regeneran.
 *.pdf
+!juzgados/**/*.pdf
+juzgados/**/descargo.pdf
+juzgados/**/analisis.pdf
 .venv/
 __pycache__/
 
