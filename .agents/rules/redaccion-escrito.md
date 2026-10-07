@@ -6,6 +6,16 @@ Aplica a todo descargo. La skill `redactar-descargo` explica el procedimiento; e
 
 Escrito forense de unas 5 páginas, con el nivel técnico de una presentación judicial. No debe ser un modelo genérico: cada argumento se apoya en un dato concreto del acta o de la notificación.
 
+## Modelos de descargo como referencia
+
+Para futuras actas, consultar los modelos disponibles en `.agents/materiales/modelos/` y usarlos como referencia cuando el agente considere que resultan pertinentes para el caso concreto. Su uso es discrecional: no es obligatorio incorporar un modelo o argumento que no corresponda al acta.
+
+- Elegir las referencias según el tipo de infracción, los hechos documentados, la autoridad de juzgamiento y el planteo que resulte adecuado.
+- Aprovechar la estructura, las formulaciones o los argumentos útiles, adaptándolos al acta real y a las reglas vigentes del proyecto.
+- No trasladar datos personales, números de acta, hechos ni afirmaciones de otros casos. No copiar automáticamente el contenido de los modelos.
+- Verificar nuevamente las normas y la jurisprudencia que se utilicen, aunque aparezcan citadas en un modelo. Un modelo previo no reemplaza la verificación normativa del caso nuevo.
+- Si ningún modelo resulta conveniente, redactar el descargo con las reglas y la plantilla del proyecto.
+
 ## Encabezado
 
 - Título: "Formula descargo. Plantea nulidad. Ofrece prueba" (con "Hace reserva" si corresponde).
