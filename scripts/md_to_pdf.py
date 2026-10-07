@@ -3,8 +3,15 @@ import re
 import sys
 from pathlib import Path
 
-import markdown
-import pymupdf
+try:
+    import markdown
+    import pymupdf
+except ImportError as import_error:
+    raise SystemExit(
+        f"md_to_pdf.py: falta la dependencia '{import_error.name}'. Preparar el entorno con "
+        "scripts/setup.ps1 (Windows) o scripts/setup.sh (macOS/Linux) y ejecutar este script "
+        "con el Python de .venv."
+    ) from import_error
 
 CSS = """
 body { font-family: serif; font-size: 11pt; line-height: 1.45; text-align: justify; }
