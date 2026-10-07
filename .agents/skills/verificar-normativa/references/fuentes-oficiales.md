@@ -14,3 +14,5 @@ URL verificadas de las normas que se usan con frecuencia. Para otras normas, usa
 | Decreto-Ley 8751/77 (Código de Faltas Municipales) | https://normas.gba.gob.ar/documentos/DxaMGF4x.html |
 | Ley 25.506 (Firma Digital) | https://servicios.infoleg.gob.ar/infolegInternet/anexos/70000-74999/70749/texact.htm |
 | Ley 48 | https://servicios.infoleg.gob.ar/infolegInternet/anexos/115000-119999/116296/texact.htm |
+| Ley 19.511 (Metrología Legal, texto actualizado) | https://www.argentina.gob.ar/normativa/nacional/48851/actualizacion |
+| Resolución SICyM 753/98 (cinemómetros, texto actualizado) | https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-753-1998-54227/actualizacion |

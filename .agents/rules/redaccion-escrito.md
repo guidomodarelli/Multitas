@@ -57,6 +57,17 @@ Por ejemplo: "en la causa de referencia a acta de infracción número 123-123-00
 - **IX. Reserva del caso federal y de recurrir.**
 - **X. Petitorio.** En este orden: nulidad del acta; en subsidio, absolución; en subsidio, aplicación del mínimo legal; costas si corresponde.
 
+## Cierre
+
+- Todos los descargos terminan el cuerpo del escrito, después del petitorio, con estas dos líneas, sin negrita:
+
+  > A la espera de una resolución favorable a lo solicitado.
+  > Saluda a Ud. Atentamente
+
+- No incluir "Proveer de conformidad", "SERÁ JUSTICIA", línea de firma ni un bloque final con nombre y DNI. Los datos personales permanecen en el encabezado.
+- El anexo de normativa se coloca después de este cierre.
+- En Markdown, separar las dos líneas con un salto de línea explícito (dos espacios al final de la primera línea), sin barras visibles al final.
+
 ## Calidad
 
 - **No inventar normas, artículos, fallos ni números de resolución.** Todo lo citado debe estar verificado según `verificacion-normativa.md`. No se deja ninguna cita marcada como "a verificar".
@@ -68,6 +79,6 @@ Por ejemplo: "en la causa de referencia a acta de infracción número 123-123-00
 ## Links oficiales
 
 1. **Primera mención de cada norma con hipervínculo** al texto oficial; por ejemplo, `[Ley 13.927](https://normas.gba.gob.ar/documentos/0YqDnfd0.html)`. Las menciones siguientes van sin link, para que el texto se lea limpio.
-2. **Anexo final**, después de la firma, titulado **"ANEXO — Normativa citada: textos oficiales consultados (<fecha de consulta>)"**. Es una tabla con las columnas *Norma*, *Artículos citados* y *Fuente oficial*, con la URL completa visible, para que se conserve si el escrito se imprime o se pega en Word.
+2. **Anexo final**, después del cierre, titulado **"ANEXO — Normativa citada: textos oficiales consultados (<fecha de consulta>)"**. Es una tabla con las columnas *Norma*, *Artículos citados* y *Fuente oficial*, con la URL completa visible, para que se conserve si el escrito se imprime o se pega en Word.
 3. Usar solo URL de `.agents/skills/verificar-normativa/references/fuentes-oficiales.md`, o de InfoLEG y Normas GBA.
 4. La columna *Artículos citados* debe coincidir con los artículos que efectivamente cita el escrito.

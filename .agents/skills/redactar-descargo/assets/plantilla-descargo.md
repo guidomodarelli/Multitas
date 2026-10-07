@@ -70,17 +70,8 @@ Por todo lo expuesto, solicita a V.S.:
 6. Que se tenga presente la prueba ofrecida y se ordene su producción.
 7. Que se tengan presentes las reservas formuladas.
 
-Proveer de conformidad.
-
-**SERÁ JUSTICIA.**
-
-&nbsp;
-
-______________________________
-<Nombre Apellido>
-DNI <DNI>
-
-&nbsp;
+A la espera de una resolución favorable a lo solicitado.  
+Saluda a Ud. Atentamente
 
 ---
 
