@@ -15,7 +15,7 @@ Antes de cualquier tarea, leer y aplicar todas estas reglas:
 | `.agents/rules/formato-salida.md` | Siempre `.md`; el PDF solo tras la confirmación del usuario, preguntando con la herramienta de preguntas. |
 | `.agents/rules/organizacion-casos.md` | Carpetas `juzgados/<juzgado>/<persona>/<acta>/` con nombres cortos y qué queda en la raíz. Patrones y largo máximo: ver **Rutas y nombres de los casos**, abajo. |
 | `.agents/rules/entorno.md` | No asumir nada instalado; autorización para instalar Python, pip y paquetes; scripts de instalación; `core.longpaths` en Windows solo como respaldo de las rutas cortas. |
-| `.agents/rules/revision-y-versionado.md` | Después de cada cambio, preguntar con la herramienta de preguntas si el usuario revisó los cambios y si quiere commit y push; hook de `git pull --rebase` al iniciar la conversación (Claude Code y Codex). |
+| `.agents/rules/revision-y-versionado.md` | En cada turno con archivos creados, modificados o trasladados, llamar efectivamente a la herramienta de preguntas antes del mensaje final para revisión y commit/push; las consultas anteriores no cubren cambios nuevos; hook de `git pull --rebase` al iniciar la conversación (Claude Code y Codex). |
 
 ## Rutas y nombres de los casos (compatibilidad con Windows)
 
@@ -27,13 +27,14 @@ juzgados/<juzgado>/<persona>/<acta>/<archivo>
 
 | Nivel | Patrón (regex) | Ejemplo |
 |---|---|---|
-| `<juzgado>` | `^(faltas\|jait)-[0-9]+-[a-z0-9]+(-[a-z0-9]+)*$` | `faltas-3-avellaneda` |
+| `<juzgado>` | `^(faltas\|jait)(-[0-9]+)?-[a-z0-9]+(-[a-z0-9]+)*$` | `faltas-3-avellaneda` |
 | `<persona>` | `^[a-z]+(-[a-z]+)+$` | `anriquez-hernan` |
 | `<acta>` | `^[0-9]+(-[0-9]+)+$` | `123-123-000489024-3` |
 | Entregables `.md` | `^[a-z0-9]+(-[a-z0-9]+)*\.md$` | `descargo.md`, `analisis.md`, `recurso-apelacion.md` |
 | PDF generados | `<nombre del .md>.pdf` | `descargo.pdf` |
 | Documentos de entrada | conservan el nombre original | `ACTA de INFRACCIÓN.pdf` |
 
+- **Todos los documentos de casos van dentro de `juzgados/`, incluidos los casos por identificar.** Si faltan datos del titular o de la autoridad de juzgamiento, guardarlos en `juzgados/por-identificar/<persona>/<acta>/<archivo>`, conservando los documentos y sin inventar datos. No guardar estos expedientes en `.agents/archivo/por-identificar/` ni fuera de `juzgados/`. El nombre reservado `por-identificar` ocupa el nivel de juzgado; los otros niveles respetan sus patrones y `sin-titular` identifica provisionalmente a una persona desconocida. Cuando se confirmen los datos, mover el expediente a la carpeta del juzgado y la persona correspondientes.
 - **Largo máximo:** ninguna ruta relativa del repositorio puede superar los **100 caracteres**. Con ese máximo, el repositorio se puede clonar en cualquier carpeta de hasta 158 caracteres.
 - **Formato:** minúsculas, palabras separadas con guiones, sin tildes, eñes, espacios ni símbolos.
 - **Verificación obligatoria** después de crear, mover o renombrar archivos y antes de cada commit. El script controla el largo de todas las rutas y los patrones de `juzgados/`, y sale con error si algo no cumple:
@@ -78,10 +79,10 @@ Cada skill tiene un `SKILL.md` con los pasos. Sus comandos se ejecutan desde la 
 | Instrucciones y reglas | `AGENTS.md` + `.agents/rules/` | Lee `AGENTS.md` | Lee `AGENTS.md` de forma nativa |
 | Skills | `.agents/skills/<skill>/` | Stub en `.claude/skills/<skill>/SKILL.md`, generado por `.agents/scripts/sincronizar_skills.py` (los symlinks no son portables en Windows) | Las descubre de forma nativa en `.agents/skills/` |
 | Hooks | Scripts en `.agents/hooks/` | `.claude/settings.json` | `.codex/hooks.json`, con `command` (bash) y `commandWindows` (vía `.agents/hooks/ejecutar-hook.ps1`) |
-| Preguntas al usuario | — | `AskUserQuestion` | `request_user_input`, habilitada fuera del modo plan con `features.default_mode_request_user_input = true` en `.codex/config.toml` |
+| Preguntas al usuario | — | `AskUserQuestion` | `request_user_input_async`, o `request_user_input` si está disponible y permite la consulta; `features.default_mode_request_user_input = true` en `.codex/config.toml` habilita esta última fuera del modo plan cuando el entorno lo admite |
 | Configuración del agente | — | `.claude/settings.json` | `.codex/config.toml` (`[features] hooks = true`) |
 
-- **Herramienta de preguntas.** Cuando una regla o skill dice "la herramienta de preguntas", se usa `AskUserQuestion` en Claude Code y `request_user_input` en Codex, con las mismas preguntas y opciones. Si ninguna está disponible, por ejemplo porque Codex todavía no confía en el proyecto, se hacen las mismas preguntas en texto, con opciones numeradas, y se espera la respuesta antes de actuar.
+- **Herramienta de preguntas.** Cuando una regla o skill dice "la herramienta de preguntas", se usa `AskUserQuestion` en Claude Code y la herramienta apropiada disponible en Codex: `request_user_input_async`, o `request_user_input` cuando esté disponible y permita ese tipo de consulta, con las mismas preguntas y opciones. No cambiar de modo para forzar una herramienta. Si ninguna herramienta apropiada está disponible, se hacen las mismas preguntas en texto, con opciones numeradas, se explica la limitación y se espera la respuesta antes de ejecutar la acción pendiente. Con una herramienta asíncrona, la falta de respuesta no autoriza ninguna acción. Para revisión y versionado, la llamada debe realizarse en cada turno con cambios y antes de la respuesta final, según `revision-y-versionado.md`.
 - **Nombres exclusivos de un agente.** Las reglas y skills no nombran herramientas o rutas de un solo agente sin dar también el equivalente del otro.
 - **Hooks.** La lógica vive una sola vez en `.agents/hooks/` (bash, sin depender de `jq` ni de Python). Cada hook se registra en `.claude/settings.json` y en `.codex/hooks.json` con el mismo evento y el mismo matcher. Los scripts resuelven la raíz con `git rev-parse --show-toplevel`, porque Codex los ejecuta en el directorio de la sesión.
 - **Confianza en Codex.** Codex solo carga `.codex/` (hooks y features) si el proyecto está marcado como *trusted*. Es una decisión del usuario: al abrir Codex por primera vez en la raíz del proyecto, aceptar la confianza en la carpeta. Los agentes no la modifican.

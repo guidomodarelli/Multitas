@@ -2,7 +2,7 @@
 
 ## Entregables
 
-**Siempre se generan los `.md`.** Por cada acta se entregan como mínimo, dentro de su carpeta de acta (ver `organizacion-casos.md`):
+**Al analizar o redactar un caso, siempre se generan los `.md`.** Por cada acta se entregan como mínimo, dentro de su carpeta de acta (ver `organizacion-casos.md`):
 
 - `descargo.md`: el escrito listo para presentar.
 - `analisis.md`: uso interno, no se presenta. Contiene:
@@ -23,3 +23,7 @@
 - Mientras el usuario pida cambios o no haya confirmado, no se pregunta por el PDF ni se lo genera.
 - Si el usuario pide el PDF directamente, se genera sin preguntar.
 - Si se modifica un `.md` que ya tenía PDF, el PDF queda desactualizado: se avisa al usuario y se vuelve a preguntar con la herramienta de preguntas cuando confirme los cambios.
+
+## Archivo de casos resueltos
+
+Si el encargo es únicamente organizar documentación existente de casos resueltos, se conservan los archivos originales sin crear `analisis.md`, redactar descargos ni convertir formatos. Se aplica la organización y verificación de integridad de `organizacion-casos.md`.

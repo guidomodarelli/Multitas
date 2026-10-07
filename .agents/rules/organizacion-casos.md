@@ -15,11 +15,12 @@ Ejemplo: `juzgados/faltas-3-avellaneda/anriquez-hernan/123-123-000489024-3/desca
 
 Los patrones exactos (regex) de cada nivel están en la tabla **"Rutas y nombres de los casos"** de `AGENTS.md`, que es la referencia, y los controla `.agents/scripts/verificar_rutas.py`. Si se cambia un patrón, actualizar los tres lugares: esta regla, la tabla y el script.
 
-- **Carpeta raíz de casos: `juzgados/`.** Todas las carpetas de juzgado van adentro de ella.
-- **Juzgado: `<tipo>-<número>-<partido>`.** Es el juzgado donde radica la causa según la notificación. No se repite la palabra "juzgado", porque ya está en la carpeta raíz. Tipos:
+- **Carpeta raíz de casos: `juzgados/`.** Todas las carpetas de juzgado van adentro de ella. La carpeta reservada `por-identificar` reúne provisionalmente los casos sin titular o autoridad de juzgamiento confirmados, conservando los niveles `<persona>/<acta>/<archivo>`.
+- **Juzgado: `<tipo>-<número>-<partido>`; si el documento no indica número, `<tipo>-<partido>`.** Es el juzgado donde radica la causa según la notificación. No se repite la palabra "juzgado", porque ya está en la carpeta raíz. Tipos:
   - `faltas`: Juzgado de Faltas Municipal. Por ejemplo, "Juzgado de Faltas Municipal N° 3" de Avellaneda corresponde a `faltas-3-avellaneda`.
   - `jait`: Juzgado Administrativo de Infracciones de Tránsito provincial. Por ejemplo, `jait-1-la-plata`.
   - Para otro tipo de juzgado, usar una abreviatura corta y clara, y agregarla a esta lista.
+  - No inventar el número del juzgado: omitirlo cuando no esté informado (por ejemplo, `jait-azul`). Si tampoco se puede identificar la autoridad de juzgamiento, usar el archivo por identificar indicado abajo, sin deducirla solo del lugar de la infracción.
 - **Persona: `<apellido>-<primer nombre>`.** Es la persona a quien se le imputa el acta. Por ejemplo, "Hernán Mauricio Anriquez" corresponde a `anriquez-hernan`. Si ya existe otra persona con el mismo apellido y primer nombre en ese juzgado, agregar el segundo nombre o la inicial (`anriquez-hernan-m`).
 - **Acta: el número de acta completo, con dígito verificador, sin prefijo.** Por ejemplo, `123-123-000489024-3`. Esa carpeta es el expediente del caso y reúne todo lo que se vaya sumando:
   - documentos de entrada: acta, notificación, sobre o acuse;
@@ -49,3 +50,11 @@ Windows limita las rutas a 260 caracteres, contando la carpeta donde se clona el
 ## Raíz del proyecto
 
 Solo quedan `AGENTS.md`, `.gitignore`, `.agents/`, `.claude/` (Claude Code), `.codex/` (Codex), `juzgados/` y el entorno virtual `.venv/` (excluido de git). Ningún documento de un caso queda fuera de su carpeta de acta.
+
+## Organización de archivos existentes
+
+- Si el usuario pide solo organizar casos ya resueltos, conservar los escritos y documentos en sus formatos originales, sin revisarlos jurídicamente, reescribirlos ni crear análisis nuevos. Las carpetas que el usuario excluya permanecen en su ubicación original, sin modificaciones.
+- Modelos, capacitación y referencias generales se archivan en `.agents/materiales/`, separados de los expedientes. Se conservan sus contenidos y se acortan los nombres cuando lo exige el máximo de 100 caracteres.
+- Documentos cuyo titular o juzgado no pueda identificarse se archivan provisionalmente en `juzgados/por-identificar/<persona>/<acta>/`. Esto indica falta de datos de clasificación, no que el caso esté sin resolver. Se registra qué dato falta para reubicarlos.
+- Un informe que reúne varias actas y no pertenece a un expediente único puede guardarse en `.agents/archivo/documentacion-comun/<persona>/`. La documentación compartida que sí acompaña un expediente se conserva junto a un acta de referencia y se registra su carácter compartido, sin duplicarla ni atribuirla automáticamente a todos los titulares.
+- En una importación se registra el origen y destino de cada archivo y se comprueba su integridad antes y después del traslado. No se sobrescriben ni eliminan documentos repetidos.

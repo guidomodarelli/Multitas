@@ -1,6 +1,6 @@
 # Regla: revisión de cambios, commit y push
 
-Cada vez que el agente modifica archivos del proyecto (escritos, análisis, reglas, skills, scripts o `AGENTS.md`), al cerrar el turno **pregunta al usuario con la **herramienta de preguntas** (`AskUserQuestion` en Claude Code, `request_user_input` en Codex; ver `AGENTS.md`)**:
+En **cada turno en el que el agente cree, modifique, mueva, renombre o elimine archivos del proyecto**, después de completar y verificar el trabajo y **antes de enviar la respuesta final**, debe llamar a la **herramienta de preguntas disponible** (`AskUserQuestion` en Claude Code; `request_user_input_async` en Codex, o `request_user_input` cuando esté disponible y permita este tipo de consulta; ver `AGENTS.md`) para preguntar:
 
 1. **Si ya revisó los cambios solicitados.** Opciones, por ejemplo:
    - "Sí, están bien";
@@ -12,6 +12,15 @@ Cada vez que el agente modifica archivos del proyecto (escritos, análisis, regl
    - "Ni commit ni push por ahora".
 
 Las dos preguntas van en una misma llamada a la herramienta de preguntas. Si en el mismo turno corresponde preguntar por el PDF (ver `formato-salida.md`), esa pregunta se suma a la misma llamada.
+
+## Comprobación obligatoria antes de cerrar el turno
+
+- La obligación incluye cambios pequeños, traslados de archivos, ajustes de reglas y modificaciones de este mismo archivo o de `AGENTS.md`. No depende de la magnitud del cambio.
+- Una pregunta o aprobación de un turno anterior no cubre cambios nuevos. Después de cada turno con nuevos cambios, volver a presentar ambas preguntas sobre el estado actualizado, salvo las excepciones expresas de «Cuándo no se pregunta».
+- No alcanza con escribir «sin commit ni push», ofrecer hacerlo más adelante ni hacer las preguntas solo en el mensaje final cuando hay una herramienta disponible. Debe existir una llamada efectiva a la herramienta en el turno actual antes del mensaje final.
+- Primero completar el trabajo y sus verificaciones; después presentar las preguntas. Indicar brevemente que las exige esta regla del proyecto y qué cambios se someten a revisión.
+- Con una herramienta asíncrona, enviar la llamada antes del mensaje final y dejar la decisión pendiente. La falta de respuesta, el tiempo transcurrido y una opción preseleccionada no autorizan commit ni push. Se puede informar que el trabajo solicitado terminó, sin ejecutar el versionado pendiente.
+- Si ninguna herramienta de preguntas apropiada está disponible, aplicar la alternativa en texto de `AGENTS.md`, explicar la limitación y esperar una respuesta explícita antes de versionar. No cambiar de modo ni inventar una llamada a una herramienta para simular el cumplimiento.
 
 ## Qué hacer con la respuesta
 
