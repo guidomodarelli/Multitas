@@ -22,6 +22,16 @@ Las dos preguntas van en una misma llamada a `AskUserQuestion`. Si en el mismo t
   - Push solo si se eligió "Commit y push". Nunca hacer `push --force`. Si el push falla (por ejemplo, porque la clave SSH no tiene acceso al repositorio remoto), informar el error y no reintentar con otra clave ni con otra configuración.
 - **"Ni commit ni push por ahora":** dejar los cambios sin commitear.
 
+## Sincronización al iniciar la conversación
+
+Al iniciar una conversación nueva (o después de `/clear`), el hook `SessionStart` de `.claude/settings.json` ejecuta `.claude/hooks/pull-rebase-al-iniciar.sh`, que hace `git pull --rebase` sobre la rama actual. El hook nunca bloquea la sesión y no deja el repositorio a medio rebase:
+
+- si hay cambios sin commitear, un rebase en curso o la rama no tiene remoto, no hace el pull;
+- si el rebase tiene conflictos o el remoto no responde, lo aborta y la rama queda como estaba;
+- informa el resultado al usuario y al agente.
+
+Si el hook avisa que no pudo sincronizar, el agente lo menciona al usuario al empezar y **no hace push** hasta que la rama esté al día con el remoto. El script solo depende de git y bash; si se modifica, debe seguir sin depender de `jq` ni de Python (ver `entorno.md`).
+
 ## Cuándo no se pregunta
 
 - Si en el turno no se modificó ningún archivo del proyecto (consultas, explicaciones, análisis sin cambios en archivos).

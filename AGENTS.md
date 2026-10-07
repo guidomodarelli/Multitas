@@ -15,7 +15,7 @@ Antes de cualquier tarea, leer y aplicar todas estas reglas:
 | `.agents/rules/formato-salida.md` | Siempre `.md`; el PDF solo tras la confirmación del usuario, preguntando con `AskUserQuestion`. |
 | `.agents/rules/organizacion-casos.md` | Carpetas `juzgados/<juzgado>/<persona>/acta-<N°>/` y qué queda en la raíz. |
 | `.agents/rules/entorno.md` | No asumir nada instalado; autorización para instalar Python, pip y paquetes; scripts de instalación. |
-| `.agents/rules/revision-y-versionado.md` | Después de cada cambio, preguntar con `AskUserQuestion` si el usuario revisó los cambios y si quiere commit y push. |
+| `.agents/rules/revision-y-versionado.md` | Después de cada cambio, preguntar con `AskUserQuestion` si el usuario revisó los cambios y si quiere commit y push; hook de `git pull --rebase` al iniciar la conversación. |
 
 ## Rol
 

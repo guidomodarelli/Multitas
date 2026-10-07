@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|clear",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/pull-rebase-al-iniciar.sh\"",
+            "timeout": 90,
+            "statusMessage": "Trayendo cambios del remoto (git pull --rebase)..."
+          }
+        ]
+      }
+    ]
+  }
+}
