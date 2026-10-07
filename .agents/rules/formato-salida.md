@@ -11,6 +11,13 @@
   - las notas para el presentante, en un máximo de 10 viñetas: qué datos faltan completar, el plazo para presentar, qué documentación conviene adjuntar y los riesgos de algún argumento;
   - la tabla "Fuentes normativas verificadas".
 
+## Enlaces y referencias
+
+- Los enlaces deben apuntar al pasaje citado: usar primero `#<nombre-de-seccion>` con el `id` o ancla real del destino, verificado en la página. No deducir ni inventar el fragmento solo a partir del título.
+- Si el destino no tiene un `id` o ancla para ese pasaje, usar `#:~:text=<texto-referenciado>` con texto literal verificado y suficientemente específico. Codificar el texto para una URL; conservar la URL base del documento externo antes del fragmento. Para enlaces dentro del mismo documento, basta el fragmento.
+- Si hay varias referencias a textos, se pueden usar índices correlativos en superíndice (`<sup>1</sup>`, `<sup>2</sup>`, etc.) junto al pasaje correspondiente, vinculados a sus fuentes. Cada índice debe permitir identificar sin ambigüedad el texto y su enlace; en Markdown con HTML, usar `<sup>[1](<URL-con-fragmento>)</sup>`.
+- Aplicar esta precisión también a los enlaces de las tablas y anexos, conservando la URL completa visible cuando las reglas del escrito la exijan. Si no se puede verificar un destino preciso, informar la limitación sin fabricar un ancla ni un texto.
+
 ## PDF
 
 - No se generan PDF ni otros formatos por iniciativa propia.
