@@ -1,0 +1,8 @@
+# Configuración de Codex para este proyecto (solo se carga si el proyecto es trusted en Codex).
+# Paridad con Claude Code: ver la sección "Compatibilidad entre Claude Code y Codex" de AGENTS.md.
+
+[features]
+# Hooks de .codex/hooks.json (equivalente a los hooks de .claude/settings.json).
+hooks = true
+# Habilita request_user_input fuera del modo plan (equivalente a AskUserQuestion de Claude Code).
+default_mode_request_user_input = true

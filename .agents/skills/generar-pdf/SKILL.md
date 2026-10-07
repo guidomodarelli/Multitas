@@ -1,17 +1,17 @@
 ---
 name: generar-pdf
-description: Genera el PDF A4 de los .md de un caso (descargo y/o análisis) con PyMuPDF, conservando los hipervínculos a las normas, después de preparar el entorno de Python en cualquier máquina, y revisa visualmente las páginas clave. Usar solo cuando el usuario confirmó que el escrito está bien y eligió generar el PDF en la pregunta de AskUserQuestion, o cuando pide el PDF directamente.
+description: Genera el PDF A4 de los .md de un caso (descargo y/o análisis) con PyMuPDF, conservando los hipervínculos a las normas, después de preparar el entorno de Python en cualquier máquina, y revisa visualmente las páginas clave. Usar solo cuando el usuario confirmó que el escrito está bien y eligió generar el PDF en la herramienta de preguntas (AskUserQuestion o request_user_input), o cuando pide el PDF directamente.
 ---
 
 # Generar PDF
 
 Los comandos se ejecutan desde la raíz del proyecto. Antes de empezar, leer y aplicar:
-- `.agents/rules/formato-salida.md`: cuándo corresponde generar el PDF y cuándo preguntar con `AskUserQuestion`;
+- `.agents/rules/formato-salida.md`: cuándo corresponde generar el PDF y cuándo preguntar con la herramienta de preguntas;
 - `.agents/rules/entorno.md`: no asumir nada instalado y cómo preparar el entorno.
 
 ## Pasos
 
-1. **Confirmar que corresponde:** el usuario eligió el PDF en la pregunta de `AskUserQuestion` (después de confirmar que todo está bien) o lo pidió directamente. Si no, no generar nada.
+1. **Confirmar que corresponde:** el usuario eligió el PDF en la herramienta de preguntas (después de confirmar que todo está bien) o lo pidió directamente. Si no, no generar nada.
 2. **Preparar el entorno** con el script de instalación de `entorno.md`. Instala lo que falte y, si ya está todo, solo lo verifica.
 3. **Convertir cada `.md` elegido.** El PDF queda junto al `.md`, con el mismo nombre:
    ```bash

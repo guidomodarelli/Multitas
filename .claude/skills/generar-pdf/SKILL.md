@@ -1,6 +1,6 @@
 ---
 name: generar-pdf
-description: Genera el PDF A4 de los .md de un caso (descargo y/o análisis) con PyMuPDF, conservando los hipervínculos a las normas, después de preparar el entorno de Python en cualquier máquina, y revisa visualmente las páginas clave. Usar solo cuando el usuario confirmó que el escrito está bien y eligió generar el PDF en la pregunta de AskUserQuestion, o cuando pide el PDF directamente.
+description: Genera el PDF A4 de los .md de un caso (descargo y/o análisis) con PyMuPDF, conservando los hipervínculos a las normas, después de preparar el entorno de Python en cualquier máquina, y revisa visualmente las páginas clave. Usar solo cuando el usuario confirmó que el escrito está bien y eligió generar el PDF en la herramienta de preguntas (AskUserQuestion o request_user_input), o cuando pide el PDF directamente.
 ---
 
 <!-- Archivo de descubrimiento para Claude Code. No editar a mano: lo genera .agents/scripts/sincronizar_skills.py a partir de .agents/skills/generar-pdf/SKILL.md. -->

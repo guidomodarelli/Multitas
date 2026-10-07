@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# Hook SessionStart: trae los cambios del remoto con "git pull --rebase" al iniciar una conversación.
+# Hook SessionStart compartido por Claude Code (.claude/settings.json) y Codex (.codex/hooks.json):
+# trae los cambios del remoto con "git pull --rebase" al iniciar una conversación.
+# En Windows, Codex lo ejecuta a través de .agents/hooks/ejecutar-hook.ps1, que busca el bash de Git para Windows.
 # Nunca bloquea la sesión (siempre sale con 0) y nunca deja el repositorio a medio rebase:
 #   - si hay cambios sin commitear, no hace el pull y lo avisa;
 #   - si el rebase falla o tiene conflictos, lo aborta y lo avisa.
@@ -28,8 +30,10 @@ rebase_in_progress() {
   [ -d "$(git rev-parse --git-path rebase-merge)" ] || [ -d "$(git rev-parse --git-path rebase-apply)" ]
 }
 
+# Claude Code define CLAUDE_PROJECT_DIR; Codex ejecuta el hook en el cwd de la sesión, que puede ser una subcarpeta.
 cd "${CLAUDE_PROJECT_DIR:-.}" 2>/dev/null || exit 0
 git rev-parse --is-inside-work-tree >/dev/null 2>&1 || exit 0
+cd "$(git rev-parse --show-toplevel)" || exit 0
 
 branch="$(git symbolic-ref --quiet --short HEAD)" || report "omitido: el repositorio no está en una rama (HEAD separado)."
 upstream="$(git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null)" || report "omitido: la rama $branch no tiene rama remota de seguimiento."
@@ -37,7 +41,7 @@ upstream="$(git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null)"
 if rebase_in_progress; then
   report "omitido: hay un rebase en curso. Resolverlo antes de traer cambios."
 fi
-if ! git diff --quiet || ! git diff --cached --quiet; then
+if ! git diff --quiet 2>/dev/null || ! git diff --cached --quiet 2>/dev/null; then
   report "omitido: hay cambios sin commitear en $branch. Commitearlos o descartarlos y traer los cambios a mano."
 fi
 

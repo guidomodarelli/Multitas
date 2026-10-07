@@ -1,0 +1,19 @@
+{
+  "description": "Hooks de Codex para este proyecto. Equivalen a los de .claude/settings.json; los scripts compartidos están en .agents/hooks/.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|clear",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$(git rev-parse --show-toplevel)/.agents/hooks/pull-rebase-al-iniciar.sh\"",
+            "commandWindows": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"& (Join-Path (git rev-parse --show-toplevel) '.agents/hooks/ejecutar-hook.ps1') pull-rebase-al-iniciar.sh\"",
+            "timeout": 90,
+            "statusMessage": "Trayendo cambios del remoto (git pull --rebase)..."
+          }
+        ]
+      }
+    ]
+  }
+}

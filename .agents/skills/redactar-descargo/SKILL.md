@@ -27,7 +27,7 @@ Tiene que existir el análisis del acta (`analisis.md` en la carpeta del acta). 
 5. **Agregar los links:** hipervínculo en la primera mención de cada norma y el anexo final "ANEXO — Normativa citada: textos oficiales consultados (<fecha>)", con los artículos que efectivamente se citan.
 6. **Actualizar el análisis y notas** del caso: argumentos descartados, notas para el presentante (máximo 10) y tabla de fuentes verificadas.
 7. **Revisar antes de entregar** (ver la lista de abajo).
-8. **No generar PDF.** Aplicar `formato-salida.md`: el PDF solo se ofrece, con `AskUserQuestion`, cuando el usuario confirma que el escrito está bien. Si el `.md` ya tenía PDF, avisar que quedó desactualizado.
+8. **No generar PDF.** Aplicar `formato-salida.md`: el PDF solo se ofrece, con la herramienta de preguntas, cuando el usuario confirma que el escrito está bien. Si el `.md` ya tenía PDF, avisar que quedó desactualizado.
 
 ## Revisión antes de entregar
 

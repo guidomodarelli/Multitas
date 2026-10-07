@@ -12,10 +12,10 @@ Antes de cualquier tarea, leer y aplicar todas estas reglas:
 |---|---|
 | `.agents/rules/redaccion-escrito.md` | Encabezado (sin domicilio procesal, electrónico ni patrocinio; fórmula de la causa), estructura I–X, calidad y links oficiales del escrito. |
 | `.agents/rules/verificacion-normativa.md` | Toda cita se verifica en fuente oficial; argumentos descartados; jurisprudencia solo oficial. |
-| `.agents/rules/formato-salida.md` | Siempre `.md`; el PDF solo tras la confirmación del usuario, preguntando con `AskUserQuestion`. |
+| `.agents/rules/formato-salida.md` | Siempre `.md`; el PDF solo tras la confirmación del usuario, preguntando con la herramienta de preguntas. |
 | `.agents/rules/organizacion-casos.md` | Carpetas `juzgados/<juzgado>/<persona>/<acta>/` con nombres cortos y qué queda en la raíz. Patrones y largo máximo: ver **Rutas y nombres de los casos**, abajo. |
 | `.agents/rules/entorno.md` | No asumir nada instalado; autorización para instalar Python, pip y paquetes; scripts de instalación; `core.longpaths` en Windows solo como respaldo de las rutas cortas. |
-| `.agents/rules/revision-y-versionado.md` | Después de cada cambio, preguntar con `AskUserQuestion` si el usuario revisó los cambios y si quiere commit y push; hook de `git pull --rebase` al iniciar la conversación. |
+| `.agents/rules/revision-y-versionado.md` | Después de cada cambio, preguntar con la herramienta de preguntas si el usuario revisó los cambios y si quiere commit y push; hook de `git pull --rebase` al iniciar la conversación (Claude Code y Codex). |
 
 ## Rutas y nombres de los casos (compatibilidad con Windows)
 
@@ -65,11 +65,31 @@ Redactar un descargo completo, listo para presentar ante el juzgado donde radica
 | 1. Analizar el acta | `.agents/skills/analizar-acta/` | El usuario aporta un acta o notificación, o pide analizarla. Crea la carpeta del caso y `analisis.md`. |
 | 2. Verificar normativa | `.agents/skills/verificar-normativa/` | Antes de citar cualquier norma, en los pasos 1 y 3, y al revisar citas. |
 | 3. Redactar el descargo | `.agents/skills/redactar-descargo/` | Después del análisis, o cuando el usuario pide redactar o corregir un descargo. Crea o edita `descargo.md`. |
-| 4. Generar el PDF | `.agents/skills/generar-pdf/` | Solo cuando el usuario confirmó que todo está bien y eligió el PDF en `AskUserQuestion`, o lo pidió directamente. |
+| 4. Generar el PDF | `.agents/skills/generar-pdf/` | Solo cuando el usuario confirmó que todo está bien y eligió el PDF en la herramienta de preguntas, o lo pidió directamente. |
 
 Cada skill tiene un `SKILL.md` con los pasos. Sus comandos se ejecutan desde la raíz del proyecto.
 
-**Descubrimiento en Claude Code.** Claude Code solo descubre skills de proyecto en `.claude/skills/`. Como los symlinks no son portables (en Windows requieren permisos de administrador o el modo desarrollador), cada skill tiene en `.claude/skills/<skill>/SKILL.md` un stub con el mismo frontmatter que redirige al `SKILL.md` real. Los stubs no se editan a mano: los genera `.agents/scripts/sincronizar_skills.py`.
+## Compatibilidad entre Claude Code y Codex
+
+**Regla:** todo lo que funciona en Claude Code tiene que funcionar también en Codex, y viceversa: reglas, skills, hooks, preguntas al usuario y configuración. Ninguna instrucción, skill o hook puede depender de algo que exista en un solo agente sin su equivalente en el otro.
+
+| Elemento | Fuente única | Claude Code | Codex |
+|---|---|---|---|
+| Instrucciones y reglas | `AGENTS.md` + `.agents/rules/` | Lee `AGENTS.md` | Lee `AGENTS.md` de forma nativa |
+| Skills | `.agents/skills/<skill>/` | Stub en `.claude/skills/<skill>/SKILL.md`, generado por `.agents/scripts/sincronizar_skills.py` (los symlinks no son portables en Windows) | Las descubre de forma nativa en `.agents/skills/` |
+| Hooks | Scripts en `.agents/hooks/` | `.claude/settings.json` | `.codex/hooks.json`, con `command` (bash) y `commandWindows` (vía `.agents/hooks/ejecutar-hook.ps1`) |
+| Preguntas al usuario | — | `AskUserQuestion` | `request_user_input`, habilitada fuera del modo plan con `features.default_mode_request_user_input = true` en `.codex/config.toml` |
+| Configuración del agente | — | `.claude/settings.json` | `.codex/config.toml` (`[features] hooks = true`) |
+
+- **Herramienta de preguntas.** Cuando una regla o skill dice "la herramienta de preguntas", se usa `AskUserQuestion` en Claude Code y `request_user_input` en Codex, con las mismas preguntas y opciones. Si ninguna está disponible, por ejemplo porque Codex todavía no confía en el proyecto, se hacen las mismas preguntas en texto, con opciones numeradas, y se espera la respuesta antes de actuar.
+- **Nombres exclusivos de un agente.** Las reglas y skills no nombran herramientas o rutas de un solo agente sin dar también el equivalente del otro.
+- **Hooks.** La lógica vive una sola vez en `.agents/hooks/` (bash, sin depender de `jq` ni de Python). Cada hook se registra en `.claude/settings.json` y en `.codex/hooks.json` con el mismo evento y el mismo matcher. Los scripts resuelven la raíz con `git rev-parse --show-toplevel`, porque Codex los ejecuta en el directorio de la sesión.
+- **Confianza en Codex.** Codex solo carga `.codex/` (hooks y features) si el proyecto está marcado como *trusted*. Es una decisión del usuario: al abrir Codex por primera vez en la raíz del proyecto, aceptar la confianza en la carpeta. Los agentes no la modifican.
+- **Verificación obligatoria** después de crear o cambiar una skill, un hook o la configuración de un agente, y antes de cada commit:
+  ```bash
+  python .agents/scripts/verificar_paridad.py
+  ```
+  Controla skills (frontmatter y stubs), hooks equivalentes en los dos agentes y las features de Codex, y avisa si Codex todavía no confía en el proyecto.
 
 ## Estructura de `.agents/`
 
@@ -81,8 +101,11 @@ Cada skill tiene un `SKILL.md` con los pasos. Sus comandos se ejecutan desde la 
 │   ├── verificar-normativa/← scripts/extraer_articulo.py, references/fuentes-oficiales.md
 │   ├── redactar-descargo/  ← assets/plantilla-descargo.md, references/argumentos.md
 │   └── generar-pdf/        ← scripts/md_to_pdf.py, scripts/previsualizar_pdf.py
-├── scripts/                ← compartidos: setup.ps1, setup.sh, sincronizar_skills.py, verificar_rutas.py
+├── hooks/                  ← scripts de hooks compartidos por Claude Code y Codex (pull-rebase-al-iniciar.sh, ejecutar-hook.ps1)
+├── scripts/                ← compartidos: setup.ps1, setup.sh, sincronizar_skills.py, verificar_rutas.py, verificar_paridad.py
 └── requirements.txt        ← dependencias fijadas del entorno .venv
+.claude/                    ← Claude Code: settings.json (hooks) y stubs de skills
+.codex/                     ← Codex: config.toml (features) y hooks.json
 ```
 
 ## Mantenimiento de las instrucciones
@@ -111,4 +134,5 @@ Toda instrucción del usuario que **se pueda aplicar a cualquier acta** se incor
 - Si contradice o amplía una instrucción existente, **reemplazar o ajustar** esa instrucción en su lugar. No duplicarla ni dejar dos versiones en conflicto. Revisar también los ejemplos, comandos y rutas que afecte, en todos los archivos.
 - Las instrucciones forman un único cuerpo: no se agregan bloques de prompt aparte ni listas de reglas que "prevalecen" sobre otras.
 - Si se crea, renombra o elimina una skill, o cambia su `name` o su `description`, ejecutar `python .agents/scripts/sincronizar_skills.py` para actualizar los stubs de `.claude/skills/`. Con `--verificar` solo informa si están desincronizados.
+- Si se agrega o cambia una skill, un hook, una pregunta al usuario o la configuración de un agente, aplicarlo en Claude Code y en Codex (ver **Compatibilidad entre Claude Code y Codex**) y ejecutar `python .agents/scripts/verificar_paridad.py`.
 - Al cerrar el turno, informar al usuario en una línea qué se agregó o modificó y en qué archivo, o que no hubo cambios porque la instrucción era específica del caso.
