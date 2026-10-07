@@ -1,0 +1,170 @@
+{
+  "anio": 2026,
+  "fuente": "https://www.argentina.gob.ar/sites/default/files/holidays-2026-es.json",
+  "pagina": "https://www.argentina.gob.ar/feriados",
+  "consultado": "2026-10-07",
+  "criterio": "Inhábiles para plazos administrativos en la Provincia de Buenos Aires: feriados nacionales (Ley 27.399), días no laborables con fines turísticos y feriados especiales que mencionan a la Provincia de Buenos Aires. Los días no laborables optativos (religiosos) no se cuentan como inhábiles. Los asuetos provinciales o municipales se agregan con --excluir.",
+  "inhabiles": [
+    {
+      "fecha": "2026-01-01",
+      "motivo": "Año Nuevo",
+      "tipo": "feriado inamovible"
+    },
+    {
+      "fecha": "2026-02-16",
+      "motivo": "Carnaval",
+      "tipo": "feriado inamovible"
+    },
+    {
+      "fecha": "2026-02-17",
+      "motivo": "Carnaval",
+      "tipo": "feriado inamovible"
+    },
+    {
+      "fecha": "2026-03-23",
+      "motivo": "Día no laborable con fines turísticos",
+      "tipo": "turístico"
+    },
+    {
+      "fecha": "2026-03-24",
+      "motivo": "Día Nacional de la Memoria por la Verdad y la Justicia",
+      "tipo": "feriado inamovible"
+    },
+    {
+      "fecha": "2026-04-02",
+      "motivo": "Día del Veterano y de los Caídos en la Guerra de Malvinas",
+      "tipo": "feriado inamovible"
+    },
+    {
+      "fecha": "2026-04-03",
+      "motivo": "Viernes Santo Festividad Cristiana",
+      "tipo": "feriado inamovible"
+    },
+    {
+      "fecha": "2026-05-01",
+      "motivo": "Día del Trabajador",
+      "tipo": "feriado inamovible"
+    },
+    {
+      "fecha": "2026-05-25",
+      "motivo": "Día de la Revolución de Mayo",
+      "tipo": "feriado inamovible"
+    },
+    {
+      "fecha": "2026-06-15",
+      "motivo": "Paso a la Inmortalidad del Gral. Don Martín Miguel de Güemes (17/6)",
+      "tipo": "feriado trasladable"
+    },
+    {
+      "fecha": "2026-06-20",
+      "motivo": "Paso a la Inmortalidad del Gral. Manuel Belgrano",
+      "tipo": "feriado inamovible"
+    },
+    {
+      "fecha": "2026-07-09",
+      "motivo": "Día de la Independencia",
+      "tipo": "feriado inamovible"
+    },
+    {
+      "fecha": "2026-07-10",
+      "motivo": "Día no laborable con fines turísticos",
+      "tipo": "turístico"
+    },
+    {
+      "fecha": "2026-08-17",
+      "motivo": "Paso a la Inmortalidad del Gral. José de San Martín",
+      "tipo": "feriado trasladable"
+    },
+    {
+      "fecha": "2026-10-12",
+      "motivo": "Día de la Raza",
+      "tipo": "feriado trasladable"
+    },
+    {
+      "fecha": "2026-11-09",
+      "motivo": "Visita de Su Santidad el Papa León XIV",
+      "tipo": "feriado inamovible"
+    },
+    {
+      "fecha": "2026-11-11",
+      "motivo": "Visita de Su Santidad el Papa León XIV (feriado en Provincia de Buenos Aires)",
+      "tipo": "feriado especial"
+    },
+    {
+      "fecha": "2026-11-23",
+      "motivo": "Día de la Soberanía Nacional (20/11)",
+      "tipo": "feriado trasladable"
+    },
+    {
+      "fecha": "2026-12-07",
+      "motivo": "Día no laborable con fines turísticos",
+      "tipo": "turístico"
+    },
+    {
+      "fecha": "2026-12-08",
+      "motivo": "Inmaculada Concepción de María",
+      "tipo": "feriado inamovible"
+    },
+    {
+      "fecha": "2026-12-25",
+      "motivo": "Navidad",
+      "tipo": "feriado inamovible"
+    }
+  ],
+  "no_laborables_optativos": [
+    {
+      "fecha": "2026-03-20",
+      "motivo": "Fiesta de la Ruptura del Ayuno del Sagrado Mes de Ramadán (c)"
+    },
+    {
+      "fecha": "2026-04-02",
+      "motivo": "Jueves Santo Festividad Cristiana"
+    },
+    {
+      "fecha": "2026-04-02",
+      "motivo": "Primeros dos días de la Pascua Judía (b)"
+    },
+    {
+      "fecha": "2026-04-03",
+      "motivo": "Primeros dos días de la Pascua Judía (b)"
+    },
+    {
+      "fecha": "2026-04-08",
+      "motivo": "Últimos dos días de la Pascua Judía (b)"
+    },
+    {
+      "fecha": "2026-04-09",
+      "motivo": "Últimos dos días de la Pascua Judía (b)"
+    },
+    {
+      "fecha": "2026-04-24",
+      "motivo": "Día de acción por la tolerancia y el respeto entre los pueblos (a)"
+    },
+    {
+      "fecha": "2026-05-27",
+      "motivo": "Fiesta del Sacrificio (c)"
+    },
+    {
+      "fecha": "2026-06-17",
+      "motivo": "Año Nuevo Islámico (c)"
+    },
+    {
+      "fecha": "2026-09-12",
+      "motivo": "Año Nuevo Judío (b)"
+    },
+    {
+      "fecha": "2026-09-13",
+      "motivo": "Año Nuevo Judío (b)"
+    },
+    {
+      "fecha": "2026-09-21",
+      "motivo": "Día del Perdón (b)"
+    }
+  ],
+  "especiales_otras_jurisdicciones": [
+    {
+      "fecha": "2026-11-10",
+      "motivo": "Visita de Su Santidad el Papa León XIV (feriado en Córdoba y Ciudad Autónoma de Buenos Aires)"
+    }
+  ]
+}

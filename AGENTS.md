@@ -67,6 +67,7 @@ Redactar un descargo completo, listo para presentar ante el juzgado donde radica
 | 1. Analizar el acta | `.agents/skills/analizar-acta/` | El usuario aporta un acta o notificación, o pide analizarla. Crea la carpeta del caso y `analisis.md`. |
 | 2. Verificar normativa | `.agents/skills/verificar-normativa/` | Antes de citar cualquier norma, en los pasos 1 y 3, y al revisar citas. |
 | 3. Redactar el descargo | `.agents/skills/redactar-descargo/` | Después del análisis, o cuando el usuario pide redactar o corregir un descargo. Crea o edita `descargo.md`. |
+| — Calcular plazos | `.agents/skills/calcular-plazos/` | Cada vez que haya que calcular, controlar o informar un vencimiento (en el paso 1 y en las notas para el presentante). Usa los feriados oficiales por año. |
 | 4. Generar el PDF | `.agents/skills/generar-pdf/` | Solo cuando el usuario confirmó que todo está bien y eligió el PDF en la herramienta de preguntas, o lo pidió directamente. |
 
 Cada skill tiene un `SKILL.md` con los pasos. Sus comandos se ejecutan desde la raíz del proyecto.
@@ -85,6 +86,7 @@ Cada skill tiene un `SKILL.md` con los pasos. Sus comandos se ejecutan desde la 
 
 - **Herramienta de preguntas.** Cuando una regla o skill dice "la herramienta de preguntas", se usa `AskUserQuestion` en Claude Code y la herramienta apropiada disponible en Codex: `request_user_input_async`, o `request_user_input` cuando esté disponible y permita ese tipo de consulta, con las mismas preguntas y opciones. No cambiar de modo para forzar una herramienta. Si ninguna herramienta apropiada está disponible, se hacen las mismas preguntas en texto, con opciones numeradas, se explica la limitación y se espera la respuesta antes de ejecutar la acción pendiente. Con una herramienta asíncrona, la falta de respuesta no autoriza ninguna acción. El commit y push de los cambios solicitados cuentan con autorización permanente: no se usa esta herramienta ni una pregunta en texto para volver a pedir permiso de versionado (ver `revision-y-versionado.md`).
 - **Nombres exclusivos de un agente.** Las reglas y skills no nombran herramientas o rutas de un solo agente sin dar también el equivalente del otro.
+- **Hooks actuales:** `SessionStart` (`pull-rebase-al-iniciar.sh`: trae los cambios del remoto al iniciar) y `PreToolUse` con matcher `Bash` (`verificar-antes-de-commit.sh`: antes de un `git commit` ejecuta `verificar_rutas.py`, `verificar_paridad.py`, `verificar_escritos.py` y los tests de `.agents/tests/`, y bloquea el commit con `permissionDecision: "deny"` si algo falla; los dos agentes aceptan ese formato).
 - **Hooks.** La lógica vive una sola vez en `.agents/hooks/` (bash, sin depender de `jq` ni de Python). Cada hook se registra en `.claude/settings.json` y en `.codex/hooks.json` con el mismo evento y el mismo matcher. Los scripts resuelven la raíz con `git rev-parse --show-toplevel`, porque Codex los ejecuta en el directorio de la sesión.
 - **Confianza en Codex.** Codex solo carga `.codex/` (hooks y features) si el proyecto está marcado como *trusted*. Es una decisión del usuario: al abrir Codex por primera vez en la raíz del proyecto, aceptar la confianza en la carpeta. Los agentes no la modifican.
 - **Verificación obligatoria** después de crear o cambiar una skill, un hook o la configuración de un agente, y antes de cada commit:
@@ -102,9 +104,11 @@ Cada skill tiene un `SKILL.md` con los pasos. Sus comandos se ejecutan desde la 
 │   ├── analizar-acta/      ← scripts/extraer_acta.py, assets/plantilla-analisis.md
 │   ├── verificar-normativa/← scripts/extraer_articulo.py, references/fuentes-oficiales.md
 │   ├── redactar-descargo/  ← assets/plantilla-descargo.md, references/argumentos.md
+│   ├── calcular-plazos/    ← scripts/calcular_plazo.py, references/feriados-<año>.json
 │   └── generar-pdf/        ← scripts/md_to_pdf.py, scripts/previsualizar_pdf.py
 ├── hooks/                  ← scripts de hooks compartidos por Claude Code y Codex (pull-rebase-al-iniciar.sh, ejecutar-hook.ps1)
-├── scripts/                ← compartidos: setup.ps1, setup.sh, sincronizar_skills.py, verificar_rutas.py, verificar_paridad.py
+├── scripts/                ← compartidos: setup.ps1, setup.sh, sincronizar_skills.py, verificar_rutas.py, verificar_paridad.py, verificar_escritos.py
+├── tests/                  ← tests de los scripts (python -m unittest discover -s .agents/tests)
 └── requirements.txt        ← dependencias fijadas del entorno .venv
 .claude/                    ← Claude Code: settings.json (hooks) y stubs de skills
 .codex/                     ← Codex: config.toml (features) y hooks.json

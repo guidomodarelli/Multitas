@@ -1,0 +1,224 @@
+"""Calcula el vencimiento de un plazo en días hábiles o corridos, con los feriados oficiales.
+
+Uso (desde la raíz del proyecto, con cualquier Python 3.10 o superior):
+  python .agents/skills/calcular-plazos/scripts/calcular_plazo.py --desde 25/08/2026 --dias 30 --tipo habiles
+  python .agents/skills/calcular-plazos/scripts/calcular_plazo.py --desde 25/08/2026 --dias 30 --tipo corridos
+  python .agents/skills/calcular-plazos/scripts/calcular_plazo.py --desde 25/08/2026 --dias 15 --tipo habiles --excluir 08/11/2026
+  python .agents/skills/calcular-plazos/scripts/calcular_plazo.py --actualizar 2027
+
+Reglas del cómputo (ver la skill calcular-plazos):
+  - El plazo se cuenta a partir del día siguiente a --desde; --desde no se cuenta.
+  - Hábiles: se saltan sábados, domingos, los días inhábiles oficiales del año y los de --excluir.
+  - Corridos: se cuentan todos los días; si el vencimiento cae en un día inhábil, pasa al siguiente hábil.
+
+Feriados (se actualizan solos):
+  - Fuente: el JSON oficial que usa https://www.argentina.gob.ar/feriados
+    (https://www.argentina.gob.ar/sites/default/files/holidays-<año>-es.json).
+  - Se guardan en references/feriados-<año>.json. Si falta el año, o el año en curso o uno futuro se
+    consultó hace más de REFRESH_AFTER_DAYS días, se descargan de nuevo.
+  - Si la descarga falla y hay datos guardados, se usan con un aviso. Si no hay datos (por ejemplo, el
+    Gobierno todavía no publicó el año), no calcula: nunca supone los feriados.
+"""
+import argparse
+import json
+import re
+import sys
+import urllib.error
+import urllib.request
+from datetime import date, datetime, timedelta
+from pathlib import Path
+
+HOLIDAYS_DIRECTORY = Path(__file__).resolve().parents[1] / "references"
+HOLIDAYS_FILE_TEMPLATE = "feriados-{year}.json"
+OFFICIAL_DATA_URL_TEMPLATE = "https://www.argentina.gob.ar/sites/default/files/holidays-{year}-es.json"
+OFFICIAL_PAGE_URL = "https://www.argentina.gob.ar/feriados"
+DOWNLOAD_TIMEOUT_SECONDS = 30
+USER_AGENT = "Mozilla/5.0 (calcular-plazos)"
+REFRESH_AFTER_DAYS = 30
+# Tipos del JSON oficial que son inhábiles para plazos administrativos en la Provincia de Buenos Aires.
+NON_WORKING_KINDS = {"inamovible": "feriado inamovible", "trasladable": "feriado trasladable", "turistico": "turístico"}
+OPTIONAL_KIND = "no_laborable"
+SPECIAL_KIND = "especial"
+# Un feriado especial es inhábil en la Provincia solo si la menciona; "Buenos Aires" solo también aparece en CABA.
+PROVINCE_NAME = "Provincia de Buenos Aires"
+CRITERIA = (
+    "Inhábiles para plazos administrativos en la Provincia de Buenos Aires: feriados nacionales (Ley 27.399), "
+    "días no laborables con fines turísticos y feriados especiales que mencionan a la Provincia de Buenos Aires. "
+    "Los días no laborables optativos (religiosos) no se cuentan como inhábiles. Los asuetos provinciales o "
+    "municipales se agregan con --excluir."
+)
+HTML_TAG_PATTERN = re.compile(r"<[^>]+>")
+DATE_FORMAT = "%d/%m/%Y"
+SATURDAY = 5
+BUSINESS_DAYS = "habiles"
+CALENDAR_DAYS = "corridos"
+KIND_LABELS = {BUSINESS_DAYS: "hábiles", CALENDAR_DAYS: "corridos"}
+WEEKDAY_NAMES = ("lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo")
+WEEKEND_REASON = "fin de semana"
+
+
+class MissingHolidaysError(Exception):
+    """No hay feriados oficiales disponibles (ni guardados ni descargables) para un año."""
+
+
+def parse_date(text):
+    try:
+        return datetime.strptime(text.strip(), DATE_FORMAT).date()
+    except ValueError as parse_error:
+        raise argparse.ArgumentTypeError(f"fecha inválida '{text}': usar DD/MM/AAAA") from parse_error
+
+
+def format_date(day):
+    return f"{WEEKDAY_NAMES[day.weekday()]} {day.strftime(DATE_FORMAT)}"
+
+
+def convert_official_holidays(official_data, year, consulted_on):
+    """Convierte el JSON oficial (schema.org ItemList) al formato de references/feriados-<año>.json."""
+    non_working, optional, other_jurisdictions = [], [], []
+    for element in official_data["mainEntity"]["itemListElement"]:
+        item = element["item"]
+        day = item["startDate"]
+        if not day.startswith(str(year)):
+            continue  # El JSON de un año puede traer el 1 de enero del siguiente.
+        kind = (item.get("additionalProperty") or {}).get("value", "")
+        name = " ".join(HTML_TAG_PATTERN.sub("", item.get("name", "")).split())
+        if kind in NON_WORKING_KINDS:
+            non_working.append({"fecha": day, "motivo": name, "tipo": NON_WORKING_KINDS[kind]})
+        elif kind == SPECIAL_KIND and PROVINCE_NAME.lower() in name.lower():
+            non_working.append({"fecha": day, "motivo": name, "tipo": "feriado especial"})
+        elif kind == SPECIAL_KIND:
+            other_jurisdictions.append({"fecha": day, "motivo": name})
+        elif kind == OPTIONAL_KIND:
+            optional.append({"fecha": day, "motivo": name})
+        else:
+            # Tipo desconocido: se trata como inhábil para no vencer un plazo antes de tiempo, y queda registrado.
+            non_working.append({"fecha": day, "motivo": name, "tipo": f"desconocido ({kind or 'sin tipo'}): revisar"})
+    return {
+        "anio": year,
+        "fuente": OFFICIAL_DATA_URL_TEMPLATE.format(year=year),
+        "pagina": OFFICIAL_PAGE_URL,
+        "consultado": consulted_on.isoformat(),
+        "criterio": CRITERIA,
+        "inhabiles": sorted(non_working, key=lambda entry: entry["fecha"]),
+        "no_laborables_optativos": sorted(optional, key=lambda entry: entry["fecha"]),
+        "especiales_otras_jurisdicciones": sorted(other_jurisdictions, key=lambda entry: entry["fecha"]),
+    }
+
+
+def download_official_holidays(year):
+    url = OFFICIAL_DATA_URL_TEMPLATE.format(year=year)
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(request, timeout=DOWNLOAD_TIMEOUT_SECONDS) as response:
+        return json.loads(response.read().decode("utf-8"))
+
+
+def needs_refresh(cached, year, today):
+    consulted = date.fromisoformat(cached.get("consultado", "1970-01-01"))
+    return year >= today.year and (today - consulted).days > REFRESH_AFTER_DAYS
+
+
+def load_holidays(year, holidays_directory=HOLIDAYS_DIRECTORY, today=None, download=download_official_holidays, force_refresh=False, warnings=None):
+    """{fecha: motivo} de los días inhábiles oficiales de un año, descargándolos si hace falta."""
+    today = today or date.today()
+    warnings = warnings if warnings is not None else []
+    holidays_file = holidays_directory / HOLIDAYS_FILE_TEMPLATE.format(year=year)
+    cached = json.loads(holidays_file.read_text(encoding="utf-8")) if holidays_file.is_file() else None
+    if cached is None or force_refresh or needs_refresh(cached, year, today):
+        try:
+            cached = convert_official_holidays(download(year), year, today)
+            holidays_file.write_text(json.dumps(cached, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        except (urllib.error.URLError, OSError, ValueError, KeyError) as download_error:
+            if cached is None:
+                raise MissingHolidaysError(
+                    f"no hay feriados oficiales de {year}: no están guardados y no se pudieron descargar de "
+                    f"{OFFICIAL_DATA_URL_TEMPLATE.format(year=year)} ({download_error}). Si el Gobierno todavía no "
+                    "los publicó, no se puede calcular un plazo que entre en ese año."
+                ) from download_error
+            warnings.append(
+                f"No se pudieron actualizar los feriados de {year} ({download_error}); se usan los consultados el {cached['consultado']}."
+            )
+    return {date.fromisoformat(entry["fecha"]): entry["motivo"] for entry in cached["inhabiles"]}
+
+
+class NonWorkingDays:
+    """Días inhábiles: fines de semana, feriados oficiales por año (carga perezosa) y exclusiones manuales."""
+
+    def __init__(self, extra_excluded=(), holiday_loader=load_holidays):
+        self.extra_excluded = {day: "excluido manualmente (asueto o día inhábil local)" for day in extra_excluded}
+        self.holiday_loader = holiday_loader
+        self.holidays_by_year = {}
+
+    def reason(self, day):
+        """Motivo por el que el día es inhábil, o None si es hábil."""
+        if day.weekday() >= SATURDAY:
+            return WEEKEND_REASON
+        if day.year not in self.holidays_by_year:
+            self.holidays_by_year[day.year] = self.holiday_loader(day.year)
+        return self.holidays_by_year[day.year].get(day) or self.extra_excluded.get(day)
+
+    def is_business_day(self, day):
+        return self.reason(day) is None
+
+
+def compute_deadline(start, days, kind, non_working_days):
+    """Devuelve (vencimiento, días inhábiles salteados que no son fin de semana, si se corrió al siguiente hábil)."""
+    if days < 1:
+        raise ValueError("la cantidad de días debe ser al menos 1")
+    skipped = []
+    if kind == BUSINESS_DAYS:
+        current, counted = start, 0
+        while counted < days:
+            current += timedelta(days=1)
+            reason = non_working_days.reason(current)
+            if reason is None:
+                counted += 1
+            elif reason != WEEKEND_REASON:
+                skipped.append((current, reason))
+        return current, skipped, False
+    current, moved = start + timedelta(days=days), False
+    while not non_working_days.is_business_day(current):
+        reason = non_working_days.reason(current)
+        if reason != WEEKEND_REASON:
+            skipped.append((current, reason))
+        current += timedelta(days=1)
+        moved = True
+    return current, skipped, moved
+
+
+def main(arguments=None):
+    parser = argparse.ArgumentParser(description="Calcula el vencimiento de un plazo con los feriados oficiales.")
+    parser.add_argument("--desde", type=parse_date, help="Fecha desde la que corre el plazo (no se cuenta), DD/MM/AAAA.")
+    parser.add_argument("--dias", type=int, help="Cantidad de días del plazo.")
+    parser.add_argument("--tipo", choices=(BUSINESS_DAYS, CALENDAR_DAYS), help="Días hábiles o corridos.")
+    parser.add_argument("--excluir", default="", help="Asuetos o días inhábiles locales, separados por coma (DD/MM/AAAA).")
+    parser.add_argument("--actualizar", type=int, metavar="AÑO", help="Solo descarga y guarda los feriados oficiales de ese año.")
+    options = parser.parse_args(arguments)
+    warnings = []
+    try:
+        if options.actualizar:
+            holidays = load_holidays(options.actualizar, force_refresh=True, warnings=warnings)
+            print(f"Feriados oficiales de {options.actualizar} actualizados: {len(holidays)} días inhábiles.")
+        else:
+            if options.desde is None or options.dias is None or options.tipo is None:
+                parser.error("--desde, --dias y --tipo son obligatorios para calcular un plazo")
+            extra = [parse_date(text) for text in options.excluir.split(",") if text.strip()]
+            loader = lambda year: load_holidays(year, warnings=warnings)  # noqa: E731 (carga con los avisos de esta ejecución)
+            deadline, skipped, moved = compute_deadline(options.desde, options.dias, options.tipo, NonWorkingDays(extra, loader))
+            print(f"Plazo: {options.dias} días {KIND_LABELS[options.tipo]}, contados desde el día siguiente al {format_date(options.desde)}.")
+            print(f"Vencimiento: {format_date(deadline)}.")
+            if moved:
+                print("El vencimiento caía en un día inhábil y se corrió al siguiente día hábil.")
+            for day, reason in skipped:
+                print(f"  Día inhábil no computado: {format_date(day)} — {reason}.")
+            print("Verificar asuetos provinciales o municipales y agregarlos con --excluir si corresponde.")
+    except (MissingHolidaysError, ValueError) as computation_error:
+        print(f"calcular_plazo.py: no se pudo calcular: {computation_error}", file=sys.stderr)
+        return 1
+    finally:
+        for warning in warnings:
+            print(f"Aviso: {warning}", file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

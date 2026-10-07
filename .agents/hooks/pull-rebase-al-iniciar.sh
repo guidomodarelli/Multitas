@@ -10,14 +10,8 @@
 
 PULL_TIMEOUT_SECONDS=60
 
-json_escape() {
-  local text="$1"
-  text="${text//\\/\\\\}"
-  text="${text//\"/\\\"}"
-  text="${text//$'\n'/ }"
-  text="${text//$'\r'/ }"
-  printf '%s' "$text"
-}
+# shellcheck source=comun.sh
+source "$(dirname "${BASH_SOURCE[0]}")/comun.sh"
 
 report() {
   local message
@@ -30,10 +24,7 @@ rebase_in_progress() {
   [ -d "$(git rev-parse --git-path rebase-merge)" ] || [ -d "$(git rev-parse --git-path rebase-apply)" ]
 }
 
-# Claude Code define CLAUDE_PROJECT_DIR; Codex ejecuta el hook en el cwd de la sesión, que puede ser una subcarpeta.
-cd "${CLAUDE_PROJECT_DIR:-.}" 2>/dev/null || exit 0
-git rev-parse --is-inside-work-tree >/dev/null 2>&1 || exit 0
-cd "$(git rev-parse --show-toplevel)" || exit 0
+cd_repository_root || exit 0
 
 branch="$(git symbolic-ref --quiet --short HEAD)" || report "omitido: el repositorio no está en una rama (HEAD separado)."
 upstream="$(git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null)" || report "omitido: la rama $branch no tiene rama remota de seguimiento."

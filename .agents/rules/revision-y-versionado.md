@@ -13,7 +13,7 @@ El usuario otorga autorización completa y permanente para hacer **commit y push
 ## Verificaciones y ejecución
 
 1. Completar los cambios y comprobar su resultado antes de versionar.
-2. Ejecutar `python .agents/scripts/verificar_rutas.py` y `python .agents/scripts/verificar_paridad.py`. Si alguno falla, corregir antes del commit.
+2. Ejecutar `python .agents/scripts/verificar_rutas.py`, `python .agents/scripts/verificar_paridad.py` y `python .agents/scripts/verificar_escritos.py`, y, si se modificó un script, los tests con `python -m unittest discover -s .agents/tests`. Si algo falla, corregir antes del commit. Los hooks de commit de Claude Code y Codex bloquean el `git commit` si alguna verificación falla (ver `AGENTS.md`).
 3. Si se modificó código (scripts `.py`, `.ps1` o `.sh`), revisar y simplificar el código cambiado. No hace falta para documentos ni tests.
 4. Revisar el diff y preparar únicamente los cambios del encargo. Crear un commit con mensaje en español: título en imperativo y descripción del motivo, detalles relevantes e impacto.
 5. Sincronizar la rama con el remoto antes del push, resolviendo los conflictos del trabajo autorizado. No subir una rama que siga desactualizada.

@@ -26,7 +26,7 @@ Tiene que existir el análisis del acta (`analisis.md` en la carpeta del acta). 
 4. **Verificar cada cita** con la skill `verificar-normativa`, aunque el argumento venga del catálogo: el catálogo indica dónde buscar, no reemplaza la verificación. Si la norma no respalda el argumento, se descarta y se anota en el análisis.
 5. **Aplicar el cierre y agregar los links:** sustituir todo bloque de despedida y firma por las dos líneas fijadas en la regla de redacción: "A la espera de una resolución favorable a lo solicitado." y "Saluda a Ud. Atentamente"; colocar el anexo después del cierre. Agregar hipervínculo en la primera mención de cada norma y el anexo final "ANEXO — Normativa citada: textos oficiales consultados (<fecha>)", con los artículos que efectivamente se citan.
 6. **Actualizar el análisis y notas** del caso: argumentos descartados, notas para el presentante (máximo 10) y tabla de fuentes verificadas.
-7. **Revisar antes de entregar** (ver la lista de abajo).
+7. **Revisar antes de entregar:** ejecutar `python .agents/scripts/verificar_escritos.py <carpeta del acta>/descargo.md`, que controla automáticamente el encabezado, las secciones, el cierre, los `[VERIFICAR]`, los dominios oficiales, la coincidencia entre las normas del cuerpo y las del anexo y los fragmentos `#:~:text=`. Después repasar la lista de abajo, que también cubre lo que el script no puede juzgar.
 8. **No generar PDF.** Aplicar `formato-salida.md`: el PDF solo se ofrece, con la herramienta de preguntas, cuando el usuario confirma que el escrito está bien. Si el `.md` ya tenía PDF, avisar que quedó desactualizado.
 
 ## Revisión antes de entregar

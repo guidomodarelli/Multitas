@@ -10,12 +10,26 @@ $HooksDirectory = $PSScriptRoot
 function Find-GitBash {
     $gitCommand = Get-Command git -ErrorAction SilentlyContinue
     if (-not $gitCommand) { return $null }
-    # git.exe vive en <Git>\cmd\ o <Git>\bin\; bash.exe vive en <Git>\bin\.
-    $gitRoot = Split-Path -Parent (Split-Path -Parent $gitCommand.Source)
-    $bashPath = Join-Path $gitRoot 'bin\bash.exe'
-    if (Test-Path $bashPath) { return $bashPath }
+    $candidateRoots = @()
+    # "git --exec-path" siempre está en <Git>\mingw64\libexec\git-core (o <Git>\usr\libexec\git-core):
+    # subiendo tres niveles se llega a la raíz de la instalación, sin importar desde qué git.exe se llame.
+    $execPath = (& $gitCommand.Source --exec-path 2>$null)
+    if ($execPath) {
+        $candidateRoots += (Split-Path -Parent (Split-Path -Parent (Split-Path -Parent ($execPath -replace '/', '\'))))
+    }
+    # Respaldo: git.exe en <Git>\cmd\ o <Git>\bin\.
+    $candidateRoots += (Split-Path -Parent (Split-Path -Parent $gitCommand.Source))
+    foreach ($root in $candidateRoots) {
+        foreach ($relativePath in @('bin\bash.exe', 'usr\bin\bash.exe')) {
+            $bashPath = Join-Path $root $relativePath
+            if (Test-Path $bashPath) { return $bashPath }
+        }
+    }
     return $null
 }
+
+# Salida en UTF-8 para que los mensajes con tildes lleguen bien al agente.
+[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
 
 $hookScript = Join-Path $HooksDirectory $HookScriptName
 if (-not (Test-Path $hookScript)) {
@@ -28,5 +42,13 @@ if (-not $bash) {
     Write-Output '{"systemMessage":"ejecutar-hook.ps1: no se encontró el bash de Git para Windows; el hook no se ejecutó. Instalar Git para Windows."}'
     exit 0
 }
-& $bash $hookScript
+# Reenvía al script la entrada del agente (el JSON del evento, por ejemplo el comando de un PreToolUse).
+# Solo se lee si stdin está redirigido: en una consola interactiva ReadToEnd esperaría para siempre.
+if ([Console]::IsInputRedirected) {
+    $hookInput = [Console]::In.ReadToEnd()
+    $OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+    $hookInput | & $bash $hookScript
+} else {
+    & $bash $hookScript
+}
 exit 0

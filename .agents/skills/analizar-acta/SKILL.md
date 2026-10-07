@@ -49,7 +49,7 @@ Paso previo a `redactar-descargo`. Los comandos se ejecutan desde la raíz del p
 
    Marcar con **[FALTA]** cada dato que el acta debería tener y no tiene: son insumo directo para la nulidad. Si un dato relevante no figura en los documentos y el usuario puede aportarlo, consultarlo según el paso 4 y registrar el origen de la respuesta. La información aportada no subsana ni borra las omisiones del acta. No inventar datos; usar `[COMPLETAR: …]` solo para datos que sigan pendientes después de la consulta.
 
-7. **Calcular los plazos** con la norma verificada (por ejemplo, el art. 35 inc. G del Decreto 532/09 y el art. 35 inc. g de la Ley 13.927). Comparar el cómputo correcto con el que informa la notificación, y si la fecha de recepción es desconocida, preguntarla al usuario según el paso 4. Si tras la consulta sigue sin conocerse, dejarla como `[COMPLETAR]` y no dar un vencimiento por confirmado. Si hay que contar días hábiles, avisar que se deben verificar los feriados.
+7. **Calcular los plazos** con la skill `calcular-plazos` y la norma verificada (por ejemplo, el art. 35 inc. G del Decreto 532/09 y el art. 35 inc. g de la Ley 13.927). Comparar el cómputo correcto con el que informa la notificación, y si la fecha de recepción es desconocida, preguntarla al usuario según el paso 4. Si tras la consulta sigue sin conocerse, dejarla como `[COMPLETAR]` y no dar un vencimiento por confirmado. Si hay que contar días hábiles, avisar que se deben verificar los feriados.
 
 8. **Listar los vicios** ordenados de más fuerte a más débil, cada uno con el dato concreto del acta que lo sustenta.
 

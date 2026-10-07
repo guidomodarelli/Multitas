@@ -84,7 +84,9 @@ def source_tables_to_blocks(raw_markdown):
         while index < len(lines) and lines[index].lstrip().startswith("|"):
             cells = table_cells(lines[index])
             details = "; ".join(f"{header}: {cell}" for header, cell in zip(headers[1:-1], cells[1:-1]) if cell)
-            title = f"**{cells[0]}**" + (f" — {details}" if details else "")
+            # Si la celda ya trae negrita, no se la vuelve a envolver (quedaría "****").
+            norm = cells[0] if "**" in cells[0] else f"**{cells[0]}**"
+            title = norm + (f" — {details}" if details else "")
             output.extend(["", '<div class="fuente" markdown="1">', title, cells[-1], "</div>", ""])
             index += 1
     return "\n".join(output)
