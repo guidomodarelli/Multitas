@@ -16,6 +16,14 @@ Para futuras actas, consultar los modelos disponibles en `.agents/materiales/mod
 - Verificar nuevamente las normas y la jurisprudencia que se utilicen, aunque aparezcan citadas en un modelo. Un modelo previo no reemplaza la verificación normativa del caso nuevo.
 - Si ningún modelo resulta conveniente, redactar el descargo con las reglas y la plantilla del proyecto.
 
+## Prioridad de la estrategia
+
+- Primero evaluar la nulidad con el acta, la prueba, la normativa y el estado del expediente. Sostenerla cuando existan fundamentos concretos; conservar las defensas de absolución o prescripción que puedan dejar sin efecto la imputación.
+- Solicitar la reducción del 50 % solo si el análisis jurídico concluye fundadamente que la vía para dejar sin efecto la imputación no resulta viable. No incorporarla automáticamente como pedido subsidiario en todos los descargos.
+- Registrar en `analisis.md` los fundamentos de esa evaluación, qué prueba falta y qué hecho o documento justificaría pasar a la vía económica. La falta de un documento en la copia no permite concluir por sí sola que la nulidad sea viable o inviable.
+- Antes de elegir o presentar una vía, comprobar la disponibilidad, condiciones y plazo del beneficio del 50 % en el órgano competente. No es necesario esperar una sentencia adversa para evaluar el cambio de estrategia; tampoco se garantiza que el descuento siga disponible después del descargo o de una resolución.
+- El análisis y la preparación del escrito no autorizan pagar, allanarse ni desistir. Explicar al usuario los efectos de la opción económica antes de ejecutar esos actos.
+
 ## Encabezado
 
 - El título «Formula descargo. Plantea nulidad. Ofrece prueba» y el bloque separado de causa, acta y dominio son opcionales: se omiten cuando el usuario pide un encabezado directo. El escrito puede empezar con «SEÑOR JUEZ ADMINISTRATIVO DE INFRACCIONES DE TRÁNSITO».

@@ -19,7 +19,7 @@ Tiene que existir el análisis del acta (`analisis.md` en la carpeta del acta). 
 
 1. **Partir de la plantilla** `.agents/skills/redactar-descargo/assets/plantilla-descargo.md` y guardarla en la carpeta del acta como `descargo.md`. Si el descargo ya existe, editarlo en lugar de rehacerlo.
 2. **Completar el encabezado** sin exigir título ni bloque separado de causa, acta y dominio; respetar su omisión si la solicita el usuario. Usar el encabezado con «SEÑOR JUEZ ADMINISTRATIVO DE INFRACCIONES DE TRÁNSITO», la línea «PROVINCIA DE BUENOS AIRES – JURISDICCIÓN <jurisdicción correspondiente>» y «S/D» en negrita. Identificar adicionalmente el juzgado real de radicación, también en causas municipales. Empezar la presentación con «Por la presente, yo,». Completar los datos personales solo con nombre, DNI y domicilio real, con la fórmula "en la causa de referencia a acta de infracción número <N° de acta>". Sin domicilio procesal, domicilio electrónico ni patrocinio. Usar primera persona del presentante: «me presento y digo».
-3. **Elegir los argumentos** en `.agents/skills/redactar-descargo/references/argumentos.md` según el tipo de infracción y los vicios del análisis:
+3. **Definir primero la estrategia** y registrarla en `analisis.md`: priorizar nulidad y las defensas que dejen sin efecto la imputación. Evaluar el 50 % solo si se concluye fundadamente que esa vía no resulta viable, comprobando antes de presentar su disponibilidad y condiciones; no agregarlo automáticamente como pedido subsidiario. **Elegir los argumentos** en `.agents/skills/redactar-descargo/references/argumentos.md` según el tipo de infracción y los vicios del análisis:
    - Cada argumento tiene que apoyarse en un dato concreto del acta. Si el acta no tiene el dato que el argumento necesita, no se usa.
    - Ordenarlos del más fuerte al más débil dentro de cada sección y verificar que ninguno contradiga a otro ni reconozca la autoría.
    - Los argumentos que se presentan "a todo evento" (por ejemplo, la fase amarilla) van como hipótesis subsidiarias, con la salvedad "sin reconocer hecho alguno".
@@ -38,6 +38,7 @@ Tiene que existir el análisis del acta (`analisis.md` en la carpeta del acta). 
 - [ ] Ninguna cita queda sin verificar y no aparece "[VERIFICAR]".
 - [ ] Cada norma tiene link en su primera mención y las fuentes quedan registradas en el análisis interno. El descargo no tiene anexo de normativa ni página o listado final de enlaces.
 - [ ] El escrito mantiene la primera persona del presentante en el encabezado, el relato propio, los argumentos, las solicitudes, las reservas y el cierre; no altera la voz de terceros ni de citas literales.
+- [ ] Se priorizó la nulidad y se registró la evaluación en el análisis; solo se solicita el 50 % si se justificó descartar la vía para dejar sin efecto la imputación y se verificaron sus condiciones.
 - [ ] Ningún argumento reconoce hechos ni la autoría.
 - [ ] El escrito termina con las dos líneas obligatorias del cierre, sin fórmula judicial, línea de firma ni bloque final de nombre y DNI.
 - [ ] Los `[COMPLETAR]` restantes (fuera del encabezado) se informan al usuario.

@@ -82,6 +82,14 @@ El registro contiene fecha, velocidad y ubicación; no corresponde alegar ausenc
 - Prescripción consumada: no transcurrieron siquiera dos años desde 27/11/2025; art. 89 diferencia dos años para acción leve y cinco para grave, con interrupciones. Se deja reserva.
 - Jurisprudencia: no se incorpora ninguna sin verificación oficial.
 
+### Evaluación de la estrategia — 08/10/2026
+
+**Vía elegida: nulidad y, subsidiariamente, absolución.** La documentación disponible permite cuestionar la trazabilidad de la actuación, la competencia e intervención de los funcionarios y los presupuestos técnicos de la medición. La nulidad de señalización queda condicionada a probar los presupuestos del art. 28 bis. No hay todavía elementos para descartar fundadamente todas esas defensas ni para garantizar su éxito; por eso no corresponde pasar ahora al pedido del 50 %.
+
+La copia no demuestra por sí sola la inexistencia de certificados o notificaciones. El expediente completo, la validación de la intervención del funcionario, los certificados vigentes, la asignación inequívoca del evento y la prueba del límite y de la señalización permitirán revisar la viabilidad. Si esos elementos acreditan regularidad y no subsiste una defensa concreta para dejar sin efecto la imputación, se evaluará el beneficio económico disponible, sin esperar necesariamente una sentencia.
+
+Antes de presentar debe comprobarse la disponibilidad del pago voluntario o de su prórroga y explicarse que avanzar con el descargo puede afectar esa posibilidad. El descuento del 50 % no queda reservado por esta evaluación. La guía provincial consultada el 08/10/2026 exige para la prórroga web que no exista presentación ni operación del juzgado: https://www.gba.gob.ar/seguridadvial/preguntas_frecuentes_0 .
+
 ## 4. Notas para el presentante
 
 - Revisar identidad y domicilio del encabezado, tomados del PDF.
@@ -92,7 +100,7 @@ El registro contiene fecha, velocidad y ubicación; no corresponde alegar ausenc
 - Pedir expediente íntegro, certificados, original digital y prueba de cartelería; un certificado vigente puede debilitar el planteo técnico.
 - RN/RP y campo “No identif.: NO” son objeciones de consistencia, no nulidades automáticas.
 - La autorización nacional localizada y el campo de firma digital deben conservarse en la discusión; no ocultarlos.
-- Actualización del 08/10/2026: encabezado sin título ni bloque duplicado de causa. Se añadió petición subsidiaria de habilitación o restitución de pago voluntario (75 UF si procede), sin allanamiento actual. El PDF existente quedó desactualizado.
+- Actualización del 08/10/2026: encabezado sin título ni bloque duplicado de causa. Por la nueva prioridad indicada por el usuario, se retiró la petición del 50 %; se mantiene la vía de nulidad, absolución y el mínimo legal como defensa eventual frente a condena. El PDF existente quedó desactualizado.
 - Antes de presentar, revisar si sigue disponible la prórroga del 50 % en Mi Web: la guía provincial exige que no exista presentación ni operación del juzgado. La petición judicial subsidiaria no garantiza el beneficio; el pago voluntario efectivo implica allanamiento. Ver https://www.gba.gob.ar/seguridadvial/preguntas_frecuentes_0 .
 
 ## 5. Fuentes normativas verificadas

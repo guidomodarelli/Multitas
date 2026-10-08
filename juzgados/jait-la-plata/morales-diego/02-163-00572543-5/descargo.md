@@ -59,10 +59,6 @@ Requiero la fecha y constancia de despacho, el contenido enviado, el acuse dilig
 
 Los treinta días de pago voluntario y los quince posteriores para descargo informados en el documento coinciden con el [artículo 35 inciso G del Anexo I](https://normas.gba.gob.ar/documentos/B3yPzhj0.html#:~:text=ART%C3%8DCULO%2035.%20%28Art%C3%ADculo%20sustituido%20por%20Decreto%201350%2F2018%29) del Decreto 532/09. Lo objetado es atribuir eficacia preclusiva al **14/04/2026** sin una notificación acreditada. Pido admitir el descargo bajo el principio del formalismo moderado y, si fuera necesario, ampliar fundadamente el plazo por las circunstancias expuestas y el domicilio en Azul. La fecha de descarga se informa sin reconocer un diligenciamiento anterior ni consentir sus eventuales defectos.
 
-**Petición subsidiaria relativa al pago voluntario.** Para el caso de que no prosperen la nulidad ni la absolución, solicito que se examine si corresponde habilitar o restituir la oportunidad de optar por el pago voluntario, atendiendo a la falta de notificación fehaciente que invoco. El [artículo 33 inciso b del Anexo I del Decreto 532/09](https://normas.gba.gob.ar/documentos/B3yPzhj0.html#:~:text=ART%C3%8DCULO%2033.%20%28Art%C3%ADculo%20sustituido%20por%20Decreto%201350%2F2018%29) establece para esa modalidad una bonificación del 50 % sobre el mínimo de la infracción. En la escala imputada, ese cálculo equivale a **75 UF**, en lugar de 150 UF, al valor aplicable al momento del pago; no solicito mantener el importe histórico de la boleta.
-
-Esta petición se refiere a la posibilidad de ejercer una opción posterior y no constituye acogimiento, pago ni allanamiento. Reconozco que el artículo 35 inciso G del Anexo I atribuye efectos asimilables al allanamiento al pago voluntario efectivo. Solicito una decisión expresa sobre la procedencia del beneficio y sus condiciones, sin afirmar que la presentación de un descargo garantice su conservación. Si esa vía no fuese procedente, mantengo subsidiariamente el pedido de graduación en el mínimo legal, con fundamentación de cualquier agravación.
-
 ## V. FALTA DE ACREDITACIÓN COMPLETA DE LA LEGALIDAD DE LA CONSTATACIÓN
 
 Se ha localizado la **[Disposición ANSV 779/2022](https://servicios.infoleg.gob.ar/infolegInternet/anexos/370000-374999/373476/norma.htm#:~:text=ART%C3%8DCULO%201%C2%B0.%2D), artículo 1**, que homologa y autoriza al Municipio de Cañuelas a utilizar un dispositivo fijo ANCA, modelo NEO REV2, serie **407**, en la **RN 205, km 69,500**, en ambos sentidos.
@@ -127,11 +123,10 @@ Por lo expuesto, solicito a V.S.:
 1. Que se me tenga por presentado y se admita el descargo, sin oponer un vencimiento basado en una notificación no acreditada.
 2. Que se declare la nulidad del Acta de Infracción N.º **02-163-00572543-5** y de los actos que dependan de ella, si no se acredita la regularidad esencial expuesta, disponiéndose el archivo; y que se aplique la nulidad del artículo 28 bis si se comprueban sus presupuestos.
 3. En subsidio, que se disponga la absolución por insuficiencia de prueba idónea de la infracción.
-4. En ulterior subsidio, que se examine la habilitación o restitución de la opción de pago voluntario con bonificación del 50 % sobre el mínimo, equivalente a **75 UF**, si correspondiera conforme al estado del expediente y la notificación; sin tener esta petición por pago ni allanamiento.
-5. Si no corresponde ese beneficio, sin reconocimiento alguno, que se examine la calificación a la luz de la precisión metrológica y se aplique el mínimo de **150 UF** de la escala imputada, sin agravaciones carentes de fundamento.
-6. Que se otorgue vista íntegra y oportunidad de ampliar la defensa; si fuere necesario, que se amplíe fundadamente el plazo por las circunstancias expuestas.
-7. Que se produzca la prueba ofrecida y se dicte resolución fundada sobre todas las cuestiones; con costas conforme corresponda al régimen aplicable.
-8. Que se tengan presentes las reservas formuladas.
+4. En ulterior subsidio, sin reconocimiento alguno, que se examine la calificación a la luz de la precisión metrológica y se aplique el mínimo de **150 UF** de la escala imputada, sin agravaciones carentes de fundamento.
+5. Que se otorgue vista íntegra y oportunidad de ampliar la defensa; si fuere necesario, que se amplíe fundadamente el plazo por las circunstancias expuestas.
+6. Que se produzca la prueba ofrecida y se dicte resolución fundada sobre todas las cuestiones; con costas conforme corresponda al régimen aplicable.
+7. Que se tengan presentes las reservas formuladas.
 
 A la espera de una resolución favorable a lo solicitado.  
 Saludo a Ud. Atentamente
