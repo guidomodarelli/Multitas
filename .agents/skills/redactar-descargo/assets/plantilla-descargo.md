@@ -1,7 +1,3 @@
-**FORMULA DESCARGO. PLANTEA NULIDAD. OFRECE PRUEBA. HACE RESERVA.**
-
-**Causa N° <N° de causa> — Acta de Infracción N° <N° de acta>**
-
 SEÑOR JUEZ ADMINISTRATIVO DE INFRACCIONES DE TRÁNSITO  
 PROVINCIA DE BUENOS AIRES – JURISDICCIÓN <jurisdicción correspondiente>
 

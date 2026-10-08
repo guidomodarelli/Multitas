@@ -18,8 +18,8 @@ Para futuras actas, consultar los modelos disponibles en `.agents/materiales/mod
 
 ## Encabezado
 
-- Título: "Formula descargo. Plantea nulidad. Ofrece prueba" (con "Hace reserva" si corresponde).
-- Número de causa y número de acta, y el juzgado al que se dirige.
+- El título «Formula descargo. Plantea nulidad. Ofrece prueba» y el bloque separado de causa, acta y dominio son opcionales: se omiten cuando el usuario pide un encabezado directo. El escrito puede empezar con «SEÑOR JUEZ ADMINISTRATIVO DE INFRACCIONES DE TRÁNSITO».
+- Identificar siempre el acta en la fórmula de presentación y el juzgado real; no exigir un bloque duplicado con causa, acta y dominio.
 - Todos los descargos actuales y futuros contienen este encabezado, con la jurisdicción real del expediente y «S/D» en negrita:
 
   > SEÑOR JUEZ ADMINISTRATIVO DE INFRACCIONES DE TRÁNSITO  

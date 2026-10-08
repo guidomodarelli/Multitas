@@ -1,7 +1,7 @@
 """Verifica que los descargos cumplan la regla .agents/rules/redaccion-escrito.md.
 
 Controla en cada juzgados/<juzgado>/<persona>/<acta>/descargo.md:
-  - Encabezado: título, fórmula "en la causa de referencia a acta de infracción número <acta>" con el
+  - Encabezado: fórmula "en la causa de referencia a acta de infracción número <acta>" con el
     número de la carpeta, destinatario y jurisdicción, S/D en negrita, "Por la presente, yo," y "me presento y digo", sin domicilio procesal, electrónico ni patrocinio, y sin [COMPLETAR].
   - Estructura: secciones I a X (la VII, prescripción, es opcional).
   - Cierre: las dos líneas obligatorias después del petitorio; el escrito termina ahí, sin anexo de
@@ -24,7 +24,6 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 CASES_DIRECTORY = PROJECT_ROOT / "juzgados"
 DESCARGO_FILE_NAME = "descargo.md"
 ANALYSIS_FILE_NAME = "analisis.md"
-TITLE_PATTERN = re.compile(r"formula\s+descargo", re.IGNORECASE)
 FIRST_SECTION_PATTERN = re.compile(r"^##\s+I\.", re.MULTILINE)
 SECTION_PATTERN = re.compile(r"^##\s+([IVX]+)\.", re.MULTILINE)
 REQUIRED_SECTIONS = ("I", "II", "III", "IV", "V", "VI", "VIII", "IX", "X")
@@ -102,8 +101,6 @@ def check_descargo(path):
     acta = path.parent.name
     first_section = FIRST_SECTION_PATTERN.search(text)
     header = text[: first_section.start()] if first_section else text
-    if not TITLE_PATTERN.search(header):
-        problems.append('falta el título "Formula descargo. Plantea nulidad. Ofrece prueba"')
     plain_header = " ".join(MARKDOWN_EMPHASIS_PATTERN.sub("", header).split())
     if CAUSE_FORMULA.format(acta=acta) not in plain_header:
         problems.append(f'el encabezado debe decir "{CAUSE_FORMULA.format(acta=acta)}"')

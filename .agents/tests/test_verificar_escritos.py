@@ -60,6 +60,10 @@ class CheckDescargoTest(unittest.TestCase):
     def test_valid_descargo_passes(self):
         self.assertEqual(self.check(VALID_DESCARGO), ([], []))
 
+    def test_heading_without_optional_title_passes(self):
+        content = VALID_DESCARGO.split("\n\n", 1)[1]
+        self.assertEqual(self.check(content), ([], []))
+
     def test_required_heading_parts_are_checked(self):
         for old, new, expected in (
             ("SEÑOR JUEZ ADMINISTRATIVO DE INFRACCIONES DE TRÁNSITO", "Señor Juez", "destinatario"),
