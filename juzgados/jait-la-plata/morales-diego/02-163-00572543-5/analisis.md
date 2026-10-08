@@ -96,7 +96,7 @@ Referencias de redacción consultadas el 08/10/2026: `.agents/materiales/modelos
 
 Se conserva vista y exhibición puntual del evento con los datos existentes de carril y medición. Utilidad: controlar asignación al vehículo y dato de velocidad ante dos rodados. Riesgo: el original puede confirmar asignación y medición; no se presenta como prueba necesariamente favorable. Se retiran informes generales al INTI, ANSV, Vialidad y correo, nuevo informe dominial y pericia amplia. Las verificaciones o autorizaciones ya existentes pueden seguir valorándose y deberán poder controvertirse.
 
-La nueva estrategia no equivale a subsanación consentida: si se incorpora documentación, se exige acceso y contradicción y se evalúa si acredita una condición preexistente o intenta corregir un defecto esencial. El PDF anterior, si existe, queda desactualizado; no se regenera sin solicitud específica.
+La nueva estrategia no equivale a subsanación consentida: si se incorpora documentación, se exige acceso y contradicción y se evalúa si acredita una condición preexistente o intenta corregir un defecto esencial. El PDF del descargo fue generado o actualizado el 08/10/2026 por solicitud expresa del usuario, después de aplicar la selección probatoria.
 
 ## 4. Notas para el presentante
 
@@ -108,7 +108,7 @@ La nueva estrategia no equivale a subsanación consentida: si se incorpora docum
 - Pedir vista del expediente existente y exhibición del original del evento; evaluar los certificados y la cartelería ya incorporados. Un certificado vigente puede debilitar el planteo técnico.
 - RN/RP y campo “No identif.: NO” son objeciones de consistencia, no nulidades automáticas.
 - La autorización nacional localizada y el campo de firma digital deben conservarse en la discusión; no ocultarlos.
-- Actualización del 08/10/2026: encabezado sin título ni bloque duplicado de causa. Se mantiene nulidad y absolución como pretensiones principales y se solicita subsidiariamente habilitar o restituir el 50 %, incluso si está vencido o no disponible. El mínimo legal queda para el caso de denegación del beneficio y eventual condena. El PDF generado antes de la selección probatoria quedó desactualizado.
+- Actualización del 08/10/2026: encabezado sin título ni bloque duplicado de causa. Se mantiene nulidad y absolución como pretensiones principales y se solicita subsidiariamente habilitar o restituir el 50 %, incluso si está vencido o no disponible. El mínimo legal queda para el caso de denegación del beneficio y eventual condena. El PDF fue actualizado el 08/10/2026 con la selección probatoria vigente.
 - Antes de presentar, revisar si sigue disponible la prórroga del 50 % en Mi Web: la guía provincial exige que no exista presentación ni operación del juzgado. La petición judicial subsidiaria no garantiza el beneficio; el pago voluntario efectivo implica allanamiento. Ver https://www.gba.gob.ar/seguridadvial/preguntas_frecuentes_0 .
 
 ## 5. Fuentes normativas verificadas
@@ -136,3 +136,7 @@ Directorio administrativo oficial, sin carácter normativo: https://infracciones
 ## 6. Integridad y organización
 
 Original externo conservado en C:\Users\Administrador\Desktop\Foto MULTAS\Diego Morales\02-163-00572543-5-00-noti-1790170131771.pdf. Se copió únicamente ese archivo a esta carpeta; SHA-256 idéntico: 60ffd337f478d53d396b437a7814743af0068f025d1be2f0c981cbbc4fb641ee. Ruta relativa del PDF: 98 caracteres. Los otros tres archivos no se analizaron ni modificaron.
+
+### Control del PDF del descargo — 08/10/2026
+
+Generado a pedido del usuario: 7 páginas A4 y 29 destinos únicos, coincidentes con los enlaces del Markdown. Revisadas visualmente la primera página, el petitorio y la última; cierre completo en la última página. SHA-256 del Markdown utilizado: `842eb2fbebd6173eb4034597f9f4854062e0ac27e3bbe45358c3c12486f0a242`.

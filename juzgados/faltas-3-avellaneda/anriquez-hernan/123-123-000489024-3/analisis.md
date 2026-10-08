@@ -60,7 +60,7 @@ observaciones: notificación emitida el 07/08/2026; falta la fecha de recepción
 
 Se conserva documental propia, vista y exhibición de la secuencia original, con el registro del controlador solo si integra la prueba utilizada para el evento. Utilidad: delimitar la contradicción entre contadores y sobreimpresos. Riesgo: puede mostrar que el rojo llevaba más tiempo encendido o que los contadores corresponden a otra señal; no se asegura su efecto favorable. Se retiran informativas generales al INTI, autoridad vial y correo, nuevo informe dominial y pericias de sincronización, fase amarilla y geometría. La falta en la copia no acredita inexistencia en el expediente.
 
-La nueva estrategia no equivale a subsanación consentida: si se incorpora documentación, se exige acceso y contradicción y se evalúa si acredita una condición preexistente o intenta corregir un defecto esencial. El PDF anterior, si existe, queda desactualizado; no se regenera sin solicitud específica.
+La nueva estrategia no equivale a subsanación consentida: si se incorpora documentación, se exige acceso y contradicción y se evalúa si acredita una condición preexistente o intenta corregir un defecto esencial. El PDF del descargo fue generado o actualizado el 08/10/2026 por solicitud expresa del usuario, después de aplicar la selección probatoria.
 
 ## 3. Notas para el presentante
 
@@ -92,3 +92,8 @@ La nueva estrategia no equivale a subsanación consentida: si se incorpora docum
 | INTI: detectores de luz roja no sujetos a homologación (nota municipal, no es una norma) | — | https://municipioderawson.gob.ar/2025/07/30/informacion-sobre-dispositivos-respuesta-del-inti/ |
 
 Consulta realizada el 03/10/2026. Los textos de InfoLEG y de Normas GBA corresponden a sus versiones actualizadas a esa fecha.
+
+### Control del PDF del descargo — 08/10/2026
+
+Generado a pedido del usuario: 8 páginas A4 y 10 destinos únicos, coincidentes con los enlaces del Markdown. Revisadas visualmente la primera página, el petitorio y la última; cierre completo en la última página. SHA-256 del Markdown utilizado: `b8de5d921305aefc33a59c6375cfca53e362d1da236481069319172c0c3cc92c`.
+Conserva los tres campos pendientes de completar sobre velocidad señalizada, ubicación de la intersección y constancia de recepción; no se presenta como escrito definitivo.

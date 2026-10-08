@@ -78,7 +78,7 @@ Se extrajeron texto, metadatos, página e imágenes del PDF completo. Se revisar
 
 Se conservan documental propia, vista y cotejo de originales del vehículo y patente. Utilidad: comprobar las diferencias constructivas y el enlace entre captura y recorte. Riesgo: un original nítido podría confirmar OIS412; se acepta ese riesgo por ser decisivo para la controversia de identidad. Se retiran informes dominiales generales, pedidos a INTI y autoridad vial, sincronización y pericia amplia. No se presume que la retirada impida incorporación de prueba por el órgano.
 
-La nueva estrategia no equivale a subsanación consentida: si se incorpora documentación, se exige acceso y contradicción y se evalúa si acredita una condición preexistente o intenta corregir un defecto esencial. El PDF anterior, si existe, queda desactualizado; no se regenera sin solicitud específica.
+La nueva estrategia no equivale a subsanación consentida: si se incorpora documentación, se exige acceso y contradicción y se evalúa si acredita una condición preexistente o intenta corregir un defecto esencial. El PDF del descargo fue generado o actualizado el 08/10/2026 por solicitud expresa del usuario, después de aplicar la selección probatoria.
 
 ## 4. Notas para el presentante
 
@@ -91,7 +91,7 @@ La nueva estrategia no equivale a subsanación consentida: si se incorpora docum
 7. **Mejor prueba adicional:** informe histórico al 30/07/2020. Las fotos del Peugeot no tienen fecha fehaciente y no demuestran por sí solas aspecto o ubicación en 2020.
 8. **Estado procesal:** usuario confirma que el escrito anterior no fue presentado; no aportó sentencia. Si existe resolución, pedir copia/notificación y adecuar vía. La reserva no reemplaza recurso.
 9. **Petición mínima:** 300 UF, última hipótesis tras rechazo de todas las defensas y acreditación de responsabilidad; sin allanamiento.
-10. **Formato y reglas:** Markdown, sin PDF. Datos específicos aplicados al expediente; no se modifican instrucciones generales.
+10. **Formato y reglas:** Markdown y PDF del descargo actualizado a pedido del usuario el 08/10/2026. No se modifican instrucciones generales en esta generación.
 
 ## 5. Fuentes normativas verificadas
 
@@ -110,3 +110,7 @@ Consulta literal con extraer_articulo.py, **08/10/2026**, textos oficiales actua
 | Ley 48 | 14, particularmente inc. 3 | https://servicios.infoleg.gob.ar/infolegInternet/anexos/115000-119999/116296/texact.htm#:~:text=Art.%2014. |
 
 Los canales de la sección 4 son información de atención, no normas ni constancia de aceptación del expediente.
+
+### Control del PDF del descargo — 08/10/2026
+
+Generado a pedido del usuario: 6 páginas A4 y 17 destinos únicos, coincidentes con los enlaces del Markdown. Revisadas visualmente la primera página, el petitorio y la última; cierre completo en la última página. SHA-256 del Markdown utilizado: `8d3e42103321ca747c0995026dbdb94ef8bdc2c3b3c67bad1c739d0dd339e590`.
