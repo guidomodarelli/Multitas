@@ -24,6 +24,16 @@ Para futuras actas, consultar los modelos disponibles en `.agents/materiales/mod
 - Antes de elegir o presentar una vía, comprobar la disponibilidad, condiciones y plazo del beneficio del 50 % en el órgano competente; su indisponibilidad no impide solicitar fundadamente su habilitación o restitución subsidiaria. Los modelos incorporados pueden orientar la formulación, con adaptación al caso y verificación actual de sus citas. No es necesario esperar una sentencia adversa para evaluar el cambio de estrategia; tampoco se garantiza que el descuento siga disponible después del descargo o de una resolución.
 - El análisis y la preparación del escrito no autorizan pagar, allanarse ni desistir. Explicar al usuario los efectos de la opción económica antes de ejecutar esos actos.
 
+## Selección de la prueba
+
+- Solicitar vista y copia íntegra del expediente existente para conocer la prueba de la imputación. Distinguir ese acceso de la producción de nuevos informes o pericias.
+- Pedir prueba adicional solo si tiene una finalidad defensiva concreta. Registrar en el análisis qué hecho permite discutir, su utilidad prevista y el riesgo de que favorezca la imputación.
+- Evitar pedidos genéricos de certificados, autorizaciones, informes dominiales o pericias destinados únicamente a completar una acusación insuficiente. No incluir informativas al INTI, a la autoridad vial ni pericias por rutina.
+- Priorizar la documental propia y la exhibición de originales del evento cuando sean necesarios para un cotejo concreto. Precisar dispositivo, evento, fecha y objeto de la controversia.
+- Si se incorpora nueva documentación, pedir acceso y oportunidad de controvertirla antes de resolver. No afirmar que la omisión de pedidos defensivos impida al órgano incorporar o valorar prueba conforme al régimen aplicable.
+- No equiparar una constancia ausente de la copia con su inexistencia. Distinguir la acreditación posterior de una condición preexistente de un intento de subsanar retrospectivamente un defecto esencial; evaluar sus efectos según la norma y el caso.
+- La selección probatoria no autoriza ocultar, alterar o destruir documentos ni formular afirmaciones falsas sobre su contenido.
+
 ## Encabezado
 
 - El título «Formula descargo. Plantea nulidad. Ofrece prueba» y el bloque separado de causa, acta y dominio son opcionales: se omiten cuando el usuario pide un encabezado directo. El escrito puede empezar con «SEÑOR JUEZ ADMINISTRATIVO DE INFRACCIONES DE TRÁNSITO».
@@ -68,19 +78,11 @@ Por ejemplo: "en la causa de referencia a acta de infracción número 123-123-00
   - la señalización previa del control y, si corresponde, de la velocidad máxima;
   - la intervención de un agente público cuando hay operadores privados.
 - **VI. Cuestionamiento del registro del equipo.** Adaptarlo al tipo de infracción:
-  - **Cinemómetro (velocidad):** calcular cuánto supera la velocidad registrada al límite, en valor absoluto y en porcentaje. Analizar el margen de error y las tolerancias del equipo, y desarrollar el principio *in dubio pro administrado* frente a una diferencia marginal. Exigir que la autoridad acredite la aprobación de modelo (homologación) y las verificaciones primitiva y periódica vigentes a la fecha del hecho, emitidas por el INTI o el organismo competente.
-  - **Detector de luz roja (semáforo):** verificar la sincronización entre los datos que sobreimprime el equipo y la señal visible en las imágenes. Analizar la duración de la fase amarilla. Exigir la homologación y la autorización del art. 28 de la Ley 13.927.
-  - **En todos los casos:** las condiciones de instalación y operación del equipo, la cadena de custodia del registro y la integridad de la imagen digital. La carga de la prueba es de la Administración: sin esa documentación, el registro no prueba nada.
+  - **Cinemómetro (velocidad):** calcular cuánto supera la velocidad registrada al límite, en valor absoluto y en porcentaje. Analizar el margen de error y las tolerancias del equipo, y desarrollar el principio *in dubio pro administrado* frente a una diferencia marginal. Examinar si la prueba utilizada acredita aprobación de modelo y verificaciones vigentes a la fecha del hecho. Cualquier pedido adicional al INTI o al organismo competente debe superar la evaluación de utilidad y riesgo defensivo; no pedirlo automáticamente.
+  - **Detector de luz roja (semáforo):** verificar la sincronización entre los datos que sobreimprime el equipo y la señal visible en las imágenes. Analizar la duración de la fase amarilla. Examinar homologación y autorización conforme al art. 28 de la Ley 13.927, sin convertir su examen en un pedido automático de nueva prueba.
+  - **En todos los casos:** las condiciones de instalación y operación del equipo, la cadena de custodia del registro y la integridad de la imagen digital. Evaluar la suficiencia de la prueba aportada por la Administración; no afirmar automáticamente que una ausencia en la copia priva al registro de todo valor.
 - **VII. Prescripción.** Solo si corresponde según las fechas y la calificación de la falta. Si no aplica, omitir la sección o dejarla como reserva, y explicar el motivo en las notas.
-- **VIII. Prueba.** Ofrecer la prueba y pedir que la Administración agregue:
-  - la aprobación de modelo u homologación del equipo;
-  - los certificados de verificación vigentes;
-  - el convenio o la autorización de instalación;
-  - el registro original con sus metadatos;
-  - la identificación del agente constatador;
-  - la constancia de notificación.
-
-  Agregar prueba informativa al INTI y a la autoridad de aplicación (Dirección Provincial de Política y Seguridad Vial).
+- **VIII. Prueba.** Ofrecer documental propia y solicitar vista del expediente existente. Pedir exhibición de originales o diligencias adicionales solo con utilidad defensiva concreta, delimitando su objeto. Las informativas y pericias son opcionales y deben justificarse según la selección de prueba; no incluir un catálogo obligatorio de organismos, certificados o informes. Pedir acceso y posibilidad de contradicción si se incorpora prueba nueva.
 - **IX. Reserva del caso federal y de recurrir.**
 - **X. Petitorio.** En este orden: nulidad del acta; en subsidio, absolución; en subsidio, aplicación del mínimo legal; costas si corresponde.
 

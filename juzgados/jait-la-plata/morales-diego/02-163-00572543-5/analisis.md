@@ -58,7 +58,7 @@ El registro contiene fecha, velocidad y ubicación; no corresponde alegar ausenc
 
 ## 3. Cuestiones a plantear, de mayor a menor entidad
 
-1. **Fiabilidad metrológica y asignación del evento:** faltan certificados y datos de instalación, software, error e identificación inequívoca de la medición al Ford. Pedirlos con el original del evento. La ausencia en la copia no equivale a ausencia en el expediente.
+1. **Fiabilidad metrológica y asignación del evento:** faltan certificados y datos de instalación, software, error e identificación inequívoca de la medición al Ford. Examinar los antecedentes existentes mediante vista y solicitar únicamente la exhibición del original del evento con los datos de asignación ya registrados. La ausencia en la copia no equivale a ausencia en el expediente.
 2. **Notificación y defensa:** el usuario desconoce recepción fehaciente y el acuse está vacío. Requerir despacho, entrega o registro electrónico válido; pedir admisión del descargo, vista y posibilidad de ampliarlo. No afirmar nulidad automática del hecho por falta de recepción.
 3. **Individualización del funcionario y trazabilidad:** cargo y legajo vacíos; una imagen de Da Fonseca y firma digital atribuida a Orzali cumplen funciones distintas que requieren explicación. El PDF posee un campo de firma: no alegar “sin firma digital”.
 4. **Límite y señalización:** exige prueba del fundamento de 60 km/h y clasificación del tramo. El art. 51 inc. e.4 prevé 60 km/h en rutas urbanas; el art. 28 bis no se activa automáticamente por estar en una ruta. Si el control impone un límite inferior al correspondiente, debe acreditarse señalización a 500 m.
@@ -68,8 +68,8 @@ El registro contiene fecha, velocidad y ubicación; no corresponde alegar ausenc
 
 ### Argumentos descartados o limitados
 
-- Inexistencia absoluta de autorización: se encontró Disposición ANSV 779/2022 para serie 407 y ubicación coincidente. Solo pedir correspondencia, vigencia y documentación provincial complementaria.
-- Equipo exclusivamente homologable/verificable por INTI: pedir al INTI y al organismo competente, sin exclusividad no comprobada.
+- Inexistencia absoluta de autorización: se encontró Disposición ANSV 779/2022 para serie 407 y ubicación coincidente. Examinar correspondencia, vigencia y documentación provincial ya incorporada al expediente, sin pedidos generales de nuevos informes.
+- Equipo exclusivamente homologable/verificable por INTI: no atribuir exclusividad al INTI sin comprobarla ni solicitar informes generales a organismos en esta etapa.
 - Exceso dentro del 10 %: falso, es 11,5 %. El 10 % no es un error instrumental universal ni una exención indiscutida de toda infracción.
 - Resta obligatoria de 3 km/h: el error máximo tolerado no demuestra que el equipo se equivocó en este evento.
 - Nulidad por otro vehículo en la foto: insuficiente sin acreditar interferencia en la zona de medición; no se presume tecnología Doppler.
@@ -92,6 +92,12 @@ Antes de presentar debe comprobarse la disponibilidad del pago voluntario o de s
 
 Referencias de redacción consultadas el 08/10/2026: `.agents/materiales/modelos/descargo-velocidad-nulidad-y-plan-de-pagos.docx` y `descargo-municipal-pago-voluntario-sin-notificacion.docx`. Se tomó la estructura de nulidad principal y petición económica subsidiaria; no se trasladaron sus datos, reconocimiento de deuda ni solicitud de cuotas. El segundo modelo atribuye el pago voluntario al art. 86 de la Ley 24.449: se descarta esa cita incorrecta (la regulación nacional está en el art. 85), manteniendo los arts. 33.b y 35.G del Anexo I provincial ya verificados. Los modelos no acreditan por sí mismos que un juzgado haya concedido una restitución ni que tenga una facultad general de reabrir el beneficio.
 
+### Selección de prueba — 08/10/2026
+
+Se conserva vista y exhibición puntual del evento con los datos existentes de carril y medición. Utilidad: controlar asignación al vehículo y dato de velocidad ante dos rodados. Riesgo: el original puede confirmar asignación y medición; no se presenta como prueba necesariamente favorable. Se retiran informes generales al INTI, ANSV, Vialidad y correo, nuevo informe dominial y pericia amplia. Las verificaciones o autorizaciones ya existentes pueden seguir valorándose y deberán poder controvertirse.
+
+La nueva estrategia no equivale a subsanación consentida: si se incorpora documentación, se exige acceso y contradicción y se evalúa si acredita una condición preexistente o intenta corregir un defecto esencial. El PDF anterior, si existe, queda desactualizado; no se regenera sin solicitud específica.
+
 ## 4. Notas para el presentante
 
 - Revisar identidad y domicilio del encabezado, tomados del PDF.
@@ -99,10 +105,10 @@ Referencias de redacción consultadas el 08/10/2026: `.agents/materiales/modelos
 - Presentar con prontitud y solicitar vista. No hay vencimiento de defensa confirmado: la boleta del 14/04/2026 no prueba recepción. La regla es 30 días para voluntario y 15 posteriores para descargo; el cómputo debe verificarse con constancia válida y reglas del órgano. No esperar una nueva notificación.
 - Consultar estado actual: si ya hay sentencia, corresponde revisar la vía recursiva y su plazo, no presentar este escrito como si no existiera resolución.
 - Adjuntar PDF del acta y copia del DNI; el DNI todavía no fue aportado. No se afirma en el escrito que ya se acompañó.
-- Pedir expediente íntegro, certificados, original digital y prueba de cartelería; un certificado vigente puede debilitar el planteo técnico.
+- Pedir vista del expediente existente y exhibición del original del evento; evaluar los certificados y la cartelería ya incorporados. Un certificado vigente puede debilitar el planteo técnico.
 - RN/RP y campo “No identif.: NO” son objeciones de consistencia, no nulidades automáticas.
 - La autorización nacional localizada y el campo de firma digital deben conservarse en la discusión; no ocultarlos.
-- Actualización del 08/10/2026: encabezado sin título ni bloque duplicado de causa. Se mantiene nulidad y absolución como pretensiones principales y se solicita subsidiariamente habilitar o restituir el 50 %, incluso si está vencido o no disponible. El mínimo legal queda para el caso de denegación del beneficio y eventual condena. PDF actualizado a la versión del escrito del 08/10/2026.
+- Actualización del 08/10/2026: encabezado sin título ni bloque duplicado de causa. Se mantiene nulidad y absolución como pretensiones principales y se solicita subsidiariamente habilitar o restituir el 50 %, incluso si está vencido o no disponible. El mínimo legal queda para el caso de denegación del beneficio y eventual condena. El PDF generado antes de la selección probatoria quedó desactualizado.
 - Antes de presentar, revisar si sigue disponible la prórroga del 50 % en Mi Web: la guía provincial exige que no exista presentación ni operación del juzgado. La petición judicial subsidiaria no garantiza el beneficio; el pago voluntario efectivo implica allanamiento. Ver https://www.gba.gob.ar/seguridadvial/preguntas_frecuentes_0 .
 
 ## 5. Fuentes normativas verificadas

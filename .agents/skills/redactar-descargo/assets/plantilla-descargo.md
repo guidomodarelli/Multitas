@@ -46,14 +46,11 @@ Dejo expresamente aclarado que nada de lo que aquí expongo importa reconocimien
 - b) copia de mi DNI;
 - c) **[COMPLETAR: constancia de la fecha de recepción de la notificación]**
 
-**2. Documental en poder de la Administración.** Solicito que se intime a <autoridad> a agregar, bajo apercibimiento de tener por ciertos los extremos invocados en este descargo:
-- a) …
+**2. Vista y copia del expediente existente.** Solicito acceso íntegro a las actuaciones y documentos que ya sustentan la imputación, y oportunidad de controvertir cualquier elemento que se incorpore antes de resolver.
 
-**3. Informativa:**
-- a) a la **Dirección Provincial de Política y Seguridad Vial** de la Provincia de Buenos Aires: …
-- b) al **INTI**: …
+**3. Exhibición puntual o diligencia adicional, solo si se justifica:**
 
-**4. Pericial técnica (en subsidio):** …
+<Incluir únicamente el pedido seleccionado para discutir un hecho concreto, delimitando evento, documento y objeto. Omitir este apartado si no se justifica. Registrar utilidad y riesgo en el análisis; no agregar informativas al INTI, a la autoridad vial o pericias de forma automática.>
 
 ## IX. RESERVA DE RECURRIR Y DEL CASO FEDERAL
 

@@ -122,7 +122,7 @@ Si la fase roja total es de 60 segundos y llevaba 1 segundo encendida, el contad
 
 Frente a una diferencia de esa magnitud, rige el principio *in dubio pro administrado*: la duda debe resolverse a favor del imputado. En todo caso, resulta aplicable la eximente del art. 78 inc. b de la Ley 24.449 ("cuando el presunto infractor no pudo evitar cometer la falta").
 
-**5. Carga de la prueba.** Los hechos deben valorarse "de acuerdo a las reglas de la sana crítica" (art. 35 inc. g, Ley 13.927; art. 70 inc. b.2, Ley 24.449). Un acta que no reúne los requisitos del art. 38 del Decreto-Ley 8751/77 no puede ser tenida por plena prueba (art. 41, mismo cuerpo). Corresponde a la Administración probar, con la documentación que requiero en el capítulo VIII, que el equipo estaba autorizado, homologado y sincronizado, y que el registro es íntegro. Sin esa prueba, el registro nada acredita.
+**5. Carga de la prueba.** Los hechos deben valorarse "de acuerdo a las reglas de la sana crítica" (art. 35 inc. g, Ley 13.927; art. 70 inc. b.2, Ley 24.449). Un acta que no reúne los requisitos del art. 38 del Decreto-Ley 8751/77 no puede ser tenida por plena prueba (art. 41, mismo cuerpo). Corresponde a la Administración probar, con prueba suficiente que pueda conocer y controvertir, que el equipo estaba autorizado, homologado y sincronizado, y que el registro es íntegro. Sin esa prueba, el registro nada acredita.
 
 ## VII. PRESCRIPCIÓN
 
@@ -131,30 +131,16 @@ No la planteo. La conducta imputada está calificada como falta grave (art. 77 i
 ## VIII. PRUEBA
 
 **1. Documental que acompaño:**
+
 - a) copia de la notificación del Acta N° 123-123-000489024-3 y su sobre o acuse;
 - b) copia de mi DNI;
 - c) **[COMPLETAR: constancia de la fecha de recepción de la notificación — sobre con matasellos, captura del correo electrónico, etc.]**
 
-**2. Documental en poder de la Administración.** Solicito que se intime al Municipio de Avellaneda a agregar, bajo apercibimiento de tener por ciertos los extremos invocados en este descargo:
-- a) la autorización de la Dirección Provincial de Política y Seguridad Vial para el uso e instalación del sistema TS TECHNOLOGY, modelo TS V2, serie VLR02733, en Av. Mitre 2774 y Cucha Cucha;
-- b) la homologación del sistema y toda verificación o certificación técnica vigente al 02/07/2026;
-- c) el convenio o contrato con el proveedor, y la constancia de su inscripción en el Registro de Proveedores autorizados;
-- d) el registro original completo (video o secuencia de imágenes) en su formato nativo, con sus metadatos, hash de integridad y constancia de cadena de custodia;
-- e) el registro del controlador semafórico de la intersección correspondiente al 02/07/2026 entre las 10:20 y las 10:23 hs, y la programación de tiempos de fases vigente;
-- f) la identificación del funcionario Germán Luis Santagada: legajo, cargo, acto de designación, condición de funcionario público y capacitación;
-- g) la constancia de notificación con aviso de retorno firmado, o la declaración jurada del empleado postal con confronte (art. 35 inc. c, Ley 13.927);
-- h) el informe de dominio del Registro de la Propiedad Automotor que acredite la titularidad del rodado a la fecha del hecho;
-- i) la constancia de la señalización vial del control en el lugar.
+**2. Vista y copia del expediente existente.** Solicito acceso íntegro al acta original y los antecedentes que ya sustentan la imputación, para examinar los documentos utilizados y las constancias de notificación de la pieza 1231231786103347680. No solicito elaborar informes generales ni incorporar automáticamente certificados o antecedentes que no hayan sido utilizados como fundamento.
 
-**3. Informativa:**
-- a) a la **Dirección Provincial de Política y Seguridad Vial** de la Provincia de Buenos Aires: para que informe si autorizó el sistema y en qué fecha, si el proveedor TS TECHNOLOGY está inscripto en el Registro de Proveedores y si el sistema se encuentra homologado;
-- b) al **INTI**: para que informe si el equipo TS TECHNOLOGY, modelo TS V2, serie VLR02733, cuenta con alguna aprobación, verificación o ensayo, y su vigencia;
-- c) al **operador postal**: para que informe la fecha de entrega de la pieza 1231231786103347680 y quién la recibió.
+**3. Exhibición puntual de los registros del evento.** Solicito preservar y exhibir la secuencia original del 02/07/2026 a las 10:21 y, si forma parte de la prueba utilizada para este evento, el registro del controlador semafórico asociado a esas capturas. El objeto concreto es contrastar las leyendas «rojo hace 1/2 segundos» con los contadores visibles 55/53, identificar a qué señal y carril corresponde cada dato y valorar si esa diferencia afecta la prueba del cruce. No pido un nuevo estudio de fases o de la geometría vial ni una pericia general del sistema.
 
-**4. Pericial técnica (en subsidio):** para que un perito ingeniero determine:
-- la sincronización entre el equipo de captura y el controlador semafórico;
-- la integridad de las imágenes;
-- la adecuación de la duración de la fase amarilla a la velocidad máxima y la geometría de la vía.
+Solicito conocer y controvertir cualquier documento que se incorpore antes de resolver. La necesidad de una informativa o pericia ulterior deberá evaluarse después de la vista y respecto de una controversia delimitada; no solicito ahora informes generales de homologación, autorizaciones, titularidad o funcionamiento.
 
 ## IX. RESERVA DE RECURRIR Y DEL CASO FEDERAL
 

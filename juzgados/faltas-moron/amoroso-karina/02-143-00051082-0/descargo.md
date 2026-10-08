@@ -31,7 +31,7 @@ No basta insertar en el formulario los datos de un Peugeot obtenidos de una base
 
 No propongo por conjetura otra matrícula: exijo acreditar la utilizada para imputar. Una lectura automática o una transcripción del sistema no reemplaza la comprobación del carácter y del vehículo al que pertenece.
 
-**3. Identificación personal y titularidad histórica.** El nombre, DNI y domicilio del acta corresponden a María Laura y difieren de los que acredito. La Administración debe informar de qué registro obtuvo esos datos, cuándo lo consultó y quién era titular al momento del hecho. La cédula acompañada acredita mi vínculo actual; no la invoco como prueba concluyente de la titularidad en 2020.
+**3. Identificación personal y titularidad histórica.** El nombre, DNI y domicilio del acta corresponden a María Laura y difieren de los que acredito. La prueba ya utilizada debe permitir identificar el origen de esos datos y el fundamento de la atribución; solicito examinarla en la vista, sin promover un nuevo informe de titularidad. La cédula acompañada acredita mi vínculo actual; no la invoco como prueba concluyente de la titularidad en 2020.
 
 El [artículo 35, inciso f, de la Ley 13.927](https://normas.gba.gob.ar/documentos/0YqDnfd0.html#:~:text=ART%C3%8DCULO%2035.) regula la responsabilidad del titular registral cuando el autor no es identificado. Asimismo, el [artículo 75, inciso c, de la Ley 24.449](https://servicios.infoleg.gob.ar/infolegInternet/anexos/0-4999/818/texact.htm#:~:text=ARTICULO%2075.) contempla una presunción respecto del propietario. Ambas reglas requieren establecer previamente cuál fue el vehículo involucrado y a quién corresponde la atribución. No autorizan a transferir una imputación entre personas por el solo hecho de que una titular posterior procure regularizar un registro asociado al dominio.
 
@@ -63,9 +63,9 @@ La consulta pública por dominio no debe equipararse automáticamente a una noti
 
 El [artículo 28 de la Ley 13.927](https://normas.gba.gob.ar/documentos/0YqDnfd0.html#:~:text=ART%C3%8DCULO%2028.) exige homologación del sistema, autorización provincial de uso e intervención de funcionarios públicos, y resguarda que la información no pueda alterarse manualmente. El artículo 28, inciso a, del Anexo I del Decreto 532/09 regula la autorización de uso e instalación.
 
-El acta individualiza SECUTRANS LDG, serie SECU0347, pero la documentación disponible no contiene las autorizaciones y antecedentes técnicos vigentes para ese dispositivo en esa ubicación el 30/07/2020. Solicito incorporarlos, junto con la habilitación del personal y las condiciones de instalación y operación.
+El acta individualiza SECUTRANS LDG, serie SECU0347, pero la documentación disponible no contiene las autorizaciones y antecedentes técnicos vigentes para ese dispositivo en esa ubicación el 30/07/2020. Cuestiono que la copia permita controlar esos presupuestos; su ausencia en ella no acredita su inexistencia y no motivo aquí una búsqueda general de nuevos antecedentes.
 
-No afirmo que la autorización sea inexistente porque no fue adjuntada ni que la marca privada demuestre una constatación privatizada. Requiero acreditar legalidad y control público efectivos, particularmente de la lectura y validación de matrícula impugnadas. De existir convenio aplicable, deberá agregarse; también las constancias de señalización exigibles al sistema y operativo concreto.
+No afirmo que la autorización sea inexistente porque no fue adjuntada ni que la marca privada demuestre una constatación privatizada. Requiero acreditar legalidad y control público efectivos, particularmente de la lectura y validación de matrícula impugnadas. Examinaré los antecedentes existentes mediante la vista solicitada, sin pedir informes generales de convenio o señalización.
 
 ## VI. CUESTIONAMIENTO DEL REGISTRO DEL DETECTOR DE LUZ ROJA
 
@@ -73,7 +73,7 @@ El eje técnico consiste en determinar si la fotografía general, el recorte de 
 
 Se pide preservar y exhibir los archivos originales, resolución de captura, secuencia completa, metadatos, identificación del evento, coordenadas del recorte, resultado de lectura y revisiones realizadas. Debe explicarse cómo se descartó una lectura errónea o una asociación incorrecta entre capturas y base registral.
 
-Subsidiariamente, solicito el registro del controlador y la sincronización del detector con el semáforo. El sobreimpreso informa rojo encendido hace 18 segundos, rojo total de 28 segundos y amarillo total de 3 segundos. No reconozco su exactitud ni sostengo sin prueba que el vehículo transitó en amarillo: pido cotejar esos datos con la secuencia original y la señal aplicable al carril.
+No solicito un estudio adicional de sincronización: la controversia principal es la identidad del vehículo captado. El sobreimpreso informa rojo encendido hace 18 segundos, rojo total de 28 segundos y amarillo total de 3 segundos. No reconozco su exactitud ni sostengo sin prueba que el vehículo transitó en amarillo: me reservo su valoración al examinar el registro existente, sin promover una pericia del sistema.
 
 La validez general del equipo no demuestra que una matrícula haya sido correctamente atribuida en este evento. Si el cotejo no supera la discordancia documentada, el registro resulta insuficiente para sostener mi responsabilidad o vincular el hecho a mi Peugeot.
 
@@ -87,22 +87,13 @@ Solicito resolver la prescripción con el historial completo del expediente y de
 
 ## VIII. PRUEBA
 
-**1. Documental que acompaño.** Copias de mi DNI, frente y dorso; cédula del Peugeot 408 OIS412, frente y dorso; fotografías frontal y posterior del vehículo; acta/notificación completa 02-143-00051082-0 y cupón impreso el 19/08/2026. Solicito cotejar especialmente la imagen de la infracción con la parte trasera del Peugeot.
+**1. Documental que acompaño.** Copias de mi DNI, frente y dorso; cédula del Peugeot 408 OIS412, frente y dorso; fotografías frontal y posterior del vehículo; acta/notificación completa 02-143-00051082-0 y cupón impreso el 19/08/2026. Solicito cotejar la imagen del acta con las características traseras del Peugeot documentado.
 
-**2. Documental en poder de la Administración.** Requiero:
+**2. Vista del expediente existente.** Solicito copia íntegra del acta original, historial, resoluciones y constancias ya incorporadas, para examinar el fundamento de la atribución, la admisibilidad de esta presentación y la prescripción. Si se invocan notificaciones o interrupciones, solicito acceso a las constancias utilizadas y oportunidad de controvertirlas.
 
-- Expediente íntegro e historial cronológico; acta original, validaciones, eventuales resoluciones, notificaciones, despachos y constancias de recepción.
-- Archivos originales de fotografías y secuencia, metadatos, enlace del recorte con su imagen de origen, lectura de matrícula y registros de revisión.
-- Fuente y fecha de consulta registral utilizada para vincular OIS412 a María Laura, y fundamento de cualquier atribución pretendida contra mí.
-- Homologación y autorización provincial de uso e instalación de SECU0347 vigentes al hecho; convenio aplicable, condiciones de operación, señalización, mantenimiento y controles técnicos.
-- Identificación, cargo y competencia del funcionario que validó la captura; archivos que permitan verificar la firma y su integridad.
-- Registro del controlador semafórico y sincronización; antecedentes y actos que se invoquen como interruptivos de prescripción.
+**3. Exhibición puntual para el cotejo del vehículo.** Solicito preservar y exhibir el fotograma original y el recorte de patente del evento del 30/07/2020 a las 08:43, junto con los datos existentes que vinculen ambos archivos. Este pedido se limita a contrastar las diferencias constructivas documentadas y comprobar si la lectura OIS412 corresponde al automóvil captado. No solicito reconstruir una matrícula ni elaborar nuevos informes generales sobre el sistema.
 
-**3. Informativa.** Al Registro de la Propiedad del Automotor competente, para informar titularidad histórica de OIS412 al 30/07/2020, transferencias y características identificatorias. A la Dirección Provincial de Política y Seguridad Vial, para informar homologación y autorización del sistema, inscripción del proveedor y habilitación de instalación. Al INTI, si registra intervención respecto de este dispositivo, para informar alcance y documentación técnica existente, sin presumir aplicable la verificación metrológica propia de cinemómetros.
-
-**4. Pericial técnica, en subsidio.** Si se mantiene la asociación pese al cotejo documental, solicito examen de los originales para comparar rasgos del vehículo, legibilidad de caracteres, correspondencia entre recorte y fotograma, integridad digital y sincronización. No deberá reconstruirse una matrícula mediante inferencias no verificables.
-
-Solicito preservar la prueba y comunicar toda decisión sobre su admisión, permitiendo contradicción de los elementos que se incorporen.
+Si se incorpora prueba nueva, solicito que se me comunique, se me permita examinarla y se me dé oportunidad de formular observaciones antes de resolver. Evaluaré la necesidad de una diligencia ulterior después de la vista, sin solicitar en esta presentación una pericia general ni informes sobre titularidad, homologación o funcionamiento.
 
 ## IX. RESERVA DE RECURRIR Y DEL CASO FEDERAL
 

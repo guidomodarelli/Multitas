@@ -56,13 +56,19 @@ observaciones: notificación emitida el 07/08/2026; falta la fecha de recepción
 - *Exigencia de verificación del INTI:* el INTI sostiene que los detectores de luz roja no se homologan metrológicamente. El argumento se reencauzó hacia el art. 28 de la Ley 13.927.
 - *Prescripción:* es una falta grave, con plazo de 5 años (art. 89 inc. b, Ley 24.449).
 
+### Selección de prueba — 08/10/2026
+
+Se conserva documental propia, vista y exhibición de la secuencia original, con el registro del controlador solo si integra la prueba utilizada para el evento. Utilidad: delimitar la contradicción entre contadores y sobreimpresos. Riesgo: puede mostrar que el rojo llevaba más tiempo encendido o que los contadores corresponden a otra señal; no se asegura su efecto favorable. Se retiran informativas generales al INTI, autoridad vial y correo, nuevo informe dominial y pericias de sincronización, fase amarilla y geometría. La falta en la copia no acredita inexistencia en el expediente.
+
+La nueva estrategia no equivale a subsanación consentida: si se incorpora documentación, se exige acceso y contradicción y se evalúa si acredita una condición preexistente o intenta corregir un defecto esencial. El PDF anterior, si existe, queda desactualizado; no se regenera sin solicitud específica.
+
 ## 3. Notas para el presentante
 
 1. **Plazo.** El art. 35 inc. G del Dec. 532/09 da 30 días para el pago voluntario **desde la notificación** y 15 días más para el descargo. La notificación, en cambio, contó desde la emisión (07/08/2026). Si se cuenta desde la recepción real, probablemente el plazo siga abierto, pero depende de la fecha en que la recibiste. **Presentar cuanto antes** y conservar la prueba de la fecha de recepción.
 2. **Presunción contra el titular.** El art. 35 inc. f de la Ley 13.927 y el art. 75 inc. c de la Ley 24.449 hacen responder al titular registral si no se identifica al conductor. El escrito no la niega: la ataca porque el acta es inválida y porque no hay informe de dominio en las actuaciones. **Si el titular no es el presentante, o si conducía otra persona, la estrategia cambia: consultá antes de presentar.**
 3. **Completar en el escrito:** fecha de recepción de la notificación, velocidad señalizada en Av. Mitre (para el art. 28 bis), confirmación en el lugar de la intersección Av. Mitre 2774 y Cucha Cucha, y titular registral. **Fuera del escrito:** el encabezado no incluye domicilio constituido, domicilio electrónico ni patrocinio letrado. Si conviene constituir domicilio en el radio del Juzgado o contar con un abogado, hacerlo en la mesa de entradas al presentar, o que un letrado lo agregue.
 4. **Riesgo del argumento del contador (VI.2):** el "55" sugiere que el rojo llevaba unos 5 segundos encendido, no 1. Se plantea como falta de sincronización y de confiabilidad del sistema. Evaluar con el letrado si conviene mantenerlo.
-5. **La fuente sobre el INTI no es una norma.** Es una nota publicada en el sitio de la Municipalidad de Rawson. Conviene pedir el dictamen original o mencionarlo con cautela; el escrito no lo usa como norma.
+5. **La fuente sobre el INTI no es una norma.** Es una nota publicada en el sitio de la Municipalidad de Rawson. Mencionarla con cautela y sin tratarla como norma; no solicitar un dictamen externo general para este descargo.
 6. **El art. 28 bis de la Ley 13.927** (señalización a 500 m, bajo pena de nulidad absoluta) es aplicable solo si la velocidad permitida en el tramo es inferior a la máxima del art. 51 de la Ley 24.449. Hay que verificarlo en el lugar.
 7. **Adjuntar:** copia del DNI, la notificación con su sobre, la prueba de la fecha de recepción y fotos actuales de la intersección (cartelería, semáforo con contador).
 8. **Presentación:** en el Juzgado de Faltas N° 3, Cnel. Brandsen 2270, Sarandí. Llevar dos copias y pedir cargo de recepción con fecha.

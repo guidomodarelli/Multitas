@@ -55,11 +55,11 @@ Se extrajeron texto, metadatos, página e imágenes del PDF completo. Se revisar
 ## 3. Planteos, del más fuerte al subsidiario
 
 1. **Discordancia material entre captura y vehículo.** Comparar ópticas, tapa de baúl y posición de chapa; el color es corroborativo, pues iluminación y procesamiento pueden alterarlo. Solicitar nulidad de atribución y absolución/desvinculación del dominio. Art. 35 incs. f y g de la Ley 13.927; arts. 38 y 41 del DL 8751/77 como pauta supletoria compatible; art. 7 del Anexo I del Decreto 532/09.
-2. **Lectura y enlace digital no acreditados.** El recorte desenfocado no neutraliza por sí solo la discordancia del vehículo. Pedir original, secuencia, vínculo entre recorte y captura, lectura automática/manual y validación pública. No establecer otra patente por conjetura.
-3. **Identidad distinta.** El acta identifica a María Laura; la presentante es Karina. No afirmar que ello por sí solo anula el acta: puede existir titularidad histórica distinta. Pedir informe registral y fecha/fuente de consulta. No sustituir identidad del acta ni asumir representación ajena.
+2. **Lectura y enlace digital no acreditados.** El recorte desenfocado no neutraliza por sí solo la discordancia del vehículo. Pedir exhibición del original y de los datos de enlace ya registrados; examinar la lectura y validación que consten en el expediente, sin reconstrucciones nuevas. No establecer otra patente por conjetura.
+3. **Identidad distinta.** El acta identifica a María Laura; la presentante es Karina. No afirmar que ello por sí solo anula el acta: puede existir titularidad histórica distinta. Examinar mediante vista la fecha y fuente de la consulta registral ya utilizada; no solicitar un nuevo informe de titularidad. No sustituir identidad del acta ni asumir representación ajena.
 4. **Prescripción a examinar.** Cinco años para falta grave, con interrupciones legales. Fecha aniversario sin interrupciones: 30/07/2025. Al 08/10/2026 pasaron más de seis años. Pedir extinción si no hay secuela ni falta grave interruptiva acreditada. El escrito fotografiado no se presentó y no acredita secuela; pueden existir otras actuaciones desconocidas.
 5. **Notificación sin respaldo.** Emisión casi ocho meses posterior al hecho; pedir fecha del primer despacho, de obtención de identificación dominial y recepción. Art. 35 incs. c y g provincial: 60 días hábiles para despacho; atender previsión del art. 28 inc. c del Anexo I del Decreto 532/09 sobre identificación posterior si no pudo detenerse el vehículo. No afirmar extemporaneidad definitiva sin constancias ni confundir consulta web con recepción fehaciente automáticamente.
-6. **Control público y autorización no acreditados en la prueba.** Pedir identificación del validador, homologación/autorización vigente del sistema en lugar y fecha, registros técnicos y controlador. La marca privada no demuestra control privatizado; la reproducción visible no prueba invalidez de firma digital.
+6. **Control público y autorización no acreditados en la prueba.** Examinar los antecedentes de validación y autorización ya existentes mediante vista; no solicitar informes generales ni estudios nuevos del controlador. La marca privada no demuestra control privatizado; la reproducción visible no prueba invalidez de firma digital.
 
 ### Argumentos descartados o limitados
 
@@ -74,11 +74,17 @@ Se extrajeron texto, metadatos, página e imágenes del PDF completo. Se revisar
 - Copiar traslado obligatorio a Olavarría: el art. 35 inc. g provincial permite defensa escrita por correo fehaciente a más de 60 km, sin imponer por sí solo cambio de competencia.
 - Falsedad de firma o creación del PDF posterior a emisión: no comprobado; creación/emisión coinciden.
 
+### Selección de prueba — 08/10/2026
+
+Se conservan documental propia, vista y cotejo de originales del vehículo y patente. Utilidad: comprobar las diferencias constructivas y el enlace entre captura y recorte. Riesgo: un original nítido podría confirmar OIS412; se acepta ese riesgo por ser decisivo para la controversia de identidad. Se retiran informes dominiales generales, pedidos a INTI y autoridad vial, sincronización y pericia amplia. No se presume que la retirada impida incorporación de prueba por el órgano.
+
+La nueva estrategia no equivale a subsanación consentida: si se incorpora documentación, se exige acceso y contradicción y se evalúa si acredita una condición preexistente o intenta corregir un defecto esencial. El PDF anterior, si existe, queda desactualizado; no se regenera sin solicitud específica.
+
 ## 4. Notas para el presentante
 
 1. **Presentación:** Karina actúa como titular actual/interesada por el registro de OIS412, por derecho propio, sin reconocer conducción ni asumir responsabilidad por María Laura.
 2. **Plazo:** consulta web por dominio sin fecha informada; recepción fehaciente no acreditada. No puede calcularse vencimiento de descargo ni recursos. Cupones impresos no prueban notificación. Art. 35 inc. G del Anexo I: 30 días desde notificación para voluntario y 15 siguientes para descargo. Seguimiento vacío, sin presumir tempestividad.
-3. **Prescripción:** 30/07/2025 es fecha aniversario sin interrupciones, no extinción confirmada. Plazo en años; no se usó el calculador de días ni feriados para construir un vencimiento ficticio. Pedir historial de actuaciones y antecedentes.
+3. **Prescripción:** 30/07/2025 es fecha aniversario sin interrupciones, no extinción confirmada. Plazo en años; no se usó el calculador de días ni feriados para construir un vencimiento ficticio. Consultar mediante vista el historial de actuaciones y antecedentes ya incorporados.
 4. **Adjuntar:** DNI y cédula frente/dorso, ambas fotos del Peugeot, PDF completo y un cupón posterior. El escrito anterior no se presenta como cargo ni actuación cumplida; conservarlo como antecedente de preparación.
 5. **Canal verificado el 08/10/2026:** el [directorio oficial provincial](https://infraccionesba.gba.gob.ar/ubicacion-juzgado) informa Justicia de Faltas de Morón, Juzgado N.º 3, Cnel. Martín Irigoyen 518, Castelar, teléfono 11 2855-4977, correo fotomultas@moron.gob.ar, atención publicada 08:30–13:30. No se asignó número al caso: acta solo dice Morón.
 6. **Ingreso si no aparece por DNI:** mesa de entradas de Justicia de Faltas de Morón o correo postal de fehaciente constatación, por residencia en Olavarría, identificando acta/dominio y acreditando interés con DNI/cédula. [Orientación oficial provincial](https://www.gba.gob.ar/seguridadvial/preguntas_frecuentes_0) y art. 35 inc. g. El email publicado sirve para solicitar canal, radicación y confirmación de recepción; no se verificó que mero envío de email constituya presentación formal. Obtener cargo o acuse de incorporación.
