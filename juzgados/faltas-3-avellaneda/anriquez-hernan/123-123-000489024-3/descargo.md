@@ -4,15 +4,15 @@
 
 **Señor/a Juez/a del Juzgado de Faltas Municipal N° 3 de Avellaneda:**
 
-**HERNÁN MAURICIO ANRIQUEZ**, DNI N° 39.663.732, con domicilio real en Calle 874 N° 3633, Villa La Florida, Partido de Quilmes, Provincia de Buenos Aires, por derecho propio, en la causa de referencia a acta de infracción número 123-123-000489024-3, a V.S. respetuosamente se presenta y dice:
+**HERNÁN MAURICIO ANRIQUEZ**, DNI N° 39.663.732, con domicilio real en Calle 874 N° 3633, Villa La Florida, Partido de Quilmes, Provincia de Buenos Aires, por derecho propio, en la causa de referencia a acta de infracción número 123-123-000489024-3, a V.S. respetuosamente me presento y digo:
 
 ## I. OBJETO
 
-Que viene en tiempo y forma a formular descargo contra la imputación contenida en el Acta de Infracción N° 123-123-000489024-3. El acta atribuye al suscripto la conducta descripta como "No respetar luces de semáforo o barrera paso a nivel" (art. 22 del Anexo V del [Decreto 532/09](https://normas.gba.gob.ar/documentos/B3yPzhj0.html), que remite al art. 44 inc. a de la [Ley 24.449](https://servicios.infoleg.gob.ar/infolegInternet/anexos/0-4999/818/texact.htm)). Se habría constatado el 02/07/2026 a las 10:21 hs en Av. Mitre 2774 y Cucha Cucha, Avellaneda, respecto del dominio NEW368. La notificación fue emitida el 07/08/2026.
+Vengo en tiempo y forma a formular descargo contra la imputación contenida en el Acta de Infracción N° 123-123-000489024-3. El acta me atribuye la conducta descripta como "No respetar luces de semáforo o barrera paso a nivel" (art. 22 del Anexo V del [Decreto 532/09](https://normas.gba.gob.ar/documentos/B3yPzhj0.html), que remite al art. 44 inc. a de la [Ley 24.449](https://servicios.infoleg.gob.ar/infolegInternet/anexos/0-4999/818/texact.htm)). Se habría constatado el 02/07/2026 a las 10:21 hs en Av. Mitre 2774 y Cucha Cucha, Avellaneda, respecto del dominio NEW368. La notificación fue emitida el 07/08/2026.
 
-Por los fundamentos que se exponen, solicita que se declare la nulidad del acta y de todo lo actuado en consecuencia. En subsidio, solicita la absolución.
+Por los fundamentos que expongo, solicito que se declare la nulidad del acta y de todo lo actuado en consecuencia. En subsidio, solicito mi absolución.
 
-Se deja expresamente aclarado que nada de lo que aquí se expone importa reconocimiento alguno de hechos, de la autoría de la conducta imputada ni de la identidad de quien conducía el rodado. Las referencias a las imágenes del acta se formulan exclusivamente a fin de demostrar sus deficiencias y a todo evento.
+Dejo expresamente aclarado que nada de lo que aquí expongo importa reconocimiento alguno de hechos, de la autoría de la conducta imputada ni de la identidad de quien conducía el rodado. Formulo las referencias a las imágenes del acta exclusivamente a fin de demostrar sus deficiencias y a todo evento.
 
 ## II. NULIDAD DEL ACTA POR OMISIÓN DE REQUISITOS ESENCIALES
 
@@ -33,11 +33,11 @@ El art. 28 de la Ley 13.927 es categórico: el contralor directo de las infracci
 
 **3. Firma no auténtica.** La rúbrica que aparece en el casillero "Firma Autoridad de Constatación" es idéntica, trazo por trazo, a la que aparece al pie del talón "Pago Voluntario". Se trata de una imagen insertada en un documento generado por sistema: el PDF indica como generador "JasperReports" y como fecha de creación el 25/08/2026, posterior a la fecha de emisión consignada.
 
-No es una firma ológrafa. Tampoco es una firma digital en los términos del art. 2 de la [Ley 25.506](https://servicios.infoleg.gob.ar/infolegInternet/anexos/70000-74999/70749/texact.htm), que exige un procedimiento verificable por terceros que permita "identificar al firmante y detectar cualquier alteración del documento". A lo sumo, constituiría una firma electrónica (art. 5, Ley 25.506). En ese caso, según la misma norma, "de ser desconocida la firma electrónica corresponde a quien la invoca acreditar su validez". **El suscripto desconoce expresamente dicha firma.** La carga de acreditar su validez recae entonces sobre la Administración. Hasta tanto lo haga, el acta carece de la firma exigida por el art. 38 inc. f del Decreto-Ley 8751/77.
+No es una firma ológrafa. Tampoco es una firma digital en los términos del art. 2 de la [Ley 25.506](https://servicios.infoleg.gob.ar/infolegInternet/anexos/70000-74999/70749/texact.htm), que exige un procedimiento verificable por terceros que permita "identificar al firmante y detectar cualquier alteración del documento". A lo sumo, constituiría una firma electrónica (art. 5, Ley 25.506). En ese caso, según la misma norma, "de ser desconocida la firma electrónica corresponde a quien la invoca acreditar su validez". **Desconozco expresamente dicha firma.** La carga de acreditar su validez recae entonces sobre la Administración. Hasta tanto lo haga, el acta carece de la firma exigida por el art. 38 inc. f del Decreto-Ley 8751/77.
 
-**4. Afirmación falsa sobre la identificación del infractor.** La constatación es automática: no hubo detención del vehículo, no se requirió licencia y no hubo firma del infractor. Los campos "Lic. de Conducir Nro.", "Categoría", "Municipalidad Otorgante" y "Provincia Otorgante" están en blanco. Sin embargo, el acta consigna "No identif.: NO", "Negó a identificar: NO" y "Se dio a la fuga: NO", y carga los datos del suscripto bajo el rótulo "Datos del Infractor".
+**4. Afirmación falsa sobre la identificación del infractor.** La constatación es automática: no hubo detención del vehículo, no se requirió licencia y no hubo firma del infractor. Los campos "Lic. de Conducir Nro.", "Categoría", "Municipalidad Otorgante" y "Provincia Otorgante" están en blanco. Sin embargo, el acta consigna "No identif.: NO", "Negó a identificar: NO" y "Se dio a la fuga: NO", y carga mis datos bajo el rótulo "Datos del Infractor".
 
-El art. 70 inc. a.4 de la Ley 24.449 exige dejar constancia en el acta cuando el infractor "no se identificare". El acta afirma lo contrario de lo ocurrido. No se ignora que el art. 35 inc. f de la Ley 13.927 y el art. 75 inc. c de la Ley 24.449 establecen una presunción respecto del titular registral cuando el autor no es identificado. Pero esa presunción presupone un acta válida que reconozca que el conductor no fue identificado. También presupone que la Administración acredite la titularidad registral mediante informe del Registro de la Propiedad Automotor, que no obra en las actuaciones. Un acta que afirma una identificación inexistente no puede servir de base a ninguna presunción.
+El art. 70 inc. a.4 de la Ley 24.449 exige dejar constancia en el acta cuando el infractor "no se identificare". El acta afirma lo contrario de lo ocurrido. No ignoro que el art. 35 inc. f de la Ley 13.927 y el art. 75 inc. c de la Ley 24.449 establecen una presunción respecto del titular registral cuando el autor no es identificado. Pero esa presunción presupone un acta válida que reconozca que el conductor no fue identificado. También presupone que la Administración acredite la titularidad registral mediante informe del Registro de la Propiedad Automotor, que no obra en las actuaciones. Un acta que afirma una identificación inexistente no puede servir de base a ninguna presunción.
 
 **5. Datos erróneos o incompletos.**
 - El domicilio del imputado figura en el acta como "CALLE 874", sin numeración.
@@ -57,7 +57,7 @@ El procedimiento de faltas es de naturaleza sancionatoria. Le son plenamente apl
 
 La propia legislación de tránsito recoge esas garantías. El art. 69 inc. a de la Ley 24.449 exige "asegurar el pertinente proceso adjetivo y el derecho de defensa del presunto infractor". El art. 35 de la Ley 13.927 exige "el respeto por el debido procedimiento adjetivo y el ejercicio del derecho de defensa".
 
-En el caso, el imputado no puede controlar la aptitud del equipo (II.1), la autenticidad de la firma (II.3) ni la competencia del agente (II.2). Además, se le informaron plazos defensivos erróneos (IV.2). Todo ello lo priva de la posibilidad concreta de contradecir la prueba de cargo.
+En el caso, no puedo controlar la aptitud del equipo (II.1), la autenticidad de la firma (II.3) ni la competencia del agente (II.2). Además, se me informaron plazos defensivos erróneos (IV.2). Todo ello me priva de la posibilidad concreta de contradecir la prueba de cargo.
 
 ## IV. DEFICIENCIAS DE LA NOTIFICACIÓN
 
@@ -74,7 +74,7 @@ La notificación recibida, en cambio:
 
 El art. 35 inc. g de la Ley 13.927 prevé además que, vencido el plazo del pago voluntario, el infractor "será emplazado" para presentar su descargo. Ese emplazamiento no consta. La información contradictoria sobre los plazos para defenderse vicia la notificación y no puede perjudicar al administrado. Rige el principio del formalismo moderado (art. 35 inc. g, Ley 13.927), y todo plazo debe computarse desde la notificación fehaciente.
 
-**3. Recepción no acreditada.** El art. 35 inc. c de la Ley 13.927 exige que la comunicación epistolar tenga "aviso de retorno con firma de recepción" o una declaración jurada del empleado postal, con copia de lo remitido "con confronte del agente postal". La pieza se titula "Acuse de Recibo" (código 1231231786103347680), pero en las actuaciones no consta constancia de entrega, firma ni confronte. Sin ella, la notificación no es fehaciente y no corre plazo alguno contra el suscripto.
+**3. Recepción no acreditada.** El art. 35 inc. c de la Ley 13.927 exige que la comunicación epistolar tenga "aviso de retorno con firma de recepción" o una declaración jurada del empleado postal, con copia de lo remitido "con confronte del agente postal". La pieza se titula "Acuse de Recibo" (código 1231231786103347680), pero en las actuaciones no consta constancia de entrega, firma ni confronte. Sin ella, la notificación no es fehaciente y no corre plazo alguno en mi contra.
 
 **4. Información inconsistente sobre el lugar y horario de defensa.** La notificación indica dos horarios de atención distintos ("Lunes a Viernes de 9 hs a 14 hs" y "de 10.30 a 12.30 hs"). Consigna el domicilio del Juzgado como "CNEL. BRANDS EN 2270" y, en otro pasaje, "Cnel. Brandsen N° 2270". El campo "Teléfono" está vacío.
 
@@ -117,20 +117,20 @@ Si la fase roja total es de 60 segundos y llevaba 1 segundo encendida, el contad
 
 Frente a una diferencia de esa magnitud, rige el principio *in dubio pro administrado*: la duda debe resolverse a favor del imputado. En todo caso, resulta aplicable la eximente del art. 78 inc. b de la Ley 24.449 ("cuando el presunto infractor no pudo evitar cometer la falta").
 
-**5. Carga de la prueba.** Los hechos deben valorarse "de acuerdo a las reglas de la sana crítica" (art. 35 inc. g, Ley 13.927; art. 70 inc. b.2, Ley 24.449). Un acta que no reúne los requisitos del art. 38 del Decreto-Ley 8751/77 no puede ser tenida por plena prueba (art. 41, mismo cuerpo). Corresponde a la Administración probar, con la documentación que se requiere en el capítulo VIII, que el equipo estaba autorizado, homologado y sincronizado, y que el registro es íntegro. Sin esa prueba, el registro nada acredita.
+**5. Carga de la prueba.** Los hechos deben valorarse "de acuerdo a las reglas de la sana crítica" (art. 35 inc. g, Ley 13.927; art. 70 inc. b.2, Ley 24.449). Un acta que no reúne los requisitos del art. 38 del Decreto-Ley 8751/77 no puede ser tenida por plena prueba (art. 41, mismo cuerpo). Corresponde a la Administración probar, con la documentación que requiero en el capítulo VIII, que el equipo estaba autorizado, homologado y sincronizado, y que el registro es íntegro. Sin esa prueba, el registro nada acredita.
 
 ## VII. PRESCRIPCIÓN
 
-No se plantea. La conducta imputada está calificada como falta grave (art. 77 inc. o, Ley 24.449), y la acción prescribe a los cinco años (art. 89 inc. b, Ley 24.449), plazo que no ha transcurrido.
+No la planteo. La conducta imputada está calificada como falta grave (art. 77 inc. o, Ley 24.449), y la acción prescribe a los cinco años (art. 89 inc. b, Ley 24.449), plazo que no ha transcurrido.
 
 ## VIII. PRUEBA
 
-**1. Documental que se acompaña:**
+**1. Documental que acompaño:**
 - a) copia de la notificación del Acta N° 123-123-000489024-3 y su sobre o acuse;
-- b) copia del DNI del presentante;
+- b) copia de mi DNI;
 - c) **[COMPLETAR: constancia de la fecha de recepción de la notificación — sobre con matasellos, captura del correo electrónico, etc.]**
 
-**2. Documental en poder de la Administración.** Se solicita que se intime al Municipio de Avellaneda a agregar, bajo apercibimiento de tener por ciertos los extremos invocados en este descargo:
+**2. Documental en poder de la Administración.** Solicito que se intime al Municipio de Avellaneda a agregar, bajo apercibimiento de tener por ciertos los extremos invocados en este descargo:
 - a) la autorización de la Dirección Provincial de Política y Seguridad Vial para el uso e instalación del sistema TS TECHNOLOGY, modelo TS V2, serie VLR02733, en Av. Mitre 2774 y Cucha Cucha;
 - b) la homologación del sistema y toda verificación o certificación técnica vigente al 02/07/2026;
 - c) el convenio o contrato con el proveedor, y la constancia de su inscripción en el Registro de Proveedores autorizados;
@@ -153,19 +153,19 @@ No se plantea. La conducta imputada está calificada como falta grave (art. 77 i
 
 ## IX. RESERVA DE RECURRIR Y DEL CASO FEDERAL
 
-Se reserva el derecho de interponer los recursos de revocatoria y apelación previstos en el art. 40 de la Ley 13.927, ante el Juez en lo Correccional en turno, y el planteo de nulidad allí contemplado. Se hace reserva del caso federal en los términos del art. 14 de la [Ley 48](https://servicios.infoleg.gob.ar/infolegInternet/anexos/115000-119999/116296/texact.htm), por encontrarse comprometidas las garantías de los arts. 18 y 75 inc. 22 CN y 8 CADH.
+Me reservo el derecho de interponer los recursos de revocatoria y apelación previstos en el art. 40 de la Ley 13.927, ante el Juez en lo Correccional en turno, y el planteo de nulidad allí contemplado. Hago reserva del caso federal en los términos del art. 14 de la [Ley 48](https://servicios.infoleg.gob.ar/infolegInternet/anexos/115000-119999/116296/texact.htm), por encontrarse comprometidas las garantías de los arts. 18 y 75 inc. 22 CN y 8 CADH.
 
 ## X. PETITORIO
 
-Por todo lo expuesto, solicita a V.S.:
+Por todo lo expuesto, solicito a V.S.:
 
-1. Que se lo tenga por presentado, por parte y en el carácter invocado.
+1. Que se me tenga por presentado, por parte y en el carácter invocado.
 2. Que se tenga por formulado en tiempo y forma el presente descargo.
 3. Que se declare la nulidad del Acta de Infracción N° 123-123-000489024-3 y de todo lo actuado en consecuencia, y se disponga el archivo de las actuaciones.
-4. En subsidio, que se absuelva al suscripto por falta de prueba idónea, por aplicación del principio *in dubio pro administrado* o, en su caso, por la eximente del art. 78 inc. b de la Ley 24.449.
+4. En subsidio, que se me absuelva por falta de prueba idónea, por aplicación del principio *in dubio pro administrado* o, en su caso, por la eximente del art. 78 inc. b de la Ley 24.449.
 5. En subsidio, para el improbable caso de que se dicte condena, que se aplique el mínimo de la escala (300 UF, art. 22 del Anexo V del Decreto 532/09), con la reducción de un tercio prevista por el art. 79 de la Ley 24.449.
 6. Que se tenga presente la prueba ofrecida y se ordene su producción.
 7. Que se tengan presentes las reservas formuladas.
 
 A la espera de una resolución favorable a lo solicitado.  
-Saluda a Ud. Atentamente
+Saludo a Ud. Atentamente

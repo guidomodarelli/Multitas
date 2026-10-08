@@ -12,7 +12,7 @@ LEY_13927 = "https://normas.gba.gob.ar/documentos/0YqDnfd0.html"
 SECTIONS = "\n\n".join(f"## {number}. SECCIÓN\n\nTexto." for number in ("I", "II", "III", "IV", "V", "VI", "VIII", "IX"))
 VALID_DESCARGO = f"""**FORMULA DESCARGO. PLANTEA NULIDAD. OFRECE PRUEBA.**
 
-**NOMBRE APELLIDO**, DNI N° 1, con domicilio real en Calle 1, por derecho propio, en la causa de referencia a acta de infracción número **{ACTA}**, a V.S. respetuosamente se presenta y dice:
+**NOMBRE APELLIDO**, DNI N° 1, con domicilio real en Calle 1, por derecho propio, en la causa de referencia a acta de infracción número **{ACTA}**, a V.S. respetuosamente me presento y digo:
 
 {SECTIONS}
 
@@ -23,7 +23,7 @@ Según el art. 28 de la [Ley 13.927]({LEY_13927}#:~:text=ART%C3%8DCULO%2028.), e
 1. Que se declare la nulidad.
 
 A la espera de una resolución favorable a lo solicitado.
-Saluda a Ud. Atentamente
+Saludo a Ud. Atentamente
 """
 ANALYSIS = f"""# Análisis
 
@@ -55,6 +55,14 @@ class CheckDescargoTest(unittest.TestCase):
     def test_valid_descargo_passes(self):
         self.assertEqual(self.check(VALID_DESCARGO), ([], []))
 
+    def test_third_person_header_is_rejected(self):
+        problems, _ = self.check(VALID_DESCARGO.replace("me presento y digo", "se presenta y dice"))
+        self.assertTrue(any("primera persona" in problem for problem in problems))
+
+    def test_third_person_closing_is_rejected(self):
+        problems, _ = self.check(VALID_DESCARGO.replace("Saludo a Ud. Atentamente", "Saluda a Ud. Atentamente"))
+        self.assertTrue(any("el cierre debe tener" in problem for problem in problems))
+
     def test_annex_is_rejected(self):
         problems, _ = self.check(VALID_DESCARGO + ANNEX)
         self.assertTrue(any("no lleva anexo" in problem for problem in problems))
@@ -76,7 +84,7 @@ class CheckDescargoTest(unittest.TestCase):
         self.assertTrue(any("Proveer de conformidad" in problem for problem in problems))
 
     def test_missing_closing_lines_fail(self):
-        problems, _ = self.check(VALID_DESCARGO.replace("Saluda a Ud. Atentamente", ""))
+        problems, _ = self.check(VALID_DESCARGO.replace("Saludo a Ud. Atentamente", ""))
         self.assertTrue(any("el cierre debe tener" in problem for problem in problems))
 
     def test_linked_norm_must_be_registered_in_analysis_sources(self):

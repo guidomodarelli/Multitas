@@ -4,15 +4,15 @@
 
 **Señor/a Juez/a del <juzgado donde radica la causa>:**
 
-**<NOMBRE APELLIDO>**, DNI N° <DNI>, con domicilio real en <domicilio real>, por derecho propio, en la causa de referencia a acta de infracción número <N° de acta>, a V.S. respetuosamente se presenta y dice:
+**<NOMBRE APELLIDO>**, DNI N° <DNI>, con domicilio real en <domicilio real>, por derecho propio, en la causa de referencia a acta de infracción número <N° de acta>, a V.S. respetuosamente me presento y digo:
 
 ## I. OBJETO
 
-Que viene en tiempo y forma a formular descargo contra la imputación contenida en el Acta de Infracción N° <N° de acta>. El acta atribuye al suscripto la conducta descripta como "<descripción del acta>" (<artículo del nomenclador, con link en la primera mención>). Se habría constatado el <fecha> a las <hora> en <lugar>, respecto del dominio <dominio>. La notificación fue emitida el <fecha de emisión>.
+Vengo en tiempo y forma a formular descargo contra la imputación contenida en el Acta de Infracción N° <N° de acta>. El acta me atribuye la conducta descripta como "<descripción del acta>" (<artículo del nomenclador, con link en la primera mención>). Se habría constatado el <fecha> a las <hora> en <lugar>, respecto del dominio <dominio>. La notificación fue emitida el <fecha de emisión>.
 
-Por los fundamentos que se exponen, solicita que se declare la nulidad del acta y de todo lo actuado en consecuencia. En subsidio, solicita la absolución.
+Por los fundamentos que expongo, solicito que se declare la nulidad del acta y de todo lo actuado en consecuencia. En subsidio, solicito mi absolución.
 
-Se deja expresamente aclarado que nada de lo que aquí se expone importa reconocimiento alguno de hechos, de la autoría de la conducta imputada ni de la identidad de quien conducía el rodado.
+Dejo expresamente aclarado que nada de lo que aquí expongo importa reconocimiento alguno de hechos, de la autoría de la conducta imputada ni de la identidad de quien conducía el rodado.
 
 ## II. NULIDAD DEL ACTA POR OMISIÓN DE REQUISITOS ESENCIALES
 
@@ -40,12 +40,12 @@ Se deja expresamente aclarado que nada de lo que aquí se expone importa reconoc
 
 ## VIII. PRUEBA
 
-**1. Documental que se acompaña:**
+**1. Documental que acompaño:**
 - a) copia de la notificación del Acta N° <N° de acta> y su sobre o acuse;
-- b) copia del DNI del presentante;
+- b) copia de mi DNI;
 - c) **[COMPLETAR: constancia de la fecha de recepción de la notificación]**
 
-**2. Documental en poder de la Administración.** Se solicita que se intime a <autoridad> a agregar, bajo apercibimiento de tener por ciertos los extremos invocados en este descargo:
+**2. Documental en poder de la Administración.** Solicito que se intime a <autoridad> a agregar, bajo apercibimiento de tener por ciertos los extremos invocados en este descargo:
 - a) …
 
 **3. Informativa:**
@@ -56,19 +56,19 @@ Se deja expresamente aclarado que nada de lo que aquí se expone importa reconoc
 
 ## IX. RESERVA DE RECURRIR Y DEL CASO FEDERAL
 
-Se reserva el derecho de interponer los recursos de revocatoria y apelación previstos en el art. 40 de la Ley 13.927. Se hace reserva del caso federal en los términos del art. 14 de la Ley 48, por encontrarse comprometidas las garantías de los arts. 18 y 75 inc. 22 CN y 8 CADH.
+Me reservo el derecho de interponer los recursos de revocatoria y apelación previstos en el art. 40 de la Ley 13.927. Hago reserva del caso federal en los términos del art. 14 de la Ley 48, por encontrarse comprometidas las garantías de los arts. 18 y 75 inc. 22 CN y 8 CADH.
 
 ## X. PETITORIO
 
-Por todo lo expuesto, solicita a V.S.:
+Por todo lo expuesto, solicito a V.S.:
 
-1. Que se lo tenga por presentado, por parte y en el carácter invocado.
+1. Que se me tenga por presentado, por parte y en el carácter invocado.
 2. Que se tenga por formulado en tiempo y forma el presente descargo.
 3. Que se declare la nulidad del Acta de Infracción N° <N° de acta> y de todo lo actuado en consecuencia, y se disponga el archivo de las actuaciones.
-4. En subsidio, que se absuelva al suscripto por falta de prueba idónea y por aplicación del principio *in dubio pro administrado*.
+4. En subsidio, que se me absuelva por falta de prueba idónea y por aplicación del principio *in dubio pro administrado*.
 5. En subsidio, para el improbable caso de que se dicte condena, que se aplique el mínimo de la escala <UF mínimas del nomenclador>.
 6. Que se tenga presente la prueba ofrecida y se ordene su producción.
 7. Que se tengan presentes las reservas formuladas.
 
 A la espera de una resolución favorable a lo solicitado.  
-Saluda a Ud. Atentamente
+Saludo a Ud. Atentamente

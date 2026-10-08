@@ -2,7 +2,7 @@
 
 Controla en cada juzgados/<juzgado>/<persona>/<acta>/descargo.md:
   - Encabezado: título, fórmula "en la causa de referencia a acta de infracción número <acta>" con el
-    número de la carpeta, sin domicilio procesal, electrónico ni patrocinio, y sin [COMPLETAR].
+    número de la carpeta y "me presento y digo", sin domicilio procesal, electrónico ni patrocinio, y sin [COMPLETAR].
   - Estructura: secciones I a X (la VII, prescripción, es opcional).
   - Cierre: las dos líneas obligatorias después del petitorio; el escrito termina ahí, sin anexo de
     normativa, tabla de fuentes, "Proveer de conformidad", "SERÁ JUSTICIA", línea de firma ni bloque de DNI.
@@ -39,7 +39,7 @@ FORBIDDEN_HEADER_PATTERNS = {
     "marcador [COMPLETAR]": re.compile(r"\[COMPLETAR", re.IGNORECASE),
 }
 CAUSE_FORMULA = "en la causa de referencia a acta de infracción número {acta}"
-CLOSING_LINES = ("A la espera de una resolución favorable a lo solicitado.", "Saluda a Ud. Atentamente")
+CLOSING_LINES = ("A la espera de una resolución favorable a lo solicitado.", "Saludo a Ud. Atentamente")
 FORBIDDEN_CLOSING_PATTERNS = {
     '"Proveer de conformidad"': re.compile(r"proveer\s+de\s+conformidad", re.IGNORECASE),
     '"SERÁ JUSTICIA"': re.compile(r"ser[áa]\s+justicia", re.IGNORECASE),
@@ -107,6 +107,8 @@ def check_descargo(path):
     plain_header = " ".join(MARKDOWN_EMPHASIS_PATTERN.sub("", header).split())
     if CAUSE_FORMULA.format(acta=acta) not in plain_header:
         problems.append(f'el encabezado debe decir "{CAUSE_FORMULA.format(acta=acta)}"')
+    if "me presento y digo" not in plain_header:
+        problems.append('el encabezado debe estar en primera persona: "me presento y digo"')
     problems += [f"el encabezado no puede incluir {name}" for name, pattern in FORBIDDEN_HEADER_PATTERNS.items() if pattern.search(header)]
 
     sections = set(SECTION_PATTERN.findall(text))
@@ -117,9 +119,9 @@ def check_descargo(path):
     petition = PETITION_PATTERN.search(text)
     after_petition = text[petition.start():] if petition else text
     if not all(line in " ".join(after_petition.split()) for line in CLOSING_LINES):
-        problems.append('el cierre debe tener "A la espera de una resolución favorable a lo solicitado." y "Saluda a Ud. Atentamente"')
+        problems.append('el cierre debe tener "A la espera de una resolución favorable a lo solicitado." y "Saludo a Ud. Atentamente"')
     elif CLOSING_LINES[-1] in text and text.split(CLOSING_LINES[-1], 1)[1].replace("&nbsp;", "").strip():
-        problems.append('el escrito debe terminar con el cierre: no puede haber contenido después de "Saluda a Ud. Atentamente"')
+        problems.append('el escrito debe terminar con el cierre: no puede haber contenido después de "Saludo a Ud. Atentamente"')
     problems += [f"el cierre no puede incluir {name}" for name, pattern in FORBIDDEN_CLOSING_PATTERNS.items() if pattern.search(after_petition)]
 
     if PENDING_CITATION_PATTERN.search(text):

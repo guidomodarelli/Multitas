@@ -31,7 +31,7 @@ Para futuras actas, consultar los modelos disponibles en `.agents/materiales/mod
 
 **Correcto:**
 
-> **NOMBRE APELLIDO**, DNI N° …, con domicilio real en …, por derecho propio, en la causa de referencia a acta de infracción número <N° de acta>, a V.S. respetuosamente se presenta y dice:
+> **NOMBRE APELLIDO**, DNI N° …, con domicilio real en …, por derecho propio, en la causa de referencia a acta de infracción número <N° de acta>, a V.S. respetuosamente me presento y digo:
 
 Por ejemplo: "en la causa de referencia a acta de infracción número 123-123-000489024-3".
 
@@ -72,7 +72,7 @@ Por ejemplo: "en la causa de referencia a acta de infracción número 123-123-00
 - Todos los descargos terminan el cuerpo del escrito, después del petitorio, con estas dos líneas, sin negrita:
 
   > A la espera de una resolución favorable a lo solicitado.
-  > Saluda a Ud. Atentamente
+  > Saludo a Ud. Atentamente
 
 - No incluir "Proveer de conformidad", "SERÁ JUSTICIA", línea de firma ni un bloque final con nombre y DNI. Los datos personales permanecen en el encabezado.
 - El escrito termina con este cierre. No se agrega anexo de normativa ni una página o listado de enlaces; las fuentes se registran en el análisis interno.
@@ -83,7 +83,7 @@ Por ejemplo: "en la causa de referencia a acta de infracción número 123-123-00
 - **No inventar normas, artículos, fallos ni números de resolución.** Todo lo citado debe estar verificado según `verificacion-normativa.md`. No se deja ninguna cita marcada como "a verificar".
 - Los argumentos van del más fuerte al más débil. Ninguno puede contradecir a otro: por ejemplo, no reconocer la autoría del hecho mientras se plantea la nulidad.
 - No admitir hechos. Usar formulaciones como "sin que ello implique reconocimiento alguno".
-- Lenguaje forense argentino, en tercera persona, claro y sin relleno. Nada de párrafos de plantilla que sirvan para cualquier acta.
+- Lenguaje forense argentino, en primera persona del presentante, claro y sin relleno. El encabezado, el relato propio, los argumentos, las solicitudes, las reservas y el cierre mantienen esa voz: «me presento y digo», «desconozco», «solicito», «ofrezco» y «me reservo». Las referencias a terceros y las citas literales de fuentes conservan la persona gramatical que corresponda. Nada de párrafos de plantilla que sirvan para cualquier acta.
 - Si un dato relevante no figura en los documentos y el usuario puede aportarlo, consultarlo con la herramienta de preguntas correspondiente a Claude Code o Codex (ver `AGENTS.md`). No inventarlo ni reemplazar la consulta por un marcador. Si después de consultar sigue pendiente, dejar `[COMPLETAR: …]` fuera del encabezado; si es necesario para el encabezado, esperar la respuesta antes de entregar el escrito listo para presentar.
 
 ## Links oficiales
