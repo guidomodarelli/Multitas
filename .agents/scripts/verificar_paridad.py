@@ -5,8 +5,8 @@ Controla (ver la sección "Compatibilidad entre Claude Code y Codex" de AGENTS.m
      description (Codex la usa para elegir la skill), y los stubs de .claude/skills/ están sincronizados.
   2. Hooks: .claude/settings.json y .codex/hooks.json ejecutan los mismos scripts de .agents/hooks/ en los
      mismos eventos y matchers; cada hook .sh de Codex tiene commandWindows; los scripts existen.
-  3. Codex: .codex/config.toml habilita features.hooks y features.default_mode_request_user_input
-     (equivalente de AskUserQuestion fuera del modo plan).
+  3. Codex: .codex/config.toml habilita features.hooks y no habilita features.default_mode_request_user_input
+     (en Codex las preguntas se hacen en texto y el turno termina hasta la respuesta).
   4. Aviso (no error): si el proyecto no figura como trusted en ~/.codex/config.toml, Codex ignora .codex/.
 
 Uso (desde la raíz del proyecto, con cualquier Python 3.10 o superior):
@@ -29,7 +29,9 @@ CODEX_USER_CONFIG = Path.home() / ".codex" / "config.toml"
 SYNC_SKILLS_SCRIPT = PROJECT_ROOT / ".agents" / "scripts" / "sincronizar_skills.py"
 FRONTMATTER_PATTERN = re.compile(r"\A---\n(.*?)\n---\n", re.DOTALL)
 HOOK_SCRIPT_PATTERN = re.compile(r"\.agents/hooks/([\w.-]+\.sh)|ejecutar-hook\.ps1'?\)?\s+([\w.-]+\.sh)")
-REQUIRED_CODEX_FEATURES = ("hooks", "default_mode_request_user_input")
+REQUIRED_CODEX_FEATURES = ("hooks",)
+# request_user_input se omite solo después de un timeout: las preguntas obligatorias no pueden depender de ella.
+FORBIDDEN_CODEX_FEATURES = ("default_mode_request_user_input",)
 
 
 def check_skills():
@@ -94,10 +96,16 @@ def check_codex_config():
     text = CODEX_CONFIG.read_text(encoding="utf-8")
     features_section = re.search(r"^\[features\]\s*$(.*?)(?=^\[|\Z)", text, re.MULTILINE | re.DOTALL)
     body = features_section.group(1) if features_section else ""
+
+    def enabled(feature):
+        return re.search(rf"^\s*{feature}\s*=\s*true\s*$", body, re.MULTILINE)
+
     return [
         f"Codex: .codex/config.toml debe tener {feature} = true en [features]"
-        for feature in REQUIRED_CODEX_FEATURES
-        if not re.search(rf"^\s*{feature}\s*=\s*true\s*$", body, re.MULTILINE)
+        for feature in REQUIRED_CODEX_FEATURES if not enabled(feature)
+    ] + [
+        f"Codex: .codex/config.toml no debe habilitar {feature} (las preguntas se hacen en texto; ver AGENTS.md)"
+        for feature in FORBIDDEN_CODEX_FEATURES if enabled(feature)
     ]
 
 

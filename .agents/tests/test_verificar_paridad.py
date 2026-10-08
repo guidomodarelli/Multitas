@@ -63,13 +63,19 @@ class CodexConfigTest(unittest.TestCase):
             finally:
                 verificar_paridad.CODEX_CONFIG, verificar_paridad.PROJECT_ROOT = original, original_root
 
-    def test_required_features_enabled(self):
-        self.assertEqual(self.check("[features]\nhooks = true\ndefault_mode_request_user_input = true\n"), [])
+    def test_hooks_enabled_and_question_tool_disabled_passes(self):
+        self.assertEqual(self.check("[features]\nhooks = true\ndefault_mode_request_user_input = false\n"), [])
 
-    def test_disabled_feature_is_reported(self):
-        problems = self.check("[features]\nhooks = true\ndefault_mode_request_user_input = false\n")
+    def test_disabled_hooks_are_reported(self):
+        problems = self.check("[features]\nhooks = false\n")
         self.assertEqual(len(problems), 1)
-        self.assertIn("default_mode_request_user_input", problems[0])
+        self.assertIn("hooks = true", problems[0])
+
+    def test_enabled_question_tool_is_reported(self):
+        # request_user_input se omite sola tras un timeout: en Codex las preguntas se hacen en texto.
+        problems = self.check("[features]\nhooks = true\ndefault_mode_request_user_input = true\n")
+        self.assertEqual(len(problems), 1)
+        self.assertIn("no debe habilitar default_mode_request_user_input", problems[0])
 
 
 if __name__ == "__main__":

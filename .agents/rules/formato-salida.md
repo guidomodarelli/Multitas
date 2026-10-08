@@ -27,7 +27,7 @@ El descargo en Markdown y PDF no lleva anexo de normativa ni una página o lista
 
 - No se generan PDF ni otros formatos por iniciativa propia.
 - En los PDF, los títulos y subtítulos se alinean a la izquierda, sin justificación. Esta regla no cambia la alineación del cuerpo del escrito.
-- **El PDF solo se ofrece cuando el usuario confirma que todo está bien.** Por ejemplo: "está todo ok", "quedó bien", "aprobado". En ese momento, y no antes, el agente pregunta con la **herramienta de preguntas** (`AskUserQuestion` en Claude Code; en Codex, `request_user_input_async` o `request_user_input` si está disponible; ver `AGENTS.md`) si quiere generar el PDF de los `.md` del caso. Las opciones son, por ejemplo:
+- **El PDF solo se ofrece cuando el usuario confirma que todo está bien.** Por ejemplo: "está todo ok", "quedó bien", "aprobado". En ese momento, y no antes, el agente pregunta con la **herramienta de preguntas** (`AskUserQuestion` en Claude Code; en Codex, la pregunta en texto y cortar el turno hasta la respuesta; ver `AGENTS.md`) si quiere generar el PDF de los `.md` del caso. Las opciones son, por ejemplo:
   - solo el descargo;
   - el descargo y el análisis;
   - no generar PDF.

@@ -31,9 +31,9 @@ Los patrones exactos (regex) de cada nivel están en la tabla **"Rutas y nombres
 ## Datos faltantes en casos nuevos
 
 - Revisar primero el acta, la notificación y la información aportada. Consultar al usuario los datos relevantes que falten para organizar o preparar el caso, sin volver a pedir lo que ya esté confirmado.
-- Usar `AskUserQuestion` en Claude Code y `request_user_input_async` en Codex, o `request_user_input` cuando esté disponible y permita la consulta. Aplicar la equivalencia y la alternativa en texto de `AGENTS.md` si no hay una herramienta apropiada.
+- Preguntar con `AskUserQuestion` en Claude Code. En Codex, escribir la pregunta en el chat y terminar el turno hasta la respuesta, sin usar `request_user_input` ni `request_user_input_async` (ver **Herramienta de preguntas** en `AGENTS.md`).
 - Si falta identificar el juzgado, la persona o el número de acta, esperar la respuesta antes de crear la carpeta o mover los originales. Conservarlos mientras tanto en su ubicación de entrada y continuar solo con tareas independientes. Esta espera es la excepción temporal a la regla de no dejar documentos en la raíz.
-- No usar `juzgados/por-identificar/`, `sin-titular` ni datos inventados para un caso nuevo. La falta de respuesta, incluso con una herramienta asíncrona, no autoriza a clasificarlo por suposición.
+- No usar `juzgados/por-identificar/`, `sin-titular` ni datos inventados para un caso nuevo. La falta de respuesta no autoriza a clasificarlo por suposición.
 - Distinguir los datos que el usuario puede aportar de las omisiones del acta: una aclaración del usuario no subsana ni borra una omisión documental que deba registrarse como `[FALTA]`.
 
 ## Seguimiento de estado y vencimientos

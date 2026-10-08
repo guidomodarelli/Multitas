@@ -4,5 +4,6 @@
 [features]
 # Hooks de .codex/hooks.json (equivalente a los hooks de .claude/settings.json).
 hooks = true
-# Habilita request_user_input fuera del modo plan (equivalente a AskUserQuestion de Claude Code).
-default_mode_request_user_input = true
+# Desactivada: request_user_input se omite solo tras un timeout. En Codex las preguntas se hacen en texto
+# y el turno termina hasta la respuesta (ver "Herramienta de preguntas" en AGENTS.md).
+default_mode_request_user_input = false
