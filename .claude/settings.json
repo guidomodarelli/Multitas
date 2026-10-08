@@ -1,4 +1,6 @@
 {
+  "askUserQuestionTimeout": "never",
+  "dialogExpiry": "never",
   "hooks": {
     "SessionStart": [
       {
