@@ -2,9 +2,14 @@
 
 **Causa N° <N° de causa> — Acta de Infracción N° <N° de acta>**
 
-**Señor/a Juez/a del <juzgado donde radica la causa>:**
+SEÑOR JUEZ ADMINISTRATIVO DE INFRACCIONES DE TRÁNSITO  
+PROVINCIA DE BUENOS AIRES – JURISDICCIÓN <jurisdicción correspondiente>
 
-**<NOMBRE APELLIDO>**, DNI N° <DNI>, con domicilio real en <domicilio real>, por derecho propio, en la causa de referencia a acta de infracción número <N° de acta>, a V.S. respetuosamente me presento y digo:
+**S/D**
+
+**Autoridad de radicación: <juzgado donde radica la causa>**
+
+Por la presente, yo, **<NOMBRE APELLIDO>**, DNI N° <DNI>, con domicilio real en <domicilio real>, por derecho propio, en la causa de referencia a acta de infracción número <N° de acta>, a V.S. respetuosamente me presento y digo:
 
 ## I. OBJETO
 

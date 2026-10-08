@@ -12,7 +12,12 @@ LEY_13927 = "https://normas.gba.gob.ar/documentos/0YqDnfd0.html"
 SECTIONS = "\n\n".join(f"## {number}. SECCIÓN\n\nTexto." for number in ("I", "II", "III", "IV", "V", "VI", "VIII", "IX"))
 VALID_DESCARGO = f"""**FORMULA DESCARGO. PLANTEA NULIDAD. OFRECE PRUEBA.**
 
-**NOMBRE APELLIDO**, DNI N° 1, con domicilio real en Calle 1, por derecho propio, en la causa de referencia a acta de infracción número **{ACTA}**, a V.S. respetuosamente me presento y digo:
+SEÑOR JUEZ ADMINISTRATIVO DE INFRACCIONES DE TRÁNSITO  
+PROVINCIA DE BUENOS AIRES – JURISDICCIÓN LA PLATA
+
+**S/D**
+
+Por la presente, yo, **NOMBRE APELLIDO**, DNI N° 1, con domicilio real en Calle 1, por derecho propio, en la causa de referencia a acta de infracción número **{ACTA}**, a V.S. respetuosamente me presento y digo:
 
 {SECTIONS}
 
@@ -54,6 +59,17 @@ class CheckDescargoTest(unittest.TestCase):
 
     def test_valid_descargo_passes(self):
         self.assertEqual(self.check(VALID_DESCARGO), ([], []))
+
+    def test_required_heading_parts_are_checked(self):
+        for old, new, expected in (
+            ("SEÑOR JUEZ ADMINISTRATIVO DE INFRACCIONES DE TRÁNSITO", "Señor Juez", "destinatario"),
+            ("JURISDICCIÓN LA PLATA", "JURISDICCIÓN <jurisdicción>", "jurisdicción concreta"),
+            ("**S/D**", "S/D", "S/D en negrita"),
+            ("Por la presente, yo,", "", "presentación debe comenzar"),
+        ):
+            with self.subTest(part=old):
+                problems, _ = self.check(VALID_DESCARGO.replace(old, new))
+                self.assertTrue(any(expected in problem for problem in problems))
 
     def test_third_person_header_is_rejected(self):
         problems, _ = self.check(VALID_DESCARGO.replace("me presento y digo", "se presenta y dice"))

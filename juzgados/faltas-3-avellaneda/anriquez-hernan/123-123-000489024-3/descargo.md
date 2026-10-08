@@ -2,9 +2,14 @@
 
 **Causa N° 123-123-000489024-3-00 — Acta de Infracción N° 123-123-000489024-3**
 
-**Señor/a Juez/a del Juzgado de Faltas Municipal N° 3 de Avellaneda:**
+SEÑOR JUEZ ADMINISTRATIVO DE INFRACCIONES DE TRÁNSITO  
+PROVINCIA DE BUENOS AIRES – JURISDICCIÓN AVELLANEDA
 
-**HERNÁN MAURICIO ANRIQUEZ**, DNI N° 39.663.732, con domicilio real en Calle 874 N° 3633, Villa La Florida, Partido de Quilmes, Provincia de Buenos Aires, por derecho propio, en la causa de referencia a acta de infracción número 123-123-000489024-3, a V.S. respetuosamente me presento y digo:
+**S/D**
+
+**Autoridad de radicación: Juzgado de Faltas Municipal N° 3 de Avellaneda**
+
+Por la presente, yo, **HERNÁN MAURICIO ANRIQUEZ**, DNI N° 39.663.732, con domicilio real en Calle 874 N° 3633, Villa La Florida, Partido de Quilmes, Provincia de Buenos Aires, por derecho propio, en la causa de referencia a acta de infracción número 123-123-000489024-3, a V.S. respetuosamente me presento y digo:
 
 ## I. OBJETO
 

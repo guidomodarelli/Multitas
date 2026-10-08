@@ -2,7 +2,7 @@
 
 Controla en cada juzgados/<juzgado>/<persona>/<acta>/descargo.md:
   - Encabezado: título, fórmula "en la causa de referencia a acta de infracción número <acta>" con el
-    número de la carpeta y "me presento y digo", sin domicilio procesal, electrónico ni patrocinio, y sin [COMPLETAR].
+    número de la carpeta, destinatario y jurisdicción, S/D en negrita, "Por la presente, yo," y "me presento y digo", sin domicilio procesal, electrónico ni patrocinio, y sin [COMPLETAR].
   - Estructura: secciones I a X (la VII, prescripción, es opcional).
   - Cierre: las dos líneas obligatorias después del petitorio; el escrito termina ahí, sin anexo de
     normativa, tabla de fuentes, "Proveer de conformidad", "SERÁ JUSTICIA", línea de firma ni bloque de DNI.
@@ -109,6 +109,15 @@ def check_descargo(path):
         problems.append(f'el encabezado debe decir "{CAUSE_FORMULA.format(acta=acta)}"')
     if "me presento y digo" not in plain_header:
         problems.append('el encabezado debe estar en primera persona: "me presento y digo"')
+    if "SEÑOR JUEZ ADMINISTRATIVO DE INFRACCIONES DE TRÁNSITO" not in plain_header:
+        problems.append("falta la fórmula obligatoria de destinatario del encabezado")
+    jurisdiction = re.search(r"PROVINCIA DE BUENOS AIRES – JURISDICCIÓN ([^\n]+)", header)
+    if not jurisdiction or not jurisdiction.group(1).strip(" *") or "<" in jurisdiction.group(1):
+        problems.append("falta la jurisdicción concreta en el encabezado obligatorio")
+    if not re.search(r"^\*\*S/D\*\*\s*$", header, re.MULTILINE):
+        problems.append("el encabezado debe incluir S/D en negrita")
+    if "Por la presente, yo," not in plain_header:
+        problems.append('la presentación debe comenzar con "Por la presente, yo,"')
     problems += [f"el encabezado no puede incluir {name}" for name, pattern in FORBIDDEN_HEADER_PATTERNS.items() if pattern.search(header)]
 
     sections = set(SECTION_PATTERN.findall(text))

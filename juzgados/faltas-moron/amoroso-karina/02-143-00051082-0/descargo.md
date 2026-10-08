@@ -2,9 +2,14 @@
 
 **Causa N° 02-143-00051082-0-00 — Acta de Infracción N° 02-143-00051082-0 — Dominio OIS412**
 
-**Señor/a Juez/a de Faltas de la Municipalidad de Morón:**
+SEÑOR JUEZ ADMINISTRATIVO DE INFRACCIONES DE TRÁNSITO  
+PROVINCIA DE BUENOS AIRES – JURISDICCIÓN MORÓN
 
-**KARINA ALEJANDRA AMOROSO**, DNI N° **25.039.380**, con domicilio real en **San Lorenzo 4450, Olavarría, Provincia de Buenos Aires**, por derecho propio y en mi carácter de titular del vehículo Peugeot 408 Allure 2.0N, dominio OIS412, conforme la cédula que acompaño, en la causa de referencia a acta de infracción número 02-143-00051082-0, a V.S. respetuosamente me presento y digo:
+**S/D**
+
+**Autoridad de radicación: Juzgado de Faltas de la Municipalidad de Morón**
+
+Por la presente, yo, **KARINA ALEJANDRA AMOROSO**, DNI N° **25.039.380**, con domicilio real en **San Lorenzo 4450, Olavarría, Provincia de Buenos Aires**, por derecho propio y en mi carácter de titular del vehículo Peugeot 408 Allure 2.0N, dominio OIS412, conforme la cédula que acompaño, en la causa de referencia a acta de infracción número 02-143-00051082-0, a V.S. respetuosamente me presento y digo:
 
 ## I. OBJETO
 

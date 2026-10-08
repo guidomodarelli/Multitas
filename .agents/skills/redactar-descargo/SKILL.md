@@ -18,7 +18,7 @@ Tiene que existir el análisis del acta (`analisis.md` en la carpeta del acta). 
 ## Pasos
 
 1. **Partir de la plantilla** `.agents/skills/redactar-descargo/assets/plantilla-descargo.md` y guardarla en la carpeta del acta como `descargo.md`. Si el descargo ya existe, editarlo en lugar de rehacerlo.
-2. **Completar el encabezado** solo con nombre, DNI y domicilio real, con la fórmula "en la causa de referencia a acta de infracción número <N° de acta>". Sin domicilio procesal, domicilio electrónico ni patrocinio. Usar primera persona del presentante: «me presento y digo».
+2. **Completar el encabezado** con «SEÑOR JUEZ ADMINISTRATIVO DE INFRACCIONES DE TRÁNSITO», la línea «PROVINCIA DE BUENOS AIRES – JURISDICCIÓN <jurisdicción correspondiente>» y «S/D» en negrita. Identificar adicionalmente el juzgado real de radicación, también en causas municipales. Empezar la presentación con «Por la presente, yo,». Completar los datos personales solo con nombre, DNI y domicilio real, con la fórmula "en la causa de referencia a acta de infracción número <N° de acta>". Sin domicilio procesal, domicilio electrónico ni patrocinio. Usar primera persona del presentante: «me presento y digo».
 3. **Elegir los argumentos** en `.agents/skills/redactar-descargo/references/argumentos.md` según el tipo de infracción y los vicios del análisis:
    - Cada argumento tiene que apoyarse en un dato concreto del acta. Si el acta no tiene el dato que el argumento necesita, no se usa.
    - Ordenarlos del más fuerte al más débil dentro de cada sección y verificar que ninguno contradiga a otro ni reconozca la autoría.
@@ -31,6 +31,7 @@ Tiene que existir el análisis del acta (`analisis.md` en la carpeta del acta). 
 
 ## Revisión antes de entregar
 
+- [ ] El encabezado contiene la fórmula obligatoria, la jurisdicción del expediente, **S/D** y «Por la presente, yo,»; identifica el juzgado real de radicación.
 - [ ] El encabezado no tiene domicilio procesal, domicilio electrónico, patrocinio ni marcadores `[COMPLETAR]`.
 - [ ] Dice "en la causa de referencia a acta de infracción número <N° de acta>", con el número completo.
 - [ ] Están las secciones I a X; la VII (prescripción) se omite o queda como reserva si no aplica.

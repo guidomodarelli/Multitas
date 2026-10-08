@@ -20,6 +20,15 @@ Para futuras actas, consultar los modelos disponibles en `.agents/materiales/mod
 
 - Título: "Formula descargo. Plantea nulidad. Ofrece prueba" (con "Hace reserva" si corresponde).
 - Número de causa y número de acta, y el juzgado al que se dirige.
+- Todos los descargos actuales y futuros contienen este encabezado, con la jurisdicción real del expediente y «S/D» en negrita:
+
+  > SEÑOR JUEZ ADMINISTRATIVO DE INFRACCIONES DE TRÁNSITO  
+  > PROVINCIA DE BUENOS AIRES – JURISDICCIÓN <jurisdicción correspondiente>
+  >
+  > **S/D**
+
+- El párrafo de presentación empieza exactamente con «Por la presente, yo,» seguido del nombre y los demás datos del presentante.
+- La fórmula solicitada se conserva también en expedientes municipales; se identifica adicionalmente el juzgado de radicación real, sin cambiar su competencia ni inventar su número.
 - Datos del presentante: nombre, DNI y domicilio real, por derecho propio, solo con lo que consta en el acta o lo que aportó el usuario.
 - **Nunca** se incluyen cláusulas de domicilio procesal (constituido), domicilio electrónico ni patrocinio letrado. La prohibición es independiente del contenido: rige tanto si la cláusula lleva marcadores como `[COMPLETAR…]` como si tiene datos reales. Aunque el usuario aporte esos datos, no se agregan al escrito. Si conviene constituir domicilio o contar con patrocinio, se lo menciona solo en las notas para el presentante.
 - La mención de la causa siempre dice **"en la causa de referencia a acta de infracción número <N° de acta>"**, con el número de acta completo, con dígito verificador, tal como figura en el acta analizada. Nunca queda solo "en la causa de referencia".
@@ -31,7 +40,7 @@ Para futuras actas, consultar los modelos disponibles en `.agents/materiales/mod
 
 **Correcto:**
 
-> **NOMBRE APELLIDO**, DNI N° …, con domicilio real en …, por derecho propio, en la causa de referencia a acta de infracción número <N° de acta>, a V.S. respetuosamente me presento y digo:
+> Por la presente, yo, **NOMBRE APELLIDO**, DNI N° …, con domicilio real en …, por derecho propio, en la causa de referencia a acta de infracción número <N° de acta>, a V.S. respetuosamente me presento y digo:
 
 Por ejemplo: "en la causa de referencia a acta de infracción número 123-123-000489024-3".
 

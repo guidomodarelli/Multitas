@@ -2,9 +2,14 @@
 
 **Causa N.º 02-163-00572543-5-00 — Acta de Infracción N.º 02-163-00572543-5**
 
-**Señor/a Juez/a del Juzgado Administrativo de Infracciones de Tránsito Provincial de La Plata:**
+SEÑOR JUEZ ADMINISTRATIVO DE INFRACCIONES DE TRÁNSITO  
+PROVINCIA DE BUENOS AIRES – JURISDICCIÓN LA PLATA
 
-**DIEGO EMIR MORALES**, DNI N.º **38.436.727**, con domicilio real en **Necochea 1381, Azul, provincia de Buenos Aires, CP 7300**, por derecho propio, en la causa de referencia a acta de infracción número **02-163-00572543-5**, a V.S. respetuosamente me presento y digo:
+**S/D**
+
+**Autoridad de radicación: Juzgado Administrativo de Infracciones de Tránsito Provincial de La Plata**
+
+Por la presente, yo, **DIEGO EMIR MORALES**, DNI N.º **38.436.727**, con domicilio real en **Necochea 1381, Azul, provincia de Buenos Aires, CP 7300**, por derecho propio, en la causa de referencia a acta de infracción número **02-163-00572543-5**, a V.S. respetuosamente me presento y digo:
 
 ## I. OBJETO
 
