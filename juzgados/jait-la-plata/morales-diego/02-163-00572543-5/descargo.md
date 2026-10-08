@@ -59,6 +59,12 @@ Requiero la fecha y constancia de despacho, el contenido enviado, el acuse dilig
 
 Los treinta días de pago voluntario y los quince posteriores para descargo informados en el documento coinciden con el [artículo 35 inciso G del Anexo I](https://normas.gba.gob.ar/documentos/B3yPzhj0.html#:~:text=ART%C3%8DCULO%2035.%20%28Art%C3%ADculo%20sustituido%20por%20Decreto%201350%2F2018%29) del Decreto 532/09. Lo objetado es atribuir eficacia preclusiva al **14/04/2026** sin una notificación acreditada. Pido admitir el descargo bajo el principio del formalismo moderado y, si fuera necesario, ampliar fundadamente el plazo por las circunstancias expuestas y el domicilio en Azul. La fecha de descarga se informa sin reconocer un diligenciamiento anterior ni consentir sus eventuales defectos.
 
+**Petición subsidiaria de habilitación o restitución del pago voluntario.** Mantengo como pretensiones principales la nulidad y la absolución. Únicamente si no fueran acogidas, solicito que V.S. examine y, de considerarlo procedente dentro de sus atribuciones, habilite o restituya la opción de pago voluntario con el beneficio del 50 %, aun cuando el cupón se encuentre vencido o el sistema no ofrezca actualmente esa opción. Fundo esta solicitud en que manifiesto no haber recibido notificación fehaciente y haber conocido la actuación mediante descarga del 28/09/2026, por lo que no tuve una oportunidad oportunamente informada de ejercer aquella opción.
+
+El [artículo 33 inciso b del Anexo I del Decreto 532/09](https://normas.gba.gob.ar/documentos/B3yPzhj0.html#:~:text=ART%C3%8DCULO%2033.%20%28Art%C3%ADculo%20sustituido%20por%20Decreto%201350%2F2018%29) establece el descuento del 50 % sobre el mínimo para la modalidad de pago voluntario: en la escala imputada equivaldría a **75 UF**, al valor que corresponda al pago. Solicito que se resuelva expresamente la procedencia de su restitución y, de accederse, se emita un nuevo cupón y se informe el plazo para optar. Si V.S. entiende que carece de atribuciones para concederla, solicito que indique la vía y autoridad competente para examinar el pedido.
+
+No invoco una restitución automática ni afirmo que el vencimiento o la falta de oferta en el portal queden sin efecto por presentar este escrito. Este pedido condicional no constituye pago, acogimiento ni allanamiento actual; cualquier opción posterior deberá adoptarse con conocimiento de los efectos asimilables al allanamiento que establece el artículo 35 inciso G del Anexo I. Si el beneficio se deniega, mantengo el pedido subsidiario de aplicación del mínimo legal ante una eventual condena.
+
 ## V. FALTA DE ACREDITACIÓN COMPLETA DE LA LEGALIDAD DE LA CONSTATACIÓN
 
 Se ha localizado la **[Disposición ANSV 779/2022](https://servicios.infoleg.gob.ar/infolegInternet/anexos/370000-374999/373476/norma.htm#:~:text=ART%C3%8DCULO%201%C2%B0.%2D), artículo 1**, que homologa y autoriza al Municipio de Cañuelas a utilizar un dispositivo fijo ANCA, modelo NEO REV2, serie **407**, en la **RN 205, km 69,500**, en ambos sentidos.
@@ -123,10 +129,11 @@ Por lo expuesto, solicito a V.S.:
 1. Que se me tenga por presentado y se admita el descargo, sin oponer un vencimiento basado en una notificación no acreditada.
 2. Que se declare la nulidad del Acta de Infracción N.º **02-163-00572543-5** y de los actos que dependan de ella, si no se acredita la regularidad esencial expuesta, disponiéndose el archivo; y que se aplique la nulidad del artículo 28 bis si se comprueban sus presupuestos.
 3. En subsidio, que se disponga la absolución por insuficiencia de prueba idónea de la infracción.
-4. En ulterior subsidio, sin reconocimiento alguno, que se examine la calificación a la luz de la precisión metrológica y se aplique el mínimo de **150 UF** de la escala imputada, sin agravaciones carentes de fundamento.
-5. Que se otorgue vista íntegra y oportunidad de ampliar la defensa; si fuere necesario, que se amplíe fundadamente el plazo por las circunstancias expuestas.
-6. Que se produzca la prueba ofrecida y se dicte resolución fundada sobre todas las cuestiones; con costas conforme corresponda al régimen aplicable.
-7. Que se tengan presentes las reservas formuladas.
+4. Si se rechazan la nulidad y la absolución, que se examine y conceda, dentro de las atribuciones del órgano, la habilitación o restitución del pago voluntario con bonificación del 50 % sobre el mínimo (**75 UF**), aun si está vencido o no disponible en el sistema, por las razones expuestas; sin tener esta petición por allanamiento actual. De accederse, emitir nuevo cupón e informar plazo y condiciones; si V.S. carece de atribuciones, indicar la vía y autoridad competente.
+5. Si se deniega ese beneficio, sin reconocimiento alguno, que se examine la calificación a la luz de la precisión metrológica y se aplique el mínimo de **150 UF** de la escala imputada, sin agravaciones carentes de fundamento.
+6. Que se otorgue vista íntegra y oportunidad de ampliar la defensa; si fuere necesario, que se amplíe fundadamente el plazo por las circunstancias expuestas.
+7. Que se produzca la prueba ofrecida y se dicte resolución fundada sobre todas las cuestiones; con costas conforme corresponda al régimen aplicable.
+8. Que se tengan presentes las reservas formuladas.
 
 A la espera de una resolución favorable a lo solicitado.  
 Saludo a Ud. Atentamente

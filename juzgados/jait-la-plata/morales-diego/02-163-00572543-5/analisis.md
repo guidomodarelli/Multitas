@@ -84,11 +84,13 @@ El registro contiene fecha, velocidad y ubicación; no corresponde alegar ausenc
 
 ### Evaluación de la estrategia — 08/10/2026
 
-**Vía elegida: nulidad y, subsidiariamente, absolución.** La documentación disponible permite cuestionar la trazabilidad de la actuación, la competencia e intervención de los funcionarios y los presupuestos técnicos de la medición. La nulidad de señalización queda condicionada a probar los presupuestos del art. 28 bis. No hay todavía elementos para descartar fundadamente todas esas defensas ni para garantizar su éxito; por eso no corresponde pasar ahora al pedido del 50 %.
+**Vía elegida: nulidad y, subsidiariamente, absolución.** La documentación disponible permite cuestionar la trazabilidad de la actuación, la competencia e intervención de los funcionarios y los presupuestos técnicos de la medición. La nulidad de señalización queda condicionada a probar los presupuestos del art. 28 bis. No hay todavía elementos para descartar fundadamente todas esas defensas ni para garantizar su éxito. Conforme a la última instrucción del usuario, se conserva esa vía principal y se agrega una petición subsidiaria de habilitación o restitución del 50 % por la incertidumbre del resultado, incluso si está vencido o no disponible, fundada en la falta de notificación fehaciente invocada.
 
 La copia no demuestra por sí sola la inexistencia de certificados o notificaciones. El expediente completo, la validación de la intervención del funcionario, los certificados vigentes, la asignación inequívoca del evento y la prueba del límite y de la señalización permitirán revisar la viabilidad. Si esos elementos acreditan regularidad y no subsiste una defensa concreta para dejar sin efecto la imputación, se evaluará el beneficio económico disponible, sin esperar necesariamente una sentencia.
 
 Antes de presentar debe comprobarse la disponibilidad del pago voluntario o de su prórroga y explicarse que avanzar con el descargo puede afectar esa posibilidad. El descuento del 50 % no queda reservado por esta evaluación. La guía provincial consultada el 08/10/2026 exige para la prórroga web que no exista presentación ni operación del juzgado: https://www.gba.gob.ar/seguridadvial/preguntas_frecuentes_0 .
+
+Referencias de redacción consultadas el 08/10/2026: `.agents/materiales/modelos/descargo-velocidad-nulidad-y-plan-de-pagos.docx` y `descargo-municipal-pago-voluntario-sin-notificacion.docx`. Se tomó la estructura de nulidad principal y petición económica subsidiaria; no se trasladaron sus datos, reconocimiento de deuda ni solicitud de cuotas. El segundo modelo atribuye el pago voluntario al art. 86 de la Ley 24.449: se descarta esa cita incorrecta (la regulación nacional está en el art. 85), manteniendo los arts. 33.b y 35.G del Anexo I provincial ya verificados. Los modelos no acreditan por sí mismos que un juzgado haya concedido una restitución ni que tenga una facultad general de reabrir el beneficio.
 
 ## 4. Notas para el presentante
 
@@ -100,7 +102,7 @@ Antes de presentar debe comprobarse la disponibilidad del pago voluntario o de s
 - Pedir expediente íntegro, certificados, original digital y prueba de cartelería; un certificado vigente puede debilitar el planteo técnico.
 - RN/RP y campo “No identif.: NO” son objeciones de consistencia, no nulidades automáticas.
 - La autorización nacional localizada y el campo de firma digital deben conservarse en la discusión; no ocultarlos.
-- Actualización del 08/10/2026: encabezado sin título ni bloque duplicado de causa. Por la nueva prioridad indicada por el usuario, se retiró la petición del 50 %; se mantiene la vía de nulidad, absolución y el mínimo legal como defensa eventual frente a condena. El PDF existente quedó desactualizado.
+- Actualización del 08/10/2026: encabezado sin título ni bloque duplicado de causa. Se mantiene nulidad y absolución como pretensiones principales y se solicita subsidiariamente habilitar o restituir el 50 %, incluso si está vencido o no disponible. El mínimo legal queda para el caso de denegación del beneficio y eventual condena. PDF actualizado a la versión del escrito del 08/10/2026.
 - Antes de presentar, revisar si sigue disponible la prórroga del 50 % en Mi Web: la guía provincial exige que no exista presentación ni operación del juzgado. La petición judicial subsidiaria no garantiza el beneficio; el pago voluntario efectivo implica allanamiento. Ver https://www.gba.gob.ar/seguridadvial/preguntas_frecuentes_0 .
 
 ## 5. Fuentes normativas verificadas
