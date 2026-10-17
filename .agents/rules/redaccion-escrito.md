@@ -6,10 +6,6 @@ Aplica a todo descargo. La skill `redactar-descargo` explica el procedimiento; e
 
 Cuando el usuario solicite respuestas a consultas sobre infracciones de tránsito para historias de Instagram, redactarlas de forma concisa e informativa, con lenguaje claro y un cierre breve que invite a seguir consultando. Adaptar la extensión al formato de historias, sin trasladar la estructura forense del descargo a estas respuestas.
 
-## Consultas para historias de Instagram
-
-Cuando el usuario solicite respuestas a consultas sobre infracciones de tránsito para historias de Instagram, redactarlas de forma concisa e informativa, con lenguaje claro y un cierre breve que invite a seguir consultando. Adaptar la extensión al formato de historias, sin trasladar la estructura forense del descargo a estas respuestas.
-
 ## Alcance
 
 Escrito forense de unas 5 páginas, con el nivel técnico de una presentación judicial. No debe ser un modelo genérico: cada argumento se apoya en un dato concreto del acta o de la notificación.
