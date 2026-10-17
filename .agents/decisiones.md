@@ -10,6 +10,7 @@ Historial de las instrucciones generales del usuario que fijaron o cambiaron una
 
 | Fecha | Decisión | Dónde quedó | Commit | Reemplaza |
 |---|---|---|---|---|
+| 17/10/2026 | Responder consultas para historias de Instagram de forma concisa e informativa, con lenguaje claro y un cierre que invite a seguir consultando. | rules/redaccion-escrito.md | Commit que incorpora esta fila | — |
 | 07/10/2026 | Toda norma y artículo citado se verifica en un sitio oficial y se enlaza. | `rules/verificacion-normativa.md` | 1c1b479 | — |
 | 07/10/2026 | La salida es siempre `.md`. El PDF se genera solo si el usuario lo pide o confirma por su cuenta que el escrito está bien. | `rules/formato-salida.md` | a60e4f4 | Salida siempre en PDF |
 | 07/10/2026 | El encabezado del descargo nunca lleva domicilio procesal ni electrónico ni patrocinio letrado, aunque digan `[COMPLETAR]`. | `rules/redaccion-escrito.md` | 0108a0d | — |
