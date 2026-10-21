@@ -10,6 +10,7 @@ Historial de las instrucciones generales del usuario que fijaron o cambiaron una
 
 | Fecha | Decisión | Dónde quedó | Commit | Reemplaza |
 |---|---|---|---|---|
+| 21/10/2026 | Extender la divulgación clara a reels, adaptar el lenguaje a la comunidad destinataria, responder con fuentes oficiales y distinguir hechos comprobados de datos pendientes; consultar dudas y proponer preguntas útiles sin inventar ni prometer anulaciones. | rules/redaccion-escrito.md | Commit que incorpora esta fila | Amplía el criterio para historias del 17/10/2026 |
 | 17/10/2026 | Responder consultas para historias de Instagram de forma concisa e informativa, con lenguaje claro y un cierre que invite a seguir consultando. | rules/redaccion-escrito.md | Commit que incorpora esta fila | — |
 | 07/10/2026 | Toda norma y artículo citado se verifica en un sitio oficial y se enlaza. | `rules/verificacion-normativa.md` | 1c1b479 | — |
 | 07/10/2026 | La salida es siempre `.md`. El PDF se genera solo si el usuario lo pide o confirma por su cuenta que el escrito está bien. | `rules/formato-salida.md` | a60e4f4 | Salida siempre en PDF |

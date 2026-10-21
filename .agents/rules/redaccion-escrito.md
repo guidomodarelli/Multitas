@@ -2,9 +2,11 @@
 
 Aplica a todo descargo. La skill `redactar-descargo` explica el procedimiento; esta regla fija lo que el escrito debe cumplir siempre.
 
-## Consultas para historias de Instagram
+## Contenidos de divulgación para redes sociales
 
-Cuando el usuario solicite respuestas a consultas sobre infracciones de tránsito para historias de Instagram, redactarlas de forma concisa e informativa, con lenguaje claro y un cierre breve que invite a seguir consultando. Adaptar la extensión al formato de historias, sin trasladar la estructura forense del descargo a estas respuestas.
+Cuando el usuario solicite respuestas a consultas sobre infracciones de tránsito para historias de Instagram o reels, redactarlas de forma concisa e informativa, con lenguaje comprensible para la comunidad destinataria y un cierre breve que invite a seguir consultando. Adaptar la extensión y la estructura al formato solicitado, sin trasladar la estructura forense del descargo a estas respuestas.
+
+Responder las preguntas planteadas con fuentes oficiales verificadas y distinguir la norma, el anuncio institucional y la documentación que acredita la situación concreta. Si falta evidencia, indicar qué no se pudo comprobar y consultar los datos necesarios antes de afirmar una conclusión individual. Se pueden proponer preguntas adicionales útiles, sin inventar hechos ni prometer la anulación de multas.
 
 ## Alcance
 
