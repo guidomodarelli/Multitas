@@ -9,7 +9,7 @@ Por la presente, yo, **JUAN PABLO AGUILAR**, DNI N° **26.796.596**, con domicil
 
 ## I. OBJETO
 
-Formulo descargo y planteo la nulidad del acta y de los actos posteriores que dependan de los defectos que expongo. Subsidiariamente, solicito mi absolución por insuficiencia de prueba de la conducta atribuida. Para el supuesto de rechazo de esas defensas, solicito que se resuelva expresamente mi petición de habilitación o restitución del beneficio del pago voluntario del 50 %, antes de exigirme el pago íntegro y sin considerar esta solicitud como reconocimiento de la infracción.
+Formulo descargo y planteo la nulidad del acta y de los actos posteriores que dependan de los defectos que expongo. Subsidiariamente, solicito mi absolución por insuficiencia de prueba de la conducta atribuida.
 
 La imputación corresponde al dominio AB922DF, Renault Kangoo, año 2017, y ubica el supuesto hecho el 26 de diciembre de 2022, a las 10:39, en «AV. DIAZ VELEZ CRUCE EUROPA 1901», La Matanza. Se invoca el artículo 22 y se emplea la descripción conjunta de semáforo o barrera de paso a nivel. Su encuadre corresponde al [artículo 22, inciso a), del Anexo V del Decreto 532/09](https://normas.gba.gob.ar/documentos/B3yPzhj0.html#:~:text=ART%C3%8DCULO%2022%20%28refiere%20al%20art%C3%ADculo%2044%20de%20la%20Ley%20Nacional%20n%C2%BA%2024.449%29), referido al artículo 44 de la Ley 24.449, con escala de 300 a 1.000 UF para la figura imputada.
 
@@ -89,6 +89,14 @@ Si se incorpora documentación adicional, solicito conocerla y disponer de oport
 
 Me reservo los recursos previstos en el [artículo 40 de la Ley 13.927](https://normas.gba.gob.ar/documentos/0YqDnfd0.html#:~:text=ART%C3%8DCULO%2040.) y las vías judiciales pertinentes. Mantengo planteada la cuestión federal relativa a mi derecho de defensa y al debido proceso para las instancias que correspondan, en los términos del [artículo 14 de la Ley 48](https://www.argentina.gob.ar/normativa/nacional/ley-48-116296/actualizacion#:~:text=Art.%2014.).
 
+## IX BIS. SOLICITUD SUBSIDIARIA DE HABILITACIÓN O RESTITUCIÓN DEL PAGO VOLUNTARIO
+
+Únicamente para el supuesto de rechazo de mis planteos de nulidad y absolución, solicito que se habilite o restituya la oportunidad de optar por el **pago voluntario con descuento del 50 % sobre el mínimo legal**, mediante la emisión de un cupón válido y la comunicación de sus condiciones antes de exigirme el importe íntegro.
+
+Fundo esta petición en que la notificación emitida el 16/05/2023 ofreció expresamente el beneficio, pero su acuse está vacío y no permite acreditar cuándo habría dispuesto de una oportunidad efectiva para utilizarlo. El vencimiento impreso del 24/07/2023 no demuestra, por sí mismo, que esa oportunidad me hubiera sido debidamente comunicada. Solicito que se valore esta circunstancia al resolver la restitución pedida, conforme al [artículo 33, apartado b), del Anexo I del Decreto 532/09](https://normas.gba.gob.ar/documentos/B3yPzhj0.html#:~:text=ART%C3%8DCULO%2033.%20%28Art%C3%ADculo%20sustituido%20por%20Decreto%201350%2F2018%29) y al régimen de notificación y pago voluntario del artículo 35, apartado G), del mismo Anexo.
+
+Mantengo íntegramente mis defensas y solicito un pronunciamiento fundado sobre esta alternativa subsidiaria. No afirmo una concesión automática después del descargo ni presto allanamiento mediante esta petición. La eventual opción de pago requerirá mi decisión expresa, con conocimiento de sus condiciones y de los efectos previstos en el [artículo 85, inciso a), de la Ley 24.449](https://www.argentina.gob.ar/normativa/nacional/ley-24449-818/actualizacion#:~:text=ARTICULO%2085.).
+
 ## X. PETITORIO
 
 Por lo expuesto, solicito:
@@ -97,7 +105,7 @@ Por lo expuesto, solicito:
 2. Que se declare la nulidad del acta por los defectos esenciales expuestos, si se verifica su ausencia originaria en el expediente, y de los actos que dependan de ellos, con archivo de la causa y adecuación de las anotaciones correspondientes.
 3. Subsidiariamente, que se me absuelva si la prueba no permite establecer suficientemente el hecho y su atribución, valorando conjuntamente las objeciones de identificación, secuencia y trazabilidad.
 4. En ulterior subsidio, que se aplique el mínimo de 300 UF de la figura imputada, sin agravaciones carentes de fundamento individual.
-5. Para el supuesto de rechazo de las defensas anteriores, que se habilite o restituya la oportunidad de optar por el **pago voluntario con descuento del 50 % sobre el mínimo**, con emisión de un cupón válido e información de sus condiciones antes de exigirme el importe íntegro. Fundo este pedido en la falta de recepción acreditada y en que el propio documento ofreció ese beneficio sin permitir comprobar una oportunidad efectiva de utilizarlo. Invoco el [artículo 33, apartado b), del Anexo I del Decreto 532/09](https://normas.gba.gob.ar/documentos/B3yPzhj0.html#:~:text=ART%C3%8DCULO%2033.%20%28Art%C3%ADculo%20sustituido%20por%20Decreto%201350%2F2018%29). Solicito un pronunciamiento fundado; no afirmo una concesión automática después del descargo ni presto allanamiento mediante esta petición. La eventual opción de pago requerirá mi decisión expresa, con conocimiento de los efectos previstos en el [artículo 85, inciso a), de la Ley 24.449](https://www.argentina.gob.ar/normativa/nacional/ley-24449-818/actualizacion#:~:text=ARTICULO%2085.).
+5. Para el supuesto de rechazo de mis defensas de nulidad y absolución, que se habilite o restituya la oportunidad de optar por el pago voluntario con descuento del 50 % sobre el mínimo, en los términos y con los fundamentos del acápite IX BIS, sin tener esta petición por reconocimiento del hecho o allanamiento.
 6. Que se tenga presente la documental, se conceda vista del expediente y la exhibición puntual solicitada, y se me permita controvertir cualquier prueba incorporada antes de resolver.
 7. Que, si existieran actos dictados presuponiendo una notificación no acreditada, se revisen sus efectos y se restituya mi oportunidad de defensa; subsidiariamente, se amplíe el plazo defensivo por la distancia entre Azul y La Matanza, conforme al artículo 35, apartado G), del Anexo I del Decreto 532/09.
 8. Que se tengan presentes las reservas y se me notifique fehacientemente la resolución que se dicte, sin imponer costas o accesorios derivados de una mora no acreditada, en cuanto corresponda.

@@ -56,6 +56,10 @@ Dejo expresamente aclarado que nada de lo que aquí expongo importa reconocimien
 
 Me reservo el derecho de interponer los recursos de revocatoria y apelación previstos en el art. 40 de la Ley 13.927. Hago reserva del caso federal en los términos del art. 14 de la Ley 48, por encontrarse comprometidas las garantías de los arts. 18 y 75 inc. 22 CN y 8 CADH.
 
+## IX BIS. SOLICITUD SUBSIDIARIA DE HABILITACIÓN O RESTITUCIÓN DEL PAGO VOLUNTARIO
+
+<Sección opcional: eliminarla si la estrategia no justifica el pedido. Si se incluye, fundamentar en las circunstancias del caso la solicitud subsidiaria del 50 %, para el supuesto de rechazo de las defensas principales, sin afirmar concesión automática ni reconocer hechos o prestar allanamiento. Incorporar las citas verificadas y sus enlaces. No incluir este pedido en el objeto; agregar al petitorio una solicitud breve que remita a este acápite.>
+
 ## X. PETITORIO
 
 Por todo lo expuesto, solicito a V.S.:
