@@ -35,6 +35,10 @@ Dejo expresamente aclarado que nada de lo que aquí expongo importa reconocimien
 
 <Según el tipo de infracción. En todos los casos: instalación y operación, cadena de custodia, integridad de la imagen y carga de la prueba.>
 
+## VI BIS. CUESTIONAMIENTO DE LA IDENTIFICACIÓN FOTOGRÁFICA DEL DOMINIO
+
+<Sección opcional: conservarla cuando existan datos concretos que justifiquen discutir la identificación. Exponer la calidad del recorte, la lectura de letras y números y la correspondencia con las imágenes del evento. No afirmar error de lectura ni uso de reconocimiento automático sin respaldo. Solicitar cotejo con originales y acceso a constancias existentes pertinentes, evaluando su riesgo defensivo. Eliminarla si no corresponde.>
+
 ## VII. PRESCRIPCIÓN
 
 <Solo si corresponde. Si no aplica: omitir la sección o dejarla como reserva, citando el art. 89 de la Ley 24.449 verificado.>
