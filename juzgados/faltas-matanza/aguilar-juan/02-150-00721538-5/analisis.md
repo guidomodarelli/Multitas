@@ -1,0 +1,147 @@
+---
+estado: en-preparacion
+tipo_infraccion: semaforo
+fecha_hecho: 2022-12-26
+fecha_notificacion:
+vencimiento_pago_voluntario:
+vencimiento_descargo:
+observaciones: Emisión 16/05/2023; acuse vacío; recepción no acreditada. Cupón histórico 24/07/2023. Descargo preparado, no presentado.
+---
+
+# Análisis previo y notas internas — NO PRESENTAR
+
+**Acta 02-150-00721538-5 · Causa 02-150-00721538-5-00**
+
+Revisión: 22/10/2026. Se analizó el PDF aportado, no el expediente administrativo completo. El usuario señaló que el 16/05/2023 figura en el acta y aclaró que eso no acredita una notificación debida; no informó una fecha efectiva de recepción. Posteriormente pidió evaluar la baja calidad de la patente para nulidad o reducción al 50 %. La defensa se construye sin inventar recepción, conductor, maniobras exculpatorias o inexistencia de permisos.
+
+## 1. Datos del acta
+
+| Dato | Valor según acta / notificación |
+|---|---|
+| Acta / causa | 02-150-00721538-5 / 02-150-00721538-5-00 |
+| Fecha y hora | 26/12/2022, 10:39; capturas 10:39:23 y 10:39:28 |
+| Lugar | AV. DIAZ VELEZ CRUCE EUROPA 1901; La Matanza; sentido A |
+| Dominio / vehículo | AB922DF; Renault Kangoo PH3 Confort 1.6, año 2017; tipo impreso AUTOMÓVIL |
+| Persona imputada | Juan Pablo Aguilar, DNI 26796596 |
+| Domicilio | Barrio 18 de Abril, Av. Monseñor Caneva y Gral. Roca, Torre 7; CP 7300, Azul, Buenos Aires |
+| Conductor | [FALTA] identificación personal documentada; el formulario asigna los datos del imputado y «No identif.: NO» |
+| Titularidad registral al hecho | [FALTA] constancia registral en la documentación aportada; no se afirma que no exista en actuaciones |
+| Licencia, categoría, otorgante | [FALTA] en los campos correspondientes; no son por sí solos causales de nulidad en constatación automática |
+| Imputación | Artículo 22: no respetar luces de semáforo o barrera de paso a nivel |
+| Correspondencia normativa | Art. 22, inciso a), Anexo V del Decreto 532/09; art. 44, inciso a), Ley 24.449; 300–1.000 UF. La figura de línea/senda tiene escala distinta (50–100 UF); no se pide recalificación sin evidencia suficiente |
+| Calificación | Grave: art. 77, inciso o), Ley 24.449 |
+| Equipo | SECUTRANS, LDG, SECU3368, MC 3 |
+| Datos sobreimpresos | Rojo encendido hacía 8 s; fase roja total 24 s; amarilla total 3 s, en captura de 10:39:28 |
+| Fotos | Dos escenas 1920 × 1080 incrustadas; chapa pequeña dentro de la escena; recorte impreso grande y pixelado; vehículo con «110» en puerta trasera; colectivo atraviesa parte de la intersección |
+| Homologación y autorización del punto | [FALTA] identificación del acto y constancias de vigencia en la copia, no prueba de inexistencia |
+| Verificación periódica metrológica | No trasladar automáticamente el régimen de cinemómetros a este fiscalizador semafórico |
+| Autoridad | «AUTORIDAD MUNICIPAL»; legajo y jerarquía/cargo vacíos; reproducción gráfica atribuida a Zimerman Fabiana Judith, Subsecretaría General de Tránsito y Transporte |
+| Firma del PDF | Firma digital atribuida en apariencia a MEIJIDE Marcela Lidia, 16/05/2023 16:41; existe objeto /FT /Sig y diccionario /ByteRange con contenido CMS. No se verificó criptográficamente la firma, cadena ni revocación del certificado |
+| Emisión | 16/05/2023; no equivale a recepción |
+| Metadatos | JasperReports; iText 2.1.0 modificado con iText 5.4.3; creación D:20230516031338Z; modificación D:20230516164148-03'00'. Creación y modificación coinciden en fecha de emisión; no sostienen fabricación posterior a esa fecha |
+| Archivo de imagen | Leyenda «20230319015648.jpg» sobre captura fechada 26/12/2022. Puede ser identificador de procesamiento; no prueba adulteración |
+| Recepción / medio | [FALTA] recepción; formulario postal PROMAIL S.R.L., acuse vacío; sin otra constancia aportada |
+| Multa histórica | 300 UF × $256,80 = $77.040; ofrecimiento 50 % = $38.520; no son importes actuales confirmados |
+| Cupón | Vencimiento impreso 24/07/2023, no vencimiento defensivo acreditado |
+| Radicación | Juzgado de La Matanza, Av. Mariano Santamaría 3470, San Justo; sin número individualizado. Se organiza como faltas-matanza, omitiendo «la» por regla de nombres cortos |
+| Vía informada | Documento admite descargo por web oficial provincial; confirmar recepción efectiva de escritos de este expediente municipal y obtener cargo |
+
+## 2. Evaluación de los fundamentos
+
+1. **Recepción no acreditada y plazos no oponibles desde la emisión.** El acuse está íntegramente vacío. Es la objeción documental más concreta para cuestionar actos basados en una notificación supuesta y pedir restitución de oportunidades. No demuestra por sí sola la nulidad originaria del acta: podría existir otra notificación válida. El escrito pide nulidad de actos dependientes del defecto si los hubiera, y acceso a las constancias.
+2. **Control del despacho oportuno.** Hecho de diciembre de 2022 y emisión de mayo de 2023. Art. 35, inciso g), Ley 13.927: sesenta días hábiles para despacho. El documento no contiene constancia postal de salida. La distancia entre fechas justifica impugnar el cumplimiento, pero no se fija aquí un vencimiento exacto sin calendario completo y asuetos, ni se afirma una caducidad automática. Debe descartarse una comunicación anterior válida antes de concluir extemporaneidad del procedimiento completo.
+3. **Trazabilidad de la intervención pública.** Casilleros incompletos y denominación genérica de autoridad. Hay firma gráfica y firma digital: no alegar ausencia total. Determinar en las actuaciones si existió validación del evento y si el firmante del aviso es el constatante. La ausencia de legajo aislada tiene fuerza reducida; importa la imposibilidad de identificar una intervención esencial si también falta en origen.
+4. **Secuencia y posición del vehículo.** Dos capturas separadas por cinco segundos; rojo visible y sobreimpresión de ocho segundos en la posterior. La prueba puede favorecer la imputación. La defensa exige explicar el movimiento y la correspondencia espacial/temporal, sin afirmar que el vehículo quedó detenido, que entró en verde o que debió esquivar al colectivo.
+5. **Pixelación del dominio, solicitada por el usuario.** El recorte está degradado, pero en la foto de 10:39:23 ampliada se distinguen caracteres compatibles con AB922DF. Evaluación: argumento débil como nulidad autónoma; razonable como objeción a la calidad y al cotejo del registro, acumulada con otras. La ampliación de píxeles no recupera detalle nuevo. No se identificó un carácter inequívocamente distinto ni una patente alternativa. No afirmar «patente absolutamente ilegible», error de dominio ni vehículo ajeno. Si los originales despejan la duda, este fundamento pierde fuerza. La absolución sería pertinente solo ante una incertidumbre identificatoria real que persistiera al valorar toda la prueba.
+6. **Legalidad del equipo.** No se aportan actos de homologación ni autorización de SECU3368 en el punto y fecha. Una búsqueda oficial no localizó inequívocamente esa serie; sí existen referencias oficiales al modelo SECUTRANS LDG en otros municipios y años. No concluir que está prohibido o carece de homologación. Se mantiene una objeción acotada a la acreditación en el expediente.
+7. **Nombre de archivo y fecha de captura.** «20230319015648.jpg» no coincide nominalmente con la fecha del evento. Se incorpora solo para cotejo de trazabilidad; puede ser procesamiento posterior ordinario.
+
+### Estrategia y petición económica subsidiaria
+
+Se conserva la nulidad como pretensión principal, referida a defectos esenciales efectivamente comprobados, y la absolución por insuficiencia probatoria. El resultado es incierto: las fotografías muestran elementos de cargo y el PDF sí contiene una firma digital. La calidad de la patente no cambia por sí sola esa evaluación ni genera un derecho al 50 %.
+
+Se agrega la solicitud subsidiaria de habilitación o restitución de la oportunidad de pago voluntario porque el documento ofreció expresamente el 50 %, pero no acredita su recepción ni una oportunidad efectiva de optar. Se solicita decisión fundada antes de exigir el total; no se promete que el juez pueda o deba concederlo después del descargo. El cupón de 2023 no acredita disponibilidad actual. Consulta a información pública provincial: contempla prórroga por falta de notificación o recepción vencida bajo condiciones, entre ellas ausencia de presentación o intervención del juzgado. No se accedió al estado autenticado de esta causa ni se confirmó una práctica municipal específica: comprobarlo antes de presentar o pagar.
+
+El art. 33, apartado b), y el art. 35, apartado G), del Anexo I del Decreto 532/09 respaldan el régimen de beneficio y sus efectos; el art. 85, inciso a), Ley 24.449 dispone efectos de sanción firme para el pago con reconocimiento voluntario. No se paga, allana ni renuncia por elaborar el escrito. Una resolución fundada o la exhibición de originales concluyentes justificaría reevaluar la vía económica; también puede evaluarse antes de presentar si el beneficio está disponible y el interesado lo prefiere.
+
+### Prueba seleccionada y riesgo
+
+| Pedido | Finalidad defensiva | Riesgo y límite |
+|---|---|---|
+| Copia propia del acta y notificación | Exhibir defectos de la pieza realmente recibida para análisis | Incluye también imágenes de cargo; conservar íntegra |
+| Vista del expediente existente | Verificar notificaciones, actos posteriores y validación del evento | Puede revelar constancias válidas; acceso necesario para defenderse |
+| Archivos originales de las dos fotos y recorte, evento SECU3368 | Cotejar lectura de dominio, vínculo entre tomas, posición e identificador de archivo | Mejor definición puede confirmar AB922DF y la infracción; pedido puntual, no pericia genérica ni creación de prueba nueva |
+| Oportunidad de contradicción | Evitar decisión sin conocer documentación adicional | No impide al órgano incorporar legalmente prueba; exige acceso y defensa |
+
+Se omiten informativas automáticas al INTI, autoridad vial, registro dominial y pericias generales, cuyo objeto principal sería completar la imputación sin controversia específica. Se distingue exhibición de prueba existente de producción de nuevos informes.
+
+### Argumentos descartados o limitados
+
+- Nulidad automática por pixelación: no existe apoyo verificado para esa consecuencia y la escena permite una lectura compatible con el dominio.
+- Negar toda foto de cargo o afirmar que no se ve luz roja: contradice las imágenes incrustadas.
+- Firma exclusivamente facsimilar o inexistencia de firma digital: el PDF contiene un objeto de firma real; no se validó su eficacia criptográfica, por lo que tampoco se certifica su validez.
+- Prescripción bienal o anual municipal: la figura imputada es grave y rige el régimen especial de tránsito; al 22/10/2026 no han transcurrido cinco años desde el hecho. No se proyecta un vencimiento definitivo sin revisar interrupciones.
+- Exigir notificación personal como única forma válida: art. 35, inciso c), admite otros medios y recaudos.
+- Equiparar emisión del 16/05/2023 con recepción: el usuario aclaró expresamente esa distinción; coincide con el acuse vacío.
+- Caducidad automática por sesenta días: el art. 35, inciso g), establece el despacho, sin esa consecuencia expresa. El modelo de notificación fuera de sesenta días atribuye el régimen al art. 28 y formula nulidad automática; se corrige y no se copia su jurisprudencia sin verificar.
+- Homologación metrológica de cinemómetro, margen del 10 % y señal de velocidad a 500 metros: no corresponden a los hechos documentados de este control de semáforo.
+- Afirmar fase amarilla insuficiente: solo consta duración de tres segundos; no hay reconstrucción técnica que permita concluirlo.
+- Desconocimiento automático de la competencia municipal o exigencia de convenio de ruta nacional: no se acreditó ese carácter de la vía.
+- Afirmar adulteración por «20230319015648.jpg»: nombre compatible con gestión posterior del archivo.
+- Ausencia de testigo o firma del conductor como nulidad automática: no se utiliza en constatación remota sin hechos adicionales.
+
+## 3. Control de plazos
+
+Se ejecutó la skill calcular-plazos para el plazo de despacho desde 26/12/2022, sesenta días hábiles. El script no calculó: la URL oficial histórica de feriados 2022 devuelve HTTP 404 y no hay caché de ese año. No se alteró el script, no se inventó un calendario ni se informó una fecha exacta. Hay publicación oficial del calendario 2023, pero falta cerrar los asuetos aplicables y la base histórica completa; el descargo conserva la objeción sin cifra calculada. No se asume que la feria judicial suspenda por sí sola el trámite administrativo municipal.
+
+Para pago voluntario y descargo, el art. 35, apartado G), fija treinta días desde notificación y quince posteriores. Sin fecha fehaciente de inicio, no se completan vencimientos de seguimiento ni se cuenta desde emisión. El 24/07/2023 se registra exclusivamente como vencimiento impreso histórico del cupón. El pedido de ampliación por distancia está expresamente admitido en ese apartado; no se afirma que sea concedido automáticamente.
+
+## 4. Notas para el presentante
+
+1. El descargo está preparado en Markdown, sin campos personales pendientes, con datos del documento. No ha sido presentado. Confirmar identidad y domicilio vigentes al utilizarlo.
+2. No hay un vencimiento defensivo confirmado: falta recepción acreditada. La fecha de emisión no la sustituye; presentar con prontitud y conservar cargo.
+3. Pedir identificación del juzgado municipal concreto y canal habilitado para esta causa. La notificación no consigna número; no se inventó.
+4. Acompañar el PDF íntegro. DNI, cédula u otra prueba propia pueden sumarse al presentar si corresponde; el escrito no afirma acompañarlos sin haber sido aportados.
+5. La pixelación es objeción complementaria: la patente resulta compatible con AB922DF al ampliar la escena. No garantiza nulidad ni reducción.
+6. Las tomas muestran rojo y desplazamiento; los originales podrían fortalecer la imputación. No afirmar una maniobra exculpatoria no documentada.
+7. Verificar en el órgano competente la disponibilidad del 50 % antes de presentar o pagar. La presentación puede afectar el beneficio y la restitución pedida no está asegurada.
+8. El pago voluntario tiene efectos de reconocimiento/allanamiento y sanción firme; requiere decisión expresa. Los $38.520 son históricos, no una liquidación vigente.
+9. Si aparecen notificaciones o resoluciones posteriores, revisar inmediatamente la estrategia y sus plazos con constancias y calendario oficial; no confundir esta reserva con un recurso ya interpuesto.
+10. No se generó PDF. No se afirma prescripción consumada ni nulidad automática por falta de constancias en la copia.
+
+## 5. Fuentes normativas verificadas
+
+Consulta de textos oficiales: **22/10/2026**. Se usaron los textos actualizados y se extrajeron artículos con el script del proyecto; Constitución, CADH y Ley 48 se contrastaron también en sus páginas oficiales. Las versiones de los preceptos procedimentales utilizados en Ley 13.927 y Decreto 532/09 están identificadas en la fuente como anteriores al hecho; no se fundó la imputación en modificaciones sancionatorias posteriores.
+
+| Norma | Artículos usados y alcance | Fuente oficial |
+|---|---|---|
+| Ley 13.927 | 28: control y habilitación del sistema | https://normas.gba.gob.ar/documentos/0YqDnfd0.html#:~:text=ART%C3%8DCULO%2028. |
+| Ley 13.927 | 33: radicación municipal, criterio de clasificación interna | https://normas.gba.gob.ar/documentos/0YqDnfd0.html#:~:text=ART%C3%8DCULO%2033. |
+| Ley 13.927 | 35, incs. c), f), g): notificaciones, responsabilidad registral, despacho y defensa | https://normas.gba.gob.ar/documentos/0YqDnfd0.html#:~:text=ART%C3%8DCULO%2035. |
+| Ley 13.927 | 40: reserva de recursos; no se calcula plazo sin resolución notificada | https://normas.gba.gob.ar/documentos/0YqDnfd0.html#:~:text=ART%C3%8DCULO%2040. |
+| Decreto 532/09, Anexo I | 7: seguridad, trazabilidad y autenticidad; encabezado propio distingue el artículo del texto principal | https://normas.gba.gob.ar/documentos/B3yPzhj0.html#:~:text=ART%C3%8DCULO%207%C2%BA.%20%28Art%C3%ADculo%20sustitu%C3%ADdo%20por%20Decreto%201350%2F2018%29 |
+| Decreto 532/09, Anexo I | 33, apartado b): beneficio del 50 % sobre mínimo | https://normas.gba.gob.ar/documentos/B3yPzhj0.html#:~:text=ART%C3%8DCULO%2033.%20%28Art%C3%ADculo%20sustituido%20por%20Decreto%201350%2F2018%29 |
+| Decreto 532/09, Anexo I | 35, G): treinta días, quince posteriores, ampliación por distancia y efectos del pago | https://normas.gba.gob.ar/documentos/B3yPzhj0.html#:~:text=ART%C3%8DCULO%2035.%20%28Art%C3%ADculo%20sustituido%20por%20Decreto%201350%2F2018%29 |
+| Decreto 532/09, Anexo V | 22, a): 300–1.000 UF; línea/senda 50–100 UF | https://normas.gba.gob.ar/documentos/B3yPzhj0.html#:~:text=ART%C3%8DCULO%2022%20%28refiere%20al%20art%C3%ADculo%2044%20de%20la%20Ley%20Nacional%20n%C2%BA%2024.449%29 |
+| Decreto-Ley 8751/77 | 1: límites de aplicación frente a procedimiento especial; 38: pautas complementarias | https://normas.gba.gob.ar/documentos/DxaMGF4x.html#:~:text=Art%C3%ADculo%2038%C2%BA%3A |
+| Decreto-Ley 8751/77 | 41: valoración del acta que cumple requisitos | https://normas.gba.gob.ar/documentos/DxaMGF4x.html#:~:text=Art%C3%ADculo%2041%C2%BA%3A |
+| Ley 24.449 | 44, a): vías semaforizadas | https://www.argentina.gob.ar/normativa/nacional/ley-24449-818/actualizacion#:~:text=ARTICULO%2044. |
+| Ley 24.449 | 77, o): falta grave | https://www.argentina.gob.ar/normativa/nacional/ley-24449-818/actualizacion#:~:text=ARTICULO%2077. |
+| Ley 24.449 | 85, a): pago y sanción firme | https://www.argentina.gob.ar/normativa/nacional/ley-24449-818/actualizacion#:~:text=ARTICULO%2085. |
+| Ley 24.449 | 89: prescripción e interrupciones | https://www.argentina.gob.ar/normativa/nacional/ley-24449-818/actualizacion#:~:text=ARTICULO%2089. |
+| Constitución Nacional | 18: defensa en juicio | https://www.argentina.gob.ar/normativa/nacional/ley-24430-804/texto#:~:text=Art%C3%ADculo%2018. |
+| Constitución provincial | 15: tutela efectiva | https://normas.gba.gob.ar/dijl/constitucion/cpppal.htm#:~:text=ART%C3%8DCULO%2015. |
+| CADH, Ley 23.054 | 8: garantías judiciales | https://www.argentina.gob.ar/normativa/nacional/ley-23054-28152/texto#:~:text=Art%C3%ADculo%208. |
+| Ley 48 | 14: reserva federal | https://www.argentina.gob.ar/normativa/nacional/ley-48-116296/actualizacion#:~:text=Art.%2014. |
+
+### Consultas institucionales complementarias (no normas ni prueba del expediente)
+
+- Información provincial de prórroga del 50 %: https://ns1.infraccionesba.gba.gob.ar/preguntas-frecuentes . Condicionada; no acredita el estado individual de esta causa municipal.
+- Calendario nacional 2023: https://www.argentina.gob.ar/node/348600 . No sustituye el control pendiente de asuetos ni permite afirmar un vencimiento completo sin la base histórica de 2022.
+- Referencia oficial al modelo LDG en otro municipio: https://normas.gba.gob.ar/anexos/descargar/2B3Yao08.pdf . No se usa como autorización de SECU3368 ni del punto de La Matanza.
+
+## 6. Integridad y organización
+
+Original de entrada: `C:/Users/Administrador/Desktop/02-150-00721538-5-00-noti-1792691332916.pdf`.
+
+Destino conservado con el mismo nombre: `juzgados/faltas-matanza/aguilar-juan/02-150-00721538-5/02-150-00721538-5-00-noti-1792691332916.pdf` (98 caracteres relativos). Traslado realizado con SHA-256 idéntico antes y después: `DD074F2EB63AD71BF32D3157A6AD9BFA71EFBD2F16142CE0C044FEEAB7D16B06`. Las extracciones y ampliaciones son temporales; no sustituyen ni modifican el PDF original.
