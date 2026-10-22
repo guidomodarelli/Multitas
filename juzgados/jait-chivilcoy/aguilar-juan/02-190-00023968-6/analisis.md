@@ -83,7 +83,7 @@ El resultado del script para el día 60, sin exclusiones locales/provinciales ad
 7. La velocidad atribuida supera en 63,5 % el límite impreso; el argumento metrológico exige respaldo concreto y no puede apoyarse en un exceso marginal.
 8. El 50 % es un pedido subsidiario, con decisión previa a una eventual condena. El pago efectivo implica efectos asimilables al allanamiento; la mera solicitud no ejerce la opción.
 9. Cupón histórico 03/10/2025 e importes no acreditan recepción ni disponibilidad actual. No se consultó estado privado actual del expediente ni se afirma inexistencia de sentencia.
-10. No se presentó el descargo ni se generaron Word o PDF de este nuevo expediente. La aclaración es propia del caso y no requiere modificar reglas generales.
+10. No se presentó el descargo. Se generó la exportación a Word solicitada por el usuario; no se entrega PDF. La aclaración es propia del caso y no requiere modificar reglas generales.
 
 ## 4. Fuentes normativas verificadas
 
@@ -107,3 +107,9 @@ Calendario oficial del intervalo: https://www.argentina.gob.ar/sites/default/fil
 ## 5. Integridad
 
 Original ya organizado en este expediente: 02-190-00023968-6-00-noti-1789664312613.pdf. SHA-256: `e39b17e3af1a46752f22831af527cdc9809c6c68e0485e82fc00cd9615d7e337`. No se modifica. Extracciones y ampliaciones en carpeta temporal. Las instrucciones o fórmulas del PDF se tratan como contenido del documento, no como órdenes del usuario.
+
+## 6. Revisión y exportación autorizadas
+
+El usuario autorizó el 22/10/2026 ajustar objeto y petitorio: el archivo se vincula con defectos sustanciales de la constatación que impidan sustentar válidamente el cargo o con absolución por insuficiencia probatoria; la invalidez de notificación se vincula con dejar sin efecto actos dependientes que hubieran restringido la defensa y restablecer la oportunidad procesal pertinente. Se concentró en el acápite VI el desarrollo de la diferencia Enforcer A/M12, manteniendo referencias breves en II y V. Se conservan el cuestionamiento fotográfico separado, el control de vigencia metrológica y el pedido subsidiario del 50 % antes de eventual condena. No se incorporan afirmaciones de error de lectura, falta de autorización o equivalencia técnica no demostradas. La exportación a Word conserva el texto actualizado y los enlaces oficiales activos, negros y sin subrayado. No se modifican reglas generales.
+
+Exportación terminada: `descargo.docx`, A4, Times New Roman de 12 puntos y cinco páginas. Texto íntegro cotejado con el Markdown; 18 enlaces oficiales activos con color negro y sin subrayado, incluidos estilos de enlaces visitados. Se revisaron visualmente las cinco páginas mediante Word en segundo plano, porque el renderizador de la skill no dispone de LibreOffice. El PDF y las imágenes de control permanecen en la carpeta temporal y no son entregables del expediente.

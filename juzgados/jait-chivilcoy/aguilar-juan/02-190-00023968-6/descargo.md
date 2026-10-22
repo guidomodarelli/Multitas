@@ -11,7 +11,9 @@ Por la presente, yo, **JUAN PABLO AGUILAR**, DNI N° **26.796.596**, con domicil
 
 Formulo descargo contra la imputación de no respetar los límites reglamentarios de velocidad atribuida al dominio JRI279 el 14/05/2025, a las 18:33, en Ruta Nacional 205, km 181, sentido ascendente, Saladillo. La notificación se encuentra fechada el 25/07/2025 y refiere al [artículo 28 del Anexo V del Decreto 532/09](https://normas.gba.gob.ar/documentos/B3yPzhj0.html#:~:text=ART%C3%8DCULO%2028%20(refiere%20a%20los%20art%C3%ADculos%2051%20y%2052%20de%20la%20Ley%20Nacional%20N%C2%BA%2024.449)), correspondiente a los límites de velocidad de la Ley 24.449.
 
-Solicito la nulidad del acta y de los actos dependientes que resulten afectados por los vicios sustanciales que expongo, con el alcance que corresponda, y el archivo de las actuaciones. Subsidiariamente, solicito mi absolución por insuficiencia de prueba idónea sobre el hecho y su atribución.
+Solicito la nulidad del acta por los defectos sustanciales de la constatación que se acrediten y que impidan sustentar válidamente la imputación, con el consiguiente archivo de las actuaciones. Subsidiariamente, solicito mi absolución por insuficiencia de prueba idónea sobre el hecho y su atribución.
+
+En cuanto a la comunicación del cargo, solicito que, si se acredita una notificación inválida, se dejen sin efecto los actos dependientes que hubieran restringido mi defensa y se restablezca la oportunidad procesal correspondiente. Esta petición tiene el alcance propio del defecto de comunicación y no presupone que este, por sí solo, invalide la constatación material.
 
 Pido que se admita esta defensa sin oponer vencimientos cuyo inicio no se encuentre acreditado. Esta presentación no importa reconocimiento de la conducta, de su autoría, de la identidad de quien conducía ni de la correcta atribución de la medición a mi persona.
 
@@ -19,7 +21,7 @@ Pido que se admita esta defensa sin oponer vencimientos cuyo inicio no se encuen
 
 Cuestiono la regularidad del procedimiento por las dificultades concretas para controlar la identificación del instrumento, la validación del registro y su comunicación. Invoco el [artículo 7 del Anexo I del Decreto 532/09, según la sustitución del Decreto 1350/2018](https://normas.gba.gob.ar/documentos/B3yPzhj0.html#:~:text=ART%C3%8DCULO%207%C2%BA.%20(Art%C3%ADculo%20sustitu%C3%ADdo%20por%20Decreto%201350%2F2018)), relativo a seguridad, trazabilidad y autenticidad del acta.
 
-El formulario individualiza el equipo como marca Dygold, modelo “Enforcer A”, serie “ENFORCER_258”; la fotografía, en cambio, contiene la leyenda “CINEMÓMETRO ENFORCER M12 NRO. 258”. La coincidencia del número 258 no explica por sí sola la diferencia de denominación. Solicito que se cotejen las constancias existentes para establecer si ambas referencias corresponden al mismo instrumento y al modelo efectivamente aprobado y verificado.
+Planteo una objeción concreta sobre la identificación técnica del instrumento utilizado, que desarrollo en el acápite VI. Solicito que se valore su incidencia en la trazabilidad de esta medición conforme a las constancias existentes.
 
 También aparecen sin completar los campos de legajo y jerarquía/cargo individual del constatante, con la referencia genérica “DIR. MUNICIPAL DE TRANSITO”. La pieza reproduce una firma atribuida a Reparaz Fabio Dario y contiene la identificación digital de Orzali Jorge Leopoldo, fechada el 25/07/2025 a las 20:45.
 
@@ -61,7 +63,7 @@ Subsidiariamente, solicito la ampliación fundada prevista en esa reglamentació
 
 El [artículo 1 de la Disposición ANSV 413/2023](https://www.argentina.gob.ar/normativa/nacional/disposici%C3%B3n-413-2023-384046/texto#:~:text=ART%C3%8DCULO%201%C2%B0.) autoriza al municipio de Saladillo el dispositivo DYGOLD ENFORCER-A, serie 258, para RN 205 km 181, sentido ascendente. Esa referencia coincide con la serie, lugar y sentido del formulario.
 
-Mi cuestionamiento se dirige a la correspondencia de esa autorización con el instrumento denominado “M12” en la imagen y al cumplimiento de las condiciones aplicables al día del hecho. El [artículo 3 de la disposición](https://www.argentina.gob.ar/normativa/nacional/disposici%C3%B3n-413-2023-384046/texto#:~:text=ART%C3%8DCULO%203%C2%B0.) supedita la continuidad de su vigencia a las certificaciones pertinentes. Solicito examinar las constancias existentes que permitan establecer la identidad del instrumento y la cobertura de su verificación al 14/05/2025.
+El [artículo 3 de la disposición](https://www.argentina.gob.ar/normativa/nacional/disposici%C3%B3n-413-2023-384046/texto#:~:text=ART%C3%8DCULO%203%C2%B0.) supedita la continuidad de su vigencia a las certificaciones pertinentes. Distingo esa autorización de la acreditación de las condiciones del instrumento en la fecha del hecho, cuyo control específico solicito en el acápite siguiente.
 
 Asimismo, conforme al artículo 28 de la Ley 13.927, solicito controlar la intervención del funcionario público que constató o validó este evento. La referencia a una dependencia municipal no reemplaza la identificación de esa actuación concreta cuando se discute su trazabilidad.
 
@@ -73,7 +75,9 @@ La copia atribuye una velocidad de 98,1 km/h frente a un límite de 60 km/h: dif
 
 Los [artículos 8](https://www.argentina.gob.ar/normativa/nacional/ley-19511-48851/actualizacion#:~:text=Art.%208.), [9](https://www.argentina.gob.ar/normativa/nacional/ley-19511-48851/actualizacion#:~:text=Art.%209.) y [11 de la Ley 19.511](https://www.argentina.gob.ar/normativa/nacional/ley-19511-48851/actualizacion#:~:text=Art.%2011.) regulan aprobación, verificaciones y su acreditación. En la documentación comunicada no se individualiza el certificado que permita controlar la vigencia metrológica del instrumento concreto en la fecha del evento.
 
-Solicito acceso al certificado ya incorporado o invocado para sustentar esta medición, con identificación del modelo, serie y período de cobertura. El cotejo debe permitir relacionarlo tanto con “Enforcer A / ENFORCER_258” como con “Enforcer M12 NRO. 258”, aclarando su correspondencia sobre respaldo documental. La distinta denominación puede tener una explicación técnica, pero esa explicación no surge de la copia.
+El formulario individualiza el instrumento como Dygold, modelo “Enforcer A”, serie “ENFORCER_258”; la fotografía contiene la leyenda “CINEMÓMETRO ENFORCER M12 NRO. 258”. Solicito acceso al certificado ya incorporado o invocado para sustentar esta medición, con identificación del modelo, serie y período de cobertura, y a las constancias existentes que permitan establecer la correspondencia entre ambas denominaciones y el equipo autorizado.
+
+La coincidencia de la serie 258 es un elemento relevante, pero no explica la diferencia de denominación. Esta puede responder a nomenclatura comercial o técnica; solicito que su correspondencia se establezca sobre respaldo documental, sin dar por demostrado que se trate de instrumentos distintos ni que sean equivalentes.
 
 Delimito el control al registro **E258 1747258396**, del **14/05/2025 a las 18:33:16**. Solicito examinar su original y vinculación con la imagen, el acta y la validación del evento. La precisión decimal de la cifra impresa no sustituye ese respaldo.
 
@@ -120,11 +124,11 @@ Este pedido condicionado no constituye reconocimiento, pago ni allanamiento. Ten
 Por todo lo expuesto, solicito a V.S.:
 
 1. Que se me tenga por presentado, por parte y por formulado el descargo, sin oponer vencimientos cuyo inicio no esté acreditado.
-2. Que se declare la nulidad del acta y de los actos dependientes afectados por los vicios sustanciales que se acrediten, con el alcance correspondiente, y se disponga el archivo.
-3. Subsidiariamente, que se me absuelva por insuficiencia de prueba idónea sobre la medición y su atribución.
+2. Que, si se acreditan defectos sustanciales de la constatación que impidan sustentar válidamente la imputación, se declare la nulidad del acta y de sus actos dependientes y se disponga el archivo.
+3. Subsidiariamente, que se me absuelva por insuficiencia de prueba idónea sobre la medición y su atribución, con el consiguiente archivo.
 4. Para el caso de una decisión condenatoria, que se aplique el mínimo legal de 150 UF, sin agravaciones carentes de fundamento.
 5. Que se conceda la vista y exhibición delimitadas, se valore expresamente la correspondencia de las denominaciones del equipo y la identificación fotográfica, y se asegure la contradicción de toda prueba incorporada.
-6. Que se resuelva la objeción de notificación y se admita esta defensa; subsidiariamente, se conceda la ampliación fundada solicitada y se dejen sin efecto los actos dependientes de una comunicación inválida que hubieran restringido mis derechos.
+6. Que se resuelva la objeción de notificación y se admita esta defensa. Si se acredita una comunicación inválida, que se dejen sin efecto los actos dependientes que hubieran restringido mis derechos y se restablezca la oportunidad procesal correspondiente; subsidiariamente, que se conceda la ampliación fundada solicitada.
 7. Que se resuelva el pedido del acápite IX BIS antes de una eventual condena y, si se concede, se comunique la liquidación y un plazo efectivo para optar por el pago voluntario con reducción del 50 %.
 8. Que se tengan presentes las reservas formuladas.
 
