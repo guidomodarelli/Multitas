@@ -147,6 +147,17 @@ Consulta de textos oficiales: **22/10/2026**. Se usaron los textos actualizados 
 - Calendario nacional 2023: https://www.argentina.gob.ar/noticias/el-gobierno-nacional-confirmo-el-cronograma-de-feriados-para-2023-0 . Fuente de los feriados del intervalo para el resultado base de 96 días hábiles. No sustituye el control de asuetos locales ni acredita recepción o despacho.
 - Referencia oficial al modelo LDG en otro municipio: https://normas.gba.gob.ar/anexos/descargar/2B3Yao08.pdf . No se usa como autorización de SECU3368 ni del punto de La Matanza.
 
+### Comparación histórica del artículo 7 del Anexo I del Decreto 532/09
+
+Consulta adicional del usuario, verificada el 22/10/2026: la redacción original de 2009 enumeraba los datos para identificar al presunto infractor, vehículo y dominio, lugar, fecha, hora y tipo de infracción; además exigía impresión con medidas de seguridad y código de barras. Se cotejó visualmente la página 6 del PDF original oficial (página interna 2 del Anexo I).
+
+El artículo 2 del Anexo del Decreto 1350/2018 sustituyó ese texto: la Dirección Provincial de Política y Seguridad Vial dispone el contenido, formas y modalidades del acta, con resguardo de seguridad, trazabilidad y autenticidad. Se eliminó de este artículo la enumeración expresa y la exigencia específica de impresión y código de barras; ello no permite concluir que las reglas de contenido de otras normas o formularios hayan quedado sin efecto. La versión actualizada del Decreto 532/09 conserva la redacción de 2018. El descargo utiliza esa redacción y no requiere corrección por esta consulta.
+
+| Norma | Artículos usados y alcance | Fuente oficial |
+|---|---|---|
+| Decreto 532/09 original, Anexo I | 7: antecedente histórico, no citado como redacción vigente | https://normas.gba.gob.ar/documentos/0ZwvAiqx.pdf#page=6 |
+| Decreto 1350/2018, Anexo | 2: sustitución del art. 7 del Anexo I del Decreto 532/09; página sin ancla individual verificada para ese artículo del Anexo | https://www.argentina.gob.ar/normativa/provincial/ley-1350-123456789-0abc-053-1000-8102bvorpced/actualizacion |
+
 ## 6. Integridad y organización
 
 Original de entrada: `C:/Users/Administrador/Desktop/02-150-00721538-5-00-noti-1792691332916.pdf`.
