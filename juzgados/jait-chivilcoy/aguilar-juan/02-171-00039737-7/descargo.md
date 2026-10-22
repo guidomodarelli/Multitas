@@ -21,9 +21,9 @@ Cuestiono la validez del procedimiento por la demora que revela la documentació
 
 Invoco el [artículo 7 del Anexo I del Decreto 532/09, según la sustitución del Decreto 1350/2018](https://normas.gba.gob.ar/documentos/B3yPzhj0.html#:~:text=ART%C3%8DCULO%207%C2%BA.%20(Art%C3%ADculo%20sustitu%C3%ADdo%20por%20Decreto%201350%2F2018)), relativo a seguridad, trazabilidad y autenticidad del acta. En la copia, los espacios de legajo, aclaración personal y jerarquía/cargo del constatante están sin completar; la dependencia aparece como “DIR. MUNICIPAL DE TRANSITO”. También aparecen una firma atribuida a Loizaga Lucas Damian y una firma digital identificada como Sanguinetti Pablo Javier, fechada el 15/11/2023.
 
-No desconozco la presencia de esa firma digital ni afirmo que el documento carezca de firma. Cuestiono que la copia permita determinar con claridad quién comprobó y validó la medición específica, con qué función y en qué momento. Solicito examinar la actuación original existente que vincule al funcionario interviniente con este registro.
+La presencia de una firma digital en la notificación no permite por sí sola determinar quién comprobó y validó la medición específica, con qué función y en qué momento. Solicito examinar la actuación original existente que vincule al funcionario interviniente con este registro.
 
-La objeción no se funda en casillas vacías consideradas aisladamente: concierne a la posibilidad de controlar una imputación cuya identificación fotográfica y comunicación también discuto. Si las actuaciones no permiten reconstruir esos extremos y el cumplimiento temporal exigible, solicito declarar la nulidad por afectación sustancial de mi defensa, con el alcance que corresponda según los actos viciados.
+Solicito valorar estas omisiones por su incidencia concreta en la trazabilidad del evento, conjuntamente con las objeciones de identificación y notificación. Si los defectos acreditados impiden controlar los elementos esenciales de la imputación y afectan sustancialmente mi defensa, solicito declarar la nulidad con el alcance correspondiente a los actos viciados.
 
 ## III. AFECTACIÓN DEL DEBIDO PROCESO Y DEL DERECHO DE DEFENSA
 
@@ -49,7 +49,7 @@ El [artículo 28 de la Ley 13.927](https://normas.gba.gob.ar/documentos/0YqDnfd0
 
 Contemplo expresamente la regla del [artículo 28 inciso c del Anexo I del Decreto 532/09](https://normas.gba.gob.ar/documentos/B3yPzhj0.html#:~:text=ART%C3%8DCULO%2028.%20(Art%C3%ADculo%20sustitu%C3%ADdo%20por%20Decreto%201350%2F2018)), que prevé computar desde que se cuenta con los datos de identificación cuando no fue posible detener el vehículo. Si se pretende aplicar esa excepción, solicito que se individualice la fecha de obtención de los datos y su respaldo ya existente. La fecha de emisión no acredita por sí misma cuándo fueron obtenidos ni justifica desplazar el inicio del cómputo.
 
-Solicito que se resuelva expresamente esta cuestión y, si no existe fundamento acreditado para un inicio posterior o un despacho oportuno, se haga lugar a la nulidad planteada. No confundo este incumplimiento temporal con prescripción ni sostengo que cualquier demora determine automáticamente la extinción de la acción.
+Solicito que se resuelva expresamente esta cuestión y, si no existe fundamento acreditado para un inicio posterior o un despacho oportuno, se haga lugar a la nulidad planteada, valorando el perjuicio defensivo expuesto. Subsidiariamente, solicito que la falta de notificación acreditada impida oponerme vencimientos y la pérdida de la opción económica ofrecida, conforme a los acápites siguientes.
 
 ### 3. Vencimientos inoponibles sin notificación acreditada
 
@@ -59,13 +59,13 @@ Ante la falta de constancia fehaciente de ese acto, solicito que se tenga por ad
 
 ## V. CONTROL DE LA LEGALIDAD DE LA CONSTATACIÓN
 
-Tengo presente que el [artículo 1 de la Disposición ANSV 942/2022](https://www.argentina.gob.ar/normativa/nacional/disposici%C3%B3n-942-2022-376780/texto#:~:text=ART%C3%8DCULO%201%C2%B0.) autoriza al municipio el equipo TS TECNOLOGY, modelo TS CONTROL-X, serie 0135, en RN 205 km 134,5 ascendente, coincidente con el acta. Mi planteo no consiste en negar esa autorización.
+El [artículo 1 de la Disposición ANSV 942/2022](https://www.argentina.gob.ar/normativa/nacional/disposici%C3%B3n-942-2022-376780/texto#:~:text=ART%C3%8DCULO%201%C2%B0.) autoriza al municipio el equipo TS TECNOLOGY, modelo TS CONTROL-X, serie 0135, en RN 205 km 134,5 ascendente, coincidente con el acta.
 
 Distingo esa habilitación de la acreditación de sus condiciones al momento del hecho. El [artículo 3 de la misma disposición](https://www.argentina.gob.ar/normativa/nacional/disposici%C3%B3n-942-2022-376780/texto#:~:text=ART%C3%8DCULO%203%C2%B0.) condiciona su continuidad a las certificaciones vigentes. Solicito revisar las constancias existentes sobre su cumplimiento al 08/08/2023, individualizadas para la serie 0135.
 
-Asimismo, frente a la referencia genérica a la Dirección Municipal de Tránsito, solicito verificar en el expediente quién intervino como funcionario público en la constatación y validación, según el artículo 28 de la Ley 13.927. No atribuyo intervención ilícita a un particular sin evidencia.
+Frente a la referencia genérica a la Dirección Municipal de Tránsito, solicito verificar en el expediente quién intervino como funcionario público en la constatación y validación, según el artículo 28 de la Ley 13.927.
 
-Respecto del límite de 60 km/h consignado, solicito que su aplicación al punto y sentido del evento se valore con el respaldo existente del tramo. No afirmo que faltaran carteles por el solo hecho de que no aparezcan en la fotografía ni sustento una nulidad en una ausencia de señalización que no he podido comprobar.
+Respecto del límite de 60 km/h consignado, solicito que su aplicación al punto y sentido del evento se valore con las constancias existentes del régimen y señalización del tramo, sin inferir ausencia de cartelería de su falta de aparición en la fotografía.
 
 ## VI. CUESTIONAMIENTO DEL REGISTRO DEL CINEMÓMETRO
 
@@ -75,7 +75,7 @@ Los [artículos 8](https://www.argentina.gob.ar/normativa/nacional/ley-19511-488
 
 Solicito acceso al certificado ya incorporado o invocado como respaldo del instrumento utilizado en ese evento, con su número de serie y vigencia. Una verificación posterior no demostraría por sí sola el estado del equipo en agosto de 2023.
 
-También solicito examinar el registro original del evento de las 18:01:22, carril 1, y su vínculo con el acta. No denuncio manipulación sin evidencia; cuestiono que la reproducción entregada sea suficiente para controlar íntegramente esa vinculación. Si subsiste una duda relevante después de valorar las actuaciones disponibles, solicito que no se resuelva en mi perjuicio.
+Solicito examinar el registro original del evento de las 18:01:22, carril 1, y su vínculo con el acta, pues cuestiono que la reproducción entregada permita controlar íntegramente esa correspondencia. Si subsiste una duda relevante después de valorar las actuaciones disponibles, solicito que no se resuelva en mi perjuicio.
 
 ## VI BIS. CUESTIONAMIENTO DE LA IDENTIFICACIÓN FOTOGRÁFICA DEL DOMINIO
 
@@ -83,13 +83,13 @@ Formulo este cuestionamiento de manera independiente de la discusión metrológi
 
 El recorte tiene escasa definición y bordes de caracteres poco nítidos. En esas condiciones, la distinción de letras y números debe verificarse mediante cotejo con la imagen original y con la secuencia completa del dominio, sin trasladar mecánicamente la transcripción impresa al juicio de identidad.
 
-No afirmo que se haya acreditado una matrícula diferente ni que todo recorte pixelado sea inválido. Tampoco sostengo que se haya utilizado reconocimiento automático: si ese mecanismo intervino, solicito acceso a las constancias existentes de lectura y revisión de este evento. El punto a resolver es si la evidencia permite vincular inequívocamente la placa observada, el vehículo tractor y el dominio AB922DF imputado.
+Solicito que el cotejo identifique el origen del recorte, permita examinar cada carácter y establezca la correspondencia entre la placa del remolque, el vehículo tractor y el dominio AB922DF imputado. Si intervino reconocimiento automático, solicito acceso a las constancias existentes de lectura y revisión de este evento; su utilización y un eventual error requieren acreditación concreta.
 
-Solicito un cotejo expreso de esos elementos. La eventual reproducción del dominio del tractor en el remolque debe examinarse sobre la prueba; su sola presencia no demuestra un error ni elimina la necesidad de verificar la correspondencia. Si la identificación no puede establecerse con certeza suficiente, solicito mi absolución.
+La baja definición y la ubicación de la placa justifican ese examen, sin demostrar por sí solas una matrícula distinta. Solicito que la identificación se valore con la imagen original y las constancias del evento, y que se disponga mi absolución si no puede establecerse con certeza suficiente la atribución del registro.
 
 ## VII. RESERVA SOBRE PRESCRIPCIÓN
 
-No invoco una prescripción consumada por el mero lapso transcurrido desde agosto de 2023. Mantengo la reserva de plantearla si del expediente y de los actos relevantes resultara procedente, conforme al [artículo 89 de la Ley 24.449](https://www.argentina.gob.ar/normativa/nacional/ley-24449-818/actualizacion#:~:text=ARTICULO%2089.), sin confundir ese instituto con el término de comunicación discutido.
+Me reservo plantear la prescripción si del expediente y de los actos relevantes resultara procedente, conforme al [artículo 89 de la Ley 24.449](https://www.argentina.gob.ar/normativa/nacional/ley-24449-818/actualizacion#:~:text=ARTICULO%2089.). Esta reserva es independiente del incumplimiento del plazo de notificación discutido.
 
 ## VIII. PRUEBA Y VISTA
 
@@ -105,11 +105,11 @@ Me reservo los recursos previstos en el [artículo 40 de la Ley 13.927](https://
 
 ## IX BIS. SOLICITUD SUBSIDIARIA DE HABILITACIÓN O RESTITUCIÓN DEL PAGO VOLUNTARIO
 
-Únicamente para el supuesto de rechazo de las defensas principales, solicito que se habilite o restituya la oportunidad de acceder al pago voluntario con reducción del 50 %, mediante decisión fundada y comunicación de sus condiciones.
+Subsidiariamente, para el supuesto de que V.S. considere que no corresponde admitir las defensas principales, solicito que se resuelva este pedido antes de dictar una eventual sentencia condenatoria y se habilite o restituya la oportunidad de acceder al pago voluntario con reducción del 50 %, mediante decisión fundada y comunicación de sus condiciones.
 
 Fundo esta petición en que el propio documento ofreció ese beneficio, mientras que la copia no acredita cuándo habría sido recibida válidamente. No corresponde dar por perdido el acceso a la opción por el solo vencimiento de un cupón cuya notificación no está demostrada.
 
-Invoco el [artículo 33 inciso b del Anexo I del Decreto 532/09](https://normas.gba.gob.ar/documentos/B3yPzhj0.html#:~:text=ART%C3%8DCULO%2033.%20(Art%C3%ADculo%20sustituido%20por%20Decreto%201350%2F2018)), sin afirmar que el beneficio deba concederse automáticamente después de un descargo ni que subsistan los importes históricos. Solicito que, si corresponde, se habilite la liquidación por el órgano competente y se me informe el plazo para optar.
+Invoco el [artículo 33 inciso b del Anexo I del Decreto 532/09](https://normas.gba.gob.ar/documentos/B3yPzhj0.html#:~:text=ART%C3%8DCULO%2033.%20(Art%C3%ADculo%20sustituido%20por%20Decreto%201350%2F2018)). Solicito una decisión sobre la procedencia de la opción en las circunstancias del caso y, de concederse, que el órgano competente habilite la liquidación e informe un plazo efectivo para optar antes de resolver la imposición de una sanción. El pedido no presupone la subsistencia de los importes históricos ni una concesión automática por haber presentado descargo.
 
 Este pedido condicionado no constituye reconocimiento, pago ni allanamiento. Tengo presente que el pago efectivo produce efectos asimilables al allanamiento según el artículo 35 inciso G reglamentario; por eso solicito una oportunidad para evaluar y ejercer la opción, sin tenerla por ejercida mediante esta presentación.
 
@@ -123,7 +123,7 @@ Por todo lo expuesto, solicito a V.S.:
 4. Para el caso de una decisión condenatoria, que se aplique el mínimo legal de 150 UF, sin agravaciones no fundadas.
 5. Que se conceda la vista y exhibición delimitadas y se asegure la contradicción de cualquier prueba incorporada.
 6. Que se resuelva expresamente la objeción de notificación y cómputo del plazo de sesenta días hábiles; subsidiariamente, se admita esta defensa o se conceda la ampliación fundada solicitada.
-7. Que, en el supuesto y con los fundamentos del acápite IX BIS, se habilite o restituya la opción del pago voluntario con reducción del 50 %.
+7. Que, en el supuesto y con los fundamentos del acápite IX BIS, se resuelva la solicitud de habilitación o restitución del pago voluntario con reducción del 50 % antes de una eventual sentencia condenatoria y, si se concede, se comunique la liquidación y un plazo efectivo para optar.
 8. Que se tengan presentes las reservas formuladas.
 
 A la espera de una resolución favorable a lo solicitado.  

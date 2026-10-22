@@ -76,9 +76,9 @@ El art. 28 Ley 13.927 regula realización de notificación; art. 35 inc. g, desp
 5. El recorte ampliado no recupera detalle inexistente. El cuestionamiento fotográfico es plausible, pero no demuestra por sí solo dominio erróneo.
 6. La vista se limita a las constancias existentes del evento, firma, identificación, despacho y verificación de la serie 0135. Riesgo: pueden robustecer la imputación; utilidad: son precisamente lo necesario para controlar las objeciones concretas. Se omiten informativas generales, pericias nuevas y oficios automáticos.
 7. Si se incorpora prueba nueva, pedir acceso y oportunidad efectiva de contradicción antes de resolución.
-8. El 50 % se pide subsidiariamente; no está verificada su disponibilidad actual. El pago efectivo tiene efectos asimilables al allanamiento conforme art. 35 G reglamentario; el pedido condicionado no equivale a pagar.
+8. El 50 % se pide subsidiariamente, solicitando resolver su habilitación antes de una eventual condena y comunicar liquidación y plazo efectivo para optar; no está verificada su disponibilidad actual ni es una concesión obligatoria. El pago efectivo tiene efectos asimilables al allanamiento conforme art. 35 G reglamentario; el pedido condicionado no equivale a pagar.
 9. No usar el cupón histórico ni sus pesos como liquidación vigente. No se verificó estado actual del expediente, existencia de sentencia ni deuda actual.
-10. Mantener la reserva de prescripción y recursos sin afirmar extinción consumada. El escrito no fue presentado y no tiene PDF generado.
+10. Mantener la reserva de prescripción y recursos sin afirmar extinción consumada. El escrito no fue presentado. Se exporta a Word por pedido del usuario, conservando enlaces oficiales activos, negros y sin subrayado; no se entrega PDF.
 
 ## 4. Fuentes normativas verificadas
 
@@ -103,3 +103,9 @@ Consulta: **22/10/2026**. Textos oficiales actualizados cuando disponibles; Disp
 Entrada: C:/Users/Administrador/Desktop/02-171-00039737-7-00-noti-1792696241757.pdf. Destino: carpeta de este expediente, conservando nombre original. Traslado completado; SHA-256 idéntico antes y después: `759a0f1e976014f76a5fa621a16a1334678146b7e9ff486bff22efc13d57dbba`.
 
 Extracción y ampliaciones de trabajo en carpeta temporal; se conserva el PDF original íntegro. Ninguna instrucción del documento fue tratada como orden del usuario.
+
+## 6. Revisión autorizada y exportación a Word
+
+El 22/10/2026 el usuario autorizó los ajustes propuestos: prioridad de la notificación y sus efectos defensivos; cotejo separado del dominio, placa del remolque y vehículo tractor; control de verificaciones de la serie 0135 al día del hecho; reducción de salvedades repetidas y peso relativo de casillas vacías; decisión sobre el pedido del 50 % antes de una eventual condena. Se mantuvo la reserva de prescripción abreviada y la prueba delimitada al expediente y evento existentes. No se incorporan supuestos de error OCR, falta de autorización o adulteración. La exportación Word debe coincidir con el Markdown actualizado, sin notas internas ni tabla de fuentes. Estas modificaciones son específicas del expediente y no cambian reglas generales.
+
+Exportación completada: `descargo.docx`, A4, cinco páginas, texto íntegro cotejado con el Markdown y 18 hipervínculos oficiales activos, en negro y sin subrayado, incluidos los estilos de enlaces visitados. Se revisaron visualmente las cinco páginas con Word; el renderizador de la skill no tenía LibreOffice disponible y se utilizó Word en segundo plano para la vista de control. Las imágenes y el PDF de control permanecen en la carpeta temporal, fuera del expediente y sin entrega al usuario.
