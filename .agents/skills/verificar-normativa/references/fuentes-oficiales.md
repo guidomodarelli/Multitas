@@ -6,6 +6,7 @@ URL verificadas de las normas que se usan con frecuencia. Para otras normas, usa
 |---|---|
 | Constitución Nacional | https://servicios.infoleg.gob.ar/infolegInternet/anexos/0-4999/804/norma.htm |
 | Constitución de la Provincia de Buenos Aires | https://normas.gba.gob.ar/dijl/constitucion/cpppal.htm |
+| Constitución de la Provincia de Buenos Aires (reproducción oficial alternativa en InfoLEG) | https://www.infoleg.gob.ar/?page_id=173 |
 | CADH (Ley 23.054) | https://servicios.infoleg.gob.ar/infolegInternet/anexos/25000-29999/28152/norma.htm |
 | Ley 24.449 (texto actualizado) | https://servicios.infoleg.gob.ar/infolegInternet/anexos/0-4999/818/texact.htm |
 | Decreto 779/95, Anexo 1 (reglamentación de la Ley 24.449) | https://servicios.infoleg.gob.ar/infolegInternet/anexos/30000-34999/30389/texactdto779-1995-anexo1.htm |
