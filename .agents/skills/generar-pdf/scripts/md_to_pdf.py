@@ -21,7 +21,7 @@ h1 { font-size: 13pt; line-height: 1.25; margin-bottom: 12pt; }
 h2 { font-size: 12pt; margin-top: 12pt; }
 table { border-collapse: collapse; width: 100%; font-size: 8pt; }
 td, th { border: 1px solid #555; padding: 3px; text-align: left; vertical-align: top; }
-th { font-weight: bold; } a { color: #0b4f9c; } li { margin-bottom: 2pt; }
+th { font-weight: bold; } a:link, a:visited { color: #000000; text-decoration: none; } li { margin-bottom: 2pt; }
 .fuente { font-size: 8pt; margin: 0 0 5pt 0; text-align: left; }
 """
 # Delimitador del bloque inicial de datos de seguimiento de analisis.md (ver organizacion-casos.md).

@@ -31,7 +31,7 @@ Los comandos se ejecutan desde la raíz del proyecto. Antes de empezar, leer y a
    - el cierre no quede partido entre dos páginas;
    - el descargo termine con el cierre, sin anexo de normativa ni página de enlaces;
    - las tablas del análisis interno se lean completas;
-   - los links se vean como links.
+   - en el descargo, los enlaces estén en negro y sin subrayado, con la tipografía del texto circundante, y conserven sus destinos oficiales y su funcionamiento.
 5. **Informar** al usuario la ruta del PDF, la cantidad de páginas y de links, y cualquier problema visual que no se haya podido corregir.
 
 ## Detalles técnicos de `.agents/skills/generar-pdf/scripts/md_to_pdf.py`
