@@ -29,7 +29,7 @@ observaciones: Emisión 10/11/2023, firma visible 15/11/2023; recepción no acre
 | Medición | Límite 60 km/h; registro 71,36 km/h; diferencia 11,36 km/h, 18,9333 %. Umbral del 10 %: 66 km/h. |
 | Equipo | TS TECNOLOGY; TS_CONTROL-X; TS_CONTROL_X_0135; MC 2. Imagen identifica TS CONTROL-X / 0135. |
 | Autorización hallada | Disposición ANSV 942/2022, art. 1: serie 0135, RN 205 km 134,5 ascendente. Coincide. Art. 3 condiciona continuidad a certificaciones vigentes. |
-| Metrología | [FALTA] certificados individualizados de verificación primitiva/periódica con cobertura al 08/08/2023 en la copia. No se afirma que no existan. |
+| Metrología | Consulta oficial 23/10/2026: primitiva serie 135, mismo lugar y sentido, vigencia publicada 29/07/2022–29/07/2023, anterior al hecho del 08/08/2023. Renovaciones publicadas de 2025 y 2026 no cubren retrospectivamente 2023. [FALTA] constancia de renovación con cobertura al hecho; no se afirma inexistencia. Ver actualización al final. |
 | Constatante | DIR. MUNICIPAL DE TRANSITO; campos de legajo, aclaración y jerarquía/cargo sin completar. |
 | Firmas | Imagen facsimilar Loizaga Lucas Damian, Director de Monitoreo. Leyenda digital SANGUINETTI Pablo Javier, 15/11/2023 17:12. PDF contiene objeto de firma y ByteRange; no se validó criptográficamente. No corresponde alegar ausencia absoluta de firma. |
 | Emisión | 10/11/2023; metadatos creación D:20231110203011Z y modificación D:20231115171213-03'00'. Diferencia emisión/firma no demuestra adulteración. |
@@ -43,7 +43,7 @@ observaciones: Emisión 10/11/2023, firma visible 15/11/2023; recepción no acre
 1. **Notificación y cómputo:** el acuse vacío y la fecha de emisión no acreditan despacho o recepción. Entre hecho y emisión transcurrieron más de 60 días hábiles en el cómputo desde la comisión. Plantear nulidad fundada en el incumplimiento temporal y perjuicio defensivo; subsidiariamente, inoponibilidad de vencimientos y recepción del descargo.
 2. **Identificación fotográfica:** examinar por separado la baja definición y el vínculo entre placa del remolque, vehículo tractor y evento. No hay prueba de dominio diferente ni de error OCR. Riesgo: el original puede confirmar plenamente la identificación.
 3. **Trazabilidad y validación:** campos personales del constatante vacíos frente a firmas de personas distintas. Se cuestiona quién validó el evento, sin negar la firma digital que contiene el PDF.
-4. **Medición:** falta respaldo metrológico temporal en la copia. La autorización ANSV sí existe; no confundir autorización con vigencia de cada certificado ni pedir nuevos informes generales que completen la acusación.
+4. **Medición:** la consulta oficial del 23/10/2026 agrega un dato concreto: la primitiva publicada vencía el 29/07/2023, antes del hecho. Es defendible cuestionar la cobertura temporal al 08/08/2023, sin afirmar que no hubo renovación. La autorización ANSV sí existe y su art. 3 exige certificados vigentes; no confundir autorización con vigencia metrológica ni pedir informes generales que completen la acusación.
 5. **Límite y señalización:** no hay evidencia propia de ausencia de carteles; no alegar nulidad probada por ese motivo. La cifra impresa no permite por sí sola revisar el régimen del tramo; examinar únicamente constancias existentes pertinentes.
 6. **Vía económica:** nulidad incierta por excepción reglamentaria al inicio del plazo, posible mejor imagen y certificados existentes. Conservar pedido subsidiario del 50 % en IX BIS por falta de recepción acreditada y beneficio ofrecido en el documento; no prometer concesión ni importe histórico.
 
@@ -109,3 +109,35 @@ Extracción y ampliaciones de trabajo en carpeta temporal; se conserva el PDF or
 El 22/10/2026 el usuario autorizó los ajustes propuestos: prioridad de la notificación y sus efectos defensivos; cotejo separado del dominio, placa del remolque y vehículo tractor; control de verificaciones de la serie 0135 al día del hecho; reducción de salvedades repetidas y peso relativo de casillas vacías; decisión sobre el pedido del 50 % antes de una eventual condena. Se mantuvo la reserva de prescripción abreviada y la prueba delimitada al expediente y evento existentes. No se incorporan supuestos de error OCR, falta de autorización o adulteración. La exportación Word debe coincidir con el Markdown actualizado, sin notas internas ni tabla de fuentes. Estas modificaciones son específicas del expediente y no cambian reglas generales.
 
 Exportación completada: `descargo.docx`, A4, cinco páginas, texto íntegro cotejado con el Markdown y 18 hipervínculos oficiales activos, en negro y sin subrayado, incluidos los estilos de enlaces visitados. Se revisaron visualmente las cinco páginas con Word; el renderizador de la skill no tenía LibreOffice disponible y se utilizó Word en segundo plano para la vista de control. Las imágenes y el PDF de control permanecen en la carpeta temporal, fuera del expediente y sin entrega al usuario.
+
+## 7. Reanálisis de registros oficiales — 23/10/2026
+
+Se consultaron las tablas dinámicas enlazadas por las páginas oficiales, además del histórico del INTI. La ausencia de filas en una extracción de texto del sitio no equivale a ausencia del equipo: las tablas se cargan desde planillas públicas.
+
+| Registro y equipo coincidente | Resultado publicado |
+|---|---|
+| ANSV, radares fijos y móviles | Serie 135, fijo, RN 205 km 134,5 ascendente, Roque Pérez. Coincide con la autorización 942/2022 y el acta. |
+| Metrología, verificaciones primitivas | TS TECNOLOGY, TS CONTROL-X, serie 135, mismo lugar y sentido: **29/07/2022–29/07/2023**. El hecho del **08/08/2023** queda fuera de ese período. |
+| Metrología, periódicas 2025 | Mismo equipo y lugar: **08/08/2025–16/07/2026**, certificado **ML-VPE-INTI-753/1998-10015-1**. |
+| Metrología, periódicas 2026 | Mismo equipo y lugar: **11/09/2026–21/07/2027**, certificado **ML-VPE-LENR-0.4661**. |
+| Histórico INTI, Cinemometros-2025.xlsx | No se localizó una fila coincidente que acreditara cobertura de la serie TS 0135 al 08/08/2023. No confundir con series 0135 de otras marcas. |
+
+**Conclusión defensiva:** existe homologación/autorización ANSV anterior al hecho. Lo que queda sin acreditar en la documentación examinada es una verificación vigente al 08/08/2023: la primitiva publicada había vencido y las renovaciones localizadas son posteriores. Esto fortalece una objeción temporal específica, pero no prueba que no exista un certificado intermedio. El portal advierte que, para verificaciones anteriores a abril de 2025, debe acudirse a información histórica; los listados actuales no son una certificación negativa exhaustiva. Si en el expediente aparece una renovación anterior al hecho y con cobertura suficiente, el argumento deberá reconsiderarse. Una renovación posterior no demuestra por sí sola continuidad retrospectiva.
+
+El punto 6.3 del Anexo I de la Resolución 753/1998 exige verificación periódica en un lapso no superior a un año y conservación de registros. El art. 3 de la Disposición ANSV 942/2022 condiciona la continuidad de la autorización a certificados vigentes. La formulación recomendable es: «La verificación primitiva publicada para la serie 135 vencía el 29/07/2023, antes del hecho imputado del 08/08/2023; en la documentación examinada no se acredita una renovación que cubra esa fecha». Evitar «el equipo nunca estuvo homologado» o «está demostrado que no tenía verificación».
+
+### Fuentes verificadas para esta actualización
+
+| Fuente | Pasaje o contenido | URL oficial / consulta |
+|---|---|---|
+| ANSV | Listado de radares fijos y móviles en rutas nacionales; no abarca rutas provinciales ni ejidos urbanos | https://www.argentina.gob.ar/seguridadvial/radares-autorizados — 23/10/2026 |
+| Metrología legal | Primitivas, serie 135 y período publicado | https://www.argentina.gob.ar/economia/industria-y-comercio/metrologia-legal/cinemometros/verificaciones-primitivas — 23/10/2026 |
+| Metrología legal | Periódicas 2025 y 2026, serie 135 | https://www.argentina.gob.ar/economia/industria-y-comercio/metrologia-legal/cinemometros/verificaciones-periodicas-2025 ; https://www.argentina.gob.ar/economia/industria-y-comercio/metrologia-legal/cinemometros/verificaciones-periodicas-2026 — 23/10/2026 |
+| Metrología legal | Advertencia sobre información anterior a abril de 2025 | https://www.argentina.gob.ar/economia/industria-y-comercio/metrologia-legal/cinemometro#:~:text=Informaci%C3%B3n%20de%20per%C3%ADodos%20anteriores — 23/10/2026 |
+| INTI | Histórico de verificaciones | https://www.inti.gob.ar/assets/uploads/files/metrologia-legal/Cinemometros-2025.xlsx — 23/10/2026 |
+| Resolución 753/1998, Anexo I | 6.3, periodicidad máxima anual; texto extraído con la skill verificar-normativa | https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-753-1998-54227/actualizacion#:~:text=6.3%20Verificaci%C3%B3n%20Peri%C3%B3dica. — 23/10/2026 |
+| Disposición ANSV 942/2022 | 3, continuidad condicionada a certificaciones vigentes; texto literal cotejado | https://www.argentina.gob.ar/normativa/nacional/disposici%C3%B3n-942-2022-376780/texto#:~:text=ART%C3%8DCULO%203%C2%B0. — 23/10/2026 |
+
+Reproducción de las tablas: planilla pública de Metrología `1IPc95Uddr5y6RsXspVzJu2LDAMfgU-4YR8ut4BheYX0`, hojas `Cinemómetros primitivas`, `Cinemómetros periódicas 2025` y `Cinemómetros periódicas 2026`; planilla ANSV `1qKy9Ok4BSOkuFpmeTvLMsre6ZkHGZRY7aYwmnUbpTwE`, hoja `radares`. Identificadores obtenidos del HTML oficial. Se cotejaron marca, modelo, serie, ubicación y sentido; el cero inicial 0135/135 no se usó como diferencia de identidad.
+
+Alcance de esta actualización: análisis interno y formulación recomendada; no modifica el descargo ni regenera Word. El Word tiene cambios previos ajenos a esta consulta y se conserva. Antes de presentar, integrar este hallazgo al acápite VI de la versión elegida. La recepción de la notificación sigue sin acreditarse: no se puede fijar un vencimiento de defensa. No se enviaron consultas ni comunicaciones a organismos.
