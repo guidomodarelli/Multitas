@@ -130,6 +130,21 @@ class CheckDescargoTest(unittest.TestCase):
         problems, _ = self.check(VALID_DESCARGO.replace(LEY_13927, "https://example.com/ley.html"))
         self.assertTrue(any("dominio no oficial" in problem for problem in problems))
 
+    def test_inti_registry_is_accepted_but_lookalikes_are_rejected(self):
+        for host, accepted in (
+            ("www.inti.gob.ar", True),
+            ("inti.gob.ar", True),
+            ("www.inti.gob.ar.example.com", False),
+            ("falso-inti.gob.ar", False),
+        ):
+            with self.subTest(host=host):
+                registry = f"https://{host}/assets/uploads/files/metrologia-legal/Cinemometros-2025.xlsx"
+                content = VALID_DESCARGO.replace(LEY_13927, registry)
+                analysis = ANALYSIS.replace(LEY_13927, registry)
+                problems, _ = self.check(content, analysis=analysis)
+                domain_problems = [p for p in problems if "dominio no oficial" in p]
+                self.assertEqual(bool(domain_problems), not accepted)
+
     def test_pending_data_is_a_notice_not_a_problem(self):
         problems, notices = self.check(VALID_DESCARGO.replace("Texto.", "Texto [COMPLETAR: dato].", 1))
         self.assertEqual(problems, [])

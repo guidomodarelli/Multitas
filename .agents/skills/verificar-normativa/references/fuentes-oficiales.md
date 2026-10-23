@@ -17,3 +17,17 @@ URL verificadas de las normas que se usan con frecuencia. Para otras normas, usa
 | Ley 48 | https://servicios.infoleg.gob.ar/infolegInternet/anexos/115000-119999/116296/texact.htm |
 | Ley 19.511 (Metrología Legal, texto actualizado) | https://www.argentina.gob.ar/normativa/nacional/48851/actualizacion |
 | Resolución SICyM 753/98 (cinemómetros, texto actualizado) | https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-753-1998-54227/actualizacion |
+
+## Registros oficiales de cinemómetros
+
+Fuentes documentales para el procedimiento de `control-cinemometros.md`. No son normas ni reemplazan el certificado individual o el acto de autorización. En cada caso consultar los registros actualizados y los antecedentes que cubran la fecha del hecho.
+
+| Organismo / registro | Entrada oficial y alcance |
+|---|---|
+| ANSV, radares fijos y móviles autorizados | https://www.argentina.gob.ar/seguridadvial/radares-autorizados — Rutas nacionales; excluye rutas provinciales y ejidos urbanos. Localizar además la disposición individual en normativa oficial. |
+| Metrología Legal, portal de cinemómetros | https://www.argentina.gob.ar/economia/industria-y-comercio/metrologia-legal/cinemometro — Entrada a los registros vigentes, advertencias y antecedentes históricos. |
+| Metrología Legal, verificaciones primitivas | https://www.argentina.gob.ar/economia/industria-y-comercio/metrologia-legal/cinemometros/verificaciones-primitivas |
+| Metrología Legal, periódicas 2025 | https://www.argentina.gob.ar/economia/industria-y-comercio/metrologia-legal/cinemometros/verificaciones-periodicas-2025 — Consultar también otros años disponibles desde el portal; no limitar la búsqueda a 2025. |
+| Metrología Legal, periódicas 2026 | https://www.argentina.gob.ar/economia/industria-y-comercio/metrologia-legal/cinemometros/verificaciones-periodicas-2026 — Consultar también otros años disponibles desde el portal. |
+| INTI, instrumentos verificados | https://www.inti.gob.ar/areas/metrologia-y-calidad/metrologia/metrologia-legal/instrumentos-verificados — Entrada al listado histórico. |
+| INTI, histórico de cinemómetros disponible el 23/10/2026 | https://www.inti.gob.ar/assets/uploads/files/metrologia-legal/Cinemometros-2025.xlsx — Revisar cabecera y alcance; incluye fecha de verificación periódica y tipo fijo/móvil. Confirmar si hay una versión posterior desde la entrada oficial. |

@@ -52,6 +52,7 @@ BARE_URL_PATTERN = re.compile(r"https?://[^\s|)<>\]]+")
 OFFICIAL_DOMAINS = (
     "servicios.infoleg.gob.ar", "www.infoleg.gob.ar", "infoleg.gob.ar",
     "www.argentina.gob.ar", "argentina.gob.ar", "normas.gba.gob.ar",
+    "www.inti.gob.ar", "inti.gob.ar",
     "sj.csjn.gov.ar", "juba.scba.gov.ar",
 )
 TEXT_FRAGMENT_MARKER = "#:~:text="

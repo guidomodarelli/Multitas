@@ -33,7 +33,7 @@ Fundo la nulidad en la incidencia sustancial de los defectos que se acrediten so
 
 Fundo mi petición en el [artículo 18 de la Constitución Nacional](https://www.argentina.gob.ar/normativa/nacional/ley-24430-804/texto#:~:text=Art%C3%ADculo%2018.), el [artículo 15 de la Constitución de la Provincia de Buenos Aires](https://normas.gba.gob.ar/dijl/constitucion/cpppal.htm#:~:text=ART%C3%8DCULO%2015.) y el [artículo 8 de la Convención Americana sobre Derechos Humanos](https://www.argentina.gob.ar/normativa/nacional/ley-23054-28152/texto#:~:text=Art%C3%ADculo%208.%20Garant%C3%ADas%20Judiciales.).
 
-El perjuicio defensivo consiste en que la copia no permite comprobar la notificación que habría iniciado los plazos, resolver la diferencia de denominación del cinemómetro ni examinar el respaldo temporal de su verificación. A ello se suma la calidad limitada del recorte de patente que sustenta la atribución.
+El perjuicio defensivo consiste en que la copia no permite comprobar la notificación que habría iniciado los plazos, resolver documentalmente la diferencia de denominación del cinemómetro ni examinar el alcance del certificado individual al que remite el registro histórico localizado. A ello se suma la calidad limitada del recorte de patente que sustenta la atribución.
 
 Solicito acceso a los elementos efectivamente utilizados para formular el cargo y una decisión fundada sobre las objeciones. Mi comparecencia actual no demuestra una recepción anterior ni convalida retroactivamente vencimientos que se pretendan deducir de la sola fecha impresa.
 
@@ -73,7 +73,9 @@ En cuanto al límite de 60 km/h impreso, solicito que su aplicación al punto y 
 
 La copia atribuye una velocidad de 98,1 km/h frente a un límite de 60 km/h: diferencia de 38,1 km/h, equivalente al 63,5 %. Cuestiono la suficiencia de su acreditación y atribución, sin admitir la medición como hecho propio.
 
-Los [artículos 8](https://www.argentina.gob.ar/normativa/nacional/ley-19511-48851/actualizacion#:~:text=Art.%208.), [9](https://www.argentina.gob.ar/normativa/nacional/ley-19511-48851/actualizacion#:~:text=Art.%209.) y [11 de la Ley 19.511](https://www.argentina.gob.ar/normativa/nacional/ley-19511-48851/actualizacion#:~:text=Art.%2011.) regulan aprobación, verificaciones y su acreditación. En la documentación comunicada no se individualiza el certificado que permita controlar la vigencia metrológica del instrumento concreto en la fecha del evento.
+Los [artículos 8](https://www.argentina.gob.ar/normativa/nacional/ley-19511-48851/actualizacion#:~:text=Art.%208.), [9](https://www.argentina.gob.ar/normativa/nacional/ley-19511-48851/actualizacion#:~:text=Art.%209.) y [11 de la Ley 19.511](https://www.argentina.gob.ar/normativa/nacional/ley-19511-48851/actualizacion#:~:text=Art.%2011.) regulan aprobación, verificaciones y su acreditación. El [punto 6.3 del Anexo I de la Resolución 753/1998](https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-753-1998-54227/actualizacion#:~:text=6.3%20Verificaci%C3%B3n%20Peri%C3%B3dica.) exige verificación periódica en un lapso no superior a un año y conservación de sus registros. La copia comunicada no contiene el certificado íntegro; distingo esa limitación del respaldo que surge de la consulta oficial siguiente.
+
+De la consulta del 23/10/2026 al [listado histórico oficial del INTI](https://www.inti.gob.ar/assets/uploads/files/metrologia-legal/Cinemometros-2025.xlsx) surge una verificación del **25/11/2024** para el DYGOLD ENFORCER-A, serie **258**, instalado en RN 205 km 181, sentido ascendente, Saladillo. El propio listado informa vigencia de un año; el hecho del **14/05/2025** se encuentra dentro del intervalo anual posterior. Reconozco ese antecedente y no fundo mi defensa en una supuesta inexistencia de verificación ni en que su fecha sea anterior al hecho. Solicito controlar su alcance respecto del instrumento identificado en la imagen, sin que ello implique reconocer la conducta imputada.
 
 El formulario individualiza el instrumento como Dygold, modelo “Enforcer A”, serie “ENFORCER_258”; la fotografía contiene la leyenda “CINEMÓMETRO ENFORCER M12 NRO. 258”. Solicito acceso al certificado ya incorporado o invocado para sustentar esta medición, con identificación del modelo, serie y período de cobertura, y a las constancias existentes que permitan establecer la correspondencia entre ambas denominaciones y el equipo autorizado.
 
@@ -81,7 +83,7 @@ La coincidencia de la serie 258 es un elemento relevante, pero no explica la dif
 
 Delimito el control al registro **E258 1747258396**, del **14/05/2025 a las 18:33:16**. Solicito examinar su original y vinculación con la imagen, el acta y la validación del evento. La precisión decimal de la cifra impresa no sustituye ese respaldo.
 
-La ausencia del certificado en la copia no prueba que no exista; justifica que se permita su control antes de atribuir valor concluyente a la medición. Si persiste una duda relevante sobre la identidad o aptitud del instrumento utilizado, solicito que se resuelva a favor de mi absolución.
+El registro histórico respalda una verificación temporalmente compatible y limita el alcance de esta objeción a la correspondencia documental del instrumento y del evento. No sostengo que la diferencia M12/A pruebe por sí sola una irregularidad ni que la falta de certificado adjunto invalide la medición. Si, después del cotejo concreto, persiste una duda relevante sobre la identidad del instrumento o la atribución del registro, solicito que se resuelva a favor de mi absolución.
 
 ## VI BIS. CUESTIONAMIENTO DE LA IDENTIFICACIÓN FOTOGRÁFICA DEL DOMINIO
 

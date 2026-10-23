@@ -29,6 +29,10 @@ Aplica la regla `.agents/rules/verificacion-normativa.md`. Los comandos se ejecu
    - si la fuente es secundaria (nota de prensa, sitio municipal), se aclara que no es una norma.
 5. **Registrar** cada norma usada en la tabla "Fuentes normativas verificadas" del análisis: norma, artículos usados, URL oficial y fecha de consulta (la que imprime el script). Este registro queda en el análisis interno. El escrito conserva las citas con hipervínculos en el cuerpo, sin anexo de normativa ni página de enlaces.
 
+## Registros técnicos de cinemómetros
+
+Para toda acta por velocidad, además de verificar las normas, ejecutar el control de registros oficiales de `references/control-cinemometros.md`. Las fuentes y el modo de contrastar las vigencias forman parte de la investigación previa a la estrategia; los resultados se registran en el análisis y se trasladan al descargo solo con el alcance que efectivamente acreditan.
+
 ## Jurisprudencia
 
 Solo se cita si se verifica en una fuente oficial: CSJN en `sj.csjn.gov.ar` y SCBA en `juba.scba.gov.ar`. Si no se puede verificar, no se incluye.

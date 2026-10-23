@@ -12,3 +12,9 @@ La skill `verificar-normativa` explica cómo hacerlo, con un script que extrae e
 4. La jurisprudencia solo se cita si se verifica en una fuente oficial (CSJN: sj.csjn.gov.ar; SCBA: juba.scba.gov.ar). Si no se puede verificar, no se incluye.
 5. El análisis y notas incluye una tabla **"Fuentes normativas verificadas"** con la norma, los artículos usados, la URL oficial y la fecha de consulta.
 6. Un argumento verificado en un caso anterior se vuelve a verificar en cada caso nuevo: las normas cambian.
+
+## Control obligatorio de cinemómetros
+
+En toda acta por velocidad, consultar los registros oficiales de autorización/homologación y de verificaciones del equipo antes de elegir los argumentos. Aplicar el procedimiento de `.agents/skills/verificar-normativa/references/control-cinemometros.md` y las fuentes de `fuentes-oficiales.md`. Contrastar marca, modelo, serie, ubicación, sentido y cobertura a la fecha del hecho, diferenciando aprobación de modelo, autorización de uso y verificación individual.
+
+Registrar los resultados favorables y desfavorables a la defensa, la fecha de consulta y las limitaciones de los registros en `analisis.md`. Usarlos para evaluar nulidad o absolución y, subsidiariamente cuando corresponda, la solicitud fundada de reducción o restitución del pago voluntario. Una ausencia en el listado, un certificado no adjunto o una renovación posterior no producen nulidad ni reducción automática. No trasladar exigencias metrológicas de cinemómetros a equipos destinados exclusivamente a otras infracciones.
