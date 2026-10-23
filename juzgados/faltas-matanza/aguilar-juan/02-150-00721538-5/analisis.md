@@ -1,5 +1,6 @@
 ---
 estado: en-preparacion
+omitir_acapite_prueba: autorizado-por-usuario
 tipo_infraccion: semaforo
 fecha_hecho: 2022-12-26
 fecha_notificacion:
@@ -163,3 +164,14 @@ El artículo 2 del Anexo del Decreto 1350/2018 sustituyó ese texto: la Direcci�
 Original de entrada: `C:/Users/Administrador/Desktop/02-150-00721538-5-00-noti-1792691332916.pdf`.
 
 Destino conservado con el mismo nombre: `juzgados/faltas-matanza/aguilar-juan/02-150-00721538-5/02-150-00721538-5-00-noti-1792691332916.pdf` (98 caracteres relativos). Traslado realizado con SHA-256 idéntico antes y después: `DD074F2EB63AD71BF32D3157A6AD9BFA71EFBD2F16142CE0C044FEEAB7D16B06`. Las extracciones y ampliaciones son temporales; no sustituyen ni modifican el PDF original.
+
+
+## 7. Supresión del acápite de prueba autorizada — 23/10/2026
+
+El usuario autorizó expresamente quitar el acápite VIII extenso del primer descargo, conservando los cuestionamientos fundamentados en el cuerpo y una petición breve de acceso y contradicción en el petitorio. Se eliminó el ofrecimiento documental con la fórmula «ofrezco y acompaño», la solicitud desarrollada de vista y la exhibición detallada de capturas, metadatos y constancias de lectura automática del acápite VIII. El punto 6 del petitorio conserva acceso y copia de las actuaciones y oportunidad de conocer y controvertir elementos adicionales antes de resolver. No se altera la nulidad principal, el cuestionamiento fotográfico del acápite VI BIS ni el pedido subsidiario del 50 %.
+
+Se conserva la numeración de los demás acápites para no alterar sus referencias: la ausencia de VIII es deliberada y autorizada. La marca de seguimiento `omitir_acapite_prueba: autorizado-por-usuario` permite al verificador reconocer esta excepción concreta; no autoriza omitir prueba en otros expedientes. El control admite esa marca solo dentro del bloque inicial de seguimiento del análisis.
+
+La referencia del usuario al límite de diez archivos JPG del portal se registra como información aportada sobre la interfaz, sin verificarla ni convertirla en una restricción procesal legal. No se convierten ni presentan archivos JPG y no se sube documentación al portal. Antes de presentar, adaptar los adjuntos al canal efectivamente habilitado para esta causa; la nota anterior sobre acompañar el PDF íntegro debe leerse con esa salvedad. La recepción sigue sin acreditarse y no hay vencimiento de defensa confirmado. Esta modificación es específica de este expediente y no cambia la estrategia de los otros descargos.
+
+Control final: Word actualizado y renderizado con LibreOffice mediante render_docx.py; seis páginas revisadas visualmente, cierre completo y 17 destinos oficiales activos. El punto 6 del petitorio coincide con la nueva redacción del Markdown. Los controles PDF/PNG permanecen temporales y no se entregan ni versionan. Verificaciones de rutas, paridad y escritos correctas; 77 tests, ocho omitidos por dependencias opcionales.

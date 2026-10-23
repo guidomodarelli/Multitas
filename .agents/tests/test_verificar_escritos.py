@@ -60,6 +60,18 @@ class CheckDescargoTest(unittest.TestCase):
     def test_valid_descargo_passes(self):
         self.assertEqual(self.check(VALID_DESCARGO), ([], []))
 
+    def test_proof_section_requires_explicit_authorization_to_omit(self):
+        content = VALID_DESCARGO.replace("## VIII. SECCIÓN", "## SECCIÓN SUPRIMIDA")
+        authorization = "omitir_acapite_prueba: autorizado-por-usuario"
+        for analysis, accepted in (
+            (ANALYSIS, False),
+            (ANALYSIS + "\n" + authorization, False),
+            ("---\n" + authorization + "\n---\n" + ANALYSIS, True),
+        ):
+            with self.subTest(accepted=accepted, analysis=analysis[:50]):
+                problems, _ = self.check(content, analysis=analysis)
+                self.assertEqual("falta la sección VIII." in problems, not accepted)
+
     def test_heading_without_optional_title_passes(self):
         content = VALID_DESCARGO.split("\n\n", 1)[1]
         self.assertEqual(self.check(content), ([], []))

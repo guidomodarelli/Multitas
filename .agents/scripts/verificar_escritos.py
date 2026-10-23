@@ -3,7 +3,8 @@
 Controla en cada juzgados/<juzgado>/<persona>/<acta>/descargo.md:
   - Encabezado: fórmula "en la causa de referencia a acta de infracción número <acta>" con el
     número de la carpeta, destinatario y jurisdicción, S/D en negrita, "Por la presente, yo," y "me presento y digo", sin domicilio procesal, electrónico ni patrocinio, y sin [COMPLETAR].
-  - Estructura: secciones I a X (la VII, prescripción, es opcional).
+  - Estructura: secciones I a X (la VII es opcional; la VIII puede omitirse por autorización
+    expresa del usuario registrada en el bloque inicial de seguimiento del análisis).
   - Cierre: las dos líneas obligatorias después del petitorio; el escrito termina ahí, sin anexo de
     normativa, tabla de fuentes, "Proveer de conformidad", "SERÁ JUSTICIA", línea de firma ni bloque de DNI.
   - Citas: ningún [VERIFICAR].
@@ -119,7 +120,18 @@ def check_descargo(path):
     problems += [f"el encabezado no puede incluir {name}" for name, pattern in FORBIDDEN_HEADER_PATTERNS.items() if pattern.search(header)]
 
     sections = set(SECTION_PATTERN.findall(text))
-    problems += [f"falta la sección {section}." for section in REQUIRED_SECTIONS if section not in sections]
+    analysis_path = path.parent / ANALYSIS_FILE_NAME
+    omit_proof = False
+    if analysis_path.is_file():
+        analysis = analysis_path.read_text(encoding="utf-8")
+        tracking = re.match(r"\A---\r?\n(.*?)\r?\n---(?:\r?\n|$)", analysis, re.DOTALL)
+        omit_proof = bool(tracking and re.search(
+            r"^omitir_acapite_prueba: autorizado-por-usuario$", tracking.group(1), re.MULTILINE
+        ))
+    problems += [
+        f"falta la sección {section}." for section in REQUIRED_SECTIONS
+        if section not in sections and not (section == "VIII" and omit_proof)
+    ]
 
     if ANNEX_PATTERN.search(text) or SOURCE_TABLE_PATTERN.search(text):
         problems.append("el descargo no lleva anexo de normativa ni tabla de fuentes: las fuentes van en analisis.md")

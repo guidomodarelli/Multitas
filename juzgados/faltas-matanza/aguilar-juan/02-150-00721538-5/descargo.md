@@ -67,7 +67,7 @@ Cuestiono que la mera reproducción de dos posiciones se tenga por explicación 
 
 ## VI BIS. CUESTIONAMIENTO DE LA IDENTIFICACIÓN FOTOGRÁFICA DEL DOMINIO
 
-Impugno la suficiencia de la identificación del dominio a partir de la reproducción fotográfica incorporada. El recorte de la patente presenta pixelación y pérdida de definición; en las tomas generales la chapa ocupa una porción reducida del encuadre. Estas condiciones justifican examinar la lectura de las letras y los números y su correspondencia con la secuencia AB922DF consignada en el formulario.
+Impugno la suficiencia de la identificación del dominio a partir de la reproducción fotográfica incorporada. El recorte de la patente presenta pixelación y pérdida de definición; en las tomas generales la chapa ocupa una porción reducida del encuadre. Estas condiciones justifican examinar la lectura de las letras, números y su correspondencia con la secuencia AB922DF consignada en el formulario.
 
 Solicito que la lectura sea cotejada carácter por carácter con el archivo de origen y que se verifique que el recorte corresponde al mismo vehículo de las dos tomas del evento. La secuencia alfanumérica impresa en el acta no reemplaza ese cotejo. Si la asignación del dominio provino de un reconocimiento automático, solicito acceder al resultado original de esa lectura y a la constancia de su revisión o validación, en cuanto obren en las actuaciones, para controvertir una eventual confusión entre caracteres.
 
@@ -78,16 +78,6 @@ Si, luego del examen de la prueba y del cotejo solicitado, persistiera una duda 
 ## VII. PRESCRIPCIÓN: RESERVA
 
 No solicito una declaración de prescripción actualmente consumada por el solo transcurso desde el 26/12/2022. La conducta imputada se clasifica como grave en el [artículo 77, inciso o), de la Ley 24.449](https://www.argentina.gob.ar/normativa/nacional/ley-24449-818/actualizacion#:~:text=ARTICULO%2077.), y el [artículo 89](https://www.argentina.gob.ar/normativa/nacional/ley-24449-818/actualizacion#:~:text=ARTICULO%2089.) establece el régimen temporal e interruptivo aplicable. Me reservo su planteo si el estado posterior de las actuaciones lo habilita.
-
-## VIII. PRUEBA
-
-**1. Documental.** Ofrezco y acompaño la copia del acta y su notificación, causa 02-150-00721538-5-00, con el acuse sin completar, las fotografías, los datos del equipo y el cupón de pago.
-
-**2. Vista del expediente existente.** Solicito acceso y copia íntegra de las actuaciones, en particular del acta original, las constancias de despacho y notificación, y las decisiones que eventualmente se hubieran dictado. El objeto es verificar la intervención constatante y si existió una oportunidad válida para defenderme y utilizar el beneficio ofrecido.
-
-**3. Exhibición delimitada de los registros originales.** Solicito acceso a los archivos de origen de las dos capturas del 26/12/2022, 10:39:23 y 10:39:28, atribuidas al equipo SECU3368, y al recorte de dominio asociado, con los metadatos conservados del evento. Para el cotejo de identificación desarrollado en el acápite VI BIS, solicito acceso al resultado de lectura automática y a la constancia de revisión o validación, únicamente si ese mecanismo se utilizó y esas constancias ya obran en las actuaciones. Limito el pedido al cotejo de los caracteres, la vinculación del recorte con las tomas y la ubicación temporal del registro; no solicito generar una nueva validación, nuevas capturas ni una reconstrucción retrospectiva de la infracción.
-
-Si se incorpora documentación adicional, solicito conocerla y disponer de oportunidad efectiva para controvertirla antes de resolver, con posibilidad de ampliar mi defensa. No solicito informes generales a organismos ni pericias sin una controversia técnica delimitada.
 
 ## IX. RESERVA DE RECURRIR Y DEL CASO FEDERAL
 
@@ -110,7 +100,7 @@ Por lo expuesto, solicito:
 3. Subsidiariamente, que se me absuelva si la prueba no permite establecer suficientemente el hecho y su atribución, valorando conjuntamente las objeciones de identificación, secuencia y trazabilidad, con pronunciamiento expreso sobre el cuestionamiento fotográfico del dominio desarrollado en el acápite VI BIS.
 4. En ulterior subsidio, que se aplique el mínimo de 300 UF de la figura imputada, sin agravaciones carentes de fundamento individual.
 5. Para el supuesto de rechazo de mis defensas de nulidad y absolución, que se habilite o restituya la oportunidad de optar por el pago voluntario con descuento del 50 % sobre el mínimo, en los términos y con los fundamentos del acápite IX BIS, sin tener esta petición por reconocimiento del hecho o allanamiento.
-6. Que se tenga presente la documental, se conceda vista del expediente y la exhibición puntual solicitada, y se me permita controvertir cualquier prueba incorporada antes de resolver.
+6. Que se me conceda acceso y copia de las actuaciones y que, si se incorporan elementos adicionales que puedan sustentar una decisión desfavorable, se me permita conocerlos y controvertirlos antes de resolver.
 7. Que, si existieran actos dictados presuponiendo una notificación no acreditada, se revisen sus efectos y se restituya mi oportunidad de defensa; subsidiariamente, se amplíe el plazo defensivo por la distancia entre Azul y La Matanza, conforme al artículo 35, apartado G), del Anexo I del Decreto 532/09.
 8. Que se tengan presentes las reservas y se me notifique fehacientemente la resolución que se dicte, sin imponer costas o accesorios derivados de una mora no acreditada, en cuanto corresponda.
 
