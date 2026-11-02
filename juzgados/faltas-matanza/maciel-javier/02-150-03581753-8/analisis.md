@@ -82,6 +82,10 @@ La imagen de firma municipal se repite en el acta y la notificación. Esa imagen
 - **Prescripción actual:** no corresponde por hechos de 2026; art. 77 o y 89 de la Ley 24.449, cinco años para falta grave con interrupciones. No se fija fecha final sin actuaciones completas.
 - **Duplicación de sanciones por los otros tres PDF:** son fechas distintas; el mismo cruce y equipo no los convierten en el mismo hecho.
 
+### Alcance del cómputo y posible respuesta de la Administración
+
+El **art. 28 c del Anexo I del Decreto 532/09** prevé que, cuando no sea posible detener al vehículo, la notificación se realice una vez reunidos los datos de identificación dominial y del presunto infractor, computando desde entonces el plazo. La Administración podría invocar esa regla para sostener un inicio posterior al hecho. Deben examinarse las fechas y constancias existentes de la identificación: la copia no las informa. No se presume que coincidan con la emisión ni se acepta una postergación indefinida sin prueba. Corresponde contrastar ese alcance reglamentario con el art. 35 g de la Ley 13.927, que fija el despacho desde la comisión. Por eso, superar el cómputo base desde el hecho es un indicio que justifica el planteo y la vista del expediente, pero no permite asegurar por sí solo su procedencia.
+
 ## 3. Plazos y notas para el presentante
 
 **Aclaración tras la consulta al usuario:** al preguntar por recepción, el usuario remitió a las fechas de la parte superior derecha junto a Pago voluntario. Allí figura la fecha de emisión, reiterada expresamente en el talón. No confirmó una entrega efectiva ese día. Se registra su indicación, sin convertirla en una fecha de notificación fehaciente. Los campos de recepción y vencimientos procesales del seguimiento quedan vacíos.
@@ -106,7 +110,7 @@ Se buscaron asuetos provinciales/municipales. Los anexos oficiales de Resolucion
 | Norma | Artículos y alcance usados | Fuente oficial | Consulta |
 |---|---|---|---|
 | Ley 13.927 | 28: homologación, autorización y agentes; 35 c, f y g: notificación, responsabilidad del titular y despacho en 60 días hábiles | https://normas.gba.gob.ar/documentos/0YqDnfd0.html#:~:text=ART%C3%8DCULO%2028. ; https://normas.gba.gob.ar/documentos/0YqDnfd0.html#:~:text=ART%C3%8DCULO%2035. | 02/11/2026 |
-| Decreto 532/09, Anexo I | 7: seguridad, trazabilidad y autenticidad; 35 G: pago voluntario y descargo | https://normas.gba.gob.ar/documentos/B3yPzhj0.html#:~:text=ART%C3%8DCULO%207%C2%BA. ; https://normas.gba.gob.ar/documentos/B3yPzhj0.html#:~:text=ART%C3%8DCULO%2035. | 02/11/2026 |
+| Decreto 532/09, Anexo I | 28 c: identificación y posible inicio posterior; 7: seguridad, trazabilidad y autenticidad; 35 G: pago voluntario y descargo | https://normas.gba.gob.ar/documentos/B3yPzhj0.html#:~:text=ART%C3%8DCULO%2028. ; https://normas.gba.gob.ar/documentos/B3yPzhj0.html#:~:text=ART%C3%8DCULO%207%C2%BA. ; https://normas.gba.gob.ar/documentos/B3yPzhj0.html#:~:text=ART%C3%8DCULO%2035. | 02/11/2026 |
 | Decreto 532/09, Anexo V | 22 a, referido al art. 44 nacional: cruce en rojo 300–1.000 UF; supuesto distinto de detención antes de línea/senda 50–100 UF | https://normas.gba.gob.ar/documentos/B3yPzhj0.html#:~:text=ART%C3%8DCULO%2022%20%28refiere%20al%20art%C3%ADculo%2044 | 02/11/2026 |
 | Ley 24.449, texto actualizado | 44 a.2: conducta; 77 o: falta grave; 89: prescripción de cinco años e interrupciones | https://www.argentina.gob.ar/normativa/nacional/ley-24449-818/actualizacion#:~:text=ARTICULO%2044. ; https://www.argentina.gob.ar/normativa/nacional/ley-24449-818/actualizacion#:~:text=ARTICULO%2077. ; https://www.argentina.gob.ar/normativa/nacional/ley-24449-818/actualizacion#:~:text=ARTICULO%2089. | 02/11/2026 |
 | Decreto-Ley 8751/77 | 38 f: identificación y firma del funcionario; uso complementario, sujeto al régimen especial de tránsito | https://normas.gba.gob.ar/documentos/DxaMGF4x.html#:~:text=Art%C3%ADculo%2038%C2%BA%3A | 02/11/2026 |
