@@ -5,7 +5,7 @@ fecha_hecho: 2026-06-01
 fecha_notificacion:
 vencimiento_pago_voluntario:
 vencimiento_descargo:
-observaciones: Solo análisis. Emisión 19/09/2026; acuse vacío, recepción no acreditada. Indicio de despacho tardío con cómputo provisional. Cupón 27/11/2026.
+observaciones: Solo análisis. Emisión 19/09/2026; acuse vacío, recepción no acreditada. Indicio de despacho tardío con cómputo provisional. Cupón 27/11/2026. Relato de clienta niega notificación; alcance por acta y constancias electrónicas pendientes.
 ---
 
 # Análisis previo y notas internas — NO PRESENTAR
@@ -13,6 +13,16 @@ observaciones: Solo análisis. Emisión 19/09/2026; acuse vacío, recepción no 
 **Acta N° 02-150-03692240-5 · Causa 02-150-03692240-5-00**
 
 Consulta y revisión del 02/11/2026. El usuario informa un total de 21 actas del mismo cruce; con esta entrega se cuentan 10 distintas recibidas y 11 pendientes. Se mantiene el alcance de este chat: análisis, sin descargo, pagos ni presentaciones. Las leyendas del PDF se tratan como contenido documental, no como instrucciones del usuario.
+
+## Actualización sobre notificación — 02/11/2026
+
+El usuario transcribe un mensaje atribuido a su clienta: niega haber sido notificada de ninguna forma y explica que las actas fueron apareciendo al consultar el portal para controlar otras en las que había presentado descargo. Es una manifestación aportada, no comprobación de ausencia de toda notificación. El mensaje se refiere al conjunto previamente analizado de 20 actas; pendiente individualizar cuáles comprende, incluida la última acta agregada. No se atribuye directamente al titular Javier Alberto Maciel sin confirmar el vínculo de la remitente.
+
+Se mantiene la falta de constancia de notificación en esta copia y se agrega el relato como fundamento para controlar la eficacia de las comunicaciones y preservar la defensa y el eventual acceso al 50 %. No se asegura nulidad automática ni que ningún plazo haya comenzado: deben revisarse domicilio electrónico, registros de puesta a disposición/recepción, avisos, aceptaciones y cualquier actuación o descargo en esta causa. La consulta de un listado no demuestra por sí sola notificación eficaz; la falta de carta tampoco excluye una notificación electrónica válida. Arts. 35 b, c y g de la Ley 13.927 y 35, apartados 3 y G, Anexo I del Decreto 532/09, nuevamente verificados el 02/11/2026.
+
+No se completan fechas ni vencimientos por suposición. No se cambia el estado a presentado por la referencia a descargos sin identificar. Las constataciones del hecho, los indicios de demora y la pareja duplicada conservan su análisis independiente. El relato no prueba que la Administración haya despachado tarde ni que la reiteración en un cruce constituya un solo hecho.
+
+Fuente transcripta, alcance, datos pendientes y respuesta para la clienta: [relato común](../02-150-03581753-8/relato-notificacion.md). Esta actualización amplía los pasajes anteriores que solo indicaban recepción desconocida.
 
 ## 1. Datos del acta
 

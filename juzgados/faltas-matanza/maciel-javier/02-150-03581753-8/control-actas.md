@@ -30,6 +30,12 @@ Actualizado: 02/11/2026. Uso interno. Dominio LBE495; Av. Comodoro Py 3300; equi
 
 *Límites base de despacho desde el hecho, provisionales respecto de asuetos pendientes y del posible inicio desde identificación. No son vencimientos del descargo. Emisión, despacho y recepción son fechas distintas.
 
+## Actualización sobre notificación y descargos anteriores
+
+El usuario incorpora un mensaje de su clienta negando notificación y refiriendo que las actas aparecieron progresivamente en el portal mientras controlaba descargos anteriores. Se incorporó en los 21 análisis como antecedente común; pendiente confirmar qué actas comprende y el vínculo de la remitente con el titular. No se presume inexistencia de notificación electrónica, que la mera consulta de un listado la acredite ni que los descargos anteriores correspondan a estas causas. Los vencimientos quedan sin completar y los estados sin cambiar hasta individualizar los actos y cargos. Ver [transcripción, evaluación y respuesta sugerida](relato-notificacion.md).
+
+La actualización incorpora una cuestión defensiva común de notificación, distinta del despacho tardío. Puede sustentar defensa de oportunidad y pedido de acceso al 50 % según las constancias; no garantiza anulación ni restitución del descuento. Los 15 indicios temporales y la pareja duplicada conservan su evaluación independiente.
+
 ## Evento duplicado documentado
 
 Las actas **02-150-03944030-4** (emisión 16/10/2026) y **02-150-03957903-0** (emisión 24/10/2026) consignan la misma imputación, persona, vehículo, equipo y lugar del **26/07/2026 a las 11:15**. Ambas reproducen las tomas **11:15:00.794** y **11:15:02.746**, rojo **38/39 s**, y el mismo recorte de patente.

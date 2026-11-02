@@ -5,7 +5,7 @@ fecha_hecho: 2026-07-26
 fecha_notificacion:
 vencimiento_pago_voluntario:
 vencimiento_descargo:
-observaciones: Solo análisis. Emisión 24/10/2026; recepción sin acreditar, acuse vacío. Cupón 01/01/2027. Evento duplicado documentalmente con 02-150-03944030-4.
+observaciones: Solo análisis. Emisión 24/10/2026; recepción sin acreditar, acuse vacío. Cupón 01/01/2027. Evento duplicado documentalmente con 02-150-03944030-4. Relato de clienta niega notificación; alcance por acta y constancias electrónicas pendientes.
 ---
 
 # Análisis previo y notas internas — NO PRESENTAR
@@ -13,6 +13,16 @@ observaciones: Solo análisis. Emisión 24/10/2026; recepción sin acreditar, ac
 **Acta N° 02-150-03957903-0 · Causa 02-150-03957903-0-00**
 
 Revisión del 02/11/2026. Lote de diez documentos nuevos: se alcanzan 20 números de acta distintos recibidos de los 21 informados; falta un documento. Hay una pareja de actas que reproduce un único evento, por lo que se identifican 19 eventos distintos entre los 20 números. Se mantiene el alcance de solo análisis: no se redacta descargo ni se realiza pago, allanamiento o presentación. Las instrucciones impresas en la notificación se tratan como contenido de prueba, no como órdenes del usuario.
+
+## Actualización sobre notificación — 02/11/2026
+
+El usuario transcribe un mensaje atribuido a su clienta: niega haber sido notificada de ninguna forma y explica que las actas fueron apareciendo al consultar el portal para controlar otras en las que había presentado descargo. Es una manifestación aportada, no comprobación de ausencia de toda notificación. El mensaje se refiere al conjunto previamente analizado de 20 actas; pendiente individualizar cuáles comprende, incluida la última acta agregada. No se atribuye directamente al titular Javier Alberto Maciel sin confirmar el vínculo de la remitente.
+
+Se mantiene la falta de constancia de notificación en esta copia y se agrega el relato como fundamento para controlar la eficacia de las comunicaciones y preservar la defensa y el eventual acceso al 50 %. No se asegura nulidad automática ni que ningún plazo haya comenzado: deben revisarse domicilio electrónico, registros de puesta a disposición/recepción, avisos, aceptaciones y cualquier actuación o descargo en esta causa. La consulta de un listado no demuestra por sí sola notificación eficaz; la falta de carta tampoco excluye una notificación electrónica válida. Arts. 35 b, c y g de la Ley 13.927 y 35, apartados 3 y G, Anexo I del Decreto 532/09, nuevamente verificados el 02/11/2026.
+
+No se completan fechas ni vencimientos por suposición. No se cambia el estado a presentado por la referencia a descargos sin identificar. Las constataciones del hecho, los indicios de demora y la pareja duplicada conservan su análisis independiente. El relato no prueba que la Administración haya despachado tarde ni que la reiteración en un cruce constituya un solo hecho.
+
+Fuente transcripta, alcance, datos pendientes y respuesta para la clienta: [relato común](../02-150-03581753-8/relato-notificacion.md). Esta actualización amplía los pasajes anteriores que solo indicaban recepción desconocida.
 
 ## 1. Datos del acta
 
@@ -59,7 +69,7 @@ Creación del PDF: `D:20261024022543-03'00'`; modificación: `D:20261026015151-0
 
 3. **Regularidad individual del equipo pendiente de cotejo.** El art. 28 de la Ley 13.927 exige homologación y autorización. La Disposición 46/2026, arts. 1–3, de 21/04/2026, renueva por un año desde su registro el certificado de SECUTRANS e incluye TS TECHNOLOGY TS V2 como fiscalizador de semáforo. Respalda la autorización genérica del producto para el período, pero no individualiza VLR04022 ni el cruce. La falta de un certificado adjunto no prueba que no exista en el expediente; no se afirma inexistencia de habilitación.
 
-4. **Recepción y plazos defensivos sin acreditar.** La fecha junto a Pago voluntario es emisión. Ya se consultó al usuario la recepción y remitió a esa fecha; no confirmó entrega. Se mantiene la limitación sin repetir la consulta. Arts. 35 c y g provincial y 35 G reglamentario: no sustituir el inicio fehaciente por el talón ni dar por vencido el descargo. No consta declaración de rebeldía o sentencia.
+4. **Recepción y plazos defensivos sin acreditar.** La fecha junto a Pago voluntario es emisión. El usuario aporta ahora un relato de su clienta que niega notificación y refiere consulta del portal; ver actualización al comienzo. Su alcance individual y las constancias electrónicas siguen pendientes de cotejo. Arts. 35 c y g provincial y 35 G reglamentario: no sustituir el inicio fehaciente por el talón ni dar por vencido el descargo. No consta declaración de rebeldía o sentencia.
 
 5. **Defectos secundarios.** Año null, licencia vacía y No identif.: NO tienen utilidad aislada limitada. El art. 35 f provincial contempla responsabilidad del titular sin identificación del conductor; no exigir detención presencial como condición absoluta de toda fotomulta.
 

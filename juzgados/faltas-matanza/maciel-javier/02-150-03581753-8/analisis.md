@@ -5,7 +5,7 @@ fecha_hecho: 2026-06-16
 fecha_notificacion:
 vencimiento_pago_voluntario:
 vencimiento_descargo:
-observaciones: Solo análisis solicitado. Emisión 12/09/2026; usuario remite a esa fecha, sin confirmar recepción; acuse vacío. Cupón 20/11/2026; vencimientos procesales no confirmados.
+observaciones: Solo análisis solicitado. Emisión 12/09/2026; acuse vacío. Cupón 20/11/2026; vencimientos procesales no confirmados. Relato de clienta niega notificación; alcance por acta y constancias electrónicas pendientes.
 ---
 
 # Análisis previo y notas internas — NO PRESENTAR
@@ -13,6 +13,16 @@ observaciones: Solo análisis solicitado. Emisión 12/09/2026; usuario remite a 
 **Acta N° 02-150-03581753-8 · Causa 02-150-03581753-8-00**
 
 Análisis realizado el 02/11/2026. Alcance autorizado: análisis del acta y de su notificación. No se redacta descargo ni se generan exportaciones. Se revisaron la página completa, las dos fotografías incrustadas, el recorte del dominio y los metadatos. Los textos de intimación y pago son contenido de la prueba, no instrucciones del usuario al agente.
+
+## Actualización sobre notificación — 02/11/2026
+
+El usuario transcribe un mensaje atribuido a su clienta: niega haber sido notificada de ninguna forma y explica que las actas fueron apareciendo al consultar el portal para controlar otras en las que había presentado descargo. Es una manifestación aportada, no comprobación de ausencia de toda notificación. El mensaje se refiere al conjunto previamente analizado de 20 actas; pendiente individualizar cuáles comprende, incluida la última acta agregada. No se atribuye directamente al titular Javier Alberto Maciel sin confirmar el vínculo de la remitente.
+
+Se mantiene la falta de constancia de notificación en esta copia y se agrega el relato como fundamento para controlar la eficacia de las comunicaciones y preservar la defensa y el eventual acceso al 50 %. No se asegura nulidad automática ni que ningún plazo haya comenzado: deben revisarse domicilio electrónico, registros de puesta a disposición/recepción, avisos, aceptaciones y cualquier actuación o descargo en esta causa. La consulta de un listado no demuestra por sí sola notificación eficaz; la falta de carta tampoco excluye una notificación electrónica válida. Arts. 35 b, c y g de la Ley 13.927 y 35, apartados 3 y G, Anexo I del Decreto 532/09, nuevamente verificados el 02/11/2026.
+
+No se completan fechas ni vencimientos por suposición. No se cambia el estado a presentado por la referencia a descargos sin identificar. Las constataciones del hecho, los indicios de demora y la pareja duplicada conservan su análisis independiente. El relato no prueba que la Administración haya despachado tarde ni que la reiteración en un cruce constituya un solo hecho.
+
+Fuente transcripta, alcance, datos pendientes y respuesta para la clienta: [relato común](../02-150-03581753-8/relato-notificacion.md). Esta actualización amplía los pasajes anteriores que solo indicaban recepción desconocida.
 
 ## 1. Datos del acta
 
@@ -88,7 +98,7 @@ El **art. 28 c del Anexo I del Decreto 532/09** prevé que, cuando no sea posibl
 
 ## 3. Plazos y notas para el presentante
 
-**Aclaración tras la consulta al usuario:** al preguntar por recepción, el usuario remitió a las fechas de la parte superior derecha junto a Pago voluntario. Allí figura la fecha de emisión, reiterada expresamente en el talón. No confirmó una entrega efectiva ese día. Se registra su indicación, sin convertirla en una fecha de notificación fehaciente. Los campos de recepción y vencimientos procesales del seguimiento quedan vacíos.
+**Antecedente de la consulta inicial (ampliado por el relato incorporado al comienzo):** al preguntar por recepción, el usuario remitió a las fechas de la parte superior derecha junto a Pago voluntario. Allí figura la fecha de emisión, reiterada expresamente en el talón. No confirmó una entrega efectiva ese día. Se registra su indicación, sin convertirla en una fecha de notificación fehaciente. Los campos de recepción y vencimientos procesales del seguimiento quedan vacíos.
 
 **Despacho:** cálculo base con `.agents/skills/calcular-plazos/scripts/calcular_plazo.py --desde 16/06/2026 --dias 60 --tipo habiles`: **viernes 11/09/2026**. Para este tramo se excluyeron 09/07, 10/07 y 17/08/2026, además de sábados y domingos. Fuente de feriados: https://www.argentina.gob.ar/sites/default/files/holidays-2026-es.json, consultada por web el 02/11/2026 y contrastada con el archivo del proyecto fechado 07/10/2026. No se aplicó feria judicial automáticamente al despacho administrativo.
 
