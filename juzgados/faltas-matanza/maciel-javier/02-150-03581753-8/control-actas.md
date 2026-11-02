@@ -2,13 +2,14 @@
 
 Actualizado: 02/11/2026. Uso interno. Dominio LBE495; Av. Comodoro Py 3300; equipo TS TECHNOLOGY TS V2, serie VLR04022.
 
-**Total informado: 21 actas. Recibidas y analizadas: 20 números distintos. Falta un documento. Se identifican 19 eventos distintos porque las actas 02-150-03944030-4 y 02-150-03957903-0 reproducen un mismo evento. No hay archivos aportados repetidos por el usuario.**
+**Total informado: 21 actas. Recibidas y analizadas: 21 números distintos. Serie completa. Se identifican 20 eventos distintos porque las actas 02-150-03944030-4 y 02-150-03957903-0 reproducen un mismo evento. No hay archivos aportados repetidos por el usuario.**
 
 | Acta y análisis | Hecho | Hora del formulario | Emisión | Límite base de 60 hábiles* | Cupón impreso | Control |
 |---|---|---|---|---|---|---|
 | [02-150-03692240-5](../02-150-03692240-5/analisis.md) | 01/06/2026 | 12:20 | 19/09/2026 | 28/08/2026 | 27/11/2026 | anterior |
 | [02-150-03638442-7](../02-150-03638442-7/analisis.md) | 02/06/2026 | 16:53 | 13/09/2026 | 31/08/2026 | 20/11/2026 | anterior |
 | [02-150-03743611-5](../02-150-03743611-5/analisis.md) | 08/06/2026 | 12:14 | 15/10/2026 | 04/09/2026 | 24/12/2026 | anterior |
+| [02-150-03619522-6](../02-150-03619522-6/analisis.md) | 08/06/2026 | 16:38 | 13/09/2026 | 04/09/2026 | 20/11/2026 | último documento; nuevo |
 | [02-150-03581753-8](analisis.md) | 16/06/2026 | 10:43 | 12/09/2026 | 11/09/2026 | 20/11/2026 | anterior |
 | [02-150-03784143-7](../02-150-03784143-7/analisis.md) | 25/06/2026 | 10:45 | 15/10/2026 | 22/09/2026 | 24/12/2026 | anterior |
 | [02-150-03801417-4](../02-150-03801417-4/analisis.md) | 29/06/2026 | 12:25 | 15/10/2026 | 24/09/2026 | 24/12/2026 | anterior |
@@ -47,7 +48,7 @@ Esto acredita duplicación documental del evento, no dos sentencias firmes. Ante
 
 Siete de las diez emisiones superan el límite base desde el hecho: 03955684-2 (+10 días corridos), 03952213-5 (+18), 03954334-8 (+11), 03973893-3 (+16), 03939436-1 (+8), 03957903-0 (+4) y 03939693-3 (+10). Las actas 03944030-4 y 03988752-3 se emitieron antes de su límite y 03989654-4 el mismo día: no se acredita despacho tardío de esas tres solo por emisión.
 
-En total hay 14 números de acta con emisión posterior a su límite base entre los 20 recibidos. Esa clasificación no supone nulidad demostrada. La duplicación documental constituye un hallazgo distinto y más concreto que la sola comparación temporal.
+En total hay 15 números de acta con emisión posterior a su límite base entre los 21 recibidos. Esa clasificación no supone nulidad demostrada. La duplicación documental constituye un hallazgo distinto y más concreto que la sola comparación temporal.
 
 ### Alcance del cómputo y posible respuesta de la Administración
 
@@ -56,9 +57,15 @@ El **art. 28 c del Anexo I del Decreto 532/09** prevé que, cuando no sea posibl
 
 ## Evaluación económica del conjunto
 
-La preferencia del usuario por solicitar el 50 % permanece en evaluación, sin autorización para pagar, allanarse ni presentar escritos. Revisar primero la pareja duplicada y las defensas concretas de demora. Los 20 cupones muestran 300 UF, $684.300 nominales y $342.150 con 50 %, pero sus importes y disponibilidad actuales no se comprobaron en el portal. No sumar ambas actas de un mismo evento como si fuesen dos obligaciones ya válidas. No extrapolar cifras al documento pendiente.
+La preferencia del usuario por solicitar el 50 % permanece en evaluación, sin autorización para pagar, allanarse ni presentar escritos. Revisar primero la pareja duplicada y las defensas concretas de demora. Los 21 cupones muestran 300 UF, $684.300 nominales y $342.150 con 50 %, pero sus importes y disponibilidad actuales no se comprobaron en el portal. No sumar ambas actas de un mismo evento como si fuesen dos obligaciones ya válidas.
 
 Las secuencias muestran avance con rojo visible y dominio compatible; la calidad fotográfica no resuelve una duplicación ni subsana por sí sola defectos procedimentales. El 50 % o su restitución, las cuotas y la anotación de antecedentes deben evaluarse con las condiciones actuales y el estado real de cada causa.
+
+## Última acta y cierre del conjunto
+
+El acta 02-150-03619522-6 corresponde al 08/06/2026 a las 16:38. No repite la 03743611-5 del mismo día a las 12:14. Emisión 13/09/2026, nueve días corridos después del límite base 04/09/2026. Tomas 16:38:41.912 y 16:38:52.035, rojo 35/45 s, intervalo 10.123 s; avance visible, dominio compatible. Cupón 20/11/2026 por $342.150. Recepción y despacho siguen sin acreditar.
+
+Cotejo final: 21 números diferentes, 42 fotos de evento comparadas por píxeles decodificados; solo coincide la pareja ya identificada. Se completa el total informado, sin otro duplicado aportado por el usuario. Orden de estrategia: depurar el evento duplicado; examinar las 15 emisiones posteriores al cómputo base y sus constancias; evaluar el 50 % para las restantes según su estado y condiciones. Las quince candidatas no equivalen a quince nulidades aseguradas.
 
 ## Fuentes normativas verificadas
 
