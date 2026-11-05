@@ -74,12 +74,22 @@ El vehículo es un automóvil. El art. 51 distingue máxima rural de 110 km/h y 
 
 Se revisaron emplazamiento ANSV, fotografías y documentos públicos sobre RN 205 km 69,5. La [fuente provincial sobre actas de 2023](https://www.gba.gob.ar/seguridadvial/noticias/se_suspendieron_las_multas_mal_labradas_en_ca%C3%B1uelas) informa anulaciones por falencias señaléticas entre 01/03 y 15/07/2023. Es un anuncio institucional, no el fallo íntegro: no se usa como jurisprudencia ni se extiende a hechos de 2026.
 
-Se intentó examinar Street View desde las coordenadas del registro mediante [esta consulta](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-35.05800359,-58.79627108). Google Maps resolvió una panorámica próxima (−35.0579803, −58.7962154, id D5asISgPXuttlwoCJUTAZA), pero no cargó imagen utilizable ni fecha de captura, aun después de recargar. No se pudo inspeccionar el trayecto previo en este sentido ni obtener secuencia histórica fechada. No se afirma falta de cobertura geográfica; la limitación fue de carga y comprobación.
+El primer intento de Street View no cargó panorámicas. En la reconsulta del 05/11/2026, a pedido del usuario, se accedió desde la búsqueda en Google Maps, se ingresaron las coordenadas oficiales y se abrió Street View desde su interfaz. **Esta reconsulta sí cargó imágenes**, incluido el historial de septiembre de 2025 (anterior a ambos hechos) y septiembre de 2026 (posterior). Se revisaron posiciones de las dos aproximaciones sin tratar la falta de visualización de una señal como prueba exhaustiva de su ausencia.
+
+**Hallazgos nuevos:**
+
+- Aproximación en sentido ascendente, desde Cañuelas hacia Lobos: en la [panorámica de septiembre de 2025](https://www.google.com/maps/@-35.0564896,-58.7904163,32a,37.5y,255.94h,90t/data=!3m8!1e1!3m6!1sWsoghfFgo2t_TAMqQ-Z6HQ!2e0!5s20250901T000000!7i16384!8i8192) se observa un cartel circular de **60 km/h** acompañado por un aviso superior con pictograma compatible con control automático y encabezado «ATENCIÓN». No se transcribe el texto pequeño completo porque la resolución no permite leerlo con certeza. Punto de observación A: −35.0564896, −58.7904163; panorámica WsoghfFgo2t_TAMqQ-Z6HQ, orientación aproximada 256°. El cartel está delante del observador en la aproximación al radar.
+- Se avanzó hacia el cartel hasta el punto B −35.0566277, −58.7909516, panorámica hbJs_gfocRbNszidaXXm9w, septiembre de 2025, donde ya no aparece delante. La secuencia permite ubicarlo aproximadamente entre A y B, sin asignar coordenadas topográficas exactas al poste.
+- Distancias calculadas con las coordenadas públicas: A–referencia ANSV, 558,9 m; B–referencia ANSV, 507,8 m. La suma por los segmentos A–B–referencia da también aproximadamente 558,9 m porque el trazado observado es prácticamente recto. **Orden de distancia orientativo del cartel: alrededor de 510–560 m respecto del punto ANSV**, no medición exacta hasta la zona de detección. No se midió un recorrido certificado ni se cuantificó el error de geolocalización. El intervalo es geométrico y aproximado, no una cota legal garantizada: no permite afirmar distancia inferior a 500 m ni cumplimiento exacto, especialmente sin conocer dónde empieza la detección.
+- Aproximación en sentido descendente, desde Lobos hacia Cañuelas: en la [panorámica de septiembre de 2025 cerca del km 70](https://www.google.com/maps/@-35.0594121,-58.8016218,34a,30y,76.42h,90t/data=!3m8!1e1!3m6!1si_Z81su0_26I2o7IMJ9ftg!2e0!5s20250901T000000!7i16384!8i8192) se lee una señal circular de **80 km/h**, además de señalización de obras y el mojón del km 70. Ese cartel no equivale a un aviso del radar ni determina por sí solo el límite en km 69,5. Se revisaron posiciones sucesivas hacia el punto de control; no se identificó con certeza en ellas el aviso de control y 60 km/h para ese sentido. No se declara ausente: la revisión no equivale a un relevamiento exhaustivo y existen limitaciones de encuadre y carga entre panorámicas.
+
+Las imágenes de 2025 constituyen evidencia histórica orientativa, no acreditación automática de conservación de los carteles en mayo o julio de 2026. La señal de la mano ascendente no acredita la señalización de la descendente. Se registran también los hallazgos que favorecen la regularidad del control. No se acompañan capturas como documental ni se afirma haber descargado una imagen: se conservan estos enlaces e identificadores reproducibles.
+
 
 | Control | Resultado |
 |---|---|
 | Sentido relevante | descendente, carril 1 |
-| Cartel de máxima / advertencia del control | No localizados con evidencia histórica suficiente; no equivale a inexistencia |
+| Cartel de máxima / advertencia del control | Se observó 80 km/h cerca del km 70 en septiembre de 2025; no se localizó con certeza el aviso del radar y 60 km/h para esta mano. No se declara inexistencia |
 | Inicio de zona de detección | [FALTA] delimitación técnica al hecho |
 | Distancia por la traza | **No calculable con los puntos disponibles**; no se midió hasta el poste ni se inventaron carteles |
 | Supuesto de 500 m | Condicionado a que 60 sea restricción inferior al máximo legal aplicable; no se exige a cualquier fijo por ser fijo |
@@ -129,7 +139,7 @@ La [guía provincial](https://www.gba.gob.ar/seguridadvial/preguntas_frecuentes_
 4. Revisar en Mi Web, antes de presentar, prórroga del 50 % y operaciones del juzgado. La petición subsidiaria no reserva descuento; pagar implica allanamiento.
 5. Acompañar copia del acta y DNI al presentar según los requisitos del órgano; no se afirma que DNI esté adjunto. Encabezado completo con datos de este PDF.
 6. El radar tiene cobertura publicada para el hecho. No alegar vencimiento ni copiar defensas de otras fechas sin cotejo.
-7. No se comprobó cartelería histórica ni distancia. Fotos fechadas del sentido relevante o antecedentes existentes podrían mejorar el planteo; no afirmar ausencia.
+7. Reconsulta: se observó 80 km/h cerca del km 70 en septiembre de 2025 para esta aproximación. No se concluye ausencia de reducción a 60 ni de aviso del control. El cartel localizado en la mano opuesta no prueba la señalización de esta mano.
 8. El cotejo puede confirmar medición al Ford; se registra el riesgo y no se pide pericia genérica.
 9. No hay marcadores pendientes en encabezado ni descargo. Las incertidumbres se explican sin hechos inventados.
 10. Se entregan analisis.md y descargo.md. No se generó PDF ni Word, no se presentó el escrito y no se modificaron expedientes anteriores.
