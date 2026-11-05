@@ -31,6 +31,8 @@ Aplica la regla `.agents/rules/verificacion-normativa.md`. Los comandos se ejecu
 
 ## Registros técnicos de cinemómetros
 
+Para actas por velocidad, aplicar también `references/senalizacion.md`: determinar la máxima legal de referencia y el supuesto de señalización, buscar evidencia histórica y medir la anticipación cuando sea posible, documentando las limitaciones.
+
 Para toda acta por velocidad, además de verificar las normas, ejecutar el control de registros oficiales de `references/control-cinemometros.md`. Las fuentes y el modo de contrastar las vigencias forman parte de la investigación previa a la estrategia; los resultados se registran en el análisis y se trasladan al descargo solo con el alcance que efectivamente acreditan.
 
 ## Jurisprudencia
