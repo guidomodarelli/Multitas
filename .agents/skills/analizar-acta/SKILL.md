@@ -35,6 +35,8 @@ Paso previo a `redactar-descargo`. Los comandos se ejecutan desde la raíz del p
 
 5. **Identificar la infracción en el nomenclador.** Con la skill `verificar-normativa`, buscar el artículo que cita el acta en el Anexo V del Decreto 532/09 (el que dice "refiere al artículo … de la Ley Nacional") y su norma sustantiva en la Ley 24.449. Anotar la escala de UF y la calificación de la falta (leve o grave).
 
+   - Si el documento identifica el acta con código o modalidad **01**, tratarla como un acta labrada manualmente por personal policial y notificada en el momento de la constatación. Esa modalidad no identifica, por sí sola, la conducta imputada, el artículo, el inciso ni la escala de UF: determinarlos únicamente con los campos y la descripción del acta concreta.
+
 6. **Armar la tabla de datos:**
    - número de acta y de causa, fecha, hora y lugar exacto de la constatación;
    - dominio, conductor y titular registral;

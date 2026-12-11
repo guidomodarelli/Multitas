@@ -6,6 +6,7 @@ juzgados/**/descargo.pdf
 juzgados/**/analisis.pdf
 .venv/
 __pycache__/
+~$*
 
 # Archivo local con credenciales; no publicar.
 /juzgados/jait-azul/torres-axel/01-999-10710605-0/Nuevo documento de texto.txt

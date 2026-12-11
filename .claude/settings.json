@@ -23,6 +23,24 @@
             "command": "bash \"$CLAUDE_PROJECT_DIR/.agents/hooks/sincronizar-remoto.sh\" UserPromptSubmit",
             "timeout": 30,
             "statusMessage": "Revisando cambios del remoto..."
+          },
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.agents/hooks/versionar-cambios.sh\" --hook",
+            "timeout": 300,
+            "statusMessage": "Comprobando el versionado automático..."
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.agents/hooks/versionar-cambios.sh\" --hook",
+            "timeout": 300,
+            "statusMessage": "Comprobando el versionado automático..."
           }
         ]
       }
