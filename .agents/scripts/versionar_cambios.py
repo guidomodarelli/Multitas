@@ -11,7 +11,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 AUTHORIZED_URLS = {
-    f"{prefix}consultoriojuridicoo/Redaccion-de-actas{suffix}"
+    f"{prefix}guidomodarelli/Redaccion-de-actas{suffix}"
     for prefix in ("git@github.com:", "ssh://git@github.com/", "https://github.com/")
     for suffix in ("", ".git")
 }

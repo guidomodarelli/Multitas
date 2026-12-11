@@ -25,7 +25,7 @@ Los scripts de las skills tienen que poder ejecutarse en cualquier máquina. **N
 - **Rutas largas en Windows (`core.longpaths`), solo como respaldo:** la solución principal es que ninguna ruta del repositorio supere los 100 caracteres (ver "Largo máximo de las rutas" en `organizacion-casos.md`), así el repositorio funciona sin configuración extra. `core.longpaths` solo hace falta si se clona en una carpeta de más de 158 caracteres o si alguna ruta se pasó del máximo. Sin esa opción, git falla con "Filename too long" al clonar o al hacer checkout. En ese caso, en Windows:
   - **Al clonar,** activarlo para ese clon, ejecutando el comando desde la carpeta padre:
     ```bash
-    git clone -c core.longpaths=true git@github.com:consultoriojuridicoo/Redaccion-de-actas.git
+    git clone -c core.longpaths=true https://github.com/guidomodarelli/Redaccion-de-actas.git
     ```
     El destino tiene que ser una ruta **relativa**: sin destino, como en el ejemplo, o con un nombre de carpeta simple. Con un destino absoluto, Git para Windows falla con "could not create work tree dir … Invalid argument". Tampoco sirve `git -c core.longpaths=true clone …`: el clon termina, pero la opción no queda guardada y después git vuelve a fallar con las rutas largas.
   - **En un clon existente,** verificar con `git config --get core.longpaths` y, si no devuelve `true`, activarlo en el repositorio:
