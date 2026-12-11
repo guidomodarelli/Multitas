@@ -60,9 +60,9 @@ Dejo expresamente aclarado que nada de lo que aquí expongo importa reconocimien
 
 Me reservo el derecho de interponer los recursos de revocatoria y apelación previstos en el art. 40 de la Ley 13.927. Hago reserva del caso federal en los términos del art. 14 de la Ley 48, por encontrarse comprometidas las garantías de los arts. 18 y 75 inc. 22 CN y 8 CADH.
 
-## IX BIS. SOLICITUD SUBSIDIARIA DE HABILITACIÓN O RESTITUCIÓN DEL PAGO VOLUNTARIO
+## IX BIS. SOLICITUDES SUBSIDIARIAS
 
-<Sección opcional: eliminarla si la estrategia no justifica el pedido. Si se incluye, fundamentar en las circunstancias del caso la solicitud subsidiaria del 50 %, para el supuesto de rechazo de las defensas principales, sin afirmar concesión automática ni reconocer hechos o prestar allanamiento. Incorporar las citas verificadas y sus enlaces. No incluir este pedido en el objeto; agregar al petitorio una solicitud breve que remita a este acápite.>
+<Fórmula orientativa: «Para el supuesto de que V.S. desestime mis defensas principales, y sin que ello implique reconocimiento de los hechos ni allanamiento, solicito subsidiariamente…». Precisar cada pedido, su orden, los hechos acreditados, la prueba y los enlaces a las normas verificadas. Si no hay atenuante acreditable, fundar el mínimo de la escala cuando proceda. Incluir el 50 % solo si se justifica conforme a la regla de redacción. Omitir IX BIS únicamente si no procede ningún pedido subsidiario y registrar el motivo en el análisis.>
 
 ## X. PETITORIO
 
@@ -72,7 +72,7 @@ Por todo lo expuesto, solicito a V.S.:
 2. Que se tenga por formulado en tiempo y forma el presente descargo.
 3. Que se declare la nulidad del Acta de Infracción N° <N° de acta> y de todo lo actuado en consecuencia, y se disponga el archivo de las actuaciones.
 4. En subsidio, que se me absuelva por falta de prueba idónea y por aplicación del principio *in dubio pro administrado*.
-5. En subsidio, para el improbable caso de que se dicte condena, que se aplique el mínimo de la escala <UF mínimas del nomenclador>.
+5. En subsidio, que se haga lugar a <pedidos concretos, en el orden fundado en el acápite IX BIS>.
 6. Que se tenga presente la prueba ofrecida y se ordene su producción.
 7. Que se tengan presentes las reservas formuladas.
 

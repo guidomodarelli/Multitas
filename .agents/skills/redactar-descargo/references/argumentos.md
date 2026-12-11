@@ -1,8 +1,8 @@
 # Catálogo de argumentos
 
-Argumentos ya usados, con la norma que los sustenta. **El catálogo indica dónde buscar, no reemplaza la verificación:** cada cita se vuelve a verificar en la fuente oficial con la skill `verificar-normativa` en cada caso, porque las normas cambian. Columna "Verificado": fecha de la última verificación en fuente oficial.
+Argumentos reutilizables, con la norma que los sustenta. **El catálogo indica dónde buscar, no reemplaza la verificación:** cada cita se vuelve a verificar en la fuente oficial con la skill `verificar-normativa` en cada caso, porque las normas cambian. Columna "Verificado": fecha de la última verificación en fuente oficial.
 
-Cada argumento solo se usa si el acta tiene el dato concreto que lo sustenta.
+Cada argumento debe apoyarse en hechos concretos del acta, del expediente o de la prueba propia.
 
 ## Comunes a cualquier infracción
 
@@ -22,14 +22,31 @@ Cada argumento solo se usa si el acta tiene el dato concreto que lo sustenta.
 | La cita normativa del acta es imprecisa | Cita "art. N" sin indicar el cuerpo normativo | DL 8751/77 art. 38 inc. e | 03/10/2026 |
 | Debido proceso y derecho de defensa | Siempre | CN art. 18; Const. PBA art. 15; CADH art. 8; Ley 24.449 art. 69 inc. a; Ley 13.927 art. 35 | 03/10/2026 |
 | Los hechos se valoran según la sana crítica | Siempre | Ley 13.927 art. 35 inc. g; Ley 24.449 art. 70 inc. b.2 | 03/10/2026 |
-| Eximente: el presunto infractor no pudo evitar la falta | Hipótesis subsidiaria | Ley 24.449 art. 78 inc. b | 03/10/2026 |
-| Atenuante: reducción de un tercio | Petitorio subsidiario | Ley 24.449 art. 79 | 03/10/2026 |
 | Recursos: revocatoria y apelación dentro de los 5 días | Reserva de recurrir | Ley 13.927 art. 40 | 03/10/2026 |
 | Caso federal | Reserva | Ley 48 art. 14 | 03/10/2026 |
 
 **No sirve como argumento:**
 - **Notificación tardía**, si se despachó dentro de los 60 días hábiles (Ley 13.927 art. 35 inc. g).
 - **Prescripción** en casos recientes: 2 años para faltas leves y 5 para graves (Ley 24.449 art. 89).
+
+## Eximentes, atenuantes y alternativas
+
+Referencias verificadas el 11/12/2026. Antes de elegir el pedido, comprobar el régimen aplicable a la fecha del hecho y la autoridad competente, incluida la normativa especial y, cuando corresponda, la municipal.
+
+| Pedido o circunstancia | Cuándo y cómo plantearlo | Fuente oficial |
+|---|---|---|
+| Exención por necesidad o imposibilidad de evitar la falta | Son dos supuestos distintos. Aportar prueba contemporánea, por ejemplo una constancia de atención de urgencia o un informe de taller, y explicar cómo se vincula con la maniobra imputada. Un turno programado o una reparación por sí solos no acreditan la eximente. | [Ley 24.449, art. 78](https://www.argentina.gob.ar/normativa/nacional/818/actualizacion#:~:text=ARTICULO%2078.) |
+| Reducción de un tercio | Pedirla cuando hechos verificables permitan sostener que la infracción fue intrascendente por su escasa gravedad. Describir la maniobra, magnitud, circulación y riesgo concreto según la prueba. La sola ausencia de daños no basta. | [Ley 24.449, art. 79](https://www.argentina.gob.ar/normativa/nacional/818/actualizacion#:~:text=ARTICULO%2079.) |
+| Ausencia de sanciones firmes o de reincidencia | Revisar en todos los casos. Cotejar registros y constancias y distinguir actas pendientes, sanciones firmes y sanciones computables para reincidencia. Invocarla, con el alcance acreditado, para descartar agravaciones y para graduar la sanción cuando corresponda. Por sí sola no funda una exención. | [Ley 13.927, art. 39 ter](https://normas.gba.gob.ar/documentos/0YqDnfd0.html#:~:text=ART%C3%8DCULO%2039%20TER.) |
+| Cuotas por escasos recursos | Si los ingresos o la carga económica lo justifican, adjuntar constancia de ingresos, jubilación u otra prueba idónea. Comparar el ingreso mensual acreditado con el monto actual de la multa o de las multas alcanzadas, e identificar el plan y órgano competente. Las cuotas son una facilidad de pago. | [Ley 24.449, art. 85 inc. c](https://www.argentina.gob.ar/normativa/nacional/818/actualizacion#:~:text=ARTICULO%2085.) y [Decreto 532/09, Anexo I, art. 33](https://www.argentina.gob.ar/normativa/provincial/ley-532-123456789-0abc-235-0000-9002bvorpced/actualizacion#:~:text=ART%C3%8DCULO%2033.) |
+| Curso de educación vial | Evaluar el curso como alternativa a la multa solo si lo admite el régimen aplicable y está disponible ante la autoridad competente. Revisar especialmente la regla provincial de accesoriedad. El trabajo comunitario del régimen nacional sustituye el arresto. | [Ley 24.449, art. 83 inc. d](https://www.argentina.gob.ar/normativa/nacional/818/actualizacion#:~:text=ARTICULO%2083.), [art. 87 inc. d](https://www.argentina.gob.ar/normativa/nacional/818/actualizacion#:~:text=ARTICULO%2087.) y [Ley 13.927, art. 39 bis inc. d](https://normas.gba.gob.ar/documentos/0YqDnfd0.html#:~:text=ART%C3%8DCULO%2039%20BIS.) |
+
+**Código Penal.** La remisión a su parte general es supletoria y exige pertinencia. En prescripción, distinguir acción y sanción, verificar el régimen especial, la calificación y los actos interruptivos. No trasladar automáticamente el plazo penal de dos años a toda multa ni formular el planteo solo para reservarlo para la apelación. Si se invoca una regla penal, explicar qué materia deja sin resolver el régimen especial y por qué la aplicación es compatible. [Ley 24.449, arts. 89](https://www.argentina.gob.ar/normativa/nacional/818/actualizacion#:~:text=ARTICULO%2089.) [y 90](https://www.argentina.gob.ar/normativa/nacional/818/actualizacion#:~:text=ARTICULO%2090.) y [Código Penal, art. 62 inc. 5](https://www.argentina.gob.ar/normativa/nacional/ley-11179-16546/actualizacion#:~:text=ARTICULO%2062.).
+
+## Alcoholemia en la Provincia de Buenos Aires
+
+- Revisar el procedimiento y la prueba, incluida la identificación del conductor, el resultado, su unidad de medida y su correspondencia con la escala. Plantear defectos concretos que surjan de las actuaciones. No reconocer la infracción ni formular disculpas como estrategia automática.
+- Distinguir la retención preventiva de la licencia de la inhabilitación que se impone como sanción. Verificar sus presupuestos y qué margen de decisión tiene el juzgado. El régimen especial prevé inhabilitación junto con multa y un curso obligatorio en los casos alcanzados. La necesidad laboral o de estudio acreditada puede respaldar un pedido dentro del margen permitido. Por sí sola no permite omitir una sanción obligatoria. Verificar cualquier excepción según la fecha del hecho. [Ley 13.927, arts. 28 ter, 39 y 39 bis](https://normas.gba.gob.ar/documentos/0YqDnfd0.html#:~:text=ART%C3%8DCULO%2039%20BIS.) y [Ley 15.402, arts. 3 a 6](https://normas.gba.gob.ar/documentos/04Xo9zcN.pdf#page=3).
 
 ## Semáforo (detector de luz roja)
 
