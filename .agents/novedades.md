@@ -1,3 +1,8 @@
+# 1.8.1
+
+- Si dos documentos se contradicen, el asistente te muestra dónde está la diferencia y te pregunta por los hechos o constancias que puedan aclararla.
+- Las consultas sobre tu expediente quedan separadas del soporte técnico.
+
 # 1.8.0
 
 - Pedí en Claude Code o Codex los pendientes, el historial de un acta y las estadísticas de tus expedientes.
