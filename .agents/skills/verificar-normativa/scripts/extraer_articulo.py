@@ -5,7 +5,7 @@ Uso:
 
 Ejemplos:
   python extraer_articulo.py https://servicios.infoleg.gob.ar/infolegInternet/anexos/0-4999/818/texact.htm 44
-  python extraer_articulo.py https://normas.gba.gob.ar/documentos/0YqDnfd0.html "28 bis"
+  python extraer_articulo.py https://normas.gba.gob.ar/documentos/62v1DFL6.html "28 bis"
 
 Muestra todas las apariciones del artículo, porque una misma norma puede repetir la numeración
 (por ejemplo, el Decreto 532/09 tiene un art. 22 en su texto y otro en el Anexo V). Hay que elegir
@@ -37,7 +37,7 @@ NEXT_ARTICLE_PATTERN = re.compile(
 )
 
 
-def fetch_text(url):
+def fetch_page(url):
     """Descarga la página y la convierte en texto plano con espacios normalizados."""
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     try:
@@ -57,9 +57,23 @@ def fetch_text(url):
         # InfoLEG publica en Windows-1252 sin declararlo siempre en la cabecera HTTP.
         page = raw_content.decode(FALLBACK_ENCODING, errors="replace")
 
+    return page
+
+
+def plain_text(page):
     page = re.sub(r"(?is)<(script|style|xml)\b.*?</\1>", " ", page)
     page = re.sub(r"<[^>]+>", " ", page)
     return re.sub(r"\s+", " ", html.unescape(page)).strip()
+
+
+def fetch_text(url):
+    return plain_text(fetch_page(url))
+
+
+def is_reference(text, offset):
+    """Una remisión al final de una oración también termina en punto."""
+    return bool(re.search(r"\b(?:del|en el|según el|véase el|al|por el|ver el)\s+$",
+                          text[max(0, offset - 35):offset], re.IGNORECASE))
 
 
 def find_article(text, article):
@@ -73,11 +87,45 @@ def find_article(text, article):
     )
     occurrences = []
     for match in start_pattern.finditer(text):
-        next_article = NEXT_ARTICLE_PATTERN.search(text, match.end())
+        if is_reference(text, match.start()):
+            continue
+        next_article = next((candidate for candidate in NEXT_ARTICLE_PATTERN.finditer(text, match.end())
+                             if not is_reference(text, candidate.start())), None)
         end = next_article.start() if next_article else len(text)
         context = text[max(0, match.start() - CONTEXT_BEFORE_CHARACTERS):match.start()]
         occurrences.append((context, text[match.start():end].strip()))
     return occurrences
+
+
+def select_passage(page, article, heading=None, clause=None, quote=None):
+    """No elegir la primera coincidencia arbitrariamente ni comparar fuera del inciso solicitado."""
+    text = plain_text(page)
+    candidates = [body for _, body in find_article(text, article)]
+    if heading and heading.startswith("#"):
+        anchors = list(re.finditer(r"""\b(?:id|name)\s*=\s*["']""" + re.escape(heading[1:]) + r"""["']""", page))
+        if len(anchors) != 1:
+            raise ValueError("Ancla inexistente o ambigua.")
+        after = plain_text(page[page.index(">", anchors[0].end()) + 1:])
+        candidates = [body for body in candidates if after.startswith(body)]
+    elif heading:
+        if text.count(heading) != 1:
+            raise ValueError("Encabezado inexistente o ambiguo.")
+        candidates = [body for body in candidates if body.startswith(heading)]
+    if len(candidates) != 1:
+        raise ValueError("Identificar de forma inequívoca el artículo y el anexo.")
+    selected = candidates[0]
+    if clause:
+        labels = list(re.finditer(r"(?<!\S)(?:[a-z]|\d{1,3})[.)](?=\s)", selected, re.IGNORECASE))
+        chosen = [index for index, label in enumerate(labels) if label.group() == clause]
+        if len(chosen) != 1:
+            raise ValueError("Identificar inequívocamente el inciso.")
+        index = chosen[0]
+        end = next((label.start() for label in labels[index + 1:]
+                    if label.group()[0].isdigit() == clause[0].isdigit()), len(selected))
+        selected = selected[labels[index].start():end].strip()
+    if quote and " ".join(quote.split()) not in selected:
+        raise ValueError("La cita no coincide con el pasaje seleccionado.")
+    return selected
 
 
 def main():
@@ -85,9 +133,20 @@ def main():
     parser.add_argument("url", help="URL oficial de la norma (InfoLEG, Normas GBA, etc.).")
     parser.add_argument("articulo", help='Número de artículo, con sufijo si corresponde: "44", "28 bis".')
     parser.add_argument("--max-caracteres", type=int, default=DEFAULT_MAX_CHARACTERS, help="Máximo de caracteres por aparición.")
+    parser.add_argument("--pasaje", help="Encabezado literal o ancla #id que debe ser única.")
+    parser.add_argument("--inciso", help="Rótulo literal del inciso, por ejemplo a).")
+    parser.add_argument("--cita", help="Cita literal que debe encontrarse en el pasaje.")
     arguments = parser.parse_args()
 
-    occurrences = find_article(fetch_text(arguments.url), arguments.articulo)
+    page = fetch_page(arguments.url)
+    occurrences = find_article(plain_text(page), arguments.articulo)
+    if arguments.pasaje or arguments.inciso or arguments.cita:
+        try:
+            selected = select_passage(page, arguments.articulo, arguments.pasaje, arguments.inciso, arguments.cita)
+        except ValueError as error:
+            print(str(error), file=sys.stderr)
+            return 1
+        occurrences = [("", selected)]
     print(f"Fuente: {arguments.url}")
     print(f"Consulta: {date.today():%d/%m/%Y}")
     if not occurrences:

@@ -7,7 +7,7 @@ from motor.storage import digest
 
 ACT = "00-000-00000001-0"
 CASE = "jait-demo/ejemplo-ana/" + ACT
-SOURCE = "https://normas.gba.gob.ar/documentos/0YqDnfd0.html#:~:text=ART%C3%8DCULO%2028."
+SOURCE = "https://normas.gba.gob.ar/documentos/62v1DFL6.html#:~:text=ART%C3%8DCULO%2028."
 FIELDS = dict(esquema="1", alcance="descargo", estado="en-preparacion", etapa="revision",
               acta=ACT, titular="Ana Ejemplo", dominio="ZZ000ZZ", juzgado="Juzgado Demo",
               fecha_hecho="2026-10-01", territorio="ar-b", tipo_infraccion="otra",
@@ -52,7 +52,12 @@ Saludo a Ud. Atentamente
     review = {
         "huella": digest(path), "documentos": {original.name: digest(original)},
         "cotejo": {field: FIELDS[field] for field in ("acta", "titular", "dominio", "juzgado", "fecha_hecho")},
-        "pedidos": [{"tipo": "principal", "seccion": "II", "fundamento": "Prueba sintética"}],
+        "pedidos": [{"tipo": "principal", "seccion": "II", "defensa": "prueba", "fundamento": "Prueba sintética"}],
+        "fuentes": [dict(norma="Ejemplo", articulo="28", cuerpo="principal", version="ejemplo",
+                         consulta="2026-10-02", url=SOURCE, texto="Pasaje sintético", criterio="Prueba")],
+        "defensas": [dict(id="prueba", cargo="otra", hecho="ejemplo", pagina=1, prueba="aviso",
+                          objecion="lectura alternativa", solidez="media", decision="incluir",
+                          motivo="recorrido de prueba", seccion="II", fuente=SOURCE)],
         "observaciones": [], "conclusion": "Recorrido de prueba",
     }
     write_analysis(folder, review)

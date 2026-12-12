@@ -1,3 +1,8 @@
+# 1.4.0
+
+- El análisis distingue las defensas por cargo y registra cada pasaje consultado.
+- Podés adjuntar una resolución y consultar qué queda pendiente.
+
 # 1.3.0
 
 - Podés procesar varios documentos y retomar el lote sin repetir las asociaciones confirmadas.

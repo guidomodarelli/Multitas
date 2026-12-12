@@ -32,7 +32,20 @@ def execute(arguments=None):
     registries = commands.add_parser("registros")
     registries.add_argument("consulta", type=Path)
     registries.add_argument("destino", type=Path)
+    for operation in ("version-caso", "actuacion"):
+        action = commands.add_parser(operation)
+        action.add_argument("caso")
+        if operation == "actuacion":
+            action.add_argument("version")
+            action.add_argument("datos", type=Path)
     options = parser.parse_args(arguments)
+    if options.operation in ("version-caso", "actuacion"):
+        from motor.events import revision, add_event
+        from motor.storage import inside, read_json
+        if options.operation == "version-caso":
+            return {"version": revision(inside(workspace().cases, options.caso))}
+        add_event(workspace(), options.caso, read_json(options.datos), options.version)
+        return {"registrado": True}
     if options.operation == "registros":
         from motor.registries import registry_report
         from motor.storage import read_json, write_json

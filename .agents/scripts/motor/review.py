@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from datetime import date, datetime, timezone
 
 from .constants import ANALYSIS, BRIEF, CONTROL_FILE
+from .strategy import citation_errors, strategy_errors
 from .storage import digest, inside, read_front_matter, read_json, write_json
 
 REVIEW = re.compile(r"^```revision\s*\n(.*?)^```\s*$", re.M | re.S)
@@ -120,6 +121,10 @@ def delivery_findings(path):
             yield Finding("El escrito cambió o falta su huella.", action="Repetir la segunda lectura.")
         yield from compare_identity(path, text, fields, data)
         yield from check_petitions(text, data)
+        for error in citation_errors(text, analysis.read_text(encoding="utf-8"), data):
+            yield Finding(error, "fuentes")
+        for error in strategy_errors(text, fields, data):
+            yield Finding(error, "defensas")
         if not data.get("conclusion") or not isinstance(data.get("observaciones"), list):
             yield Finding("Falta la conclusión independiente o el registro de observaciones.")
         for item in data.get("observaciones", []):

@@ -69,6 +69,7 @@ Redactar un descargo completo, listo para presentar ante el juzgado donde radica
 | 2. Verificar normativa | `.agents/skills/verificar-normativa/` | Antes de citar cualquier norma, en los pasos 1 y 3, y al revisar citas. |
 | 3. Redactar el descargo | `.agents/skills/redactar-descargo/` | Después del análisis, o cuando el usuario pide redactar o corregir un descargo. Crea o edita `descargo.md`. |
 | 3.1. Segunda lectura | `.agents/skills/revisar-descargo/` | Automática tras redactar o corregir. Distingue borrador, listo, aprobado y presentado. |
+| — Actuaciones | `.agents/skills/analizar-resolucion/` | Al informar presentación, cargo, resolución o recurso. |
 | — Calcular plazos | `.agents/skills/calcular-plazos/` | Cada vez que haya que calcular, controlar o informar un vencimiento (en el paso 1 y en las notas para el presentante). Usa los feriados oficiales por año. |
 | — Estado de los casos | `.agents/scripts/estado_casos.py` | Al empezar a trabajar en un caso o cuando el usuario pregunta qué está pendiente. Lista los casos activos por vencimiento con los datos de seguimiento de `analisis.md` (ver `organizacion-casos.md`). |
 | 4. Generar el PDF | `.agents/skills/generar-pdf/` | Solo cuando el usuario confirmó que todo está bien y eligió el PDF en la herramienta de preguntas, o lo pidió directamente. |

@@ -10,11 +10,11 @@ URL verificadas de las normas que se usan con frecuencia. Para otras normas, usa
 | CADH (Ley 23.054) | https://servicios.infoleg.gob.ar/infolegInternet/anexos/25000-29999/28152/norma.htm |
 | Ley 24.449 (texto actualizado) | https://servicios.infoleg.gob.ar/infolegInternet/anexos/0-4999/818/texact.htm |
 | Decreto 779/95, Anexo 1 (reglamentación de la Ley 24.449) | https://servicios.infoleg.gob.ar/infolegInternet/anexos/30000-34999/30389/texactdto779-1995-anexo1.htm |
-| Ley 13.927 PBA (texto actualizado) | https://normas.gba.gob.ar/documentos/0YqDnfd0.html |
-| Ley 15.402 PBA (alcohol cero y modificación del régimen sancionatorio) | https://normas.gba.gob.ar/documentos/04Xo9zcN.pdf |
+| Ley 13.927 PBA (texto actualizado) | https://normas.gba.gob.ar/documentos/62v1DFL6.html |
+| Ley 15.402 PBA (alcohol cero y modificación del régimen sancionatorio) | https://normas.gba.gob.ar/documentos/7NZ8XKFk.html |
 | Código Penal (Ley 11.179, texto actualizado) | https://www.argentina.gob.ar/normativa/nacional/ley-11179-16546/actualizacion |
-| Decreto 532/09 PBA (texto actualizado; incluye el Anexo V con el nomenclador de infracciones) | https://normas.gba.gob.ar/documentos/B3yPzhj0.html |
-| Decreto-Ley 8751/77 (Código de Faltas Municipales) | https://normas.gba.gob.ar/documentos/DxaMGF4x.html |
+| Decreto 532/09 PBA (texto actualizado; incluye el Anexo V con el nomenclador de infracciones) | https://normas.gba.gob.ar/documentos/6RALZtnb.html |
+| Decreto-Ley 8751/77 (Código de Faltas Municipales) | https://normas.gba.gob.ar/documentos/0JBl0U8b.html |
 | Ley 25.506 (Firma Digital) | https://servicios.infoleg.gob.ar/infolegInternet/anexos/70000-74999/70749/texact.htm |
 | Ley 48 | https://servicios.infoleg.gob.ar/infolegInternet/anexos/115000-119999/116296/texact.htm |
 | Ley 19.511 (Metrología Legal, texto actualizado) | https://www.argentina.gob.ar/normativa/nacional/48851/actualizacion |

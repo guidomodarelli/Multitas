@@ -18,7 +18,7 @@ Aplica la regla `.agents/rules/verificacion-normativa.md`. Los comandos se ejecu
 2. **Extraer el artículo literal** con el script. Usa solo la biblioteca estándar, así que funciona con cualquier Python 3.10 o superior, sin `.venv`:
    ```bash
    python .agents/skills/verificar-normativa/scripts/extraer_articulo.py <url-oficial> <articulo>
-   python .agents/skills/verificar-normativa/scripts/extraer_articulo.py https://normas.gba.gob.ar/documentos/0YqDnfd0.html "28 bis"
+   python .agents/skills/verificar-normativa/scripts/extraer_articulo.py https://normas.gba.gob.ar/documentos/62v1DFL6.html "28 bis"
    ```
    - El script muestra **todas** las apariciones de ese número de artículo, cada una con el contexto previo, porque una misma norma puede repetir la numeración. Por ejemplo, el Decreto 532/09 tiene varios "art. 22" (texto principal, anexos, nomenclador); el del nomenclador se reconoce porque dice "(refiere al artículo 44 de la Ley Nacional…)".
    - Solo reconoce encabezados reales de artículo, no referencias cruzadas como "artículo 22 de la Ley…".
@@ -46,3 +46,7 @@ Solo se cita si se verifica en una fuente oficial: CSJN en `sj.csjn.gov.ar` y SC
 - **Confiar en un catálogo o en un caso anterior.** El texto puede haber cambiado: cada caso se verifica de nuevo.
 - **Tomar el primer "art. N" que aparece** sin mirar el contexto, cuando la norma tiene anexos con su propia numeración.
 - **Citar una norma por su número sin precisar el cuerpo normativo.** Por ejemplo, "art. 22" sin aclarar si es de la Ley 13.927 o del Anexo V del Decreto 532/09.
+
+## Destino exacto y aplicabilidad
+
+Usar `--pasaje 'ARTÍCULO 28.'` o `--pasaje '#id-real'` para exigir unicidad. Con `--inciso 'a)'` se acota la búsqueda. Con `--cita 'texto literal'` se compara la transcripción. Si hay varios destinos, no tomar el primero por defecto. Comparar también la versión pertinente a la fecha del hecho, los cambios posteriores y el texto actual. Justificar expresamente la aplicación temporal y registrar en el análisis el pasaje realmente leído. Ante un enlace retirado volver a la ficha oficial de la norma y localizar el texto actualizado. Los controles locales no sustituyen la verificación en línea del caso.
