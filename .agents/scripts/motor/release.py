@@ -4,6 +4,8 @@ import base64
 import http.client
 import json
 import os
+import platform as system_platform
+import sys
 import re
 import shutil
 import subprocess
@@ -24,7 +26,19 @@ from .locking import exclusive
 from .storage import Workspace, digest, inside, protect_private_directory, read_json, write_json
 from .territories import catalog
 
-PLATFORM = "windows-x64" if os.name == "nt" else "linux-x64"
+MAC_TARGETS = {"arm64": "macos-arm64", "x86_64": "macos-x64"}
+
+
+def runtime_platform(system, machine):
+    """Seleccionar el paquete del proceso actual, también bajo traducción de arquitectura."""
+    if system == "darwin":
+        if machine not in MAC_TARGETS:
+            raise ValueError(f"Arquitectura de macOS sin intérprete compatible: {machine}")
+        return MAC_TARGETS[machine]
+    return "windows-x64" if system == "win32" else "linux-x64"
+
+
+PLATFORM = runtime_platform(sys.platform, system_platform.machine())
 MANIFEST = "inventario.json"
 SIGNATURE = "firma.ed25519"
 DESCRIPTOR = "instalacion.json"
@@ -38,7 +52,8 @@ LEGACY_EXTRACTION = re.compile(r"tmp[a-z0-9_]{8}")
 VERSION = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+")
 MAX_PACKAGE = 512 * 1024 * 1024
 MAX_UNPACKED = 1024 * 1024 * 1024
-RUNTIME_PATH = {"windows-x64": "runtime/python.exe", "linux-x64": "runtime/bin/python3.13"}
+RUNTIME_PATH = {target: "runtime/bin/python3.13" for target in ("linux-x64", *MAC_TARGETS.values())}
+RUNTIME_PATH["windows-x64"] = "runtime/python.exe"
 ENTRY_POINT = ".agents/scripts/escritorio.py"
 CHUNK = 1024 * 1024
 

@@ -3,6 +3,8 @@
 import argparse
 import json
 import os
+import plistlib
+import shlex
 from pathlib import Path
 import shutil
 import subprocess
@@ -45,6 +47,8 @@ def smoke():
 
 
 def install_directory():
+    if sys.platform == "darwin":
+        return Path.home() / "Library/Application Support/Margen"
     root = Path(os.environ["LOCALAPPDATA"]) if os.name == "nt" else Path.home() / ".local/share"
     return root / "Margen"
 
@@ -71,6 +75,31 @@ def identify_copy(location):
     }
 
 
+MAC_EXECUTABLE = "MacOS/Margen"
+MAC_INFO = "Info.plist"
+
+
+def mac_shortcut(root, program):
+    """Crear el acceso de Finder junto a la instalación o retirar solo sus dos archivos propios."""
+    contents = inside(root, "Margen.app/Contents")
+    shortcut_path = inside(contents, MAC_EXECUTABLE)
+    info = inside(contents, MAC_INFO)
+    if program is None:
+        shortcut_path.unlink(missing_ok=True)
+        info.unlink(missing_ok=True)
+        return
+    executable = program / RUNTIME_PATH[PLATFORM]
+    command = shlex.join([str(executable), "-I", "-B", str(program / ENTRY_POINT)])
+    atomic_write(shortcut_path, "#!/bin/sh\nexec " + command + "\n")
+    shortcut_path.chmod(0o700)
+    atomic_write(info, plistlib.dumps({
+        "CFBundleExecutable": shortcut_path.name,
+        "CFBundleIdentifier": "ar.margen.ensayo",
+        "CFBundleName": "Margen",
+        "CFBundlePackageType": "APPL",
+    }))
+
+
 def shortcut(program):
     if os.name == "nt":
         executable = program / "runtime/pythonw.exe"
@@ -92,6 +121,8 @@ $link.Save()"""
             creationflags=subprocess.CREATE_NO_WINDOW,
             timeout=20,
         )
+    elif sys.platform == "darwin":
+        mac_shortcut(install_directory(), program)
     else:
         desktop = Path.home() / ".local/share/applications/margen.desktop"
         executable = program / RUNTIME_PATH[PLATFORM]
@@ -204,6 +235,8 @@ class Desktop:
                     check=True,
                     creationflags=subprocess.CREATE_NO_WINDOW,
                 )
+            elif sys.platform == "darwin":
+                mac_shortcut(install_directory(), None)
             else:
                 (Path.home() / ".local/share/applications/margen.desktop").unlink(missing_ok=True)
             return {"mensaje": "Aplicación retirada. Los expedientes y las copias se conservaron."}
@@ -252,7 +285,7 @@ class Desktop:
             if os.name == "nt":
                 os.startfile(target)
             else:
-                subprocess.Popen(["xdg-open", str(target)])
+                subprocess.Popen(["/usr/bin/open" if sys.platform == "darwin" else "xdg-open", str(target)])
             return {"mensaje": "Carpeta abierta."}
         raise FileNotFoundError()
 
