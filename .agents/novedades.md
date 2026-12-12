@@ -1,3 +1,7 @@
+# 1.7.6
+
+- El resumen del lote indica por separado cuántas páginas requieren cotejo y cuántas actas tienen dudas por resolver.
+
 # 1.7.5
 
 - Si el acta y el aviso indican juzgados distintos, el asistente te explica qué necesita aclarar y deja el documento en su lugar.

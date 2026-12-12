@@ -7,6 +7,7 @@ import unittest
 from pathlib import Path
 
 from soporte import load_script
+from motor.storage import digest
 
 try:
     extraer_acta = load_script(".agents/skills/analizar-acta/scripts/extraer_acta.py", "extraer_acta")
@@ -62,6 +63,24 @@ class ExtractActaTest(unittest.TestCase):
         self.assertTrue((output / "pagina-2.png").is_file())
         embedded = pymupdf.Pixmap(str(output / "imagen-1-1.png"))
         self.assertEqual((embedded.width, embedded.height), (IMAGE_WIDTH, IMAGE_HEIGHT))
+
+    def test_acta_y_notificacion_conservan_autoridades_distintas_en_sus_paginas(self):
+        from acta_sintetica import generate_fixture
+
+        source = self.directory / "acta con aviso.pdf"
+        output = self.directory / "lectura privada"
+        generate_fixture(source, conflict=True)
+        checksum = digest(source)
+        quiet(extraer_acta.extract_acta, source, output)
+        first, second = (output / "texto.txt").read_text(encoding="utf-8").split("===== Página 2 =====")
+        self.assertIn("Juzgado Administrativo de Infracciones", first)
+        self.assertNotIn("Juzgado Municipal", first)
+        self.assertIn("Juzgado Municipal de Faltas", second)
+        self.assertNotIn("Juzgado Administrativo", second)
+        for page in (first, second):
+            self.assertIn("00-000-00000001-0", page)
+        self.assertEqual(digest(source), checksum)
+        self.assertEqual(len(list(output.glob("pagina-*.png"))), 2)
 
     def test_unreadable_pdf_fails_with_clear_message(self):
         broken = self.directory / "roto.pdf"

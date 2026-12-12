@@ -66,6 +66,29 @@ class ComputeDeadlineTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             calcular_plazo.compute_deadline(date(2026, 8, 7), 0, "habiles", self.non_working)
 
+    def test_cambio_de_anio_respeta_calendario_y_asueto_solo_en_ese_expediente(self):
+        holiday = date(2027, 1, 1)
+        calendars = {2026: {}, 2027: {holiday: "Feriado sintético"}}
+        regular = calcular_plazo.NonWorkingDays(holiday_loader=calendars.__getitem__)
+        local = calcular_plazo.NonWorkingDays([date(2027, 1, 4)], holiday_loader=calendars.__getitem__)
+        start = date(2026, 12, 30)
+        for calendar, last_day in ((regular, 4), (local, 5), (regular, 4)):
+            deadline, omitted, moved = calcular_plazo.compute_deadline(start, 2, "habiles", calendar)
+            self.assertEqual(deadline, date(2027, 1, last_day))
+            self.assertEqual([day for day, _ in omitted], [holiday] + ([date(2027, 1, 4)] if last_day == 5 else []))
+            self.assertFalse(moved)
+
+    def test_sin_calendario_del_anio_siguiente_no_proyecta_el_anterior(self):
+        def calendar(year):
+            if year == 2026:
+                return HOLIDAYS_2026
+            raise calcular_plazo.MissingHolidaysError("Año de prueba sin calendario")
+
+        days = calcular_plazo.NonWorkingDays(holiday_loader=calendar)
+        for kind in ("habiles", "corridos"):
+            with self.subTest(tipo=kind), self.assertRaises(calcular_plazo.MissingHolidaysError):
+                calcular_plazo.compute_deadline(date(2026, 12, 30), 2, kind, days)
+
 
 class OfficialHolidaysTest(unittest.TestCase):
     def test_conversion_classifies_by_type_and_province(self):
