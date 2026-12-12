@@ -1,7 +1,7 @@
 {
   ".agents/docs/datos.md": {
     "origen": ".agents/docs/datos.md",
-    "sha256": "bc032ee6a2d98aeb1704422e500c0a3da7770861b73912c7f86f79a2c4946b86"
+    "sha256": "28122158ef51d3aa826157b5e68e2659223493cb217d550604b1c14521430542"
   },
   ".agents/novedades.md": {
     "origen": ".agents/distribucion/cliente/novedades.md",
@@ -37,7 +37,7 @@
   },
   ".agents/scripts/asistente.py": {
     "origen": ".agents/scripts/asistente.py",
-    "sha256": "ad54c70fa6897959ec330f6e5399d5fd6044fbcd2e9f3b913a3d5d2c24e99cea"
+    "sha256": "2d64317f3795f6d08b84b4e163f269c1413b791b05e218b40fa614dd8dc8a5cc"
   },
   ".agents/scripts/comprobar.py": {
     "origen": ".agents/distribucion/cliente/comprobar.py",
@@ -53,7 +53,7 @@
   },
   ".agents/scripts/motor/backups.py": {
     "origen": ".agents/scripts/motor/backups.py",
-    "sha256": "f5d54758e9feb804185286af8454aeacb89b404c5e900b0802c92852877cb388"
+    "sha256": "0a4a35dffdcaf088ff025623c2b883678ecb47e6778b20409113e07e1b37876e"
   },
   ".agents/scripts/motor/batches.py": {
     "origen": ".agents/scripts/motor/batches.py",
@@ -269,7 +269,7 @@
   },
   "AGENTS.md": {
     "origen": ".agents/distribucion/cliente/inicio.md",
-    "sha256": "49c5f341782005b9d7667c11b34115fc9656e730fce275ba16970b8f664145bd"
+    "sha256": "379a96494821f43d5dd68259f20018fce296c016c44fb0168bd579b29cf0bb74"
   },
   "CLAUDE.md": {
     "origen": ".agents/distribucion/cliente/claude.md",

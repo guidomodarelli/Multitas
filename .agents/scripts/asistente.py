@@ -59,6 +59,9 @@ def execute(arguments=None):
             query.add_argument("--pagina", type=int, default=1)
     commands.add_parser("simular")
     commands.add_parser("revertir")
+    recovered = commands.add_parser("usar-restauracion")
+    recovered.add_argument("destino", type=Path)
+    recovered.add_argument("--confirmado", action="store_true")
     for operation in ("respaldar", "restaurar", "migrar", "cerrar-jornada"):
         copy = commands.add_parser(operation)
         copy.add_argument("respaldo", type=Path)
@@ -111,6 +114,14 @@ def execute(arguments=None):
             if options.operation == "exportar":
                 return export(folder, options.formato, options.fuente, options.borrador)
             return bundle(folder, options.nombre, options.adjuntos, not options.confirmado)
+    if options.operation == "usar-restauracion":
+        from motor import backups
+        from motor.constants import PROGRAM
+
+        if not options.confirmado:
+            raise ValueError("Confirmá el uso de la copia restaurada antes de cambiar los datos activos.")
+        backups.use_restored(PROGRAM, options.destino)
+        return {"restauracion_activa": True}
     if options.operation in ("simular", "revertir", "respaldar", "restaurar", "migrar", "cerrar-jornada"):
         from motor import backups
         from motor.constants import PROGRAM

@@ -70,7 +70,7 @@ jobs:
             if ($folder -eq 'Primer proyecto') {
               & .\.venv\Scripts\python.exe -B "$env:GITHUB_WORKSPACE/.agents/tests/ensayo_zip.py"
             } else {
-              & .\.venv\Scripts\python.exe -B .agents/scripts/asistente.py casos
+              & .\.venv\Scripts\python.exe -B "$env:GITHUB_WORKSPACE/.agents/tests/ensayo_zip.py" --reabrir
             }
             if ($LASTEXITCODE -ne 0) { throw 'Falló el recorrido del proyecto en Windows.' }
             Pop-Location
@@ -90,6 +90,6 @@ jobs:
             if [[ "$folder" = "Primer proyecto" ]]; then
               .venv/bin/python -B "$GITHUB_WORKSPACE/.agents/tests/ensayo_zip.py"
             else
-              .venv/bin/python -B .agents/scripts/asistente.py casos
+              .venv/bin/python -B "$GITHUB_WORKSPACE/.agents/tests/ensayo_zip.py" --reabrir
             fi
           done

@@ -68,6 +68,37 @@ class ProjectZipTest(unittest.TestCase):
         self.prepare(other, False)
         self.assertFalse(data.exists())
 
+    def test_restore_requires_confirmation_and_checks_contents_even_if_original_is_offline(self):
+        from motor.backups import backup, restore
+        from motor.storage import Workspace
+
+        self.prepare(self.program)
+        data = self.profile / ".margen/datos"
+        (data / "juzgados/original.pdf").write_bytes(b"ensayo")
+        archive = self.root / "respaldo"
+        destination = self.root / "recuperado"
+        password = "prueba-descartable"
+        backup(Workspace(data), archive, password)
+        restore(archive, destination, password, program=self.program)
+        data.rename(self.root / "desconectado")
+
+        def activate(*args):
+            return subprocess.run(
+                [sys.executable, "-B", ".agents/scripts/asistente.py", "usar-restauracion", destination, *args],
+                env=dict(os.environ, HOME=str(self.profile), USERPROFILE=str(self.profile)),
+                cwd=self.program, capture_output=True, timeout=30,
+            ).returncode
+
+        self.assertNotEqual(activate(), 0)
+        restored = destination / "juzgados/original.pdf"
+        restored.write_bytes(b"cambio")
+        self.assertNotEqual(activate("--confirmado"), 0)
+        restored.write_bytes(b"ensayo")
+        self.assertEqual(activate("--confirmado"), 0)
+        self.assertFalse(data.exists())
+        self.prepare(self.program)
+        self.assertFalse(data.exists())
+
     def test_tampering_stops_before_data_creation(self):
         (self.program / "AGENTS.md").write_text("alterado", encoding="utf-8")
         self.prepare(self.program, False)

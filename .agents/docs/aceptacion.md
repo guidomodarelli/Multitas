@@ -1,3 +1,5 @@
+> Registro histórico de la entrega 1.x. Para el ZIP vigente consultar [distribución](distribucion.md) y [piloto](piloto.md).
+
 # Línea A · evidencia de ensayo del 12 de diciembre de 2026
 
 La épica #14 agrupa seis entregas del programa. Las pruebas se hicieron en Linux x64 con archivos sintéticos. Las comprobaciones Windows ejecutaron el binario y el intérprete de Windows con Wine 11.23. El piloto requiere todavía una computadora con Windows nativo. Este registro no habilita publicación de binarios ni migración de datos reales.

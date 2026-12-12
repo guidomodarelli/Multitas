@@ -6,6 +6,7 @@ import os
 import secrets
 import shutil
 import tempfile
+from contextlib import nullcontext
 from datetime import datetime, timezone
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
@@ -18,7 +19,8 @@ from .constants import BACKUP_STATUS, CASES, INBOX, PRIVATE, PRIVATE_DIRECTORY_M
 from .locking import exclusive
 from .paths import MAX_RELATIVE_PATH_LENGTH
 from .storage import (
-    Workspace, atomic_write, configuration, digest, inside, protect_private_directory, read_json, workspace, write_json,
+    PROJECT_RECEIPT, Workspace, atomic_write, configuration, digest, inside, protect_private_directory,
+    read_json, workspace, write_json,
 )
 
 MAGIC = b"DESCARGOS-1\n"
@@ -238,8 +240,39 @@ def restore(source, destination, password, program=PROGRAM):
         if inventory(restored) != records:
             raise ValueError("Restauración incompleta. Se conserva la configuración anterior.")
         stamp(restored, "ultima_restauracion")
+        if (program / PROJECT_RECEIPT).is_file():
+            write_json(inside(restored.private, "restauracion.json"), records)
         restored.root.rename(destination)
     return len(records)
+
+
+def use_restored(program, destination):
+    """Activar solo una restauración comprobada del ZIP, sin recrear una unidad desconectada."""
+    if not (program / PROJECT_RECEIPT).is_file() or not destination.is_absolute() or destination.is_symlink():
+        raise ValueError("Seleccioná una carpeta de restauración del proyecto ZIP.")
+    selected = Workspace(destination)
+    separate(program, selected.root)
+    if not selected.cases.is_dir() or not selected.private.is_dir():
+        raise ValueError("Primero restaurá y verificá una copia independiente.")
+    protect_private_directory(selected.root, managed=False)
+    config = configuration(program)
+    with exclusive(inside(config.parent, "preparacion.lock")):
+        settings = read_json(config)
+        previous = Path(settings["datos"])
+        if not previous.is_absolute():
+            raise ValueError("La ubicación anterior no es válida.")
+        separate(previous, selected.root)
+        prior = Workspace(previous)
+        prior_lock = exclusive(inside(prior.private, "escritura.lock")) if prior.cases.is_dir() else nullcontext()
+        with prior_lock, exclusive(inside(selected.private, "escritura.lock")):
+            if settings != read_json(config):
+                raise ValueError("La ubicación cambió durante la operación. Volvé a comprobarla.")
+            records = read_json(inside(selected.private, "restauracion.json"))
+            if inventory(selected) != records:
+                raise ValueError("La restauración cambió desde la verificación. Se conserva la ubicación anterior.")
+            validate_references(selected, records)
+            settings.pop("historial_migrado", None)
+            write_json(config, {**settings, "datos": str(selected.root), "datos_anteriores": str(previous)})
 
 
 def backup_history(space):
