@@ -4,21 +4,22 @@ import importlib.util
 import re
 import tempfile
 from pathlib import Path
-from zipfile import ZipFile, ZIP_DEFLATED
+from zipfile import ZIP_DEFLATED, ZipFile
 
-from lxml import html, etree
 import pymupdf
+from lxml import etree, html
 
 from .constants import ANALYSIS, BRIEF, CASES, CONTROL_FILE, RESOURCES
 from .paths import MAX_RELATIVE_PATH_LENGTH
 from .review import control, record
 from .storage import digest, inside, read_json, write_json
 
-EXPORT_VERSION = 1
+EXPORT_VERSION = 2
 PDF_SCRIPT = RESOURCES / "skills/generar-pdf/scripts/md_to_pdf.py"
 FORMATS = {"pdf", "docx"}
 ATTACHMENTS = {".pdf", ".png", ".jpg", ".jpeg"}
 DRAFT = "BORRADOR · PENDIENTE DE REVISIÓN · NO PRESENTAR"
+TEXT_BLOCKS = {"p", "li", "h1", "h2", "h3", "td", "th"}
 
 
 def pdf_engine():
@@ -30,6 +31,21 @@ def pdf_engine():
 
 def clean(text):
     return re.sub(r"[\W_]+", "", text, flags=re.UNICODE).casefold()
+
+
+def text_blocks(root):
+    """Conserva unido el texto en línea y separa cada sublista en su posición de lectura."""
+    depth = 0
+    fragments = []
+    for event, element in etree.iterwalk(root, events=("start", "end", "comment", "pi")):
+        if element.tag in TEXT_BLOCKS:
+            if fragments:
+                yield "".join(fragments)
+                fragments.clear()
+            depth += 1 if event == "start" else -1
+        text = element.text if event == "start" else element.tail
+        if depth and text:
+            fragments.append(text)
 
 
 def validate(path, root):
@@ -60,8 +76,10 @@ def validate(path, root):
         raise ValueError("Los destinos de los enlaces no coinciden con el Markdown.")
     normalized = clean(actual)
     offset = 0
-    for node in root.xpath(".//p|.//li[not(p)]|.//h1|.//h2|.//h3|.//td|.//th"):
-        value = clean(node.text_content())
+    for block in text_blocks(root):
+        value = clean(block)
+        if not value:
+            continue
         match = normalized.find(value, offset)
         if match < 0:
             raise ValueError("Falta texto o cambió su orden. Revisar el derivado antes de entregar.")

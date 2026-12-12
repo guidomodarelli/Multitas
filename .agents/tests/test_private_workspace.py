@@ -7,9 +7,12 @@ from soporte import require_modules
 require_modules("lxml", "pymupdf", "markdown", "docx", "cryptography")
 from zipfile import ZipFile
 
+import pymupdf
+from docx import Document
 from expediente import create_case, write_analysis
+from lxml import html
 from motor.backups import backup, inventory, migrate, restore, revert
-from motor.exports import export, bundle
+from motor.exports import bundle, export, pdf_engine, validate
 from motor.storage import Workspace, digest, workspace
 
 
@@ -74,10 +77,71 @@ class WorkspaceTest(unittest.TestCase):
             export(self.folder, "pdf")
         result = export(self.folder, "pdf", allow_draft=True)
         self.assertEqual(result["archivo"], "borrador.pdf")
-        import pymupdf
-
         with pymupdf.open(self.folder / result["archivo"]) as document:
             self.assertIn("BORRADOR", document[0].get_text())
+
+    def test_nested_lists_keep_order_markers_and_continuation_paragraphs(self):
+        markdown = """- **Documentación** inicial
+    1. Acta [sellada](https://example.org/prueba) original
+        - Copia simple
+    2. Aviso postal
+- Descargo
+
+## Notas
+
+1. Informe
+
+    - Anexo
+
+    Observación adicional
+
+2. Cierre"""
+        (self.folder / "analisis.md").write_text(markdown, encoding="utf-8")
+        expected = [
+            "• Documentación inicial",
+            "1. Acta sellada original",
+            "• Copia simple",
+            "2. Aviso postal",
+            "• Descargo",
+            "Notas",
+            "1. Informe",
+            "• Anexo",
+            "Observación adicional",
+            "2. Cierre",
+        ]
+        for extension in ("pdf", "docx"):
+            with self.subTest(extension=extension):
+                result = export(self.folder, extension, source="analisis.md")
+                self.assertEqual(result["enlaces"], 1)
+                target = self.folder / result["archivo"]
+                if extension == "pdf":
+                    with pymupdf.open(target) as document:
+                        lines = [line for page in document for line in page.get_text().splitlines()]
+                    self.assertEqual([" ".join(line.split()).replace("○", "•") for line in lines], expected)
+                else:
+                    paragraphs = Document(target).paragraphs
+                    self.assertEqual([paragraph.text for paragraph in paragraphs], expected)
+                    indents = [paragraph.paragraph_format.left_indent for paragraph in paragraphs]
+                    self.assertLess(indents[0], indents[1])
+                    self.assertLess(indents[1], indents[2])
+                    self.assertEqual(indents[1], indents[3])
+                    self.assertEqual(indents[6], indents[8])
+
+    def test_nested_lists_reject_missing_or_reordered_text(self):
+        markdown = "- **Acta** original\n    - Anexo\n    - Copia\n- Cierre"
+        expected = html.fragment_fromstring(pdf_engine().render_html(markdown), create_parent="main")
+        for changed in (
+            markdown.replace("**Acta** original", "Otro documento"),
+            markdown.replace("    - Anexo\n", ""),
+            markdown.replace("Anexo\n    - Copia", "Copia\n    - Anexo"),
+            markdown.replace("**Acta** original", "**Acta** sin original"),
+        ):
+            (self.folder / "analisis.md").write_text(changed, encoding="utf-8")
+            for extension in ("pdf", "docx"):
+                with self.subTest(extension=extension, changed=changed):
+                    result = export(self.folder, extension, source="analisis.md")
+                    with self.assertRaisesRegex(ValueError, "Falta texto o cambió su orden"):
+                        validate(self.folder / result["archivo"], expected)
 
     def test_zip_matches_preview_and_excludes_other_evidence(self):
         attachments = ["foto.jpg", "acta.pdf"]

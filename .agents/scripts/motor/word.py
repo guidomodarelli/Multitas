@@ -1,15 +1,21 @@
 """Salida DOCX editable con enlaces negros, listas y control de paginación."""
 
+from copy import deepcopy
+
 from docx import Document
 from docx.enum.style import WD_STYLE_TYPE
 from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.opc.constants import RELATIONSHIP_TYPE
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
-from docx.opc.constants import RELATIONSHIP_TYPE
 from docx.shared import Mm, Pt, RGBColor
+from lxml import html
 
 BLACK = RGBColor(0, 0, 0)
 HEADINGS = {f"h{level}" for level in range(1, 7)}
+LIST_TAGS = {"ul", "ol"}
+LIST_ITEM_BLOCKS = LIST_TAGS | {"p"}
+LIST_INDENT = Mm(6)
 
 
 def inline(paragraph, element, styles=()):
@@ -46,6 +52,43 @@ def inline(paragraph, element, styles=()):
         append(child.tail)
 
 
+def list_item_blocks(item):
+    """Separa párrafos y sublistas sin modificar el HTML que luego se coteja con el DOCX."""
+    if not any(child.tag in LIST_ITEM_BLOCKS for child in item):
+        yield item
+        return
+    paragraph = html.Element("p")
+    paragraph.text = item.text
+    for child in item:
+        if child.tag in LIST_ITEM_BLOCKS:
+            if len(paragraph) or (paragraph.text or "").strip():
+                yield paragraph
+            yield child
+            paragraph = html.Element("p")
+            paragraph.text = child.tail
+        else:
+            paragraph.append(deepcopy(child))
+    if len(paragraph) or (paragraph.text or "").strip():
+        yield paragraph
+
+
+def render_list(document, element, level=1):
+    """Numera cada lista por separado y alinea las continuaciones con el texto de su nivel."""
+    for index, item in enumerate(element.findall("li"), 1):
+        marker = f"{index}. " if element.tag == "ol" else "• "
+        for block in list_item_blocks(item):
+            if block.tag in LIST_TAGS:
+                render_list(document, block, level + 1)
+                continue
+            paragraph = document.add_paragraph()
+            paragraph.paragraph_format.left_indent = level * LIST_INDENT
+            if marker:
+                paragraph.paragraph_format.first_line_indent = -LIST_INDENT
+                paragraph.add_run(marker)
+                marker = ""
+            inline(paragraph, block)
+
+
 def blocks(document, root):
     for element in root:
         if element.tag in HEADINGS:
@@ -53,13 +96,8 @@ def blocks(document, root):
             paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT
             paragraph.paragraph_format.keep_with_next = True
             inline(paragraph, element)
-        elif element.tag in ("ul", "ol"):
-            for index, child in enumerate(element.findall("li"), 1):
-                paragraph = document.add_paragraph()
-                paragraph.paragraph_format.left_indent = Mm(6)
-                paragraph.paragraph_format.first_line_indent = Mm(-6)
-                paragraph.add_run(f"{index}. " if element.tag == "ol" else "• ")
-                inline(paragraph, child)
+        elif element.tag in LIST_TAGS:
+            render_list(document, element)
         elif element.tag == "table":
             rows = element.findall(".//tr")
             table = document.add_table(rows=0, cols=max(len(row) for row in rows))
