@@ -33,6 +33,29 @@ from motor.storage import Workspace, digest, write_json
 compiler = load_script(".agents/distribucion/compilar.py", "compilar")
 
 
+class TestWindowsDependencies(unittest.TestCase):
+    def test_pdf_library_next_to_interpreter_with_license_and_no_other_binaries(self):
+        pins = compiler.TRUSTED["windows-x64"]
+        [(wheel, selection)] = pins["seleccion"].items()
+        self.assertIn(wheel, pins["wheels"])
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / wheel
+            with ZipFile(path, "w") as archive:
+                for member in selection:
+                    archive.writestr(member, Path(member).name.encode())
+                archive.writestr("Scripts/extra.dll", b"extra")
+            checksum = digest(path)
+            files = dict(compiler.wheel_files(path, checksum, "runtime/Lib/site-packages/", selection))
+            self.assertEqual(files, {
+                "runtime/msvcp140.dll": b"msvcp140.dll",
+                "runtime/licencias/msvc-runtime.txt": b"LICENSE",
+            })
+            with ZipFile(path, "a") as archive:
+                archive.writestr("otro", b"alterado")
+            with self.assertRaisesRegex(ValueError, "Dependencia alterada"):
+                list(compiler.wheel_files(path, checksum, "runtime/Lib/site-packages/", selection))
+
+
 class TestRelease(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
