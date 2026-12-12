@@ -16,11 +16,18 @@ __pycache__/
 /.privado/
 /juzgados/**/control.json
 /juzgados/**/revision.json
-/juzgados/**/descargo*.docx
-/juzgados/**/*.zip
-/juzgados/**/borrador*.pdf
-/juzgados/**/borrador*.docx
-/juzgados/**/descargo-*.pdf
+/juzgados/**/analisis.docx
+/juzgados/**/analisis-[0-9]*.docx
+/juzgados/**/analisis-[0-9]*.pdf
+/juzgados/**/descargo.docx
+/juzgados/**/descargo-[0-9]*.docx
+/juzgados/**/descargo-[0-9]*.pdf
+/juzgados/**/presentacion.zip
+/juzgados/**/presentacion-[0-9]*.zip
+/juzgados/**/borrador.pdf
+/juzgados/**/borrador.docx
+/juzgados/**/borrador-[0-9]*.pdf
+/juzgados/**/borrador-[0-9]*.docx
 
 # Entradas de imagen en la raíz, antes de su clasificación.
 /*.jpg
