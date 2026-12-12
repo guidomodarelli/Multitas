@@ -95,6 +95,10 @@ def read_json(path, default=None):
 class Workspace:
     root: Path
 
+    def __post_init__(self):
+        """Usar la misma ruta física que inside(), incluso con nombres cortos de Windows."""
+        object.__setattr__(self, "root", self.root.resolve())
+
     @property
     def cases(self):
         return inside(self.root, CASES)

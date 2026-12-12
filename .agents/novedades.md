@@ -1,3 +1,7 @@
+# 1.7.9
+
+- El listado y la migración reconocen las rutas abreviadas de Windows y conservan el acceso al volver a la ubicación anterior.
+
 # 1.7.8
 
 - El asistente retira el texto y las imágenes temporales al terminar la lectura del acta, incluso si necesita pedirte una aclaración.
