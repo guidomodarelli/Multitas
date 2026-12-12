@@ -2,6 +2,10 @@
 
 La épica #14 agrupa seis entregas del programa. Las pruebas se hicieron en Linux x64 con archivos sintéticos. Las comprobaciones Windows ejecutaron el binario y el intérprete de Windows con Wine 11.23. El piloto requiere todavía una computadora con Windows nativo. Este registro no habilita publicación de binarios ni migración de datos reales.
 
+## Evidencia actual por criterio
+
+Consultar [el registro de la versión 1.7.0](verificacion-1-7.md), que identifica los comandos ejecutados, resultados, entornos y límites. La prueba conversacional sobre 1.6.3 se distingue de la prueba de comandos sobre 1.7.0. El cambio de alcance del titular separó la venta manual de las seis entregas del programa.
+
 ## Qué se pudo reproducir
 
 | Entrega | Prueba y resultado | Límite para el cierre |
@@ -16,7 +20,7 @@ La épica #14 agrupa seis entregas del programa. Las pruebas se hicieron en Linu
 ## Pruebas de herramientas
 
 - Suite de referencia de 122 pruebas en 1.6.2 con el Python de `.venv`, incluyendo la prueba de OCR cuando esté instalado el modelo. Ejecutar `python -m unittest discover -s .agents/tests -v` y los scripts de rutas, paridad y escritos. En un entorno base, las pruebas que necesitan módulos ausentes se identifican como omitidas. El proyecto conserva la validación de los escritos históricos. Con el intérprete embebido de Windows bajo Wine pasaron 100 pruebas y se omitieron 22 por no disponer de Git, Bash y OCR en esa instalación aislada. El acceso directo de Linux se creó y retiró en un perfil temporal. En el panel del instalador se verificaron el rechazo de una versión anterior por la vía de actualización normal y la preservación del original al desinstalar.
-- En Codex CLI 0.177.1 se consultó `skills/list` del servidor local. En Claude Code 2.1.345 se consultó el control de inicialización del cliente. Ambos detectaron las siete skills en el clon y en el paquete sin Git. Las pruebas se limitaron al descubrimiento y a ejecutar el flujo de scripts con una entrada editorial preparada. Falta validar las respuestas conversacionales en ambos agentes con usuarios y cuentas del piloto.
+- En Codex CLI 0.177.1 se consultó `skills/list` del servidor local. En Claude Code 2.1.345 se consultó el control de inicialización del cliente. Ambos detectaron las siete skills en el clon y en el paquete sin Git. La comprobación inicial se limitó al descubrimiento y al flujo de scripts con una entrada editorial preparada. El registro actual documenta por separado las pruebas posteriores de conversación con datos sintéticos.
 - `test_flow.py` prepara una instalación temporal aislada. `distribucion/aceptacion.py` ejecuta los comandos con el intérprete incluido y sin comandos de desarrollo en el PATH. Usa `tests/recorrido.py` para leer un PDF nuevo en la raíz, detectar una contradicción, resolverla, aprobar una versión, cambiarla, rechazar la revisión vencida, revisar otra vez y exportar sin pisar el PDF previo. Todo el material editorial es de prueba.
 - Para reproducir en cada cliente de IA, abrir primero un espacio de ensayo vacío. Adjuntar el ejemplo por chat y repetir con el original en la raíz, sin panel. Pedir solo análisis, luego descargo, una corrección y PDF directo. Repetir con dos autoridades incompatibles. Verificar que las dudas se agrupen, que no se elija PBA por ubicación y que la consulta de PDF no se adelante a la aprobación. Registrar agente, versión y resultado sin incluir expedientes.
 - En la consulta técnica de prueba, la tabla de verificaciones periódicas de 2026 aportó 1.142 filas. Se leyeron también las páginas de primitivas y autorizaciones, el listado periódico de 2025 y el PDF histórico de INTI. Los datos publicados y sus formatos cambian. El control extrae candidatos y exige verificar el documento individual, la competencia y los límites del registro.
