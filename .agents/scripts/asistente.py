@@ -29,6 +29,7 @@ def execute(arguments=None):
     organize.add_argument("sha256")
     organize.add_argument("asociaciones", type=json.loads)
     organize.add_argument("--origen", type=Path)
+    organize.add_argument("--cotejo", type=Path)
     registries = commands.add_parser("registros")
     registries.add_argument("consulta", type=Path)
     registries.add_argument("destino", type=Path)
@@ -38,13 +39,14 @@ def execute(arguments=None):
         if operation == "actuacion":
             action.add_argument("version")
             action.add_argument("datos", type=Path)
+    commands.add_parser("estado-entrega").add_argument("casos", nargs="+")
     commands.add_parser("panel")
     commands.add_parser("simular")
     commands.add_parser("revertir")
-    for operation in ("respaldar", "restaurar", "migrar"):
+    for operation in ("respaldar", "restaurar", "migrar", "cerrar-jornada"):
         copy = commands.add_parser(operation)
         copy.add_argument("respaldo", type=Path)
-        if operation != "respaldar":
+        if operation not in ("respaldar", "cerrar-jornada"):
             copy.add_argument("destino", type=Path)
     for operation in ("exportar", "paquete"):
         document = commands.add_parser(operation)
@@ -58,6 +60,10 @@ def execute(arguments=None):
             document.add_argument("adjuntos", nargs="+")
             document.add_argument("--confirmado", action="store_true")
     options = parser.parse_args(arguments)
+    if options.operation == "estado-entrega":
+        from motor.review import batch_readiness
+
+        return batch_readiness(workspace(), options.casos)
     if options.operation == "panel":
         from motor.local_http import run
         from motor.panel import Panel
@@ -76,20 +82,23 @@ def execute(arguments=None):
             if options.operation == "exportar":
                 return export(folder, options.formato, options.fuente, options.borrador)
             return bundle(folder, options.nombre, options.adjuntos, not options.confirmado)
-    if options.operation in ("simular", "revertir", "respaldar", "restaurar", "migrar"):
+    if options.operation in ("simular", "revertir", "respaldar", "restaurar", "migrar", "cerrar-jornada"):
         from motor import backups
         from motor.constants import PROGRAM
         from motor.terminal import maintenance
 
         if options.operation == "simular":
-            entries = backups.inventory(workspace())
-            return {"archivos": len(entries), "bytes": sum(item["bytes"] for item in entries.values())}
+            return backups.preview(workspace())
         if options.operation == "revertir":
             backups.revert(PROGRAM)
             return {"ubicacion_anterior": True}
         if not sys.stdin.isatty():
             raise ValueError("Ingresá la contraseña en una terminal privada del equipo, nunca en el chat.")
         with maintenance(options.operation) as password:
+            if options.operation == "cerrar-jornada":
+                from motor.retention import close_day
+
+                return close_day(workspace(), options.respaldo, password)
             if options.operation == "restaurar":
                 return backups.restore(options.respaldo, options.destino, password)
             if options.operation == "migrar":
@@ -118,8 +127,21 @@ def execute(arguments=None):
         if options.operation == "lote":
             report = inventory(workspace(), options.nombre, options.archivos or None, not options.sin_ocr)
             return {key: report[key] for key in ("archivos", "actas", "duplicados", "errores")}
+        from motor.storage import read_json
+
+        confirmations = read_json(options.cotejo) if options.cotejo else {}
+        if not isinstance(confirmations, dict) or not all(
+            isinstance(item, dict) for item in confirmations.values()
+        ):
+            raise ValueError("Revisá el formato del cotejo por página.")
         result = archive(
-            workspace(), options.nombre, options.archivo, options.sha256, options.asociaciones, options.origen
+            workspace(),
+            options.nombre,
+            options.archivo,
+            options.sha256,
+            options.asociaciones,
+            options.origen,
+            confirmations=confirmations,
         )
         return {"archivado": bool(result.get("destino"))}
     if options.operation == "ubicacion":

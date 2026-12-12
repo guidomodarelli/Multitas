@@ -14,10 +14,10 @@ from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 from cryptography.hazmat.primitives.kdf.scrypt import Scrypt
 
-from .constants import CASES, INBOX, PRIVATE, PROGRAM
+from .constants import BACKUP_STATUS, CASES, INBOX, PRIVATE, PROGRAM, RETENTION_JOURNAL
 from .locking import exclusive
 from .paths import MAX_RELATIVE_PATH_LENGTH
-from .storage import Workspace, configuration, digest, inside, read_json, workspace, write_json
+from .storage import Workspace, atomic_write, configuration, digest, inside, read_json, workspace, write_json
 
 MAGIC = b"DESCARGOS-1\n"
 SALT_LENGTH = 16
@@ -25,6 +25,7 @@ IV_LENGTH = 12
 TAG_LENGTH = 16
 CHUNK = 1024 * 1024
 MANIFEST = "inventario.json"
+BACKUP_DATES = ("ultima_copia", "ultima_prueba")
 DATA_FOLDERS = (CASES, INBOX, PRIVATE + "/lotes", PRIVATE + "/evidencia")
 
 
@@ -49,6 +50,56 @@ def inventory(space):
                         raise ValueError("Hay una entrada de datos que no es un archivo regular.")
                     records[relative] = {"bytes": path.stat().st_size, "sha256": digest(path)}
     return records
+
+
+def validate_references(space, records):
+    """Comprobar vínculos por huella, incluso si un mismo documento cubre varias actas."""
+    count = 0
+    for name in records:
+        if not name.startswith(PRIVATE + "/lotes/") or not name.endswith(".json"):
+            continue
+        data = read_json(inside(space.root, name))
+        if not isinstance(data, dict) or not isinstance(data.get("documentos"), list):
+            raise ValueError("El índice de referencias del lote está incompleto.")
+        for item in data["documentos"]:
+            target = item.get("destino")
+            if not target:
+                continue
+            if (
+                not target.startswith(CASES + "/")
+                or target not in records
+                or records[target]["sha256"] != item.get("sha256")
+            ):
+                raise ValueError(
+                    "Una referencia del lote está rota. Conservar la fuente y revisar el original."
+                )
+            links = item.get("asociaciones", {})
+            if not links or not isinstance(links, dict):
+                raise ValueError("Faltan asociaciones de páginas en una referencia archivada.")
+            for relative, numbers in links.items():
+                inside(space.cases, relative)
+                if (
+                    len(relative.split("/")) != 3
+                    or not isinstance(numbers, list)
+                    or not numbers
+                    or not all(type(number) is int and number > 0 for number in numbers)
+                ):
+                    raise ValueError("La referencia de expediente o de páginas no es válida.")
+                count += 1
+    return count
+
+
+def preview(space):
+    """Contar originales y derivados sin divulgar nombres ni alterar la instalación."""
+    records = inventory(space)
+    return {
+        "archivos": len(records),
+        "bytes": sum(item["bytes"] for item in records.values()),
+        "referencias": validate_references(space, records),
+        "entrada": sum(name.startswith(INBOX + "/") for name in records),
+        "huellas_repetidas": len(records) - len({item["sha256"] for item in records.values()}),
+        "pdf": sum(name.lower().endswith(".pdf") for name in records),
+    }
 
 
 def raise_access_error(error):
@@ -158,7 +209,7 @@ def save_copy(space, target, password):
 
 
 def stamp(space, name):
-    path = inside(space.private, "respaldos.json")
+    path = inside(space.private, BACKUP_STATUS)
     write_json(path, {**read_json(path, {}), name: datetime.now(timezone.utc).isoformat()})
 
 
@@ -187,6 +238,40 @@ def restore(source, destination, password, program=PROGRAM):
     return len(records)
 
 
+def backup_history(space):
+    """Control local para volver sin pisar otra jornada. El inventario portátil no incluye estas rutas."""
+    journal = inside(space.private, RETENTION_JOURNAL)
+    status = read_json(inside(space.private, BACKUP_STATUS), {})
+    return {
+        RETENTION_JOURNAL: digest(journal) if journal.exists() else None,
+        **{event: status.get(event) for event in BACKUP_DATES},
+    }
+
+
+def transfer_history(source, destination, previous, migration_copy=None):
+    """Con ambas raíces bloqueadas, admitir solo el estado original o una transferencia ya realizada."""
+    original = backup_history(source)
+    expected = original.copy()
+    if migration_copy is not None:
+        # La misma fecha al reanudar, incluso si el cambio de ubicación se interrumpió.
+        created = datetime.fromtimestamp(migration_copy.stat().st_mtime, timezone.utc)
+        expected["ultima_copia"] = created.isoformat()
+    current = backup_history(destination)
+    for name, value in expected.items():
+        if current[name] != value and (current[name] != previous.get(name) or value is None):
+            raise ValueError("El historial de respaldos tiene otros cambios. Revisalo antes del traslado.")
+    if current[RETENTION_JOURNAL] != expected[RETENTION_JOURNAL]:
+        journal = inside(source.private, RETENTION_JOURNAL)
+        atomic_write(inside(destination.private, RETENTION_JOURNAL), journal.read_bytes())
+    if any(current[event] != expected[event] for event in BACKUP_DATES):
+        report = inside(destination.private, BACKUP_STATUS)
+        dates = {event: expected[event] for event in BACKUP_DATES if expected[event] is not None}
+        write_json(report, {**read_json(report, {}), **dates})
+    if backup_history(destination) != expected or backup_history(source) != original:
+        raise ValueError("El historial de respaldos cambió durante el traslado. Revisá ambas ubicaciones.")
+    return original
+
+
 def migrate(program, destination, target, password):
     """Reanudar copias verificando cada archivo. Conmutar solo si ambas raíces coinciden."""
     source = workspace(program)
@@ -197,6 +282,7 @@ def migrate(program, destination, target, password):
     if not destination.parent.is_dir():
         raise ValueError("Comprobar que el destino de la migración está disponible.")
     with exclusive(source.private / "escritura.lock"):
+        preview(source)
         config = configuration(program)
         journal = source.private / "migracion.json"
         pending = read_json(journal, {})
@@ -230,10 +316,13 @@ def migrate(program, destination, target, password):
                 new.hardlink_to(staged)
         if inventory(current) != records or inventory(source) != records:
             raise ValueError("La migración no coincide con el respaldo.")
-        stamp(current, "ultima_copia")
-        write_json(
-            config, {**read_json(config, {}), "datos": str(destination), "datos_anteriores": str(source.root)}
-        )
+        validate_references(current, records)
+        with exclusive(inside(current.private, "escritura.lock")):
+            history = transfer_history(source, current, {}, target)
+            settings = read_json(config, {})
+            settings.update(datos=str(destination), datos_anteriores=str(source.root))
+            settings["historial_migrado"] = {"destino": str(destination), "anterior": history}
+            write_json(config, settings)
         journal.unlink()
         return len(records)
 
@@ -246,10 +335,16 @@ def revert(program):
         raise ValueError("No hay una ubicación previa registrada.")
     prior = Workspace(Path(settings["datos_anteriores"]))
     with exclusive(current.private / "escritura.lock"):
-        if not prior.cases.is_dir() or inventory(prior) != inventory(current):
-            raise ValueError("Hay cambios posteriores. No se revertirá sin conciliarlos.")
-        if prior.root == program and not (program / "instalacion.json").exists():
-            config.unlink()
-        else:
-            settings.pop("datos_anteriores")
-            write_json(config, {**settings, "datos": str(prior.root)})
+        if not prior.cases.is_dir():
+            raise ValueError("Reconectá la ubicación anterior antes de revertir.")
+        with exclusive(inside(prior.private, "escritura.lock")):
+            if inventory(prior) != inventory(current):
+                raise ValueError("Hay cambios posteriores. No se revertirá sin conciliarlos.")
+            migration = settings.pop("historial_migrado", {})
+            if migration.get("destino") == str(current.root):
+                transfer_history(current, prior, migration["anterior"])
+            if prior.root == program and not (program / "instalacion.json").exists():
+                config.unlink()
+            else:
+                settings.pop("datos_anteriores")
+                write_json(config, {**settings, "datos": str(prior.root)})

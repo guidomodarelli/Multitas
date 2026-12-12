@@ -17,7 +17,7 @@ class VersioningTest(unittest.TestCase):
             subprocess.run(["git", "init", "-q"], cwd=root, check=True)
             shutil.copyfile(PROJECT_ROOT / ".gitignore", root / ".gitignore")
             case = "juzgados/jait-demo/ejemplo-ana/00-000-00000001-0/"
-            ignored = ["entrada/acta.pdf", ".privado/tienda/ensayo.clave", ".privado/lotes/prueba.json"]
+            ignored = ["entrada/acta.pdf", ".privado/configuracion.json", ".privado/lotes/prueba.json"]
             ignored += [case + name for name in ("control.json", "presentacion.zip", "presentacion-2.zip")]
             ignored += [
                 case + stem + suffix + "." + extension

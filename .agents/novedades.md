@@ -1,3 +1,9 @@
+# 1.7.0
+
+- Al cerrar la jornada, podés guardar una copia cifrada y comprobar la restauración mensual.
+- Los lotes conservan la lectura de cada página y distinguen los datos dudosos o contradictorios.
+- El análisis vincula cada defensa al petitorio. El programa no incluye herramientas de venta.
+
 # 1.6.3
 
 - Podés recuperar una copia aunque la unidad anterior esté desconectada.

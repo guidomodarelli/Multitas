@@ -13,6 +13,8 @@ La skill `verificar-normativa` explica cómo hacerlo, con un script que extrae e
 5. El análisis y notas incluye una tabla **"Fuentes normativas verificadas"** con la norma, los artículos usados, la URL oficial y la fecha de consulta.
 6. Un argumento verificado en un caso anterior se vuelve a verificar en cada caso nuevo: las normas cambian.
 
+Registrar por pasaje la fuente leída, el texto pertinente, la fecha, la versión para el hecho y los cambios posteriores. Si difieren, justificar qué versión se usa. Si el control de una fuente queda pendiente o falla, retirar la afirmación o mantener pendiente la entrega. La coincidencia de URL base no acredita el artículo ni la interpretación.
+
 ## Control obligatorio de cinemómetros
 
 En toda acta por velocidad, consultar los registros oficiales de autorización/homologación y de verificaciones del equipo antes de elegir los argumentos. Aplicar el procedimiento de `.agents/skills/verificar-normativa/references/control-cinemometros.md` y las fuentes de `fuentes-oficiales.md`. Contrastar marca, modelo, serie, ubicación, sentido y cobertura a la fecha del hecho, diferenciando aprobación de modelo, autorización de uso y verificación individual.

@@ -26,7 +26,7 @@ class TerritoryTest(unittest.TestCase):
         for case in read_json(PROJECT_ROOT / ".agents/territorios/ar-b/casos.json"):
             result = select(modules, {**EVIDENCE, **case, "tipo_infraccion": case["conducta"]})
             self.assertTrue(result.available)
-            self.assertFalse(result.sale)
+            self.assertEqual(result.status, "compatible")
             self.assertEqual(result.module, "ar-b")
         for changed in (
             {"territorio": "ar-c"},
@@ -65,7 +65,7 @@ class TerritoryTest(unittest.TestCase):
             results = resolve(modules)
             self.assertEqual(results, resolve(reversed(modules))[::-1])
             self.assertEqual({result.module for result in results}, set(modules))
-            self.assertTrue(all(result.sale for result in results))
+            self.assertTrue(all(result.available and result.status == "validado" for result in results))
             self.assertFalse(coverage(modules, "ar-prueba", "ar-otra", "test").available)
             for status in ("suspendido", "parcial", "pendiente"):
                 modules["ar-otra"]["estado"] = status

@@ -14,7 +14,7 @@ description: Hace automáticamente la segunda lectura jurídica independiente de
   "huella": "<SHA-256 del descargo.md>",
   "documentos": {"aviso.pdf": "<SHA-256 del aviso>"},
   "cotejo": {"acta":"<número>","titular":"<presentante>","dominio":"<literal>","juzgado":"<órgano real>","fecha_hecho":"<fecha>"},
-  "pedidos": [{"tipo":"principal","seccion":"II","fundamento":"<hecho y argumento>"}],
+  "pedidos": [{"tipo":"principal","seccion":"II","defensa":"<id de ficha incluida>","fundamento":"<hecho y argumento>"}],
   "observaciones": [{"gravedad":"importante","evidencia":"<página>","consecuencia":"<riesgo>","decision":"<motivo>","estado":"corregido"}],
   "conclusion":"<objeción principal, respuesta y límites>"
 }
@@ -29,6 +29,8 @@ El agente completa estas listas durante la preparación y las contrasta en la se
 
 - `fuentes` incluye una fila por pasaje con `norma`, `articulo`, `inciso` si aplica, `cuerpo` o anexo, `version`, `version_hecho`, `aplicabilidad` si difieren, `consulta` ISO, `url` exacta, `texto` del pasaje examinado, `cita` si hay transcripción y `criterio` que explica el contraste jurídico. Si falta destino preciso describir `limitacion`. Repetir la URL completa en una celda de la tabla de fuentes.
 - `defensas` incluye por cargo todas las fichas evaluadas con `id` único, `cargo`, `hecho`, `pagina`, `prueba`, `objecion` incluida la evidencia adversa, `solidez`, `decision` (incluir o descartar), `motivo`, `seccion` y `fuente` (URL registrada). Solidez alta con prueba directa sin contradicción, media si existe interpretación alternativa, baja si la premisa es débil e insuficiente si falta una premisa esencial. Descartar esta última. Las defensas quedan ordenadas y los riesgos consignados en el análisis, incluidos atenuantes y vías alternativas. Para velocidad registrar también `control_equipo` y `senalizacion`, con resultados y límites.
-- Cada pedido de fondo identifica su `defensa` por id. Verificar que el escrito no reintroduzca planteos descartados. Contrastar el contenido de las paráfrasis con el pasaje, no solo los enlaces.
+- Cada pedido de fondo identifica su `defensa` por id. Si la solicitud se sostiene en varios argumentos, registrar los demás identificadores en `apoyos`. Ningún argumento incluido puede quedar sin petición. Conservar en la matriz interna los hechos contrarios al planteo. Verificar que el escrito no reintroduzca planteos descartados. Contrastar el contenido de las paráfrasis con el pasaje, no solo los enlaces.
 
 Para prueba compartida usar en `documentos` la ruta relativa a `juzgados/` y en `paginas_compartidas` la misma ruta como clave con la lista de páginas de este caso. Para originales propios usar solo el nombre. Nunca marcar como adjunto individual un archivo compartido.
+
+Ante una fuente pendiente o inaccesible registrar `estado` en la ficha y retirar la cita hasta su verificación. Si corresponde cuestionar la ausencia de verificación individual de un cinemómetro, identificar ese supuesto en la defensa con `"supuesto": "sin-verificacion"`. Documentar `control_equipo` con `estado`, `evidencia`, intervalo y alcance. Usar `compatible` solo si la comprobación individual cubre el equipo y la fecha del hecho. Una coincidencia de serie aislada no alcanza. Si la cobertura es compatible, descartar la alegación de inexistencia y revisar también el texto libre. La comprobación estructurada no interpreta el contenido jurídico de la prosa.

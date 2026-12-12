@@ -16,7 +16,7 @@ Antes de cualquier tarea, leer y aplicar todas estas reglas:
 | `.agents/rules/formato-salida.md` | Siempre `.md`; el PDF solo tras la confirmación del usuario, preguntando con la herramienta de preguntas. |
 | `.agents/rules/organizacion-casos.md` | Carpetas `juzgados/<juzgado>/<persona>/<acta>/` con nombres cortos y qué queda en la raíz; datos de seguimiento (estado y vencimientos) al comienzo de `analisis.md`. Patrones y largo máximo: ver **Rutas y nombres de los casos**, abajo. |
 | `.agents/rules/entorno.md` | No asumir nada instalado; autorización para instalar Python, pip y paquetes; scripts de instalación; `core.longpaths` en Windows solo como respaldo de las rutas cortas. |
-| `.agents/rules/revision-y-versionado.md` | Hooks compartidos para sincronizar al ingresar un pedido y ejecutar commit y push validados al cerrar el turno. |
+| `.agents/rules/revision-y-versionado.md` | Sincronización, versionado, asociación de PR y cierre de cada issue y subissue con evidencia por criterio. |
 
 ## Rutas y nombres de los casos (compatibilidad con Windows)
 
@@ -47,7 +47,9 @@ juzgados/<juzgado>/<persona>/<acta>/<archivo>
 
 ## Panel opcional
 
-Al pedir el panel, abrir `.agents/scripts/asistente.py panel` con el intérprete de la instalación. Para respaldo y recuperación usar `.agents/docs/datos.md`. Los archivos de desarrollo y de la tienda no se distribuyen con los expedientes.
+Al pedir el panel, abrir `.agents/scripts/asistente.py panel` con el intérprete de la instalación. Para respaldo y recuperación usar `.agents/docs/datos.md`. La distribución incluye solo los recursos aprobados, sin datos de expedientes.
+
+Al pedir el cierre de jornada, seguir la guía de datos y dejar que la persona ingrese la contraseña en su equipo. No leerla ni pedirla por chat. El cierre conserva las últimas siete jornadas con cambios, cuatro semanas anteriores y comprueba la restauración en el primer cierre de cada mes.
 
 ## Rol en el módulo bonaerense
 

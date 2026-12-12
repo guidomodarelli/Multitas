@@ -97,11 +97,13 @@
         <form id="backup">
           <label
             >Operación<select name="operacion">
+              <option value="cerrar-jornada">Cerrar jornada con respaldo</option>
               <option value="respaldar">Crear una copia cifrada</option>
               <option value="restaurar">Restaurar en una carpeta nueva</option>
             </select></label
           >
-          <label>Ruta completa del archivo de respaldo<input required name="archivo" /></label>
+          <p id="policy">Al cerrar una jornada con cambios, se cifra una copia. Se conservan siete jornadas y cuatro semanas anteriores. El primer cierre de cada mes comprueba la restauración. Las copias manuales quedan aparte.</p>
+          <label><span id="backupPathLabel">Carpeta privada de copias en otra unidad</span><input required name="archivo" /></label>
           <label id="restoreTarget" hidden>Ruta de la nueva carpeta<input name="destino" /></label>
           <label
             >Contraseña del respaldo<input
@@ -125,6 +127,8 @@
         <button id="close">Cerrar</button>
       </div>
       <p id="feedback" role="status"></p>
+      <p id="nextAction"></p>
+      <details><summary>Fechas y fuentes del expediente</summary><ul id="dateSources"></ul></details>
       <div id="actions"></div>
       <h3>Documentos del expediente</h3>
       <div id="files"></div>

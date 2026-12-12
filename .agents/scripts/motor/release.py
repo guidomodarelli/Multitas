@@ -320,7 +320,7 @@ class Installation:
 
     def use_restored(self, location):
         """Validar y bloquear la copia antes de sustituir el puntero, incluso sin la unidad original."""
-        from .backups import inventory
+        from .backups import preview
 
         selected = Workspace(location.resolve())
         if (
@@ -346,7 +346,7 @@ class Installation:
                 report = read_json(inside(selected.private, "respaldos.json"), {})
                 if not report.get("ultima_restauracion"):
                     raise ValueError("Restaurá y verificá primero una copia independiente.")
-                inventory(selected)
+                preview(selected)
                 config.update(datos=str(selected.root), datos_anteriores=str(previous))
                 write_json(self.root / CONFIG, config)
 
