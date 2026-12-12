@@ -97,3 +97,17 @@ Corte [3220725](https://github.com/guidomodarelli/Redaccion-de-actas/commit/3220
 |---|---:|---|
 | Windows x64 | 50.657.280 | `ee190100b7be018da655bda4cb084d785da5007e40adab2a0a4f9723e1e40c9f` |
 | Linux x64 | 73.216.160 | `9f655d7e207b2c584cf35e3e4ddb032e812f5aa850f2b115df83e331c7e08510` |
+
+## Ensayo 1.7.2
+
+El 12/12/2026 se ejerció de nuevo la transición desde el paquete firmado de 1.6.3 con el mismo procedimiento de [aceptación](../distribucion/aceptacion.py). Los binarios de Linux x64 y de Windows x64 bajo Wine iniciaron en un directorio temporal y leyeron una página con una única acta ficticia. Ambos superaron el recorrido de análisis, detección de contradicciones, corrección, PDF, Word, actualización, reversión y desinstalación sin alterar el archivo original.
+
+- **Corte y reintento.** En Linux, se interrumpió el proceso de instalación mientras escribía el intérprete en la carpeta temporal. Se verificaron la versión 1.6.3 activa y cinco archivos sin cambios. El primer intento dejaba un directorio en `versiones/` que impedía desinstalar tras reintentar. Se repitió el ejercicio con la extracción separada en `preparacion/`. Se completaron el reintento a 1.7.2, la reinstalación sobre la misma versión y el retiro. El archivo original, el texto aprobado, el DOCX editado y el respaldo independiente mantuvieron sus huellas. Una segunda raíz de instalación comenzó vacía. Se simularon dos ubicaciones separadas del mismo equipo, no dos cuentas de Windows.
+- **Cancelación desde el asistente.** En Chromium a 390 px, abrir el instalador, pulsar «Instalar y comprobar», «Cancelar instalación» y esperar la confirmación. Antes del reintento no había versión activa. El reintento instaló 1.7.2 y detectó la versión previa indicada por el usuario sin importar documentos. [Pruebas de regresión](../tests/test_release.py) sobre cancelación, interrupción, carpetas ajenas y límite de capacidad. El límite del instalador se probó con valores conocidos justo antes y después del umbral, sin llenar el equipo.
+- **Espacio de respaldo.** En Linux, dentro de dos directorios temporales independientes, se creó una copia válida pequeña. Se añadió al origen un archivo disperso de 13.439.664.128 bytes lógicos, cero bloques físicos y se eligió un destino con 13.297.672.192 bytes disponibles. Al ejecutar `backup` se rechazó la segunda copia por falta de espacio. No se publicó ningún parcial y se comparó la huella del respaldo anterior. El ensayo de [interrupción de escritura](../tests/test_jornadas.py) usa un límite real por proceso independiente y comprueba el mismo resultado.
+- **Alcance.** Se ejecutaron las 167 pruebas en Linux con Python 3.14, además de rutas, paridad y control formal de los escritos históricos. Continúan pendientes la instalación y permisos en Windows nativo y el relevamiento del primer equipo de uso.
+
+| Instalador privado | Bytes | SHA-256 |
+|---|---:|---|
+| Windows x64 | 50.658.304 | `8b3ff21062bed7d69a6d993011479110da45a8451201cc2d9ade4ff66085a375` |
+| Linux x64 | 73.216.160 | `43bb23f3c40822af916c1d67f017c707699fbd793d610c27d7805793d7880adb` |

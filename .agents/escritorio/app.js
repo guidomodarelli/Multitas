@@ -66,6 +66,9 @@ function bind(id, route, payload = () => ({})) {
     if (!data) return;
     byId("busy").hidden = false;
     document.querySelectorAll("button").forEach((button) => (button.disabled = true));
+    const abort = byId("abort");
+    abort.hidden = !["/instalar", "/actualizar"].includes(route);
+    abort.disabled = abort.hidden;
     message.textContent = "Comprobando…";
     try {
       const result = await request(route, data);
@@ -74,12 +77,22 @@ function bind(id, route, payload = () => ({})) {
     } catch (error) {
       message.textContent = error.message;
     } finally {
+      abort.hidden = true;
       byId("busy").hidden = true;
       if (id !== "cancel") document.querySelectorAll("button").forEach((button) => (button.disabled = false));
       message.scrollIntoView({ block: "nearest" });
     }
   };
 }
+byId("abort").onclick = async () => {
+  byId("abort").disabled = true;
+  try {
+    const result = await request("/cancelar", {});
+    if (!byId("abort").hidden) message.textContent = result.mensaje;
+  } catch (error) {
+    if (!byId("abort").hidden) message.textContent = error.message;
+  }
+};
 bind("identify", "/otra-copia", () => ({ carpeta: byId("previous").value }));
 bind("install", "/instalar");
 bind("cancel", "/salir");
