@@ -1,3 +1,9 @@
+# 1.8.0
+
+- Pedí en Claude Code o Codex los pendientes, el historial de un acta y las estadísticas de tus expedientes.
+- El instalador conserva las funciones de mantenimiento y recuperación. No necesitás abrir una aplicación de gestión.
+- Las consultas de detalle permiten comprobar si el expediente cambió antes de exportar.
+
 # 1.7.9
 
 - El listado y la migración reconocen las rutas abreviadas de Windows y conservan el acceso al volver a la ubicación anterior.

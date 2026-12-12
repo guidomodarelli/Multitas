@@ -3,7 +3,7 @@ name: Instalación y cuentas independientes en Windows
 on:
   workflow_dispatch:
   push:
-    branches: [feature/ensayo-instalador-windows]
+    branches: [feature/gestion-por-chat]
 
 permissions:
   contents: read
@@ -29,7 +29,7 @@ jobs:
       - name: Obtener la base de ensayo anterior
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
-          ref: ae3caac6fe28430768a7f86deb077f45a9ed1af3
+          ref: ef33e66ee8b31231120346c6d80216c3a7ca9157
           path: anterior
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -56,21 +56,21 @@ jobs:
           Invoke-WebRequest 'https://www.python.org/ftp/python/3.14.10/python-3.14.10-embed-amd64.zip' -OutFile "$base/python.zip"
           python -c "import os, pathlib; pathlib.Path(r'$base/ensayo.key').write_bytes(os.urandom(32))"
           try {
-            python anterior/.agents/distribucion/compilar.py windows-x64 1.7.8 "$base/python.zip" "$base/wheels" "$base/programas" "$base/ensayo.key"
-            python .agents/distribucion/compilar.py windows-x64 1.7.9 "$base/python.zip" "$base/wheels" "$base/programas" "$base/ensayo.key"
+            python anterior/.agents/distribucion/compilar.py windows-x64 1.7.9 "$base/python.zip" "$base/wheels" "$base/programas" "$base/ensayo.key"
+            python .agents/distribucion/compilar.py windows-x64 1.8.0 "$base/python.zip" "$base/wheels" "$base/programas" "$base/ensayo.key"
             $public = python -c "from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey; import base64,pathlib;print(base64.b64encode(Ed25519PrivateKey.from_private_bytes(pathlib.Path(r'$base/ensayo.key').read_bytes()).public_key().public_bytes_raw()).decode())"
           } finally {
             Remove-Item -LiteralPath "$base/ensayo.key" -ErrorAction SilentlyContinue
           }
           $public | Set-Content "$base/programas/publica.txt" -Encoding ascii
-          $current = "$base/programas/Margen-1.7.9-windows-x64"
+          $current = "$base/programas/Margen-1.8.0-windows-x64"
           $smoke = Start-Process "$current.exe" -ArgumentList '--ensayo' -PassThru -Wait -RedirectStandardOutput "$base/resultado.json"
           if ($smoke.ExitCode -ne 0) { throw 'Falló el ejecutable de Windows' }
           $result = Get-Content "$base/resultado.json" -Raw | ConvertFrom-Json
           if ($result.resultado -ne 'ok' -or $result.actas -ne 1) { throw 'El ejemplo no se leyó' }
           Write-Output 'Ejecutable verificado con un acta de ensayo'
-          python .agents/distribucion/aceptacion.py "$base/programas/Margen-1.7.8-windows-x64.margen" "$current.margen" $public
-          python -c "import pathlib,sys;sys.path.insert(0,'.agents/scripts');from motor.release import unpack;root=pathlib.Path(r'$base/programas');target=root/'lector';target.mkdir();unpack(root/'Margen-1.7.9-windows-x64.margen',target,'$public')"
+          python .agents/distribucion/aceptacion.py "$base/programas/Margen-1.7.9-windows-x64.margen" "$current.margen" $public
+          python -c "import pathlib,sys;sys.path.insert(0,'.agents/scripts');from motor.release import unpack;root=pathlib.Path(r'$base/programas');target=root/'lector';target.mkdir();unpack(root/'Margen-1.8.0-windows-x64.margen',target,'$public')"
       - name: Instalar y reinstalar bajo dos identidades locales descartables
         shell: pwsh
         run: ./.agents/tests/perfiles-windows.ps1

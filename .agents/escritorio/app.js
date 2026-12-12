@@ -99,7 +99,6 @@ bind("cancel", "/salir");
 bind("program", "/abrir");
 bind("data", "/abrir", () => ({ datos: true }));
 bind("reopen", "/reabrir");
-bind("panel", "/panel");
 bind("example", "/ejemplo");
 bind(
   "back",

@@ -45,9 +45,9 @@ juzgados/<juzgado>/<persona>/<acta>/<archivo>
   ```
 - Si aparece un tipo de juzgado nuevo, agregar su abreviatura al patrón de `<juzgado>` en esta tabla, en `organizacion-casos.md` y en `verificar_rutas.py`.
 
-## Panel opcional
+## Gestión desde Claude Code y Codex
 
-Al pedir el panel, abrir `.agents/scripts/asistente.py panel` con el intérprete de la instalación. Para respaldo y recuperación usar `.agents/docs/datos.md`. La distribución incluye solo los recursos aprobados, sin datos de expedientes.
+Resolver las consultas de expedientes, alertas, documentos y estadísticas en la conversación. Aplicar los comandos internos y las reglas de respaldo de `.agents/docs/datos.md`. La distribución incluye solo los recursos aprobados, sin datos de expedientes.
 
 Al pedir el cierre de jornada, seguir la guía de datos y dejar que la persona ingrese la contraseña en su equipo. No leerla ni pedirla por chat. El cierre conserva las últimas siete jornadas con cambios, cuatro semanas anteriores y comprueba la restauración en el primer cierre de cada mes.
 

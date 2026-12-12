@@ -4,7 +4,6 @@ import json
 import logging
 import mimetypes
 import secrets
-import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qsl, urlsplit
 
@@ -102,12 +101,3 @@ class Download:
     def __init__(self, name, content):
         self.name = name
         self.content = content
-
-
-def run(application):
-    with LocalServer(application) as server:
-        webbrowser.open(server.entry)
-        try:
-            server.serve_forever()
-        except KeyboardInterrupt:
-            return

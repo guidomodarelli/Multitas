@@ -31,15 +31,15 @@ from motor.territories import catalog
 
 
 def smoke():
-    from motor import batches, backups, exports, word, panel
+    from motor import batches, backups, exports, word, queries
     from motor.review import current_approval
 
-    if not catalog() or not all((batches, backups, exports, word, panel, current_approval)):
+    if not catalog() or not all((batches, backups, exports, word, queries, current_approval)):
         raise RuntimeError("Faltan componentes.")
     with tempfile.TemporaryDirectory() as root:
         space = Workspace(Path(root).resolve())
         space.cases.mkdir()
-        report = panel.Panel(space).handle("GET", "/casos", {})
+        report = queries.list_cases(space, {})
         if report["total"]:
             raise RuntimeError("Se esperaba una instalación vacía.")
 
@@ -117,15 +117,6 @@ def open_active(install):
         Thread(target=process.wait, daemon=True).start()
 
 
-def launch_panel(space):
-    from motor.panel import Panel
-
-    server = LocalServer(Panel(space))
-    Thread(target=server.serve_forever, daemon=True).start()
-    webbrowser.open(server.entry)
-    return server
-
-
 def example(space):
     import pymupdf
     from motor.batches import inventory
@@ -156,17 +147,9 @@ class Desktop:
     def __init__(self, installation, package):
         self.installation = installation
         self.package = package
-        self.panels = []
         self.server = None
         self.operation = Lock()
         self.attempt = None
-
-    def close_panels(self):
-        """Cerrar los paneles de esta sesión antes de seguir trabajando con otro programa o datos."""
-        for panel in self.panels:
-            panel.shutdown()
-            panel.server_close()
-        self.panels.clear()
 
     def status(self):
         install = self.installation
@@ -202,14 +185,12 @@ class Desktop:
         if route == "/otra-copia":
             return identify_copy(Path(values["carpeta"]))
         if route == "/salir":
-            self.close_panels()
             Thread(target=self.server.shutdown, daemon=True).start()
             return {"mensaje": "Aplicación cerrada. Podés cerrar esta página."}
         if route == "/consultar":
             return install.consult(values["url"])
         if route == "/desinstalar" and self.package and values.get("confirmar") is True:
             install.uninstall()
-            self.close_panels()
             if os.name == "nt":
                 subprocess.run(
                     [
@@ -233,8 +214,7 @@ class Desktop:
             }
         if route == "/recuperar":
             install.use_restored(Path(values["datos"]))
-            self.close_panels()
-            return {"mensaje": "Datos recuperados. Volvé a abrir el panel para verlos."}
+            return {"mensaje": "Datos recuperados. Continuá en Claude Code o Codex."}
         if route in ("/instalar", "/volver", "/actualizar"):
             if not self.operation.acquire(blocking=False):
                 raise ValueError("Ya hay una instalación en curso.")
@@ -253,7 +233,6 @@ class Desktop:
             finally:
                 self.attempt = None
                 self.operation.release()
-            self.close_panels()
             try:
                 shortcut(install.active)
             except (OSError, subprocess.SubprocessError):
@@ -264,11 +243,8 @@ class Desktop:
         if route == "/reabrir":
             open_active(install)
             return {"mensaje": "La versión activa se abre en otra ventana. Podés cerrar este asistente."}
-        if route in ("/panel", "/ejemplo") and install.active != PROGRAM:
+        if route == "/ejemplo" and install.active != PROGRAM:
             raise ValueError("Abrí la versión activa para trabajar con sus reglas y recursos.")
-        if route == "/panel":
-            self.panels.append(launch_panel(install.space))
-            return {"mensaje": "Panel abierto en el navegador de este equipo."}
         if route == "/ejemplo":
             return example(install.space)
         if route == "/abrir":

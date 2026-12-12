@@ -3,7 +3,7 @@ name: Pruebas nativas con datos sintéticos
 on:
   workflow_dispatch:
   push:
-    branches: [feature/pruebas-nativas]
+    branches: [feature/gestion-por-chat]
 
 permissions:
   contents: read
