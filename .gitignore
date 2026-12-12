@@ -10,3 +10,14 @@ __pycache__/
 
 # Archivo local con credenciales; no publicar.
 /juzgados/jait-azul/torres-axel/01-999-10710605-0/Nuevo documento de texto.txt
+
+# Bandeja, controles de trabajo, configuración y derivados privados.
+/entrada/
+/.privado/
+/juzgados/**/control.json
+/juzgados/**/revision.json
+/juzgados/**/descargo*.docx
+/juzgados/**/*.zip
+/juzgados/**/borrador*.pdf
+/juzgados/**/borrador*.docx
+/juzgados/**/descargo-*.pdf

@@ -1,3 +1,8 @@
+# 1.1.0
+
+- Cada acta conserva su autoridad y su documentación por separado.
+- Podés seguir adjuntando el acta y pidiendo el descargo por chat.
+
 # 1.0.0
 
 - El proyecto busca cambios antes de cada pedido y reintenta si falla la conexión.

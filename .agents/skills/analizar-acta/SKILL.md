@@ -5,6 +5,8 @@ description: Analiza un acta de infracción de tránsito de la Provincia de Buen
 
 # Analizar acta
 
+Antes de aplicar criterios locales, resolver la competencia de **cada** acta según `.agents/rules/alcance.md`. Los criterios bonaerenses de esta guía requieren cobertura de `ar-b`.
+
 Paso previo a `redactar-descargo`. Los comandos se ejecutan desde la raíz del proyecto. Antes de empezar, leer y aplicar:
 - `.agents/rules/organizacion-casos.md`
 - `.agents/rules/entorno.md`

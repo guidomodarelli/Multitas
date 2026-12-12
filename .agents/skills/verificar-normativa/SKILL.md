@@ -5,6 +5,8 @@ description: Verifica en fuentes oficiales (InfoLEG, Normas GBA) el texto litera
 
 # Verificar normativa
 
+Antes de aplicar criterios locales, resolver la competencia de **cada** acta según `.agents/rules/alcance.md`. Los criterios bonaerenses de esta guía requieren cobertura de `ar-b`.
+
 Aplica la regla `.agents/rules/verificacion-normativa.md`. Los comandos se ejecutan desde la raíz del proyecto.
 
 ## Pasos

@@ -68,7 +68,7 @@ Para futuras actas, consultar los modelos disponibles en `.agents/materiales/mod
 
 > Por la presente, yo, **NOMBRE APELLIDO**, DNI N° …, con domicilio real en …, por derecho propio, en la causa de referencia a acta de infracción número <N° de acta>, a V.S. respetuosamente me presento y digo:
 
-Por ejemplo: "en la causa de referencia a acta de infracción número 123-123-000489024-3".
+Por ejemplo: "en la causa de referencia a acta de infracción número 00-000-00000001-0".
 
 ## Estructura obligatoria
 

@@ -9,7 +9,7 @@ juzgados/<juzgado>/<persona>/<N° de acta>/
 └── analisis.md
 ```
 
-Ejemplo: `juzgados/faltas-3-avellaneda/anriquez-hernan/123-123-000489024-3/descargo.md`.
+Ejemplo: `juzgados/faltas-3-avellaneda/ejemplo-ana/00-000-00000001-0/descargo.md`.
 
 ## Niveles
 
@@ -21,8 +21,8 @@ Los patrones exactos (regex) de cada nivel están en la tabla **"Rutas y nombres
   - `jait`: Juzgado Administrativo de Infracciones de Tránsito provincial. Por ejemplo, `jait-1-la-plata`.
   - Para otro tipo de juzgado, usar una abreviatura corta y clara, y agregarla a esta lista.
   - No inventar el número del juzgado: omitirlo cuando no esté informado (por ejemplo, `jait-azul`). Si tampoco se puede identificar la autoridad de juzgamiento de un caso nuevo, consultarla al usuario con la herramienta de preguntas y esperar su respuesta, sin deducirla solo del lugar de la infracción. El archivo por identificar indicado abajo se limita a documentación existente de casos ya resueltos.
-- **Persona: `<apellido>-<primer nombre>`.** Es la persona a quien se le imputa el acta. Por ejemplo, "Hernán Mauricio Anriquez" corresponde a `anriquez-hernan`. Si ya existe otra persona con el mismo apellido y primer nombre en ese juzgado, agregar el segundo nombre o la inicial (`anriquez-hernan-m`).
-- **Acta: el número de acta completo, con dígito verificador, sin prefijo.** Por ejemplo, `123-123-000489024-3`. Esa carpeta es el expediente del caso y reúne todo lo que se vaya sumando:
+- **Persona: `<apellido>-<primer nombre>`.** Es la persona a quien se le imputa el acta. Por ejemplo, "Ana María Ejemplo" corresponde a `ejemplo-ana`. Si ya existe otra persona con el mismo apellido y primer nombre en ese juzgado, agregar el segundo nombre o la inicial (`ejemplo-ana-m`).
+- **Acta: el número de acta completo, con dígito verificador, sin prefijo.** Por ejemplo, `00-000-00000001-0`. Esa carpeta es el expediente del caso y reúne todo lo que se vaya sumando:
   - documentos de entrada: acta, notificación, sobre o acuse;
   - entregables: `descargo.md` y `analisis.md`, y sus PDF (`descargo.pdf`, `analisis.pdf`) si se generaron;
   - actuaciones posteriores: constancia de presentación con cargo, resolución del juzgado, recursos;

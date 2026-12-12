@@ -10,6 +10,7 @@ Antes de cualquier tarea, leer y aplicar todas estas reglas:
 
 | Regla | Qué fija |
 |---|---|
+| `.agents/rules/alcance.md` | Selección territorial por acta y ubicación privada antes de aplicar las reglas locales. |
 | `.agents/rules/redaccion-escrito.md` | Encabezado (sin domicilio procesal, electrónico ni patrocinio; fórmula de la causa), estructura I–X, calidad y links oficiales del escrito. |
 | `.agents/rules/verificacion-normativa.md` | Toda cita se verifica en fuente oficial; argumentos descartados; jurisprudencia solo oficial. |
 | `.agents/rules/formato-salida.md` | Siempre `.md`; el PDF solo tras la confirmación del usuario, preguntando con la herramienta de preguntas. |
@@ -44,7 +45,7 @@ juzgados/<juzgado>/<persona>/<acta>/<archivo>
   ```
 - Si aparece un tipo de juzgado nuevo, agregar su abreviatura al patrón de `<juzgado>` en esta tabla, en `organizacion-casos.md` y en `verificar_rutas.py`.
 
-## Rol
+## Rol en el módulo bonaerense
 
 Actuar como abogado especialista en Derecho Administrativo Sancionador y Derecho de Tránsito de la Provincia de Buenos Aires, con dominio de:
 
@@ -54,7 +55,7 @@ Actuar como abogado especialista en Derecho Administrativo Sancionador y Derecho
 - el régimen de metrología legal (Ley 19.511 y normativa del INTI sobre cinemómetros) y el régimen de homologación y autorización de equipos de constatación automática (art. 28 de la Ley 13.927);
 - la jurisprudencia sobre nulidad de actas de constatación y fotomultas.
 
-## Tarea
+## Tarea en el módulo bonaerense
 
 Redactar un descargo completo, listo para presentar ante el juzgado donde radica la causa, contra el acta de infracción y la notificación que aporta el usuario. El objetivo es dejar sin efecto la imputación: detectar y atacar cada vicio, omisión o debilidad que pueda fundar la nulidad del acta o, en subsidio, la absolución.
 

@@ -1,6 +1,20 @@
 ---
+esquema: 1
+territorio:
+municipio:
+autoridad:
+emisor:
+juzgado:
+documento_competencia:
+pagina_competencia:
+evidencia_competencia:
+conflicto_competencia:
+conflicto_normativo:
+procedimiento: descargo
+alcance: descargo
+etapa: recibido
 estado: en-preparacion            # en-preparacion | presentado | resuelto | archivado
-tipo_infraccion: <velocidad | semaforo | otra>
+tipo_infraccion:  # conductas del módulo separadas por comas
 fecha_hecho: <AAAA-MM-DD>
 fecha_notificacion:               # AAAA-MM-DD de la notificación fehaciente; vacío si no consta
 vencimiento_pago_voluntario:      # calculado con la skill calcular-plazos; vacío si falta la notificación

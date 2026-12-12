@@ -5,6 +5,8 @@ description: Redacta o corrige el escrito de descargo (descargo.md, en la carpet
 
 # Redactar descargo
 
+Antes de aplicar criterios locales, resolver la competencia de **cada** acta según `.agents/rules/alcance.md`. Los criterios bonaerenses de esta guía requieren cobertura de `ar-b`.
+
 Los archivos de esta skill están en `.agents/skills/redactar-descargo/`. Antes de empezar, leer y aplicar:
 - `.agents/rules/redaccion-escrito.md`: encabezado, estructura I–X, calidad y links;
 - `.agents/rules/verificacion-normativa.md`;

@@ -26,12 +26,11 @@ import sys
 from datetime import date, timedelta
 from pathlib import Path
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-CASES_DIRECTORY = PROJECT_ROOT / "juzgados"
-ANALYSIS_FILE_NAME = "analisis.md"
+from motor.constants import ACTIVE as ACTIVE_STATE, ANALYSIS as ANALYSIS_FILE_NAME, PROGRAM as PROJECT_ROOT
+from motor.storage import read_front_matter, workspace
+
+CASES_DIRECTORY = workspace().cases
 DEADLINES_SCRIPT = PROJECT_ROOT / ".agents" / "skills" / "calcular-plazos" / "scripts" / "calcular_plazo.py"
-FRONT_MATTER_DELIMITER = "---"
-ACTIVE_STATE = "en-preparacion"
 # Estados internos del listado: analisis.md sin bloque de seguimiento, o caso sin analisis.md.
 NO_DATA_STATE = "sin-datos"
 NO_ANALYSIS_STATE = "sin-seguimiento"
@@ -39,22 +38,6 @@ DEADLINE_FIELDS = (("vencimiento_pago_voluntario", "pago voluntario"), ("vencimi
 # Con esta cantidad de días hábiles o menos, el vencimiento se marca como urgente.
 URGENT_BUSINESS_DAYS = 5
 DATE_FORMAT = "%d/%m/%Y"
-
-
-def read_front_matter(analysis_path):
-    """Datos del bloque inicial "---" de analisis.md ({} si no tiene). Los valores vacíos quedan en None."""
-    lines = analysis_path.read_text(encoding="utf-8").splitlines()
-    if not lines or lines[0].strip() != FRONT_MATTER_DELIMITER:
-        return {}
-    data = {}
-    for line in lines[1:]:
-        if line.strip() == FRONT_MATTER_DELIMITER:
-            return data
-        if ":" in line and not line.lstrip().startswith("#"):
-            key, value = line.split(":", 1)
-            value = value.split(" #", 1)[0].strip()
-            data[key.strip()] = value or None
-    return {}  # Bloque sin cierre: se ignora para no leer datos a medias.
 
 
 def load_deadlines_module():

@@ -5,6 +5,8 @@ description: Calcula vencimientos de plazos (pago voluntario, descargo, recursos
 
 # Calcular plazos
 
+Antes de aplicar criterios locales, resolver la competencia de **cada** acta según `.agents/rules/alcance.md`. Los criterios bonaerenses de esta guía requieren cobertura de `ar-b`.
+
 Los comandos se ejecutan desde la raíz del proyecto. El script usa solo la biblioteca estándar, así que funciona con cualquier Python 3.10 o superior, sin `.venv`. Antes de empezar, leer y aplicar `.agents/rules/verificacion-normativa.md`: el plazo y su forma de cómputo salen de la norma verificada, no de este cálculo.
 
 ## Pasos
