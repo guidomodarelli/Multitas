@@ -81,7 +81,7 @@ class SyncWithRemoteTest(unittest.TestCase):
 
     def run_hook(self, event):
         script = (HOOKS_DIRECTORY / "sincronizar-remoto.sh").as_posix()
-        result = run_bash(f'bash "{script}" {event}', stdin="{}", extra_environment={"CLAUDE_PROJECT_DIR": str(self.local)})
+        result = run_bash(f'bash "{script}" {event}', stdin="{}", extra_environment={**GIT_IDENTITY, "CLAUDE_PROJECT_DIR": str(self.local)})
         self.assertEqual(result.returncode, 0, result.stderr)
         return json.loads(result.stdout)["systemMessage"] if result.stdout.strip() else ""
 
@@ -181,6 +181,26 @@ class SyncWithRemoteTest(unittest.TestCase):
         (self.local / ".git/rebase-merge").mkdir()
         self.assertIn("en curso", self.run_hook("SessionStart"))
         self.assertFalse((self.local / "nuevo.txt").exists())
+
+    def test_rebase_allows_tracked_file_replaced_by_directory(self):
+        (self.other / "base.txt").unlink()
+        (self.other / "base.txt").mkdir()
+        self.commit(self.other, "base.txt/hijo")
+        (self.local / "local.txt").write_text("local", encoding="utf-8")
+        self.git(self.local, "add", "local.txt")
+        self.git(self.local, "commit", "-m", "local")
+        self.assertIn("actualizada", self.run_hook("UserPromptSubmit"))
+        self.assertTrue((self.local / "base.txt/hijo").is_file())
+        self.assertEqual((self.local / "local.txt").read_text(), "local")
+
+    def test_rebase_preserves_ignored_parent_file(self):
+        (self.other / "carpeta").mkdir()
+        self.commit(self.other, "carpeta/hijo")
+        (self.local / ".git/info/exclude").write_text("carpeta", encoding="utf-8")
+        (self.local / "carpeta").write_text("local", encoding="utf-8")
+        self.git(self.local, "commit", "--allow-empty", "-m", "local")
+        self.assertIn("pendiente", self.run_hook("UserPromptSubmit"))
+        self.assertEqual((self.local / "carpeta").read_text(), "local")
 
     def test_rebase_preserves_ignored_files(self):
         self.commit(self.other, "ignorado.txt")

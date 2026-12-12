@@ -76,7 +76,9 @@ check_rebase_paths() {
     while [[ "$parent" = */* ]]; do
       parent="${parent%/*}"
       if [ -L "$parent" ] || { [ -e "$parent" ] && [ ! -d "$parent" ]; }; then
-        report "Actualización pendiente. Una carpeta entrante coincide con un archivo local."
+        # El remoto puede reemplazar un archivo versionado por una carpeta.
+        git --literal-pathspecs ls-files --error-unmatch -- "$parent" >/dev/null 2>&1 ||
+          report "Actualización pendiente. Una carpeta entrante coincide con un archivo local."
       fi
     done
   done < "$state_directory/lock/altas"
