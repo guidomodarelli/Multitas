@@ -42,6 +42,15 @@ class FindArticleTest(unittest.TestCase):
         self.assertIn("semáforos", article)
         self.assertNotIn("Multicarriles", article)
 
+    def test_select_repeated_and_compare_negations(self):
+        page = '<p id="principal">ARTÍCULO 3.- a) No corresponde. b) Otro.</p><p>ANEXO ARTÍCULO 3.- Texto.</p>'
+        with self.assertRaisesRegex(ValueError, "inequívoca"):
+            extraer_articulo.select_passage(page, "3")
+        self.assertIn("No corresponde", extraer_articulo.select_passage(page, "3", "#principal", "a)", "No  corresponde."))
+        with self.assertRaisesRegex(ValueError, "cita"):
+            extraer_articulo.select_passage(page, "3", "#principal", "a)", "Corresponde.")
+        self.assertEqual(len(extraer_articulo.find_article("ARTÍCULO 28.- Véase el artículo 28.", "28")), 1)
+
     def test_missing_article_returns_empty(self):
         self.assertEqual(extraer_articulo.find_article(NORM_TEXT, "999"), [])
 

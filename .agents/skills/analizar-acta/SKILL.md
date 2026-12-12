@@ -5,6 +5,8 @@ description: Analiza un acta de infracción de tránsito de la Provincia de Buen
 
 # Analizar acta
 
+Antes de aplicar criterios locales, resolver la competencia de **cada** acta según `.agents/rules/alcance.md`. Los criterios bonaerenses de esta guía requieren cobertura de `ar-b`.
+
 Paso previo a `redactar-descargo`. Los comandos se ejecutan desde la raíz del proyecto. Antes de empezar, leer y aplicar:
 - `.agents/rules/organizacion-casos.md`
 - `.agents/rules/entorno.md`
@@ -59,7 +61,7 @@ Paso previo a `redactar-descargo`. Los comandos se ejecutan desde la raíz del p
 
 8. **Listar los vicios** ordenados de más fuerte a más débil, cada uno con el dato concreto del acta que lo sustenta.
 
-9. **Escribir el análisis** con `.agents/skills/analizar-acta/assets/plantilla-analisis.md` en la carpeta del acta: `analisis.md`. Completar el bloque de seguimiento del comienzo (estado, tipo de infracción, fechas y vencimientos). Después de crear la carpeta y los archivos, ejecutar `python .agents/scripts/verificar_rutas.py` (ver `organizacion-casos.md`) y `python .agents/scripts/estado_casos.py` para confirmar que el caso aparece con su vencimiento o con el motivo por el que falta.
+9. **Escribir el análisis** con `.agents/skills/analizar-acta/assets/plantilla-analisis.md` en la carpeta del acta: `analisis.md`. Completar el bloque de seguimiento del comienzo (estado, tipo de infracción, fechas y vencimientos). Después de crear la carpeta y los archivos, ejecutar `python .agents/scripts/verificar_rutas.py --datos` (ver `organizacion-casos.md`) y `python .agents/scripts/estado_casos.py` para confirmar que el caso aparece con su vencimiento o con el motivo por el que falta.
 
 10. **Avisar al usuario de forma explícita** si el acta no coincide con lo que anticipó (otro tipo de infracción, otro juzgado).
 
@@ -72,3 +74,14 @@ Paso previo a `redactar-descargo`. Los comandos se ejecutan desde la raíz del p
 - Datos erróneos: tipo de vehículo, domicilio sin número, número de acta trunco.
 - Inconsistencias de la notificación: plazos en días "hábiles" con vencimientos en días corridos, plazos contados desde la emisión y no desde la notificación, horarios o domicilios del juzgado distintos.
 - En las imágenes: datos sobreimpresos que no coinciden con lo que se ve (por ejemplo, la leyenda "rojo hace 1 s" junto a un contador que marca 55 de 60). Antes de usarlo como argumento, evaluar el riesgo: una inconsistencia puede leerse en contra del imputado.
+
+## Lotes opcionales y lectura individual
+
+Si el cliente adjunta un acta o la deja en la raíz, seguir el camino individual de arriba. El OCR se intenta únicamente para páginas sin capa de texto útil. Cotejar la imagen y ampliar los campos dudosos aunque el motor haya propuesto un valor. La falta del complemento nunca impide leer un PDF de texto.
+
+Ante un lote, usar el intérprete de la instalación y `.agents/scripts/asistente.py lote <id>` para la bandeja privada `entrada/`, o indicar uno o más archivos después del identificador. Elegir un identificador local sin datos personales. Reanudar con el mismo comando y los mismos archivos. `--sin-ocr` limita la lectura a la capa de texto. Revisar `.privado/lotes/<id>.json` bajo la raíz de datos. El resumen de consola informa totales y el informe privado conserva páginas, regiones en puntos PDF, campos literales, normalizados, método, errores, grupos y posibles discrepancias. Evitar guardar datos del expediente en los logs.
+
+1. Contrastar los grupos con los originales y con los expedientes existentes. Separar las distintas actas por página, conservar la huella del documento completo, detectar contradicciones y no fusionar por dominio. Si un dato está ausente, marcarlo en el análisis. Ante una lectura ambigua, conservar página y región, controlar visualmente y registrar la confirmación aparte. Agrupar las aclaraciones indispensables una sola vez.
+2. Una vez confirmados los tres niveles y las páginas, ejecutar `.agents/scripts/asistente.py archivar <id> <nombre-original> <sha256> '{"jait-demo/ejemplo-ana/00-000-00000001-0":[1,2]}'`. El mapa se arma internamente con las rutas reales de todos los casos que comparten el original. El primero será la referencia. Para un archivo fuera de la bandeja agregar `--origen <ruta>`. Se conserva el archivo externo y se comprueba la copia. En la raíz del clon, aplicar después la regla de traslado del original ya verificado. No eliminar el adjunto de origen del usuario.
+3. Un bloqueo o error individual no impide analizar el resto. Revisar huellas de las copias y referencias a páginas en cada análisis. Si cambia un documento repetir el cotejo. Nunca adjuntar a un presentante páginas de otra persona.
+4. Resumir por acta lo completado y el impedimento, distinguiendo documentos y expedientes. Respetar el pedido de solo análisis y la aprobación de cada exportación.

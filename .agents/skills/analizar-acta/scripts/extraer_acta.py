@@ -28,6 +28,9 @@ except ImportError as import_error:
         "este script con el Python de .venv."
     ) from import_error
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
+from motor.documents import read_page
+
 PAGE_RENDER_DPI = 150
 DEFAULT_ZOOM_SCALE = 2.0
 TEMP_DIRECTORY_PREFIX = "acta_"
@@ -46,7 +49,10 @@ def extract_acta(pdf_path, output_directory):
     page_texts = []
     image_count = 0
     for page_number, page in enumerate(document, start=1):
-        page_texts.append(f"===== Página {page_number} =====\n{page.get_text(sort=True)}")
+        text, method, rotation, notice = read_page(page)
+        page_texts.append(f"===== Página {page_number} =====\n{text}")
+        if notice:
+            print(f"Página {page_number} ({method}, giro {rotation}°). {notice}")
         page.get_pixmap(dpi=PAGE_RENDER_DPI).save(output_directory / f"pagina-{page_number}.png")
         for image_index, image_info in enumerate(page.get_images(full=True), start=1):
             pixmap = pymupdf.Pixmap(document, image_info[0])

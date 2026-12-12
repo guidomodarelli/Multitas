@@ -28,6 +28,9 @@ import urllib.request
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
+from motor.storage import workspace, inside, write_json
+
 HOLIDAYS_DIRECTORY = Path(__file__).resolve().parents[1] / "references"
 HOLIDAYS_FILE_TEMPLATE = "feriados-{year}.json"
 OFFICIAL_DATA_URL_TEMPLATE = "https://www.argentina.gob.ar/sites/default/files/holidays-{year}-es.json"
@@ -121,12 +124,23 @@ def load_holidays(year, holidays_directory=HOLIDAYS_DIRECTORY, today=None, downl
     """{fecha: motivo} de los días inhábiles oficiales de un año, descargándolos si hace falta."""
     today = today or date.today()
     warnings = warnings if warnings is not None else []
-    holidays_file = holidays_directory / HOLIDAYS_FILE_TEMPLATE.format(year=year)
-    cached = json.loads(holidays_file.read_text(encoding="utf-8")) if holidays_file.is_file() else None
+    filename = HOLIDAYS_FILE_TEMPLATE.format(year=year)
+    provided = holidays_directory / filename
+    holidays_file = inside(workspace().private, f"calendarios/{filename}") if holidays_directory == HOLIDAYS_DIRECTORY else provided
+    source = holidays_file if holidays_file.is_file() else provided
+    try:
+        cached = json.loads(source.read_text(encoding="utf-8")) if source.is_file() else None
+        if cached is not None and (cached.get("anio") != year or not cached.get("inhabiles")):
+            raise ValueError("El calendario no corresponde al año buscado.")
+    except (OSError, ValueError, AttributeError) as error:
+        raise MissingHolidaysError(f"Calendario de {year} dañado. Verificar la fuente oficial.") from error
     if cached is None or force_refresh or needs_refresh(cached, year, today):
         try:
             cached = convert_official_holidays(download(year), year, today)
-            holidays_file.write_text(json.dumps(cached, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            if not cached["inhabiles"]:
+                cached = None
+                raise ValueError("El portal no publicó fechas válidas.")
+            write_json(holidays_file, cached)
         except (urllib.error.URLError, OSError, ValueError, KeyError) as download_error:
             if cached is None:
                 raise MissingHolidaysError(

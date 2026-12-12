@@ -1,0 +1,26 @@
+{
+  "esquema": 1,
+  "motor": 1,
+  "id": "ar-b",
+  "version": "1.0.0",
+  "nombre": "Provincia de Buenos Aires",
+  "pais": "AR",
+  "estado": "compatible",
+  "recursos": {
+    "fuentes": "skills/verificar-normativa/references/fuentes-oficiales.md",
+    "plazos": "skills/calcular-plazos/scripts/calcular_plazo.py",
+    "calendarios": "skills/calcular-plazos/references/feriados-2026.json",
+    "argumentos": "skills/redactar-descargo/references/argumentos.md",
+    "plantilla": "skills/redactar-descargo/assets/plantilla-descargo.md",
+    "reglas": "rules/redaccion-escrito.md",
+    "casos": "territorios/ar-b/casos.json"
+  },
+  "alcances": [
+    {"autoridad": "jait", "procedimiento": "descargo", "conductas": ["velocidad", "semaforo", "estacionamiento", "alcoholemia", "vtv", "celular", "cinturon", "documentacion", "otra"]},
+    {"autoridad": "faltas", "procedimiento": "descargo", "conductas": ["velocidad", "semaforo", "estacionamiento", "alcoholemia", "vtv", "celular", "cinturon", "documentacion", "otra"]}
+  ],
+  "referencias": [
+    {"ambito": "nacional", "criterio": "Verificar aplicabilidad, adhesión y texto temporal antes de citar."},
+    {"ambito": "local", "criterio": "Contrastar la autoridad y el procedimiento documentados. Resolver expresamente cualquier conflicto."}
+  ]
+}

@@ -85,6 +85,33 @@ class SyncWithRemoteTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         return json.loads(result.stdout)["systemMessage"] if result.stdout.strip() else ""
 
+    def test_unknown_owner_blocks_update_and_diagnosis_preserves_state(self):
+        lock = self.local / ".git/sincronizacion/lock"
+        lock.mkdir(parents=True)
+        self.commit(self.other, "nuevo.txt")
+        self.assertIn("indeterminado", self.run_hook("UserPromptSubmit"))
+        self.assertFalse((self.local / "nuevo.txt").exists())
+        report = run_bash(f'bash "{HOOKS_DIRECTORY.as_posix()}/sincronizar-remoto.sh" --diagnostico',
+                          extra_environment={"CLAUDE_PROJECT_DIR": str(self.local)})
+        self.assertIn("indeterminado", report.stderr)
+        self.assertEqual(list(lock.iterdir()), [])
+
+    def test_live_lock_then_abandoned_lock(self):
+        self.commit(self.other, "nuevo.txt")
+        script = HOOKS_DIRECTORY.as_posix() + "/bloqueo.sh"
+        with subprocess.Popen([BASH, "-c", f'source "{script}"; state_directory=.git/sincronizacion; '
+                               'mkdir -p "$state_directory"; acquire_lock && echo listo && read -r done'],
+                              cwd=self.local, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True) as owner:
+            try:
+                self.assertEqual(owner.stdout.readline().strip(), "listo")
+                self.assertIn("activa", self.run_hook("UserPromptSubmit"))
+                self.assertFalse((self.local / "nuevo.txt").exists())
+            finally:
+                owner.kill()
+                owner.wait()
+        self.assertIn("actualizada", self.run_hook("UserPromptSubmit"))
+        self.assertFalse((self.local / ".git/sincronizacion/lock").exists())
+
     def test_session_start_fetches_and_rebases_new_commits(self):
         self.commit(self.other, "nuevo.txt")
         self.assertIn("actualizada", self.run_hook("SessionStart"))

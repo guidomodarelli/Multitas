@@ -1,3 +1,46 @@
+# 1.6.3
+
+- Podés recuperar una copia aunque la unidad anterior esté desconectada.
+- Al cambiar de versión, abrí la aplicación activa para usar su panel.
+- Los documentos conservan la jerarquía de las listas al exportarlos.
+
+# 1.6.2
+
+- La consulta de feriados conserva los archivos de instalación.
+- Se refuerza el control de identidad y de originales compartidos.
+
+# 1.6.1
+
+- La edición de ensayo instala y verifica su propio intérprete.
+- Las actualizaciones permiten recuperar la última versión funcional sin trasladar expedientes.
+
+# 1.5.0
+
+- Podés usar el panel local o seguir por chat.
+- Se incorporan Word, ZIP por expediente y copias privadas recuperables.
+- La migración queda a tu elección.
+
+# 1.4.0
+
+- El análisis distingue las defensas por cargo y registra cada pasaje consultado.
+- Podés adjuntar una resolución y consultar qué queda pendiente.
+
+# 1.3.0
+
+- Podés procesar varios documentos y retomar el lote sin repetir las asociaciones confirmadas.
+- La lectura de imágenes y el cotejo de registros conservan las fuentes y los datos dudosos.
+
+# 1.2.0
+
+- El escrito se revisa de nuevo antes de la entrega. Las correcciones invalidan la aprobación anterior.
+- Podés consultar pago, descargo y recursos por separado.
+- La sincronización reconoce cierres inesperados de otras sesiones.
+
+# 1.1.0
+
+- Cada acta conserva su autoridad y su documentación por separado.
+- Podés seguir adjuntando el acta y pidiendo el descargo por chat.
+
 # 1.0.0
 
 - El proyecto busca cambios antes de cada pedido y reintenta si falla la conexión.

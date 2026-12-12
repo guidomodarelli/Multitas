@@ -9,7 +9,7 @@ juzgados/<juzgado>/<persona>/<N° de acta>/
 └── analisis.md
 ```
 
-Ejemplo: `juzgados/faltas-3-avellaneda/anriquez-hernan/123-123-000489024-3/descargo.md`.
+Ejemplo: `juzgados/faltas-3-avellaneda/ejemplo-ana/00-000-00000001-0/descargo.md`.
 
 ## Niveles
 
@@ -21,8 +21,8 @@ Los patrones exactos (regex) de cada nivel están en la tabla **"Rutas y nombres
   - `jait`: Juzgado Administrativo de Infracciones de Tránsito provincial. Por ejemplo, `jait-1-la-plata`.
   - Para otro tipo de juzgado, usar una abreviatura corta y clara, y agregarla a esta lista.
   - No inventar el número del juzgado: omitirlo cuando no esté informado (por ejemplo, `jait-azul`). Si tampoco se puede identificar la autoridad de juzgamiento de un caso nuevo, consultarla al usuario con la herramienta de preguntas y esperar su respuesta, sin deducirla solo del lugar de la infracción. El archivo por identificar indicado abajo se limita a documentación existente de casos ya resueltos.
-- **Persona: `<apellido>-<primer nombre>`.** Es la persona a quien se le imputa el acta. Por ejemplo, "Hernán Mauricio Anriquez" corresponde a `anriquez-hernan`. Si ya existe otra persona con el mismo apellido y primer nombre en ese juzgado, agregar el segundo nombre o la inicial (`anriquez-hernan-m`).
-- **Acta: el número de acta completo, con dígito verificador, sin prefijo.** Por ejemplo, `123-123-000489024-3`. Esa carpeta es el expediente del caso y reúne todo lo que se vaya sumando:
+- **Persona: `<apellido>-<primer nombre>`.** Es la persona a quien se le imputa el acta. Por ejemplo, "Ana María Ejemplo" corresponde a `ejemplo-ana`. Si ya existe otra persona con el mismo apellido y primer nombre en ese juzgado, agregar el segundo nombre o la inicial (`ejemplo-ana-m`).
+- **Acta: el número de acta completo, con dígito verificador, sin prefijo.** Por ejemplo, `00-000-00000001-0`. Esa carpeta es el expediente del caso y reúne todo lo que se vaya sumando:
   - documentos de entrada: acta, notificación, sobre o acuse;
   - entregables: `descargo.md` y `analisis.md`, y sus PDF (`descargo.pdf`, `analisis.pdf`) si se generaron;
   - actuaciones posteriores: constancia de presentación con cargo, resolución del juzgado, recursos;
@@ -38,6 +38,8 @@ Los patrones exactos (regex) de cada nivel están en la tabla **"Rutas y nombres
 
 ## Seguimiento de estado y vencimientos
 
+Para los casos nuevos usar el bloque completo de la plantilla de análisis. Separar el alcance (`analisis` o `descargo`), la etapa de trabajo (`recibido`, `pendiente-documentacion`, `analisis`, `redaccion`, `revision`, `listo`) y el estado procesal. Un pedido de solo análisis no exige escrito. Registrar separadamente hecho, emisión, despacho, recepción fehaciente, cupón, presentación, resolución, su notificación y vencimientos, con fuente y motivo en la tabla interna. Un cupón no acredita recepción. El seguimiento acepta `--umbral 1|3|5|10|15` y `--vista-previa` para detectar casos históricos ambiguos sin modificarlos.
+
 Cada `analisis.md` empieza con un bloque de datos de seguimiento entre líneas `---`. No se imprime en el PDF. Lo lee `python .agents/scripts/estado_casos.py`, que lista los casos activos ordenados por vencimiento y marca los vencidos, los urgentes (5 días hábiles o menos) y los que no tienen fecha.
 
 ```
@@ -52,8 +54,8 @@ observaciones: falta la fecha de recepción de la notificación
 ---
 ```
 
-- `estado`: `en-preparacion`, `presentado`, `resuelto` o `archivado`. Se actualiza cuando el usuario informa que presentó el escrito o que hubo resolución.
-- `tipo_infraccion`: `velocidad`, `semaforo` u `otra`.
+- `estado`: `en-preparacion`, `presentado`, `pendiente-resolucion`, `en-recurso`, `resuelto` o `archivado`. Se actualiza cuando el usuario informa que presentó el escrito o que hubo resolución.
+- `tipo_infraccion`: conductas de la jurisdicción separadas por comas.
 - Fechas en formato `AAAA-MM-DD`. Un dato desconocido queda vacío; nunca se inventa. Los vencimientos se calculan con la skill `calcular-plazos` y solo se completan cuando la fecha de notificación fehaciente es conocida.
 - `observaciones`: una línea con lo que falta para controlar el plazo o con el dato relevante del estado.
 - Al empezar a trabajar en un caso, o cuando el usuario pregunta qué está pendiente, ejecutar `python .agents/scripts/estado_casos.py` (con `--todos` incluye los casos cerrados; con `--alertas` muestra solo los vencidos, urgentes y sin fecha) e informar las alertas.
@@ -63,7 +65,7 @@ observaciones: falta la fecha de recepción de la notificación
 - **Archivos de los entregables:** `descargo.md` y `analisis.md`, sin el número de acta: la carpeta ya lo identifica. Si se generan otros escritos del mismo caso, usar nombres cortos y descriptivos (`recurso-apelacion.md`).
 - **Formato de los nombres de carpeta y archivo:** minúsculas, palabras separadas con guiones, sin tildes ni eñes (`ñ` pasa a `n`), sin espacios, sin símbolos como `°` o `N°`, y sin palabras de relleno ("de", "del", "la").
 - **Documentos de entrada:** cuando el usuario deja un acta o una notificación en la raíz del proyecto, el agente la mueve a la carpeta del acta correspondiente, conservando el nombre original del archivo, salvo que su ruta supere el largo máximo: en ese caso se acorta el nombre.
-- **Versionado de los documentos:** los documentos de entrada (actas, notificaciones, fotos, constancias), incluidos los PDF, **se versionan en git**: son la prueba original y el repositorio es privado. Los PDF generados a partir de un `.md` (`descargo.pdf`, `analisis.pdf` u otro `<entregable>.pdf` con un `.md` del mismo nombre al lado) **no se versionan**, porque se regeneran. `.gitignore` excluye los nombres habituales y `verificar_rutas.py` detecta cualquier otro PDF generado que se haya agregado por error. Si el repositorio dejara de ser privado, hay que revisar esta regla antes de cualquier push.
+- **Versionado de los documentos:** en el clon histórico sin migrar, los documentos de entrada (actas, notificaciones, fotos, constancias), incluidos los PDF, **se versionan en git**: son la prueba original y el repositorio es privado. Los PDF generados a partir de un `.md` (`descargo.pdf`, `analisis.pdf` u otro `<entregable>.pdf` con un `.md` del mismo nombre al lado) **no se versionan**, porque se regeneran. `.gitignore` excluye los nombres habituales y `verificar_rutas.py` detecta cualquier otro PDF generado que se haya agregado por error. Si el repositorio dejara de ser privado, hay que revisar esta regla antes de cualquier push.
 - **Reutilizar carpetas existentes:** antes de crear una carpeta, revisar si ya existe una para ese juzgado, esa persona o esa acta, y usarla. No crear variantes del mismo nombre.
 
 ## Largo máximo de las rutas (compatibilidad con Windows)
@@ -80,7 +82,7 @@ Windows limita las rutas a 260 caracteres, contando la carpeta donde se clona el
 
 ## Raíz del proyecto
 
-Solo quedan `AGENTS.md`, `.gitignore`, `.agents/`, `.claude/` (Claude Code), `.codex/` (Codex), `juzgados/` y el entorno virtual `.venv/` (excluido de git). Ningún documento de un caso queda fuera de su carpeta de acta.
+En el clon se permiten también `entrada/` y `.privado/` locales excluidos de Git. El resto de la raíz contiene `AGENTS.md`, `.gitignore`, `.agents/`, `.claude/` (Claude Code), `.codex/` (Codex), `juzgados/` y el entorno virtual `.venv/` (excluido de git). Ningún documento de un caso queda fuera de su carpeta de acta.
 
 ## Organización de archivos existentes
 
@@ -89,3 +91,5 @@ Solo quedan `AGENTS.md`, `.gitignore`, `.agents/`, `.claude/` (Claude Code), `.c
 - Solo los documentos existentes de casos ya resueltos cuyo titular o juzgado no pueda identificarse se archivan provisionalmente en `juzgados/por-identificar/<persona>/<acta>/`. Esto indica falta de datos de clasificación, no que el caso esté sin resolver. Se registra qué dato falta para reubicarlos.
 - La documentación compartida por varias actas (por ejemplo, un informe que reúne varias actas, o el DNI y la cédula del titular) se guarda una sola vez, en la carpeta de una de las actas que abarca, como acta de referencia. En el `analisis.md` de esa acta, o en el mensaje del commit si no hay análisis, se registran las demás actas que comprende. No se duplica ni se atribuye automáticamente a todos los titulares.
 - En una importación se comprueba la integridad de cada archivo antes y después del traslado (SHA-256), y el commit del traslado deja registrado el origen y el destino de cada uno (git conserva los renombres). No se sobrescriben documentos repetidos; solo se elimina una copia cuando su SHA-256 coincide con otra que se conserva.
+
+La guía `.agents/docs/datos.md` describe el panel opcional, la migración por copia verificada y la restauración en una carpeta alternativa. Si se elige una raíz externa, mantener todos los expedientes nuevos, originales y derivados bajo esa raíz. La configuración y la ubicación privada no se publican. No eliminar los documentos históricos del clon.

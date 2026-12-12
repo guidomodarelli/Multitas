@@ -109,3 +109,6 @@ Invoke-Checked $VenvPython @('-m', 'ensurepip', '--upgrade') 'asegurar pip en el
 Invoke-Checked $VenvPython @('-m', 'pip', 'install', '--upgrade', 'pip') 'actualizar pip'
 Invoke-Checked $VenvPython @('-m', 'pip', 'install', '-r', $RequirementsPath) 'instalar dependencias de requirements.txt'
 Invoke-Checked $VenvPython @('-c', "import pymupdf, markdown; print('Entorno listo: PyMuPDF', pymupdf.VersionBind, '- Markdown', markdown.__version__)") 'verificar las dependencias'
+if ($env:DESCARGOS_OCR -eq '1') {
+    Invoke-Checked $VenvPython @((Join-Path $PSScriptRoot 'preparar_ocr.py')) 'preparar OCR en español'
+}

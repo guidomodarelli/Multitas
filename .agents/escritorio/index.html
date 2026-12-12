@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Margen · Instalación privada</title>
+    <link rel="stylesheet" href="app.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>Margen <span>Edición de ensayo</span></header>
+    <main>
+      <h1 id="heading">Preparando la instalación…</h1>
+      <p id="description">Comprobando el equipo y la versión disponible.</p>
+      <ol id="steps">
+        <li>
+          <b>Equipo y acceso</b>
+          <p id="system"></p>
+          <p>
+            Necesitás Claude Code o Codex con tu propia cuenta para redactar por chat. La suscripción o el
+            consumo de IA se pagan por separado al proveedor. Consultá sus condiciones antes de compartir
+            archivos.
+          </p>
+        </li>
+        <li>
+          <b>Ubicación privada</b>
+          <p id="location"></p>
+          <p>
+            Los archivos de otros proyectos permanecen donde están. El programa no importa expedientes al
+            instalarse.
+          </p>
+        </li>
+        <li>
+          <b>Versión y cobertura</b>
+          <p id="version"></p>
+          <pre id="news"></pre>
+        </li>
+      </ol>
+      <div class="actions">
+        <button id="install" hidden>Instalar y comprobar</button><button id="cancel">Cerrar asistente</button>
+      </div>
+      <progress hidden aria-label="Procesando" id="busy"></progress>
+      <p id="message" role="status"></p>
+      <details id="recovery" hidden>
+        <summary>Recuperar datos</summary>
+        <p>Si ya verificaste la restauración, podés usar la carpeta directamente.</p>
+        <label>Carpeta de destino de la restauración<input id="restored" autocomplete="off" /></label>
+        <details>
+          <summary>Restaurar un respaldo cifrado en una carpeta nueva</summary>
+          <label>Ruta completa del respaldo<input id="backup" autocomplete="off" /></label>
+          <label>Contraseña del respaldo<input id="password" type="password" autocomplete="off" /></label>
+          <p>La verificación se hace en este equipo. La ubicación activa se conserva hasta que confirmes.</p>
+          <button id="restore">Restaurar y verificar</button>
+        </details>
+        <button id="recover">Usar la copia restaurada</button>
+      </details>
+      <section id="work" hidden>
+        <p id="reopen-help" hidden>
+          Para usar las reglas y los recursos activos, abrí la aplicación instalada.
+        </p>
+        <button id="reopen" hidden>Abrir versión activa</button>
+        <div id="practice">
+          <h2>Empezá con un ejemplo</h2>
+          <p>
+            Generá un acta ficticia. Abrí la carpeta del programa en tu agente, adjuntá el ejemplo de la
+            bandeja de datos y pedile «Analizá esta acta de práctica». Verificá el contenido y probá una
+            corrección antes de pedir el PDF.
+          </p>
+          <div class="actions">
+            <button id="example">Crear ejemplo</button><button id="panel">Abrir panel</button>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="data">Ver mis archivos</button><button id="program">Abrir programa</button>
+        </div>
+        <details>
+          <summary>Administrar versiones</summary>
+          <p>
+            Usá una descarga firmada de la misma instalación. Si estás sin conexión, podés usar un paquete ya
+            descargado.
+          </p>
+          <label>Ruta al archivo .margen<input id="package" /></label>
+          <button id="update">Verificar y actualizar</button
+          ><button id="back" hidden>Volver a la versión anterior</button>
+          <h3>Descarga privada</h3>
+          <label>Enlace del inventario firmado<input type="url" id="channel" autocomplete="off" /></label>
+          <button id="check">Comprobar versión</button>
+          <p id="available"></p>
+          <label>Enlace de actualización<input type="url" id="download" autocomplete="off" /></label>
+          <button id="online" hidden>Descargar y actualizar</button>
+          <button id="remove" hidden>Desinstalar y conservar los datos</button>
+        </details>
+      </section>
+      <details>
+        <summary>Ayuda y diagnóstico</summary>
+        <p>
+          Si la instalación se interrumpe, abrí el instalador otra vez. La versión activa solo cambia al
+          superar las comprobaciones. Si falta un agente en la lista, abrí vos la carpeta indicada en tu
+          aplicación habitual.
+        </p>
+        <button id="diagnose">Descargar diagnóstico sin datos privados</button>
+      </details>
+    </main>
+  </body>
+</html>

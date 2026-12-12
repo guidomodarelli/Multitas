@@ -5,6 +5,8 @@ description: Redacta o corrige el escrito de descargo (descargo.md, en la carpet
 
 # Redactar descargo
 
+Antes de aplicar criterios locales, resolver la competencia de **cada** acta según `.agents/rules/alcance.md`. Los criterios bonaerenses de esta guía requieren cobertura de `ar-b`.
+
 Los archivos de esta skill están en `.agents/skills/redactar-descargo/`. Antes de empezar, leer y aplicar:
 - `.agents/rules/redaccion-escrito.md`: encabezado, estructura I–X, calidad y links;
 - `.agents/rules/verificacion-normativa.md`;
@@ -29,7 +31,8 @@ Tiene que existir el análisis del acta (`analisis.md` en la carpeta del acta). 
 5. **Aplicar el cierre y agregar los links:** sustituir todo bloque de despedida y firma por las dos líneas fijadas en la regla de redacción: "A la espera de una resolución favorable a lo solicitado." y "Saludo a Ud. Atentamente"; el escrito termina con ese cierre. Agregar hipervínculos en la primera mención de cada norma y en las referencias a otros artículos, siguiendo `formato-salida.md`. No agregar anexo de normativa, página de enlaces ni tabla final de fuentes; registrar las fuentes únicamente en el análisis interno.
 6. **Seleccionar la prueba y actualizar el análisis.** Conservar vista del expediente existente y documental propia. Justificar cada exhibición o diligencia adicional con su utilidad defensiva y el riesgo de fortalecer la imputación; retirar pedidos generales a organismos y pericias sin objetivo concreto, también del cuerpo y petitorio. No confundir falta en la copia con inexistencia. Pedir contradicción de cualquier nueva prueba. Registrar los pedidos conservados y retirados, argumentos descartados, notas para el presentante (máximo 10) y fuentes verificadas.
 7. **Revisar antes de entregar:** ejecutar `python .agents/scripts/verificar_escritos.py <carpeta del acta>/descargo.md`, que controla automáticamente el encabezado, las secciones, el cierre, los `[VERIFICAR]`, los dominios oficiales, que no haya anexo, que el escrito termine con el cierre, que cada norma enlazada figure en "Fuentes normativas verificadas" de `analisis.md` y los fragmentos `#:~:text=`. Después repasar la lista de abajo, que también cubre lo que el script no puede juzgar.
-8. **No generar PDF.** Aplicar `formato-salida.md`: el PDF solo se ofrece, con la herramienta de preguntas, cuando el usuario confirma que el escrito está bien. Si el `.md` ya tenía PDF, avisar que quedó desactualizado.
+8. **Segunda lectura obligatoria.** Ejecutar automáticamente la skill `revisar-descargo` antes de entregar y tras cada cambio. No exigir que el cliente la invoque.
+9. **No generar PDF.** Aplicar `formato-salida.md`: el PDF solo se ofrece, con la herramienta de preguntas, cuando el usuario confirma que el escrito está bien. Si el `.md` ya tenía PDF, avisar que quedó desactualizado.
 
 ## Revisión antes de entregar
 

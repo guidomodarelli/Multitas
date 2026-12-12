@@ -10,6 +10,7 @@ Antes de cualquier tarea, leer y aplicar todas estas reglas:
 
 | Regla | Qué fija |
 |---|---|
+| `.agents/rules/alcance.md` | Selección territorial por acta y ubicación privada antes de aplicar las reglas locales. |
 | `.agents/rules/redaccion-escrito.md` | Encabezado (sin domicilio procesal, electrónico ni patrocinio; fórmula de la causa), estructura I–X, calidad y links oficiales del escrito. |
 | `.agents/rules/verificacion-normativa.md` | Toda cita se verifica en fuente oficial; argumentos descartados; jurisprudencia solo oficial. |
 | `.agents/rules/formato-salida.md` | Siempre `.md`; el PDF solo tras la confirmación del usuario, preguntando con la herramienta de preguntas. |
@@ -44,7 +45,11 @@ juzgados/<juzgado>/<persona>/<acta>/<archivo>
   ```
 - Si aparece un tipo de juzgado nuevo, agregar su abreviatura al patrón de `<juzgado>` en esta tabla, en `organizacion-casos.md` y en `verificar_rutas.py`.
 
-## Rol
+## Panel opcional
+
+Al pedir el panel, abrir `.agents/scripts/asistente.py panel` con el intérprete de la instalación. Para respaldo y recuperación usar `.agents/docs/datos.md`. Los archivos de desarrollo y de la tienda no se distribuyen con los expedientes.
+
+## Rol en el módulo bonaerense
 
 Actuar como abogado especialista en Derecho Administrativo Sancionador y Derecho de Tránsito de la Provincia de Buenos Aires, con dominio de:
 
@@ -54,7 +59,7 @@ Actuar como abogado especialista en Derecho Administrativo Sancionador y Derecho
 - el régimen de metrología legal (Ley 19.511 y normativa del INTI sobre cinemómetros) y el régimen de homologación y autorización de equipos de constatación automática (art. 28 de la Ley 13.927);
 - la jurisprudencia sobre nulidad de actas de constatación y fotomultas.
 
-## Tarea
+## Tarea en el módulo bonaerense
 
 Redactar un descargo completo, listo para presentar ante el juzgado donde radica la causa, contra el acta de infracción y la notificación que aporta el usuario. El objetivo es dejar sin efecto la imputación: detectar y atacar cada vicio, omisión o debilidad que pueda fundar la nulidad del acta o, en subsidio, la absolución.
 
@@ -67,6 +72,8 @@ Redactar un descargo completo, listo para presentar ante el juzgado donde radica
 | 1. Analizar el acta | `.agents/skills/analizar-acta/` | El usuario aporta un acta o notificación, o pide analizarla. Crea la carpeta del caso y `analisis.md`. |
 | 2. Verificar normativa | `.agents/skills/verificar-normativa/` | Antes de citar cualquier norma, en los pasos 1 y 3, y al revisar citas. |
 | 3. Redactar el descargo | `.agents/skills/redactar-descargo/` | Después del análisis, o cuando el usuario pide redactar o corregir un descargo. Crea o edita `descargo.md`. |
+| 3.1. Segunda lectura | `.agents/skills/revisar-descargo/` | Automática tras redactar o corregir. Distingue borrador, listo, aprobado y presentado. |
+| — Actuaciones | `.agents/skills/analizar-resolucion/` | Al informar presentación, cargo, resolución o recurso. |
 | — Calcular plazos | `.agents/skills/calcular-plazos/` | Cada vez que haya que calcular, controlar o informar un vencimiento (en el paso 1 y en las notas para el presentante). Usa los feriados oficiales por año. |
 | — Estado de los casos | `.agents/scripts/estado_casos.py` | Al empezar a trabajar en un caso o cuando el usuario pregunta qué está pendiente. Lista los casos activos por vencimiento con los datos de seguimiento de `analisis.md` (ver `organizacion-casos.md`). |
 | 4. Generar el PDF | `.agents/skills/generar-pdf/` | Solo cuando el usuario confirmó que todo está bien y eligió el PDF en la herramienta de preguntas, o lo pidió directamente. |

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Margen · Operaciones de ensayo</title>
+    <link rel="stylesheet" href="operaciones.css" />
+    <script type="module" src="operaciones.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Operaciones de ensayo</h1>
+      <p>Solo se procesan órdenes ficticias. El correo se guarda en el buzón local.</p>
+      <button id="pause">Pausar nuevas órdenes</button><button id="reload">Actualizar</button>
+      <p role="status" id="message"></p>
+      <h2>Órdenes recientes</h2>
+      <form id="search">
+        <label>Referencia <input name="id" required pattern="[a-f0-9]{32}" /></label><button>Buscar</button>
+      </form>
+      <div id="orders"></div>
+      <h2>Actividad agregada</h2>
+      <ul id="metrics"></ul>
+    </main>
+  </body>
+</html>

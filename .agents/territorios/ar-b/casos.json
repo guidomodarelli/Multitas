@@ -1,0 +1,5 @@
+[
+  {"autoridad":"faltas","municipio":"Ejemplo","conducta":"velocidad","alcance":"descargo","notificacion":null},
+  {"autoridad":"jait","conducta":"semaforo","alcance":"descargo","notificacion":"2026-10-07"},
+  {"autoridad":"jait","conducta":"otra","alcance":"analisis","notificacion":null}
+]
