@@ -1,3 +1,9 @@
+# 1.6.3
+
+- Podés recuperar una copia aunque la unidad anterior esté desconectada.
+- Al cambiar de versión, abrí la aplicación activa para usar su panel.
+- Los documentos conservan la jerarquía de las listas al exportarlos.
+
 # 1.6.2
 
 - La consulta de feriados conserva los archivos de instalación.
