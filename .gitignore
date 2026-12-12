@@ -21,3 +21,8 @@ __pycache__/
 /juzgados/**/borrador*.pdf
 /juzgados/**/borrador*.docx
 /juzgados/**/descargo-*.pdf
+
+# Entradas de imagen en la raíz, antes de su clasificación.
+/*.jpg
+/*.jpeg
+/*.png

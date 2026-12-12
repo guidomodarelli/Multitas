@@ -34,3 +34,7 @@ Los scripts de las skills tienen que poder ejecutarse en cualquier máquina. **N
     ```
   - Se configura a nivel del repositorio (`--local`), no global, para no cambiar el comportamiento de otros repositorios. Si el usuario lo prefiere global, lo configura él con `git config --global core.longpaths true`.
 - **Mantenimiento de los scripts de instalación:** `setup.ps1` se guarda en UTF-8 con BOM y sin comillas dobles dentro del código Python que pasa como argumento, porque Windows PowerShell 5.1 rompe las tildes sin BOM y elimina esas comillas. `setup.sh` debe seguir siendo compatible con el bash 3.2 de macOS.
+
+## OCR opcional en el clon
+
+El PDF de texto funciona sin OCR. Con Tesseract instalado, ejecutar el setup habitual con la variable de entorno `DESCARGOS_OCR=1` para preparar el modelo local en español. Se verifica su SHA-256 antes de instalar. Si falta Tesseract o el modelo, continuar con inspección visual. Límite por entrada de lote de 64 MiB y 200 páginas, hasta 24 millones de píxeles por representación de OCR y 20 segundos por orientación. Procesar en memoria las copias de lectura. Para archivos mayores, protegidos o ilegibles, conservar íntegro el original y gestionar la revisión individual.

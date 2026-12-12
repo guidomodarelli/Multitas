@@ -82,7 +82,7 @@ Windows limita las rutas a 260 caracteres, contando la carpeta donde se clona el
 
 ## Raíz del proyecto
 
-Solo quedan `AGENTS.md`, `.gitignore`, `.agents/`, `.claude/` (Claude Code), `.codex/` (Codex), `juzgados/` y el entorno virtual `.venv/` (excluido de git). Ningún documento de un caso queda fuera de su carpeta de acta.
+En el clon se permiten también `entrada/` y `.privado/` locales excluidos de Git. El resto de la raíz contiene `AGENTS.md`, `.gitignore`, `.agents/`, `.claude/` (Claude Code), `.codex/` (Codex), `juzgados/` y el entorno virtual `.venv/` (excluido de git). Ningún documento de un caso queda fuera de su carpeta de acta.
 
 ## Organización de archivos existentes
 

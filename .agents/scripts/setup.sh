@@ -161,3 +161,6 @@ VENV_PYTHON="$(venv_python)" || fail "el entorno virtual $VENV_PATH no tiene un 
 "$VENV_PYTHON" -m pip install --upgrade pip
 "$VENV_PYTHON" -m pip install -r "$REQUIREMENTS_PATH"
 "$VENV_PYTHON" -c 'import pymupdf, markdown; print("Entorno listo: PyMuPDF", pymupdf.VersionBind, "- Markdown", markdown.__version__)'
+if [ "${DESCARGOS_OCR:-0}" = 1 ]; then
+  "$VENV_PYTHON" "$AGENTS_ROOT/scripts/preparar_ocr.py"
+fi

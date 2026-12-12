@@ -1,3 +1,8 @@
+# 1.3.0
+
+- Podés procesar varios documentos y retomar el lote sin repetir las asociaciones confirmadas.
+- La lectura de imágenes y el cotejo de registros conservan las fuentes y los datos dudosos.
+
 # 1.2.0
 
 - El escrito se revisa de nuevo antes de la entrega. Las correcciones invalidan la aprobación anterior.

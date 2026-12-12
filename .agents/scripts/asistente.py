@@ -19,7 +19,35 @@ def execute(arguments=None):
     commands.add_parser("alcance").add_argument("analysis", type=Path)
     for operation in ("huella", "aprobar"):
         commands.add_parser(operation).add_argument("file", type=Path)
+    batch = commands.add_parser("lote")
+    batch.add_argument("nombre")
+    batch.add_argument("archivos", nargs="*", type=Path)
+    batch.add_argument("--sin-ocr", action="store_true")
+    organize = commands.add_parser("archivar")
+    organize.add_argument("nombre")
+    organize.add_argument("archivo")
+    organize.add_argument("sha256")
+    organize.add_argument("asociaciones", type=json.loads)
+    organize.add_argument("--origen", type=Path)
+    registries = commands.add_parser("registros")
+    registries.add_argument("consulta", type=Path)
+    registries.add_argument("destino", type=Path)
     options = parser.parse_args(arguments)
+    if options.operation == "registros":
+        from motor.registries import registry_report
+        from motor.storage import read_json, write_json
+        if options.destino.exists() or not options.destino.resolve().is_relative_to(workspace().private):
+            raise ValueError("Elegí un registro nuevo dentro de la carpeta privada.")
+        results = registry_report(read_json(options.consulta))
+        write_json(options.destino, results)
+        return {item["tipo"]: item["estado"] for item in results}
+    if options.operation in ("lote", "archivar"):
+        from motor.batches import archive, inventory
+        if options.operation == "lote":
+            report = inventory(workspace(), options.nombre, options.archivos or None, not options.sin_ocr)
+            return {key: report[key] for key in ("archivos", "actas", "duplicados", "errores")}
+        result = archive(workspace(), options.nombre, options.archivo, options.sha256, options.asociaciones, options.origen)
+        return {"archivado": bool(result.get("destino"))}
     if options.operation == "ubicacion":
         return {"datos": str(workspace().root)}
     if options.operation == "huella":
