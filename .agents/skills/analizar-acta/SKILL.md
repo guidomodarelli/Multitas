@@ -33,6 +33,14 @@ Paso previo a `redactar-descargo`. Los comandos se ejecutan desde la raíz del p
    ```
    Usarlo para leyendas sobreimpresas (fecha, hora, tiempos de luz roja y amarilla, velocidad), contadores de semáforo, patentes y la ubicación del vehículo respecto de la línea de detención.
 
+   **Cerrar la lectura antes de responder o de mover el original.** Conservar los datos y las referencias de las páginas necesarias para el análisis. Al terminar la inspección y las ampliaciones, incluso si queda una duda que obliga a detener el trámite, ejecutar el cierre con la ruta exacta que imprimió el extractor.
+
+   ```bash
+   <python> -B .agents/skills/analizar-acta/scripts/extraer_acta.py finalizar "<directorio-temporal>"
+   ```
+
+   Verificar el resultado. Si una lectura ya publicada se interrumpe, finalizarla al retomar. Un error o una cancelación durante la extracción descarta el trabajo parcial. Si el inventario detecta un agregado, una modificación o un enlace, investigar el motivo y conservar los archivos. No borrar a mano la carpeta ni aplicar el cierre a salidas elegidas con `--salida`. Guardar las ampliaciones que deban persistir fuera de la carpeta temporal.
+
 4. **Consultar los datos faltantes y crear la carpeta del caso.** Revisar lo extraído del acta y la notificación junto con lo que ya aportó el usuario. Si faltan datos relevantes para el caso (por ejemplo, identidad del presentante, DNI, domicilio real, autoridad de juzgamiento, número de acta o fecha de recepción), agrupar las dudas y consultarlas con `AskUserQuestion` en Claude Code; en Codex, escribirlas en el chat y terminar el turno hasta la respuesta, sin herramienta de preguntas (ver `AGENTS.md`). Esperar la respuesta para las tareas que dependan de esos datos. Si falta identificar juzgado, persona o acta, no crear la carpeta ni mover los originales: conservarlos en su ubicación de entrada y continuar solo con tareas independientes. No usar `juzgados/por-identificar/` ni `sin-titular` para casos nuevos; esa ubicación se reserva al archivo de casos ya resueltos. Con los datos de clasificación confirmados, crear o reutilizar la carpeta según `organizacion-casos.md` y mover allí los originales, conservando sus nombres.
 
    Antes de pedir intervención, separar las dudas de clasificación de los impedimentos técnicos. Un rechazo de una operación de lectura no demuestra que falte permiso para ejecutar el intérprete. Si ya se comprobó el dato, no pedir acceso adicional para esa lectura. Respetar las restricciones vigentes y pedir un permiso solo cuando una tarea indispensable y actual esté efectivamente bloqueada. Al esperar una aclaración de competencia, dejar pendientes el traslado y la preparación del escrito sin anticipar permisos para esos pasos.
