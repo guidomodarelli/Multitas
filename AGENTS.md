@@ -16,7 +16,7 @@ Antes de cualquier tarea, leer y aplicar todas estas reglas:
 | `.agents/rules/formato-salida.md` | Siempre `.md`; el PDF solo tras la confirmación del usuario, preguntando con la herramienta de preguntas. |
 | `.agents/rules/organizacion-casos.md` | Carpetas `juzgados/<juzgado>/<persona>/<acta>/` con nombres cortos y qué queda en la raíz; datos de seguimiento (estado y vencimientos) al comienzo de `analisis.md`. Patrones y largo máximo: ver **Rutas y nombres de los casos**, abajo. |
 | `.agents/rules/entorno.md` | No asumir nada instalado; autorización para instalar Python, pip y paquetes; scripts de instalación; `core.longpaths` en Windows solo como respaldo de las rutas cortas. |
-| `.agents/rules/revision-y-versionado.md` | Hooks compartidos para sincronizar al ingresar un pedido y ejecutar commit y push validados al cerrar el turno. |
+| `.agents/rules/revision-y-versionado.md` | Sincronización, versionado, asociación de PR y cierre de cada issue y subissue con evidencia por criterio. |
 
 ## Rutas y nombres de los casos (compatibilidad con Windows)
 
