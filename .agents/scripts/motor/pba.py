@@ -1,4 +1,5 @@
 """Control de forma del escrito bonaerense, incluido el formato histórico."""
+
 import re
 from urllib.parse import unquote, urlsplit
 
@@ -30,10 +31,16 @@ PENDING_DATA_PATTERN = re.compile(r"\[COMPLETAR", re.IGNORECASE)
 MARKDOWN_LINK_URL_PATTERN = re.compile(r"\]\((https?://[^)\s]+)\)")
 BARE_URL_PATTERN = re.compile(r"https?://[^\s|)<>\]]+")
 OFFICIAL_DOMAINS = (
-    "servicios.infoleg.gob.ar", "www.infoleg.gob.ar", "infoleg.gob.ar",
-    "www.argentina.gob.ar", "argentina.gob.ar", "normas.gba.gob.ar",
-    "www.inti.gob.ar", "inti.gob.ar",
-    "sj.csjn.gov.ar", "juba.scba.gov.ar",
+    "servicios.infoleg.gob.ar",
+    "www.infoleg.gob.ar",
+    "infoleg.gob.ar",
+    "www.argentina.gob.ar",
+    "argentina.gob.ar",
+    "normas.gba.gob.ar",
+    "www.inti.gob.ar",
+    "inti.gob.ar",
+    "sj.csjn.gov.ar",
+    "juba.scba.gov.ar",
 )
 TEXT_FRAGMENT_MARKER = "#:~:text="
 # Un encabezado (con su sufijo o la referencia que trae, p. ej. "ARTÍCULO 28 (refiere a los artículos 51 y 52 de la
@@ -65,13 +72,21 @@ def link_problems(text, analysis_path):
                     f"(hasta {MAX_TEXT_FRAGMENT_LENGTH} caracteres, sin rangos con coma)"
                 )
     if not analysis_path.is_file():
-        problems.append(f"falta {ANALYSIS_FILE_NAME} con la tabla \"Fuentes normativas verificadas\" de las normas citadas")
+        problems.append(
+            f'falta {ANALYSIS_FILE_NAME} con la tabla "Fuentes normativas verificadas" de las normas citadas'
+        )
         return problems
     analysis = analysis_path.read_text(encoding="utf-8")
     sources_heading = SOURCES_HEADING_PATTERN.search(analysis)
-    registered = {base_url(url) for url in BARE_URL_PATTERN.findall(analysis[sources_heading.start():])} if sources_heading else set()
+    registered = (
+        {base_url(url) for url in BARE_URL_PATTERN.findall(analysis[sources_heading.start() :])}
+        if sources_heading
+        else set()
+    )
     for url in sorted({base_url(url) for url in descargo_urls} - registered):
-        problems.append(f"norma enlazada en el descargo y ausente de \"Fuentes normativas verificadas\" de {ANALYSIS_FILE_NAME}: {url}")
+        problems.append(
+            f'norma enlazada en el descargo y ausente de "Fuentes normativas verificadas" de {ANALYSIS_FILE_NAME}: {url}'
+        )
     return problems
 
 
@@ -96,7 +111,11 @@ def check_descargo(path):
         problems.append("el encabezado debe incluir S/D en negrita")
     if "Por la presente, yo," not in plain_header:
         problems.append('la presentación debe comenzar con "Por la presente, yo,"')
-    problems += [f"el encabezado no puede incluir {name}" for name, pattern in FORBIDDEN_HEADER_PATTERNS.items() if pattern.search(header)]
+    problems += [
+        f"el encabezado no puede incluir {name}"
+        for name, pattern in FORBIDDEN_HEADER_PATTERNS.items()
+        if pattern.search(header)
+    ]
 
     sections = set(SECTION_PATTERN.findall(text))
     analysis_path = path.parent / ANALYSIS_FILE_NAME
@@ -104,23 +123,35 @@ def check_descargo(path):
     if analysis_path.is_file():
         analysis = analysis_path.read_text(encoding="utf-8")
         tracking = re.match(r"\A---\r?\n(.*?)\r?\n---(?:\r?\n|$)", analysis, re.DOTALL)
-        omit_proof = bool(tracking and re.search(
-            r"^omitir_acapite_prueba: autorizado-por-usuario$", tracking.group(1), re.MULTILINE
-        ))
+        omit_proof = bool(
+            tracking
+            and re.search(r"^omitir_acapite_prueba: autorizado-por-usuario$", tracking.group(1), re.MULTILINE)
+        )
     problems += [
-        f"falta la sección {section}." for section in REQUIRED_SECTIONS
+        f"falta la sección {section}."
+        for section in REQUIRED_SECTIONS
         if section not in sections and not (section == "VIII" and omit_proof)
     ]
 
     if ANNEX_PATTERN.search(text) or SOURCE_TABLE_PATTERN.search(text):
-        problems.append("el descargo no lleva anexo de normativa ni tabla de fuentes: las fuentes van en analisis.md")
+        problems.append(
+            "el descargo no lleva anexo de normativa ni tabla de fuentes: las fuentes van en analisis.md"
+        )
     petition = PETITION_PATTERN.search(text)
-    after_petition = text[petition.start():] if petition else text
+    after_petition = text[petition.start() :] if petition else text
     if not all(line in " ".join(after_petition.split()) for line in CLOSING_LINES):
-        problems.append('el cierre debe tener "A la espera de una resolución favorable a lo solicitado." y "Saludo a Ud. Atentamente"')
+        problems.append(
+            'el cierre debe tener "A la espera de una resolución favorable a lo solicitado." y "Saludo a Ud. Atentamente"'
+        )
     elif CLOSING_LINES[-1] in text and text.split(CLOSING_LINES[-1], 1)[1].replace("&nbsp;", "").strip():
-        problems.append('el escrito debe terminar con el cierre: no puede haber contenido después de "Saludo a Ud. Atentamente"')
-    problems += [f"el cierre no puede incluir {name}" for name, pattern in FORBIDDEN_CLOSING_PATTERNS.items() if pattern.search(after_petition)]
+        problems.append(
+            'el escrito debe terminar con el cierre: no puede haber contenido después de "Saludo a Ud. Atentamente"'
+        )
+    problems += [
+        f"el cierre no puede incluir {name}"
+        for name, pattern in FORBIDDEN_CLOSING_PATTERNS.items()
+        if pattern.search(after_petition)
+    ]
 
     if PENDING_CITATION_PATTERN.search(text):
         problems.append("queda una cita marcada [VERIFICAR]: verificarla en la fuente oficial")

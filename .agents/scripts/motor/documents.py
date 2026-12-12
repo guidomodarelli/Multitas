@@ -1,4 +1,5 @@
 """Clasificación local. Las lecturas son propuestas para cotejar con la página visible."""
+
 import io
 import os
 import re
@@ -52,7 +53,9 @@ def fields_for(text, page=None):
             if name == "dominio":
                 normalized = normalized.replace(" ", "")
             regions = page.search_for(literal) if page is not None and len(found) < 10 else []
-            found.append({"literal": literal, "valor": normalized, "region": list(regions[0]) if regions else None})
+            found.append(
+                {"literal": literal, "valor": normalized, "region": list(regions[0]) if regions else None}
+            )
         if found:
             fields[name] = found
     return fields
@@ -61,6 +64,7 @@ def fields_for(text, page=None):
 def recognize(page):
     """Probar orientaciones de una copia en memoria. Nunca aceptar OCR sin cotejo visual."""
     from PIL import Image, ImageOps
+
     executable = shutil.which("tesseract")
     if not executable:
         raise ValueError("Falta Tesseract. Revisar la página visualmente o activar OCR.")
@@ -74,8 +78,13 @@ def recognize(page):
     for angle in (0, 90, 270, 180):
         buffer = io.BytesIO()
         image.rotate(angle, expand=True).save(buffer, format="PNG")
-        result = subprocess.run(command, input=buffer.getvalue(), capture_output=True, timeout=OCR_TIMEOUT,
-                                env={**os.environ, "OMP_THREAD_LIMIT": "1"})
+        result = subprocess.run(
+            command,
+            input=buffer.getvalue(),
+            capture_output=True,
+            timeout=OCR_TIMEOUT,
+            env={**os.environ, "OMP_THREAD_LIMIT": "1"},
+        )
         if result.returncode:
             raise ValueError("OCR en español no disponible. Verificar idioma spa o revisar la página.")
         text = result.stdout.decode("utf-8", errors="replace")
@@ -121,9 +130,19 @@ def inspect_document(path, allow_ocr=True):
         for page in document:
             text, method, angle, issue = read_page(page, allow_ocr)
             fields = fields_for(text, page if method == "texto" else None)
-            category = next((name for name, pattern in DOCUMENT_TYPES if re.search(pattern, text, re.I)), "sin-identificar")
+            category = next(
+                (name for name, pattern in DOCUMENT_TYPES if re.search(pattern, text, re.I)), "sin-identificar"
+            )
             if len({item["valor"] for item in fields.get("acta", [])}) != 1 and not issue:
                 issue = "Confirmar a qué expediente pertenece esta página."
-            pages.append(dict(pagina=page.number + 1, tipo=category, metodo=method, giro=angle,
-                              campos=fields, pendiente=issue))
+            pages.append(
+                dict(
+                    pagina=page.number + 1,
+                    tipo=category,
+                    metodo=method,
+                    giro=angle,
+                    campos=fields,
+                    pendiente=issue,
+                )
+            )
     return {"formato": kind, "paginas": pages}

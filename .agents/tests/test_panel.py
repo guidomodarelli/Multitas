@@ -1,10 +1,15 @@
 """Recorrido real por HTTP sobre un expediente sintético."""
+
 import json
 import tempfile
 import unittest
 import urllib.error
 import urllib.request
 from pathlib import Path
+
+from soporte import require_modules
+
+require_modules("lxml", "pymupdf", "markdown")
 from threading import Thread
 
 from expediente import create_case

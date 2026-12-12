@@ -28,7 +28,13 @@ def inside(root, relative):
     return target
 
 
-WINDOWS_RESERVED = {"CON", "PRN", "AUX", "NUL", *(f"{prefix}{index}" for prefix in ("COM", "LPT") for index in range(1, 10))}
+WINDOWS_RESERVED = {
+    "CON",
+    "PRN",
+    "AUX",
+    "NUL",
+    *(f"{prefix}{index}" for prefix in ("COM", "LPT") for index in range(1, 10)),
+}
 
 
 def digest(path):

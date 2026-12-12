@@ -43,8 +43,12 @@ def verify_signature(key, signature, message):
 
 
 def validate_manifest(data, platform):
-    if (data.get("esquema") != SCHEMA or data.get("motor") != ENGINE_VERSION or
-            data.get("plataforma") != platform or not VERSION.fullmatch(data.get("version", ""))):
+    if (
+        data.get("esquema") != SCHEMA
+        or data.get("motor") != ENGINE_VERSION
+        or data.get("plataforma") != platform
+        or not VERSION.fullmatch(data.get("version", ""))
+    ):
         raise ValueError("Plataforma, motor o versión incompatible.")
     files = data.get("archivos", {})
     if not {DESCRIPTOR, ENTRY_POINT, RUNTIME_PATH[platform], "AGENTS.md"} <= files.keys():
@@ -110,9 +114,14 @@ def verify_installed(program, key):
 
 def smoke_test(program):
     """Abrir el intérprete del artefacto y comprobar sus dependencias sin consultar servicios."""
-    result = subprocess.run([str(program / RUNTIME_PATH[PLATFORM]), "-I", "-B", str(program / ENTRY_POINT), "--comprobar"],
-                            cwd=program, capture_output=True, timeout=60, check=False,
-                            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    result = subprocess.run(
+        [str(program / RUNTIME_PATH[PLATFORM]), "-I", "-B", str(program / ENTRY_POINT), "--comprobar"],
+        cwd=program,
+        capture_output=True,
+        timeout=60,
+        check=False,
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+    )
     if result.returncode or b"MARGEN_OK" not in result.stdout:
         raise ValueError("Falló la prueba de arranque. Se conserva la versión anterior.")
 
@@ -155,8 +164,11 @@ def verify_bulletin(bulletin, key):
     metadata = {name: value for name, value in bulletin.items() if name != "firma"}
     raw = json.dumps(metadata, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
     verify_signature(key, base64.b64decode(bulletin.get("firma", ""), validate=True), raw)
-    if (metadata.get("plataforma") != PLATFORM or not VERSION.fullmatch(metadata.get("version", ""))
-            or not all(re.fullmatch("[0-9a-f]{64}", metadata.get(name, "")) for name in ("paquete", "instalador"))):
+    if (
+        metadata.get("plataforma") != PLATFORM
+        or not VERSION.fullmatch(metadata.get("version", ""))
+        or not all(re.fullmatch("[0-9a-f]{64}", metadata.get(name, "")) for name in ("paquete", "instalador"))
+    ):
         raise ValueError("El catálogo de actualizaciones no es compatible con este equipo.")
     return bulletin
 
@@ -195,8 +207,12 @@ class Installation:
         active = config.get("activa")
         if active and active != data["version"]:
             config["anterior"] = active
-        config.update(datos=str(space.root), activa=data["version"], clave_publica=self.key,
-                      ultima_instalacion=datetime.now(timezone.utc).isoformat())
+        config.update(
+            datos=str(space.root),
+            activa=data["version"],
+            clave_publica=self.key,
+            ultima_instalacion=datetime.now(timezone.utc).isoformat(),
+        )
         write_json(self.root / CONFIG, config)
         return data
 
@@ -241,7 +257,9 @@ class Installation:
             target = inside(self.root, f"{VERSIONS}/{previous}")
             data = verify_installed(target, self.key)
             if not confirm_withdrawn:
-                raise ValueError("La versión anterior puede contener reglas retiradas. Confirmá la revisión de su cobertura.")
+                raise ValueError(
+                    "La versión anterior puede contener reglas retiradas. Confirmá la revisión de su cobertura."
+                )
             return self.activate(target, config, data, self.space)
 
     def consult(self, url):
@@ -277,6 +295,7 @@ class Installation:
     def use_restored(self, location):
         """Cambiar el puntero solo a una restauración verificada, sin borrar la carpeta anterior."""
         from .backups import inventory
+
         selected = Workspace(location.resolve())
         if selected.root.is_relative_to(self.root) or not selected.cases.is_dir():
             raise ValueError("Elegí una restauración independiente de la aplicación.")
@@ -285,8 +304,10 @@ class Installation:
             raise ValueError("Restaurá y verificá primero una copia independiente.")
         with exclusive(self.root / "instalacion.lock"), exclusive(self.space.private / "escritura.lock"):
             inventory(selected)
-            write_json(self.root / CONFIG, {**self.settings, "datos": str(selected.root),
-                                           "datos_anteriores": str(self.space.root)})
+            write_json(
+                self.root / CONFIG,
+                {**self.settings, "datos": str(selected.root), "datos_anteriores": str(self.space.root)},
+            )
 
     def uninstall(self):
         """Solo desde el asistente externo. Rechazar versiones con originales no clasificados."""
@@ -295,11 +316,16 @@ class Installation:
             plans = {}
             for folder in versions.iterdir():
                 if not VERSION.fullmatch(folder.name) or folder.is_symlink():
-                    raise ValueError("Hay contenido no reconocido en las versiones. Revisalo antes de quitar la aplicación.")
+                    raise ValueError(
+                        "Hay contenido no reconocido en las versiones. Revisalo antes de quitar la aplicación."
+                    )
                 files = verify_installed(folder, self.key)["archivos"]
                 owned = set(files) | {MANIFEST, SIGNATURE}
-                if any(entry.is_symlink() or (entry.is_file() and entry.relative_to(folder).as_posix() not in owned)
-                       for entry in folder.rglob("*")):
+                if any(
+                    entry.is_symlink()
+                    or (entry.is_file() and entry.relative_to(folder).as_posix() not in owned)
+                    for entry in folder.rglob("*")
+                ):
                     raise ValueError("Guardá los archivos agregados al programa antes de desinstalar.")
                 plans[folder] = owned
             config = self.settings
@@ -316,6 +342,12 @@ class Installation:
 
     def diagnostics(self):
         config = self.settings
-        return {"plataforma": PLATFORM, "motor": ENGINE_VERSION, "version": config.get("activa"),
-                "anterior": config.get("anterior"), "ultima_instalacion": config.get("ultima_instalacion"),
-                "ultima_consulta": config.get("ultima_consulta"), "conexion": config.get("conexion", "sin comprobar")}
+        return {
+            "plataforma": PLATFORM,
+            "motor": ENGINE_VERSION,
+            "version": config.get("activa"),
+            "anterior": config.get("anterior"),
+            "ultima_instalacion": config.get("ultima_instalacion"),
+            "ultima_consulta": config.get("ultima_consulta"),
+            "conexion": config.get("conexion", "sin comprobar"),
+        }

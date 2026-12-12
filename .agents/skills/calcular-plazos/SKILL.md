@@ -27,7 +27,7 @@ Los comandos se ejecutan desde la raíz del proyecto. El script usa solo la bibl
 ## Feriados oficiales (se actualizan solos)
 
 - **Fuente:** el JSON oficial que usa `https://www.argentina.gob.ar/feriados`, en `https://www.argentina.gob.ar/sites/default/files/holidays-<año>-es.json`. No hace falta cargarlos a mano.
-- **Actualización automática:** el script guarda cada año en `references/feriados-<año>.json`, con la fuente, la fecha de consulta y el criterio. Lo descarga si falta, y vuelve a descargar el año en curso y los futuros si la consulta tiene más de 30 días, para tomar traslados o feriados especiales nuevos. Para forzarlo:
+- **Actualización automática:** el script conserva las referencias de distribución y guarda cada actualización en `.privado/calendarios/feriados-<año>.json` dentro de los datos activos, con la fuente, la fecha de consulta y el criterio. Lo descarga si falta, y vuelve a descargar el año en curso y los futuros si la consulta tiene más de 30 días, para tomar traslados o feriados especiales nuevos. Para forzarlo:
   ```bash
   python .agents/skills/calcular-plazos/scripts/calcular_plazo.py --actualizar <año>
   ```

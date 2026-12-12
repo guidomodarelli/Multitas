@@ -7,13 +7,25 @@ from pathlib import Path
 
 from estado_casos import collect_cases, describe, load_business_day_counter
 from verificar_escritos import check_descargo
-from .constants import ANALYSIS, BRIEF, CONTROL_FILE, RESOURCES
+from .constants import ANALYSIS, BRIEF, RESOURCES
 from .events import add_event, history, revision
 from .exports import export, bundle
 from .local_http import Download
 from .locking import exclusive
 from .review import control, current_approval, record
 from .storage import inside, read_json
+
+
+DOCUMENT_FORMATS = {".pdf", ".doc", ".docx", ".png", ".jpg", ".jpeg", ".md", ".zip"}
+
+
+def visible_document(path):
+    return (
+        path.suffix.lower() in DOCUMENT_FORMATS
+        and not path.name.startswith((".", "~"))
+        and not path.is_symlink()
+        and path.is_file()
+    )
 
 
 def case_id(relative):
@@ -36,14 +48,28 @@ def summary(space, values):
         order, description, alert = describe(case, today, counter, threshold, missing)
         events = history(folder)
         result = next((item for item in reversed(events) if item["tipo"] == "resolucion"), {})
-        row = dict(id=case_id(relative), juzgado=court, persona=person, acta=number, alerta=alert,
-                   etapa=case["stage"] or "", estado=case["state"], fecha=when,
-                   accion=description.split(" · ", 2)[-1], cargo=fields.get("tipo_infraccion") or "",
-                   resultado=result.get("resultado", "pendiente"), orden=order.isoformat(),
-                   pendientes="sí" if (case["stage"] == "pendiente-documentacion" or not case["notification"]) else "no",
-                   planteos=result.get("planteos", []))
-        if any(values.get(key) and values[key].casefold() not in row[key].casefold()
-               for key in ("persona", "juzgado", "acta", "cargo", "estado", "pendientes", "resultado")):
+        row = dict(
+            id=case_id(relative),
+            juzgado=court,
+            persona=person,
+            acta=number,
+            alerta=alert,
+            etapa=case["stage"] or "",
+            estado=case["state"],
+            fecha=when,
+            accion=description.split(" · ", 2)[-1],
+            cargo=fields.get("tipo_infraccion") or "",
+            resultado=result.get("resultado", "pendiente"),
+            orden=order.isoformat(),
+            pendientes="sí"
+            if (case["stage"] == "pendiente-documentacion" or not case["notification"])
+            else "no",
+            planteos=result.get("planteos", []),
+        )
+        if any(
+            values.get(key) and values[key].casefold() not in row[key].casefold()
+            for key in ("persona", "juzgado", "acta", "cargo", "estado", "pendientes", "resultado")
+        ):
             continue
         if values.get("estado") and values["estado"] != row["estado"]:
             continue
@@ -51,7 +77,12 @@ def summary(space, values):
             continue
         if values.get("alertas") and not alert:
             continue
-        if values.get("desde") and when < values["desde"] or values.get("hasta") and (not when or when > values["hasta"]):
+        if (
+            values.get("desde")
+            and when < values["desde"]
+            or values.get("hasta")
+            and (not when or when > values["hasta"])
+        ):
             continue
         if values.get("buscar") and values["buscar"].casefold() not in relative.casefold():
             continue
@@ -79,18 +110,28 @@ class Panel:
         if method == "GET" and route in ("/casos", "/estadisticas"):
             rows = summary(self.space, values)
             if route == "/estadisticas":
-                counts = {key: dict(Counter(row[key] or "sin datos" for row in rows)) for key in ("juzgado", "cargo", "resultado")}
-                counts["planteos"] = dict(Counter(point["id"] + " · " + point["resultado"]
-                                                   for row in rows for point in row["planteos"]))
+                counts = {
+                    key: dict(Counter(row[key] or "sin datos" for row in rows))
+                    for key in ("juzgado", "cargo", "resultado")
+                }
+                counts["planteos"] = dict(
+                    Counter(
+                        point["id"] + " · " + point["resultado"] for row in rows for point in row["planteos"]
+                    )
+                )
                 return {"total": len(rows), "conteos": counts}
             page = max(1, int(values.get("pagina", 1)))
             size = 25
             for row in rows:
                 row.pop("planteos")
-            return {"total": len(rows), "casos": rows[(page - 1) * size:page * size],
-                    "respaldos": read_json(self.space.private / "respaldos.json", {})}
+            return {
+                "total": len(rows),
+                "casos": rows[(page - 1) * size : page * size],
+                "respaldos": read_json(self.space.private / "respaldos.json", {}),
+            }
         if method == "POST" and route == "/respaldos":
             from .backups import backup, restore
+
             source = Path(values["archivo"])
             if not source.is_absolute():
                 raise ValueError("Indicá la ruta completa del respaldo.")
@@ -104,6 +145,7 @@ class Panel:
             return {"archivos": restore(source, destination, values["clave"])}
         if method == "POST" and route == "/entrada":
             from .batches import inventory
+
             result = inventory(self.space, "panel")
             return {key: result[key] for key in ("archivos", "duplicados", "actas", "errores", "pendientes")}
         parts = route.strip("/").split("/")
@@ -120,17 +162,21 @@ class Panel:
                     review = record(analysis.read_text(encoding="utf-8"))
                 except ValueError:
                     warnings.append("Falta completar la revisión estructurada.")
-            return dict(version=revision(folder), problemas=problems, avisos=warnings,
-                        aprobado=current_approval(folder), actuaciones=history(folder),
-                        archivos=[item.name for item in sorted(folder.iterdir())
-                                  if item.is_file() and item.name != CONTROL_FILE and not item.is_symlink()],
-                        adjuntos=review.get("adjuntos_individuales", []),
-                        exportaciones=list(control(folder).get("exportaciones", {})),
-                        escrito=brief.read_text(encoding="utf-8") if brief.is_file() else "",
-                        analisis=analysis.read_text(encoding="utf-8") if analysis.is_file() else "")
+            return dict(
+                version=revision(folder),
+                problemas=problems,
+                avisos=warnings,
+                aprobado=current_approval(folder),
+                actuaciones=history(folder),
+                archivos=[item.name for item in sorted(folder.iterdir()) if visible_document(item)],
+                adjuntos=review.get("adjuntos_individuales", []),
+                exportaciones=list(control(folder).get("exportaciones", {})),
+                escrito=brief.read_text(encoding="utf-8") if brief.is_file() else "",
+                analisis=analysis.read_text(encoding="utf-8") if analysis.is_file() else "",
+            )
         if method == "GET" and action == "archivo":
             path = inside(folder, values["nombre"])
-            if path.parent != folder or not path.is_file() or path.name == CONTROL_FILE:
+            if path.parent != folder or not visible_document(path):
                 raise FileNotFoundError()
             return Download(path.name, path.read_bytes())
         if method != "POST":
@@ -141,9 +187,15 @@ class Panel:
             if revision(folder) != values["version"]:
                 raise ValueError("El expediente cambió. Recargá el detalle.")
             if action == "exportaciones":
-                return export(folder, values["formato"], values.get("fuente", BRIEF), values.get("borrador") is True)
+                return export(
+                    folder, values["formato"], values.get("fuente", BRIEF), values.get("borrador") is True
+                )
             if action == "paquete":
-                return {"seleccion": bundle(folder, values["archivo"], values["adjuntos"], values.get("confirmado") is not True)}
+                return {
+                    "seleccion": bundle(
+                        folder, values["archivo"], values["adjuntos"], values.get("confirmado") is not True
+                    )
+                }
             if action == "revision":
                 problems, notices = check_descargo(brief, delivery=True)
                 return {"problemas": problems, "avisos": notices}

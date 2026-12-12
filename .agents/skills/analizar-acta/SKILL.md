@@ -61,7 +61,7 @@ Paso previo a `redactar-descargo`. Los comandos se ejecutan desde la raíz del p
 
 8. **Listar los vicios** ordenados de más fuerte a más débil, cada uno con el dato concreto del acta que lo sustenta.
 
-9. **Escribir el análisis** con `.agents/skills/analizar-acta/assets/plantilla-analisis.md` en la carpeta del acta: `analisis.md`. Completar el bloque de seguimiento del comienzo (estado, tipo de infracción, fechas y vencimientos). Después de crear la carpeta y los archivos, ejecutar `python .agents/scripts/verificar_rutas.py` (ver `organizacion-casos.md`) y `python .agents/scripts/estado_casos.py` para confirmar que el caso aparece con su vencimiento o con el motivo por el que falta.
+9. **Escribir el análisis** con `.agents/skills/analizar-acta/assets/plantilla-analisis.md` en la carpeta del acta: `analisis.md`. Completar el bloque de seguimiento del comienzo (estado, tipo de infracción, fechas y vencimientos). Después de crear la carpeta y los archivos, ejecutar `python .agents/scripts/verificar_rutas.py --datos` (ver `organizacion-casos.md`) y `python .agents/scripts/estado_casos.py` para confirmar que el caso aparece con su vencimiento o con el motivo por el que falta.
 
 10. **Avisar al usuario de forma explícita** si el acta no coincide con lo que anticipó (otro tipo de infracción, otro juzgado).
 

@@ -22,6 +22,7 @@ from motor.territories import catalog
 def smoke():
     from motor import batches, backups, exports, word, panel
     from motor.review import current_approval
+
     if not catalog() or not all((batches, backups, exports, word, panel, current_approval)):
         raise RuntimeError("Faltan componentes.")
     with tempfile.TemporaryDirectory() as root:
@@ -46,18 +47,31 @@ $link.TargetPath = $env:MARGEN_PY
 $link.Arguments = '-I -B "' + $env:MARGEN_APP + '"'
 $link.WorkingDirectory = $env:MARGEN_DIR
 $link.Save()"""
-        subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", command], check=True,
-                       env=dict(os.environ, MARGEN_PY=str(executable), MARGEN_APP=str(program / ENTRY_POINT),
-                                MARGEN_DIR=str(program)), creationflags=subprocess.CREATE_NO_WINDOW, timeout=20)
+        subprocess.run(
+            ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", command],
+            check=True,
+            env=dict(
+                os.environ,
+                MARGEN_PY=str(executable),
+                MARGEN_APP=str(program / ENTRY_POINT),
+                MARGEN_DIR=str(program),
+            ),
+            creationflags=subprocess.CREATE_NO_WINDOW,
+            timeout=20,
+        )
     else:
         desktop = Path.home() / ".local/share/applications/margen.desktop"
         executable = program / RUNTIME_PATH[PLATFORM]
-        atomic_write(desktop, f'[Desktop Entry]\nName=Margen\nType=Application\nTerminal=false\nExec="{executable}" -I -B "{program / ENTRY_POINT}"\n')
+        atomic_write(
+            desktop,
+            f'[Desktop Entry]\nName=Margen\nType=Application\nTerminal=false\nExec="{executable}" -I -B "{program / ENTRY_POINT}"\n',
+        )
         desktop.chmod(0o700)
 
 
 def launch_panel(space):
     from motor.panel import Panel
+
     server = LocalServer(Panel(space))
     Thread(target=server.serve_forever, daemon=True).start()
     webbrowser.open(server.entry)
@@ -67,15 +81,20 @@ def launch_panel(space):
 def example(space):
     import pymupdf
     from motor.batches import inventory
+
     folder = space.inbox
     folder.mkdir(exist_ok=True)
     path = inside(folder, "ejemplo.pdf")
     if not path.exists():
         with pymupdf.open() as document:
             page = document.new_page()
-            page.insert_text((50, 80), "DEMOSTRACIÓN - SIN VALIDEZ\nACTA DE INFRACCION 00-000-00000001-0\n"
-                             "Titular: Ana Ejemplo\nDominio: ZZ000ZZ\nFecha del hecho: 01/10/2026\n"
-                             "Juzgado Demo\nDocumento ficticio para aprender el flujo.", fontsize=15)
+            page.insert_text(
+                (50, 80),
+                "DEMOSTRACIÓN - SIN VALIDEZ\nACTA DE INFRACCION 00-000-00000001-0\n"
+                "Titular: Ana Ejemplo\nDominio: ZZ000ZZ\nFecha del hecho: 01/10/2026\n"
+                "Juzgado Demo\nDocumento ficticio para aprender el flujo.",
+                fontsize=15,
+            )
             with path.open("xb") as stream:
                 stream.write(document.tobytes())
     result = inventory(space, "ejemplo", [path])
@@ -96,11 +115,16 @@ class Desktop:
         install = self.installation
         if method == "GET" and route == "/estado":
             info = read_json(PROGRAM / DESCRIPTOR)
-            return {**install.diagnostics(), "candidata": info["version"], "instalador": bool(self.package),
-                    "programa": str(install.active or ""), "datos": str(install.space.root),
-                    "agentes": [agent for agent in ("claude", "codex") if shutil.which(agent)],
-                    "modulos": {item["nombre"]: item["estado"] for item in catalog().values()},
-                    "novedades": (PROGRAM / ".agents/novedades.md").read_text(encoding="utf-8").split("\n# ")[0]}
+            return {
+                **install.diagnostics(),
+                "candidata": info["version"],
+                "instalador": bool(self.package),
+                "programa": str(install.active or ""),
+                "datos": str(install.space.root),
+                "agentes": [agent for agent in ("claude", "codex") if shutil.which(agent)],
+                "modulos": {item["nombre"]: item["estado"] for item in catalog().values()},
+                "novedades": (PROGRAM / ".agents/novedades.md").read_text(encoding="utf-8").split("\n# ")[0],
+            }
         if method == "GET" and route == "/diagnostico":
             return Download("diagnostico.json", json.dumps(install.diagnostics()).encode())
         if method != "POST":
@@ -116,10 +140,18 @@ class Desktop:
         if route == "/desinstalar" and self.package and values.get("confirmar") is True:
             install.uninstall()
             if os.name == "nt":
-                subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command",
-                                "$dir=(New-Object -ComObject WScript.Shell).SpecialFolders('Desktop'); "
-                                "Remove-Item -LiteralPath (Join-Path $dir 'Margen.lnk') -ErrorAction SilentlyContinue"],
-                               check=True, creationflags=subprocess.CREATE_NO_WINDOW)
+                subprocess.run(
+                    [
+                        "powershell.exe",
+                        "-NoProfile",
+                        "-NonInteractive",
+                        "-Command",
+                        "$dir=(New-Object -ComObject WScript.Shell).SpecialFolders('Desktop'); "
+                        "Remove-Item -LiteralPath (Join-Path $dir 'Margen.lnk') -ErrorAction SilentlyContinue",
+                    ],
+                    check=True,
+                    creationflags=subprocess.CREATE_NO_WINDOW,
+                )
             else:
                 (Path.home() / ".local/share/applications/margen.desktop").unlink(missing_ok=True)
             return {"mensaje": "Aplicación retirada. Los expedientes y las copias se conservaron."}
@@ -139,7 +171,9 @@ class Desktop:
             try:
                 shortcut(install.active)
             except (OSError, subprocess.SubprocessError):
-                return {"mensaje": "Versión activa. No se pudo crear el acceso. Volvé a abrir el instalador para reintentar."}
+                return {
+                    "mensaje": "Versión activa. No se pudo crear el acceso. Volvé a abrir el instalador para reintentar."
+                }
             return {"mensaje": "Versión comprobada. Ya podés abrir el archivo local."}
         if not install.active:
             raise ValueError("Primero completá la instalación.")
@@ -178,7 +212,9 @@ def main():
                 raise RuntimeError("El ejemplo no se pudo leer.")
             print(json.dumps({"resultado": "ok", **installation.diagnostics(), **result}))
         return
-    installation = Installation(install_directory() if options.paquete else PROGRAM.parent.parent, info["clave_publica"])
+    installation = Installation(
+        install_directory() if options.paquete else PROGRAM.parent.parent, info["clave_publica"]
+    )
     application = Desktop(installation, options.paquete)
     with LocalServer(application) as server:
         application.server = server

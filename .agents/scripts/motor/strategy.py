@@ -6,7 +6,9 @@ from urllib.parse import unquote, urlsplit
 
 from .pba import MARKDOWN_LINK_URL_PATTERN, OFFICIAL_DOMAINS
 
-PASSAGE = re.compile(r"\bart(?:[ií]culo|\.)\s*(\d+(?:\s+(?:bis|ter|quater|quinquies|sexies))?)\b", re.IGNORECASE)
+PASSAGE = re.compile(
+    r"\bart(?:[ií]culo|\.)\s*(\d+(?:\s+(?:bis|ter|quater|quinquies|sexies))?)\b", re.IGNORECASE
+)
 STRENGTHS = {"alta", "media", "baja", "insuficiente"}
 SOURCE_FIELDS = ("norma", "articulo", "cuerpo", "version", "consulta", "url", "texto", "criterio")
 ARGUMENT_FIELDS = ("id", "cargo", "hecho", "pagina", "prueba", "objecion", "solidez", "decision", "motivo")
@@ -36,7 +38,9 @@ def citation_errors(text, analysis, review):
         match = PASSAGE.search(fragment)
         if match and match[1].casefold() != str(source["articulo"]).casefold():
             yield f"El fragmento de la fuente {number} identifica otro artículo."
-        if source.get("version_hecho", source["version"]) != source["version"] and not source.get("aplicabilidad"):
+        if source.get("version_hecho", source["version"]) != source["version"] and not source.get(
+            "aplicabilidad"
+        ):
             yield f"Resolver la vigencia temporal de la fuente {number}."
         if date.fromisoformat(source["consulta"]) > date.today():
             yield f"La consulta de la fuente {number} figura en el futuro."
@@ -63,9 +67,15 @@ def strategy_errors(text, fields, review):
             yield "Revisar la solidez y decisión de la defensa."
         if item["decision"] == "incluir":
             included.add(item["id"])
-            if item["solidez"] == "insuficiente" or not item.get("seccion") or f'## {item["seccion"]}.' not in text:
+            if (
+                item["solidez"] == "insuficiente"
+                or not item.get("seccion")
+                or f"## {item['seccion']}." not in text
+            ):
                 yield "El argumento seleccionado carece de respaldo o de apartado."
-            if not item.get("fuente") or item["fuente"] not in {entry.get("url") for entry in review.get("fuentes", [])}:
+            if not item.get("fuente") or item["fuente"] not in {
+                entry.get("url") for entry in review.get("fuentes", [])
+            }:
                 yield "La defensa no tiene una fuente cotejada."
     for request in review.get("pedidos", []):
         if request.get("tipo") != "tramite" and request.get("defensa") not in included:

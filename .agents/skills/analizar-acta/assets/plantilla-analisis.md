@@ -2,6 +2,7 @@
 esquema: 1
 acta:
 titular:
+dni:
 dominio:
 territorio:
 municipio:

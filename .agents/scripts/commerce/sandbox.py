@@ -18,11 +18,14 @@ def canonical(payload):
 
 class Sandbox:
     """Mantener el comprobante del proveedor separado de la base de entrega."""
+
     def __init__(self, path, key):
         self.path = path
         self.key = key
         with closing(sqlite3.connect(path)) as database:
-            database.execute("CREATE TABLE IF NOT EXISTS cobros (id INTEGER PRIMARY KEY, referencia TEXT, evento TEXT)")
+            database.execute(
+                "CREATE TABLE IF NOT EXISTS cobros (id INTEGER PRIMARY KEY, referencia TEXT, evento TEXT)"
+            )
 
     def sign(self, event):
         return hmac.new(self.key, canonical(event), hashlib.sha256).hexdigest()
@@ -30,18 +33,26 @@ class Sandbox:
     def simulate(self, order, status):
         if status not in PAYMENT_STATES:
             raise ValueError("Estado de prueba desconocido.")
-        event = {"evento": secrets.token_hex(16), "referencia": order["id"], "estado": status,
-                 "importe": order["importe"], "moneda": order["moneda"], "cuenta": ACCOUNT}
+        event = {
+            "evento": secrets.token_hex(16),
+            "referencia": order["id"],
+            "estado": status,
+            "importe": order["importe"],
+            "moneda": order["moneda"],
+            "cuenta": ACCOUNT,
+        }
         with closing(sqlite3.connect(self.path)) as database, database:
-            cursor = database.execute("INSERT INTO cobros(referencia, evento) VALUES (?,?)",
-                                      (order["id"], json.dumps(event)))
+            cursor = database.execute(
+                "INSERT INTO cobros(referencia, evento) VALUES (?,?)", (order["id"], json.dumps(event))
+            )
             event["secuencia"] = cursor.lastrowid
         return event, self.sign(event)
 
     def latest(self, reference):
         with closing(sqlite3.connect(self.path)) as database:
-            row = database.execute("SELECT id,evento FROM cobros WHERE referencia=? ORDER BY id DESC LIMIT 1",
-                                   (reference,)).fetchone()
+            row = database.execute(
+                "SELECT id,evento FROM cobros WHERE referencia=? ORDER BY id DESC LIMIT 1", (reference,)
+            ).fetchone()
         if row is None:
             return None
         return {**json.loads(row[1]), "secuencia": row[0]}

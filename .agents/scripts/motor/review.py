@@ -5,7 +5,7 @@ import re
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
 
-from .constants import ANALYSIS, BRIEF, CONTROL_FILE
+from .constants import ANALYSIS, BRIEF, CASES, CONTROL_FILE, SCHEMA
 from .strategy import citation_errors, strategy_errors
 from .storage import digest, inside, read_front_matter, read_json, write_json
 
@@ -59,8 +59,26 @@ def compare_identity(path, text, fields, review):
     if not sources or fields.get("documento_competencia") not in sources:
         yield Finding("Falta la evidencia de competencia.")
     for name, checksum in sources.items():
-        document = inside(path.parent, name)
-        if document.parent != path.parent or name in (BRIEF, ANALYSIS, CONTROL_FILE) or not document.is_file() or digest(document) != checksum:
+        shared = review.get("paginas_compartidas", {}).get(name)
+        if shared:
+            # Solo referencias declaradas a otra acta de la misma raíz de datos.
+            if (
+                path.parents[3].name != CASES
+                or len(name.split("/")) != 4
+                or not isinstance(shared, list)
+                or not all(isinstance(number, int) and number > 0 for number in shared)
+            ):
+                yield Finding("Identificar las páginas y la carpeta de la evidencia compartida.")
+                continue
+            document = inside(path.parents[3], name)
+        else:
+            document = inside(path.parent, name)
+        if (
+            (not shared and document.parent != path.parent)
+            or document.name in (BRIEF, ANALYSIS, CONTROL_FILE)
+            or not document.is_file()
+            or digest(document) != checksum
+        ):
             yield Finding("Una evidencia está ausente o cambió después del cotejo.")
     values = review.get("cotejo", {})
     for field in IDENTITY:
@@ -71,6 +89,23 @@ def compare_identity(path, text, fields, review):
         display = date.fromisoformat(expected).strftime("%d/%m/%Y") if field == "fecha_hecho" else expected
         if normalized(display) not in normalized(text) and normalized(expected) not in normalized(text):
             yield Finding(f"No se pudo confirmar {field} en el escrito.", "identificación", BRIEF)
+    header = SECTION.split(text, maxsplit=1)[0]
+    person = normalized(fields.get("titular") or "")
+    if not person or person not in normalized(header):
+        yield Finding("Verificar el titular del encabezado.", "encabezado", BRIEF)
+    expected_id = re.sub(r"\D", "", fields.get("dni") or "")
+    identities = re.findall(
+        r"\bD\.?N\.?I\.?\s*(?:N[º°o.]*)?\s*([\d.]+)", header.replace("*", ""), re.IGNORECASE
+    )
+    if not identities or expected_id and any(value.replace(".", "") != expected_id for value in identities):
+        yield Finding("Revisar el documento de identidad.", "encabezado", BRIEF)
+    if "domicilio real" not in normalized(header):
+        yield Finding("Verificar el domicilio real.", "encabezado", BRIEF)
+    court_folder = path.parent.parent.parent.name
+    if court_folder.startswith(("faltas-", "jait-")) and not court_folder.startswith(
+        str(fields.get("autoridad")) + "-"
+    ):
+        yield Finding("La autoridad no coincide con la carpeta del juzgado.", "identificación")
     if fields.get("acta") != path.parent.name:
         yield Finding("El acta difiere de la carpeta.", "identificación")
     for pattern, field in ((PLATE, "dominio"), (CASE_ID, "acta")):
@@ -84,7 +119,7 @@ def compare_identity(path, text, fields, review):
 
 def check_petitions(text, review):
     heading = re.search(r"^##\s+X\.", text, re.M)
-    actual = PETITION.findall(text[heading.end():]) if heading else []
+    actual = PETITION.findall(text[heading.end() :]) if heading else []
     entries = review.get("pedidos", [])
     if not actual or [int(number) for number, _ in actual] != list(range(1, len(entries) + 1)):
         yield Finding("Revisar la numeración y el respaldo de cada pedido.", "X")
@@ -93,11 +128,19 @@ def check_petitions(text, review):
     for (number, wording), entry in zip(actual, entries):
         section = entry.get("seccion")
         kind = entry.get("tipo")
-        if not entry.get("fundamento") or section not in SECTION.findall(text[:heading.start()]) or kind not in (*PRIORITIES, "tramite"):
+        if (
+            not entry.get("fundamento")
+            or section not in SECTION.findall(text[: heading.start()])
+            or kind not in (*PRIORITIES, "tramite")
+        ):
             yield Finding(f"Falta fundamentar el pedido {number}.", "X")
         if kind == "subsidiario":
             subsidiary = True
-            if not entry.get("condicion") or section != "IX BIS" or not re.search("subsid|rechazo|desestim", wording, re.I):
+            if (
+                not entry.get("condicion")
+                or section != "IX BIS"
+                or not re.search("subsid|rechazo|desestim", wording, re.I)
+            ):
                 yield Finding(f"El pedido {number} requiere condición y fundamento subsidiario.", "IX BIS")
         elif subsidiary and kind == "principal":
             yield Finding("Una petición principal sigue a una subsidiaria.", "X")
@@ -107,13 +150,17 @@ def delivery_findings(path):
     analysis = inside(path.parent, ANALYSIS)
     text = path.read_text(encoding="utf-8")
     for match in PENDING.finditer(text):
-        yield Finding(f"Campo pendiente en la línea {text.count(chr(10), 0, match.start()) + 1}.",
-                      section_at(text, match.start()), BRIEF, "Completar o retirar la afirmación sin respaldo.")
+        yield Finding(
+            f"Campo pendiente en la línea {text.count(chr(10), 0, match.start()) + 1}.",
+            section_at(text, match.start()),
+            BRIEF,
+            "Completar o retirar la afirmación sin respaldo.",
+        )
     if not analysis.is_file():
         yield Finding("Falta el análisis.")
         return
     fields = read_front_matter(analysis)
-    if fields.get("esquema") != "1" or fields.get("alcance") != "descargo":
+    if fields.get("esquema") != str(SCHEMA) or fields.get("alcance") != "descargo":
         yield Finding("Confirmar el alcance y completar el bloque de seguimiento.")
     try:
         data = record(analysis.read_text(encoding="utf-8"))
@@ -129,13 +176,21 @@ def delivery_findings(path):
             yield Finding("Falta la conclusión independiente o el registro de observaciones.")
         for item in data.get("observaciones", []):
             level = item.get("gravedad")
-            if level not in ("critico", "importante", "menor") or not all(item.get(key) for key in ("evidencia", "consecuencia", "estado")):
+            if level not in ("critico", "importante", "menor") or not all(
+                item.get(key) for key in ("evidencia", "consecuencia", "estado")
+            ):
                 yield Finding("Observación incompleta.")
-            elif level != "menor" and (not item.get("decision") or
-                    item["estado"] not in (("corregido",) if level == "critico" else ("corregido", "justificado"))):
+            elif level != "menor" and (
+                not item.get("decision")
+                or item["estado"]
+                not in (("corregido",) if level == "critico" else ("corregido", "justificado"))
+            ):
                 yield Finding("Queda un hallazgo sin resolver.", severity=level)
     except (TypeError, ValueError, AttributeError, KeyError) as error:
-        yield Finding("Datos de revisión inválidos o incompletos.", action=f"Verificar estructura y fechas ({type(error).__name__}).")
+        yield Finding(
+            "Datos de revisión inválidos o incompletos.",
+            action=f"Verificar estructura y fechas ({type(error).__name__}).",
+        )
 
 
 def control(folder):
@@ -150,6 +205,10 @@ def current_approval(folder):
 def approve(path):
     """Invocar al recibir la aprobación explícita del cliente para el escrito examinado."""
     from verificar_escritos import check_descargo
+
+    path = path.resolve()
+    if path.name != BRIEF:
+        raise ValueError("Seleccioná el descargo del expediente.")
     before = digest(path)
     problems, _ = check_descargo(path, delivery=True)
     if problems or before != digest(path):
@@ -164,7 +223,11 @@ def export_warnings(path):
     state = control(path.parent)
     if state.get("aprobacion") and not current_approval(path.parent):
         yield "La aprobación corresponde a otra versión del escrito."
-    for filename in {path.with_suffix(".pdf").name, path.with_suffix(".docx").name, *state.get("exportaciones", {})}:
+    for filename in {
+        path.with_suffix(".pdf").name,
+        path.with_suffix(".docx").name,
+        *state.get("exportaciones", {}),
+    }:
         saved = state.get("exportaciones", {}).get(filename, {})
         artifact = inside(path.parent, filename)
         if artifact.exists() and saved.get("fuente", BRIEF) == path.name:

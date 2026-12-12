@@ -24,12 +24,11 @@ import argparse
 import importlib.util
 import sys
 from datetime import date, timedelta
-from pathlib import Path
 
 from motor.constants import ACTIVE as ACTIVE_STATE, ANALYSIS as ANALYSIS_FILE_NAME, PROGRAM as PROJECT_ROOT
 from motor.constants import BRIEF, CLOSED, PBA, STAGES, STATES
 from motor.territories import catalog, select
-from motor.storage import read_front_matter, workspace
+from motor.storage import inside, read_front_matter, workspace
 
 CASES_DIRECTORY = None  # Compatibilidad con consumidores que proveen otra ubicación.
 DEADLINES_SCRIPT = PROJECT_ROOT / ".agents" / "skills" / "calcular-plazos" / "scripts" / "calcular_plazo.py"
@@ -74,6 +73,8 @@ def make_business_day_counter(non_working):
 
 
 def parse_iso_date(value):
+    if not isinstance(value, str) or len(value) != 10 or value[4] != "-" or value[7] != "-":
+        return None
     try:
         return date.fromisoformat(value) if value else None
     except ValueError:
@@ -87,7 +88,13 @@ def collect_cases(include_all, cases_directory=None):
     for folder in sorted(cases_directory.glob("*/*/*")):
         if not folder.is_dir():
             continue
-        analysis = folder / ANALYSIS_FILE_NAME
+        relative = folder.relative_to(cases_directory).as_posix()
+        try:
+            folder = inside(cases_directory, relative)
+            analysis = inside(folder, ANALYSIS_FILE_NAME)
+        except ValueError as error:
+            print(f"Aviso: se omitió una referencia externa. {error}", file=sys.stderr)
+            continue
         issues = []
         try:
             data = read_front_matter(analysis) if analysis.is_file() else {}
@@ -119,7 +126,7 @@ def collect_cases(include_all, cases_directory=None):
                     issues.append("vencimiento sin recepción acreditada")
                 deadline_fields = ()
         deadlines = [(parse_iso_date(data[field]), label) for field, label in deadline_fields if parse_iso_date(data.get(field))]
-        if stage == "listo":
+        if stage == "listo" and data.get("alcance") != "analisis":
             from verificar_escritos import check_descargo
             if check_descargo(folder / BRIEF, delivery=True)[0]:
                 stage = "revision"

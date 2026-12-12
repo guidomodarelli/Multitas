@@ -1,6 +1,10 @@
 import tempfile
 import unittest
 from pathlib import Path
+
+from soporte import require_modules
+
+require_modules("lxml", "pymupdf", "markdown", "docx", "cryptography")
 from zipfile import ZipFile
 
 from expediente import create_case, write_analysis
@@ -71,6 +75,7 @@ class WorkspaceTest(unittest.TestCase):
         result = export(self.folder, "pdf", allow_draft=True)
         self.assertEqual(result["archivo"], "borrador.pdf")
         import pymupdf
+
         with pymupdf.open(self.folder / result["archivo"]) as document:
             self.assertIn("BORRADOR", document[0].get_text())
 

@@ -11,10 +11,12 @@ def exclusive(path):
         try:
             if os.name == "nt":
                 import msvcrt
+
                 stream.seek(0)
                 msvcrt.locking(stream.fileno(), msvcrt.LK_NBLCK, 1)
             else:
                 import fcntl
+
                 fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except OSError as error:
             raise RuntimeError("Otra operación utiliza estos datos. Reintentá al terminar.") from error

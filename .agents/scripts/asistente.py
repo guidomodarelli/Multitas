@@ -61,11 +61,13 @@ def execute(arguments=None):
     if options.operation == "panel":
         from motor.local_http import run
         from motor.panel import Panel
+
         run(Panel(workspace()))
         return {"panel": "cerrado"}
     if options.operation in ("exportar", "paquete"):
         from motor.exports import export, bundle
         from motor.storage import inside
+
         space = workspace()
         folder = inside(space.cases, options.caso)
         if len(options.caso.split("/")) != 3:
@@ -77,7 +79,8 @@ def execute(arguments=None):
     if options.operation in ("simular", "revertir", "respaldar", "restaurar", "migrar"):
         from motor import backups
         from motor.constants import PROGRAM
-        from getpass import getpass
+        from motor.terminal import maintenance
+
         if options.operation == "simular":
             entries = backups.inventory(workspace())
             return {"archivos": len(entries), "bytes": sum(item["bytes"] for item in entries.values())}
@@ -86,17 +89,16 @@ def execute(arguments=None):
             return {"ubicacion_anterior": True}
         if not sys.stdin.isatty():
             raise ValueError("Ingresá la contraseña en una terminal privada del equipo, nunca en el chat.")
-        password = getpass("Contraseña del respaldo: ")
-        if options.operation == "restaurar":
-            return backups.restore(options.respaldo, options.destino, password)
-        if getpass("Repetí la contraseña: ") != password:
-            raise ValueError("Las contraseñas no coinciden.")
-        if options.operation == "migrar":
-            return backups.migrate(PROGRAM, options.destino, options.respaldo, password)
-        return backups.backup(workspace(), options.respaldo, password)
+        with maintenance(options.operation) as password:
+            if options.operation == "restaurar":
+                return backups.restore(options.respaldo, options.destino, password)
+            if options.operation == "migrar":
+                return backups.migrate(PROGRAM, options.destino, options.respaldo, password)
+            return backups.backup(workspace(), options.respaldo, password)
     if options.operation in ("version-caso", "actuacion"):
         from motor.events import revision, add_event
         from motor.storage import inside, read_json
+
         if options.operation == "version-caso":
             return {"version": revision(inside(workspace().cases, options.caso))}
         add_event(workspace(), options.caso, read_json(options.datos), options.version)
@@ -104,6 +106,7 @@ def execute(arguments=None):
     if options.operation == "registros":
         from motor.registries import registry_report
         from motor.storage import read_json, write_json
+
         if options.destino.exists() or not options.destino.resolve().is_relative_to(workspace().private):
             raise ValueError("Elegí un registro nuevo dentro de la carpeta privada.")
         results = registry_report(read_json(options.consulta))
@@ -111,10 +114,13 @@ def execute(arguments=None):
         return {item["tipo"]: item["estado"] for item in results}
     if options.operation in ("lote", "archivar"):
         from motor.batches import archive, inventory
+
         if options.operation == "lote":
             report = inventory(workspace(), options.nombre, options.archivos or None, not options.sin_ocr)
             return {key: report[key] for key in ("archivos", "actas", "duplicados", "errores")}
-        result = archive(workspace(), options.nombre, options.archivo, options.sha256, options.asociaciones, options.origen)
+        result = archive(
+            workspace(), options.nombre, options.archivo, options.sha256, options.asociaciones, options.origen
+        )
         return {"archivado": bool(result.get("destino"))}
     if options.operation == "ubicacion":
         return {"datos": str(workspace().root)}
@@ -129,6 +135,9 @@ def execute(arguments=None):
 def main():
     try:
         print(json.dumps(execute(), ensure_ascii=False, indent=2))
+    except (KeyboardInterrupt, EOFError):
+        print("Operación interrumpida. Comprobá el estado antes de reintentar.", file=sys.stderr)
+        return 130
     except (ValueError, OSError, RuntimeError) as error:
         detail = error.strerror if isinstance(error, OSError) else str(error)
         print(f"No se completó la operación local. {detail}", file=sys.stderr)

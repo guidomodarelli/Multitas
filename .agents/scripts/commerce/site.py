@@ -1,4 +1,5 @@
 """La simulación pública y la operación interna se abren en servidores locales separados."""
+
 from motor.constants import RESOURCES
 from motor.local_http import Download
 from motor.territories import catalog
@@ -8,14 +9,19 @@ from .store import TRIAL, Store
 def pilot_catalog():
     modules = catalog()
     modules[TRIAL] = {
-        "nombre": "Área ficticia", "version": "0.0.1", "estado": "validado",
+        "nombre": "Área ficticia",
+        "version": "0.0.1",
+        "estado": "validado",
         "alcances": [{"autoridad": "demo", "procedimiento": "descargo", "conductas": ["ejemplo"]}],
     }
     return modules
 
 
 def public_order(order):
-    return {key: order[key] for key in ("id", "pago", "acceso", "entrega", "version", "plataforma", "importe", "moneda")}
+    return {
+        key: order[key]
+        for key in ("id", "pago", "acceso", "entrega", "version", "plataforma", "importe", "moneda")
+    }
 
 
 class Site:
@@ -31,6 +37,7 @@ class Site:
             raise FileNotFoundError()
         if route == "/precio":
             from .store import PRICE_CENTS, CURRENCY
+
             return {"importe": PRICE_CENTS, "moneda": CURRENCY}
         if route == "/visita":
             with store.transaction() as database:
@@ -79,9 +86,19 @@ class Operations:
         store = self.store
         if method == "GET" and route == "/resumen":
             with store.transaction() as database:
-                return {"eventos": [dict(row) for row in database.execute("SELECT * FROM visitas ORDER BY dia DESC")],
-                        "ordenes": [public_order(row) for row in database.execute("SELECT * FROM ordenes WHERE (? IS NULL OR id=?) ORDER BY creado DESC LIMIT 100", (values.get("id"), values.get("id")))],
-                        "pausada": bool(database.execute("SELECT pausada FROM ajustes").fetchone()[0])}
+                return {
+                    "eventos": [
+                        dict(row) for row in database.execute("SELECT * FROM visitas ORDER BY dia DESC")
+                    ],
+                    "ordenes": [
+                        public_order(row)
+                        for row in database.execute(
+                            "SELECT * FROM ordenes WHERE (? IS NULL OR id=?) ORDER BY creado DESC LIMIT 100",
+                            (values.get("id"), values.get("id")),
+                        )
+                    ],
+                    "pausada": bool(database.execute("SELECT pausada FROM ajustes").fetchone()[0]),
+                }
         if method != "POST":
             raise FileNotFoundError()
         if route == "/pausa":

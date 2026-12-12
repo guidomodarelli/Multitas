@@ -1,3 +1,8 @@
+# 1.6.2
+
+- La consulta de feriados conserva los archivos de instalación.
+- Se refuerza el control de identidad y de originales compartidos.
+
 # 1.6.1
 
 - La edición de ensayo instala y verifica su propio intérprete.

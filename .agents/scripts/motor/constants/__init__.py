@@ -15,7 +15,6 @@ PBA = "ar-b"
 PROCEDURE = "descargo"
 DOCUMENT_ONLY = "documental"
 CONTROL_FILE = "control.json"
-REVIEW_FILE = "revision.json"
 ACTIVE = "en-preparacion"
 CLOSED = {"resuelto", "archivado"}
 STATES = {ACTIVE, "presentado", "pendiente-resolucion", "en-recurso", *CLOSED}

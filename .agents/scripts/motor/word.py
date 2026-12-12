@@ -32,7 +32,9 @@ def inline(paragraph, element, styles=()):
             if not target.startswith(("https://", "http://")):
                 raise ValueError("Revisar el destino de un enlace antes de exportar.")
             link = OxmlElement("w:hyperlink")
-            link.set(qn("r:id"), paragraph.part.relate_to(target, RELATIONSHIP_TYPE.HYPERLINK, is_external=True))
+            link.set(
+                qn("r:id"), paragraph.part.relate_to(target, RELATIONSHIP_TYPE.HYPERLINK, is_external=True)
+            )
             run = paragraph.add_run(child.text_content(), style="Hyperlink")
             run.font.color.rgb = BLACK
             run.underline = False
@@ -92,7 +94,11 @@ def render_word(root, output):
         font.color.rgb = BLACK
         font.size = Pt(13 if level == 1 else 12)
     for name in ("Hyperlink", "FollowedHyperlink"):
-        style = document.styles[name] if name in document.styles else document.styles.add_style(name, WD_STYLE_TYPE.CHARACTER)
+        style = (
+            document.styles[name]
+            if name in document.styles
+            else document.styles.add_style(name, WD_STYLE_TYPE.CHARACTER)
+        )
         style.font.color.rgb = BLACK
         style.font.underline = False
     blocks(document, root)

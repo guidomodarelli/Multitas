@@ -12,8 +12,10 @@ from .storage import inside
 
 LOOPBACK = "127.0.0.1"
 MAX_PAYLOAD = 256 * 1024
-CONTENT_POLICY = ("default-src 'self'; object-src 'none'; frame-ancestors 'none'; "
-                  "base-uri 'none'; form-action 'self'; connect-src 'self'")
+CONTENT_POLICY = (
+    "default-src 'self'; object-src 'none'; frame-ancestors 'none'; "
+    "base-uri 'none'; form-action 'self'; connect-src 'self'"
+)
 
 
 class LocalServer(ThreadingHTTPServer):
@@ -31,7 +33,9 @@ class Handler(BaseHTTPRequestHandler):
         return
 
     def respond(self, status, content, mime="application/json", filename=None):
-        body = content if isinstance(content, bytes) else json.dumps(content, ensure_ascii=False).encode("utf-8")
+        body = (
+            content if isinstance(content, bytes) else json.dumps(content, ensure_ascii=False).encode("utf-8")
+        )
         self.send_response(status)
         self.send_header("Content-Type", mime)
         self.send_header("Content-Length", str(len(body)))
@@ -41,12 +45,16 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("X-Content-Type-Options", "nosniff")
         if filename:
             from urllib.parse import quote
+
             self.send_header("Content-Disposition", "attachment; filename*=UTF-8''" + quote(filename))
         self.end_headers()
         self.wfile.write(body)
 
     def dispatch(self):
-        if self.headers.get("Host") != self.server.origin[7:] or self.headers.get("Origin", self.server.origin) != self.server.origin:
+        if (
+            self.headers.get("Host") != self.server.origin[7:]
+            or self.headers.get("Origin", self.server.origin) != self.server.origin
+        ):
             return self.respond(403, {"error": "Origen no autorizado."})
         route = urlsplit(self.path)
         app = self.server.application

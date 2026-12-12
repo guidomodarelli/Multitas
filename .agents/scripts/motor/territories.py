@@ -30,12 +30,18 @@ def catalog(resources=RESOURCES):
             raise ValueError("Identificador territorial inválido, repetido o distinto de la carpeta.")
         if document.get("motor") != ENGINE_VERSION or document.get("esquema") != SCHEMA:
             raise ValueError(f"Módulo incompatible con el motor actual ({identifier}).")
-        if document.get("estado") not in VALIDATION or document.get("pais") != "AR" or not document.get("nombre"):
+        if (
+            document.get("estado") not in VALIDATION
+            or document.get("pais") != "AR"
+            or not document.get("nombre")
+        ):
             raise ValueError(f"Validación territorial incompleta ({identifier}).")
         if not re.fullmatch(r"\d+\.\d+\.\d+", document.get("version", "")):
             raise ValueError(f"Versión territorial inválida ({identifier}).")
         files = document.get("recursos", {})
-        if not RESOURCE_KEYS <= files.keys() or not all(inside(resources, name).is_file() for name in files.values()):
+        if not RESOURCE_KEYS <= files.keys() or not all(
+            inside(resources, name).is_file() for name in files.values()
+        ):
             raise ValueError(f"Faltan recursos para {identifier}.")
         if not document.get("alcances") or not document.get("referencias"):
             raise ValueError(f"Faltan alcances o referencias de {identifier}.")
@@ -63,9 +69,14 @@ def coverage(modules, territory, authority, charge, municipality="", procedure=P
     status = module["estado"]
     if status in {"suspendido", "pendiente"}:
         return Decision(status, "Solo se puede analizar la documentación.")
-    matches = [scope for scope in module["alcances"]
-               if scope["autoridad"] == authority and charge in scope["conductas"]
-               and scope["procedimiento"] == procedure and scope.get("municipio", municipality) == municipality]
+    matches = [
+        scope
+        for scope in module["alcances"]
+        if scope["autoridad"] == authority
+        and charge in scope["conductas"]
+        and scope["procedimiento"] == procedure
+        and scope.get("municipio", municipality) == municipality
+    ]
     if len(matches) != 1 or status == "parcial" or matches[0].get("estado", status) != status:
         return Decision("parcial", "Falta validar esta combinación de autoridad, trámite y conducta.")
     return Decision(status, "Alcance identificado.", territory, module["version"], True, status == "validado")
@@ -73,8 +84,16 @@ def coverage(modules, territory, authority, charge, municipality="", procedure=P
 
 def select(modules, fields):
     """Exigir evidencia de competencia, sin inferirla de domicilio, chapa, ubicación o carpeta."""
-    required = ("territorio", "autoridad", "emisor", "juzgado", "tipo_infraccion", "documento_competencia",
-                "pagina_competencia", "evidencia_competencia")
+    required = (
+        "territorio",
+        "autoridad",
+        "emisor",
+        "juzgado",
+        "tipo_infraccion",
+        "documento_competencia",
+        "pagina_competencia",
+        "evidencia_competencia",
+    )
     missing = [field for field in required if not fields.get(field)]
     if fields.get("autoridad") == "faltas" and not fields.get("municipio"):
         missing.append("municipio")
@@ -85,8 +104,14 @@ def select(modules, fields):
     if fields.get("conflicto_competencia") or fields.get("conflicto_normativo"):
         return Decision(DOCUMENT_ONLY, "Resolver la contradicción documentada antes de continuar.")
     for charge in fields["tipo_infraccion"].split(","):
-        result = coverage(modules, fields["territorio"], fields["autoridad"], charge.strip(),
-                          fields.get("municipio"), fields.get("procedimiento") or PROCEDURE)
+        result = coverage(
+            modules,
+            fields["territorio"],
+            fields["autoridad"],
+            charge.strip(),
+            fields.get("municipio"),
+            fields.get("procedimiento") or PROCEDURE,
+        )
         if not result.available:
             return result
     return result

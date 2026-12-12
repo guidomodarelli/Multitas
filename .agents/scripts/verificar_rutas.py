@@ -13,10 +13,12 @@ Uso (desde la raíz del proyecto, con cualquier Python 3.10 o superior):
 Revisa los archivos versionados y los nuevos aún no agregados (respetando .gitignore). Sale con 1 si
 alguna ruta no cumple, e indica cuál y por qué.
 """
+import argparse
 import subprocess
 import sys
 from pathlib import Path
 
+from motor.storage import workspace, inside
 from motor.paths import (MAX_RELATIVE_PATH_LENGTH, WINDOWS_MAX_PATH, CASES_DIRECTORY,
                          case_path_problems as validate_case_path)
 
@@ -47,7 +49,29 @@ def case_path_problems(path):
     return validate_case_path(path, PROJECT_ROOT)
 
 
+def validate_data(space):
+    problems = []
+    for path in space.cases.rglob("*"):
+        name = path.relative_to(space.root).as_posix()
+        checked = inside(space.root, name)
+        if checked.is_file():
+            if len(name) > MAX_RELATIVE_PATH_LENGTH:
+                problems.append("Acortar la ruta del documento privado.")
+            problems.extend(validate_case_path(name, space.root, versioned=False))
+    return problems
+
+
 def main():
+    parser = argparse.ArgumentParser(description="Verificar rutas del clon o de los datos privados.")
+    parser.add_argument("--datos", action="store_true")
+    options = parser.parse_args()
+    if options.datos or (PROJECT_ROOT / "instalacion.json").is_file():
+        issues = validate_data(workspace())
+        if issues:
+            print(f"Hay {len(issues)} problemas en las rutas privadas. Revisá nombres y longitudes.")
+            return 1
+        print("Rutas privadas verificadas.")
+        return 0
     problems_by_path = {}
     for path in repository_paths():
         problems = []

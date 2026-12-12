@@ -27,12 +27,23 @@ def survey(path, previous, allow_ocr):
     before = path.stat()
     checksum = digest(path)
     base = {"archivo": path.name, "sha256": checksum, "bytes": before.st_size}
-    if previous and previous.get("sha256") == checksum and previous.get("paginas"):
+    if (
+        previous
+        and previous.get("sha256") == checksum
+        and previous.get("paginas")
+        and (
+            previous.get("destino")
+            or not allow_ocr
+            or all(page["metodo"] != "visual" for page in previous["paginas"])
+        )
+    ):
         return previous
     try:
         details = inspect_document(path, allow_ocr)
     except (ValueError, RuntimeError, OSError) as error:
-        message = str(error) if type(error) is ValueError else "No se pudo leer el documento. Comprobar integridad."
+        message = (
+            str(error) if type(error) is ValueError else "No se pudo leer el documento. Comprobar integridad."
+        )
         return {**base, "error": message}
     after = path.stat()
     if (before.st_size, before.st_mtime_ns) != (after.st_size, after.st_mtime_ns) or digest(path) != checksum:
@@ -62,8 +73,15 @@ def summarize(entries):
                         group["conflictos"].append(field)
     duplicates = sum("duplicado" in item for item in entries)
     errors = sum("error" in item for item in entries)
-    return {"archivos": len(entries), "actas": len(groups), "duplicados": duplicates, "errores": errors,
-            "pendientes": pending, "grupos": groups, "documentos": entries}
+    return {
+        "archivos": len(entries),
+        "actas": len(groups),
+        "duplicados": duplicates,
+        "errores": errors,
+        "pendientes": pending,
+        "grupos": groups,
+        "documentos": entries,
+    }
 
 
 def inventory(workspace, name, paths=None, allow_ocr=True):
@@ -73,7 +91,15 @@ def inventory(workspace, name, paths=None, allow_ocr=True):
         saved = read_json(index, {"documentos": []})
         existing = {entry["archivo"]: entry for entry in saved["documentos"]}
         entries = []
-        seen = {item["sha256"]: key for key, item in existing.items() if item.get("destino")}
+        seen = {}
+        for key, item in existing.items():
+            if item.get("destino"):
+                target = inside(workspace.root, item["destino"])
+                if not target.is_file() or digest(target) != item["sha256"]:
+                    item["error"] = "Falta la copia archivada o cambió su contenido. Revisar el original."
+                else:
+                    item.pop("error", None)
+                    seen[item["sha256"]] = key
         for folder in workspace.folders():
             for archived in folder.iterdir():
                 if archived.is_file() and not archived.is_symlink() and archived.suffix.lower() in SUPPORTED:
@@ -85,18 +111,39 @@ def inventory(workspace, name, paths=None, allow_ocr=True):
         if len({path.name for path in paths}) != len(paths):
             raise ValueError("Usar lotes separados para documentos homónimos de distintas ubicaciones.")
         for path in paths:
+            prior = existing.get(path.name)
+            if (
+                prior
+                and prior.get("destino")
+                and (path.is_symlink() or not path.is_file() or digest(path) != prior["sha256"])
+            ):
+                entries.append({**prior, "error": "El nombre ya tiene evidencia archivada. Usá otro lote."})
+                continue
             try:
                 entry = survey(path, existing.get(path.name), allow_ocr)
                 checksum = entry["sha256"]
                 if checksum in seen and seen[checksum] != path.name:
-                    entry = {"archivo": path.name, "sha256": checksum, "bytes": entry["bytes"], "duplicado": seen[checksum]}
+                    entry = {
+                        "archivo": path.name,
+                        "sha256": checksum,
+                        "bytes": entry["bytes"],
+                        "duplicado": seen[checksum],
+                    }
                 else:
                     seen[checksum] = path.name
             except (OSError, ValueError) as error:
-                entry = {"archivo": path.name, "error": str(error) if isinstance(error, ValueError) else "No se pudo acceder al archivo."}
+                entry = {
+                    "archivo": path.name,
+                    "error": str(error) if isinstance(error, ValueError) else "No se pudo acceder al archivo.",
+                }
             entries.append(entry)
-            write_json(index, {"documentos": entries + [item for key, item in existing.items()
-                                                         if key not in {row["archivo"] for row in entries}]})
+            write_json(
+                index,
+                {
+                    "documentos": entries
+                    + [item for key, item in existing.items() if key not in {row["archivo"] for row in entries}]
+                },
+            )
         present = {item["archivo"] for item in entries}
         entries.extend(item for key, item in existing.items() if key not in present and item.get("destino"))
         result = summarize(entries)
@@ -110,7 +157,9 @@ def destination(workspace, case, filename, checksum):
     parts = case.split("/")
     if len(parts) != 3 or "por-identificar" in parts or "sin-titular" in parts:
         raise ValueError("Falta confirmar juzgado, titular o acta.")
-    if any(folder.name == parts[2] and folder != inside(workspace.cases, case) for folder in workspace.folders()):
+    if any(
+        folder.name == parts[2] and folder != inside(workspace.cases, case) for folder in workspace.folders()
+    ):
         raise ValueError("El acta ya figura en otra carpeta. Resolver la discrepancia.")
     relative = f"{CASES}/{case}/{filename}"
     if case_path_problems(relative, workspace.root):

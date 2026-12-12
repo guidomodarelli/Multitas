@@ -1,4 +1,5 @@
 """Pago de ensayo, separación de permisos, habilitación y recuperación de acceso."""
+
 import base64
 import secrets
 import tempfile
@@ -6,11 +7,14 @@ import unittest
 from email import policy
 from email.parser import BytesParser
 from pathlib import Path
+
+from soporte import require_modules
+
+require_modules("cryptography")
 import re
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-import soporte  # noqa: F401 · prepara las rutas del proyecto
 from commerce.sandbox import canonical
 from commerce.site import Operations, Site, pilot_catalog
 from commerce.store import Store
@@ -26,18 +30,33 @@ class StoreTest(unittest.TestCase):
         artifacts.mkdir()
         self.artifact = artifacts / "Margen-1.6.1-windows-x64.exe"
         self.artifact.write_bytes(b"ensayo privado firmado")
-        data = dict(version="1.6.1", plataforma="windows-x64", instalador=digest(self.artifact), paquete="0" * 64)
+        data = dict(
+            version="1.6.1", plataforma="windows-x64", instalador=digest(self.artifact), paquete="0" * 64
+        )
         key = Ed25519PrivateKey.generate()
         data["firma"] = base64.b64encode(key.sign(canonical(data))).decode()
         write_json(self.artifact.with_suffix(".json"), data)
         self.now = 1800000000
         self.modules = pilot_catalog()
-        self.store = Store(root / "privado", self.modules, artifacts,
-                           base64.b64encode(key.public_key().public_bytes_raw()).decode(), "1.6.1", lambda: self.now)
+        self.store = Store(
+            root / "privado",
+            self.modules,
+            artifacts,
+            base64.b64encode(key.public_key().public_bytes_raw()).decode(),
+            "1.6.1",
+            lambda: self.now,
+        )
         self.site = Site(self.store)
         self.operator = Operations(self.store)
-        self.values = dict(territorio="ar-ensayo", autoridad="demo", cargo="ejemplo", plataforma="windows-x64",
-                           oferta="individual-ensayo-v1", solicitud=secrets.token_hex(16), contacto="ana@ejemplo.test")
+        self.values = dict(
+            territorio="ar-ensayo",
+            autoridad="demo",
+            cargo="ejemplo",
+            plataforma="windows-x64",
+            oferta="individual-ensayo-v1",
+            solicitud=secrets.token_hex(16),
+            contacto="ana@ejemplo.test",
+        )
 
     def place(self):
         result = self.site.handle("POST", "/orden", self.values)
@@ -53,6 +72,7 @@ class StoreTest(unittest.TestCase):
 
     def test_scope_and_disabled_sales(self):
         from motor.territories import coverage
+
         for status in ("parcial", "suspendido", "pendiente", "compatible"):
             self.modules["ar-ensayo"]["estado"] = status
             view = self.store.options(self.values)
@@ -60,7 +80,11 @@ class StoreTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.place()
         self.modules["ar-ensayo"]["estado"] = "validado"
-        for changes in (dict(plataforma="otro"), dict(territorio="ar-c"), dict(territorio="ar-b", autoridad="jait", cargo="velocidad")):
+        for changes in (
+            dict(plataforma="otro"),
+            dict(territorio="ar-c"),
+            dict(territorio="ar-b", autoridad="jait", cargo="velocidad"),
+        ):
             self.assertFalse(self.store.options(dict(self.values, **changes))["habilitado"])
         with self.assertRaises(FileNotFoundError):
             self.site.handle("GET", "/resumen", {})
@@ -78,7 +102,7 @@ class StoreTest(unittest.TestCase):
         self.store.notify(*previous)
         self.assertEqual(self.state()["acceso"], "inactivo")
         event, signature = self.simulate("acreditado")
-        for change in ({"importe": 55}, {"moneda":"USD"}, {"cuenta": "ajena"}):
+        for change in ({"importe": 55}, {"moneda": "USD"}, {"cuenta": "ajena"}):
             modified = {**event, **change}
             with self.assertRaises(ValueError):
                 self.store.notify(modified, self.store.provider.sign(modified))

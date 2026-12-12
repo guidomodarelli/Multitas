@@ -32,7 +32,7 @@ def formal_check(path):
     """Los escritos anteriores al contrato territorial conservan su control original."""
     analysis = path.with_name(ANALYSIS)
     fields = read_front_matter(analysis) if analysis.is_file() else {}
-    if "territorio" in fields or "esquema" in fields:
+    if "territorio" in fields or "esquema" in fields or (PROJECT_ROOT / "instalacion.json").exists():
         decision = select(catalog(), fields)
         if not decision.available:
             return [decision.reason], []
@@ -43,6 +43,7 @@ def formal_check(path):
 
 
 def check_descargo(path, delivery=False):
+    path = path.resolve()
     if not path.is_file():
         return ["No se encontró el escrito solicitado."], []
     problems, notices = formal_check(path)

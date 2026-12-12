@@ -1,4 +1,5 @@
 """Recorrido desde el cotejo de fuentes hasta una resolución parcial."""
+
 import tempfile
 import unittest
 from pathlib import Path
@@ -18,8 +19,12 @@ class DecisionsTest(unittest.TestCase):
         self.folder = self.path.parent
 
     def test_same_statute_other_passage_wrong_version_and_discarded_argument(self):
-        self.review["fuentes"][0].update(url=SOURCE.replace("28.", "29."), version_hecho="previa",
-                                         cita="Referencia de prueba", texto="No admite el planteo.")
+        self.review["fuentes"][0].update(
+            url=SOURCE.replace("28.", "29."),
+            version_hecho="previa",
+            cita="Referencia de prueba",
+            texto="No admite el planteo.",
+        )
         self.review["defensas"][0]["decision"] = "descartar"
         write_analysis(self.folder, self.review)
         issues = "\n".join(check_descargo(self.path, delivery=True)[0])
@@ -39,10 +44,19 @@ class DecisionsTest(unittest.TestCase):
         self.assertEqual(len(history(self.folder)), 1)
         self.path.write_text("Edición posterior", encoding="utf-8")
         (self.folder / "fallo.txt").write_text("Resultado de prueba", encoding="utf-8")
-        result = dict(tipo="resolucion", fecha="2026-10-09", autoridad="Juzgado Demo", documento="fallo.txt",
-                      resultado="parcial", accion="obtener constancia", dispositivo="parcial",
-                      planteos=[dict(id="prueba", pagina=1, resultado="acogido", pasaje="primer punto"),
-                                dict(id="segundo", pagina=2, resultado="omitido", pasaje="sin tratamiento")])
+        result = dict(
+            tipo="resolucion",
+            fecha="2026-10-09",
+            autoridad="Juzgado Demo",
+            documento="fallo.txt",
+            resultado="parcial",
+            accion="obtener constancia",
+            dispositivo="parcial",
+            planteos=[
+                dict(id="prueba", pagina=1, resultado="acogido", pasaje="primer punto"),
+                dict(id="segundo", pagina=2, resultado="omitido", pasaje="sin tratamiento"),
+            ],
+        )
         with self.assertRaisesRegex(ValueError, "recepción"):
             add_event(self.space, CASE, dict(result, vencimiento="2026-10-20"), revision(self.folder))
         add_event(self.space, CASE, result, revision(self.folder))

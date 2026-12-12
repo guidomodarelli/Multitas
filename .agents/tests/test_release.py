@@ -1,17 +1,30 @@
 """Integridad, aislamiento y recuperación con llaves de ensayo desechables."""
+
 import base64
 import io
 import tempfile
 import unittest
 from pathlib import Path
+
+from soporte import require_modules
+
+require_modules("cryptography")
 from zipfile import ZipFile
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 from soporte import load_script
 from motor.locking import exclusive
-from motor.release import (PLATFORM, RUNTIME_PATH, SIGNATURE, Installation, download, unpack,
-                           verify_bulletin, verify_installed)
+from motor.release import (
+    PLATFORM,
+    RUNTIME_PATH,
+    SIGNATURE,
+    Installation,
+    download,
+    unpack,
+    verify_bulletin,
+    verify_installed,
+)
 from motor.storage import digest
 
 compiler = load_script(".agents/distribucion/compilar.py", "compilar")
@@ -40,7 +53,13 @@ class TestRelease(unittest.TestCase):
             path = source / name
             path.parent.mkdir(exist_ok=True, parents=True)
             path.write_bytes(data)
-        for name in ["juzgados/acta.pdf", ".git/config", ".env", ".agents/materiales/plantilla.docx", ".privado/clave"]:
+        for name in [
+            "juzgados/acta.pdf",
+            ".git/config",
+            ".env",
+            ".agents/materiales/plantilla.docx",
+            ".privado/clave",
+        ]:
             path = source / name
             path.parent.mkdir(exist_ok=True, parents=True)
             path.write_text("señuelo", encoding="utf-8")
@@ -50,7 +69,13 @@ class TestRelease(unittest.TestCase):
         self.assertEqual(data["modulos"], {"ar-b": "1.0.0"})
         self.assertFalse((self.destination / "juzgados").exists())
         self.assertFalse((self.destination / ".git").exists())
-        self.assertFalse(any("señuelo".encode() in path.read_bytes() for path in self.destination.rglob("*") if path.is_file()))
+        self.assertFalse(
+            any(
+                "señuelo".encode() in path.read_bytes()
+                for path in self.destination.rglob("*")
+                if path.is_file()
+            )
+        )
         (self.destination / "AGENTS.md").write_bytes(b"cambio")
         with self.assertRaisesRegex(ValueError, "cambios"):
             verify_installed(self.destination, self.public)
@@ -88,8 +113,10 @@ class TestRelease(unittest.TestCase):
             verify_bulletin(dict(bulletin, version="2.1.0"), self.public)
         output = self.root / "descarga.margen"
         url = "https://descarga.invalid/paquete"
+
         def disconnected(request, timeout):
             raise OSError("sin red")
+
         with self.assertRaisesRegex(ValueError, "interrumpió"):
             download(url, output, expected, disconnected)
         payload = self.package.read_bytes()
@@ -97,12 +124,14 @@ class TestRelease(unittest.TestCase):
 
         class Response(io.BytesIO):
             status = 206
-            headers = {"Content-Range": f"bytes 25-{len(payload)-1}/{len(payload)}"}
+            headers = {"Content-Range": f"bytes 25-{len(payload) - 1}/{len(payload)}"}
+
             def geturl(self):
                 return url
 
         def resume(request, timeout):
             self.assertEqual(request.headers["Range"], "bytes=25-")
             return Response(payload[25:])
+
         download(url, output, expected, resume)
         self.assertEqual(digest(output), expected)

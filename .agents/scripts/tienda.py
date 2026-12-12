@@ -19,7 +19,9 @@ def main():
     args = parser.parse_args()
     if not VERSION.fullmatch(args.version):
         parser.error("Indicá una versión X.Y.Z.")
-    store = Store(PROGRAM / ".privado/tienda", pilot_catalog(), args.artefactos, args.clave_publica, args.version)
+    store = Store(
+        PROGRAM / ".privado/tienda", pilot_catalog(), args.artefactos, args.clave_publica, args.version
+    )
     run(Operations(store) if args.operaciones else Site(store))
 
 

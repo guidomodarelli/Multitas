@@ -26,3 +26,6 @@ __pycache__/
 /*.jpg
 /*.jpeg
 /*.png
+
+# Estado local de revisión de PR.
+/.codex-autofix/

@@ -1,4 +1,5 @@
 """Actuaciones, prueba de presentación y resoluciones. Una revisión evita pisar ediciones simultáneas."""
+
 import hashlib
 import json
 import re
@@ -16,9 +17,17 @@ EVENT_FIELDS = {
     "recurso": ("fecha", "medio", "fundamento", "autoridad"),
     "cierre": ("fecha", "motivo"),
 }
-EVENT_STATES = {"presentacion": "pendiente-resolucion", "resolucion": "en-recurso",
-                "recurso": "pendiente-resolucion", "cierre": "resuelto"}
-EVENT_DATES = {"presentacion": "fecha_presentacion", "resolucion": "fecha_resolucion", "recurso": "fecha_recurso"}
+EVENT_STATES = {
+    "presentacion": "pendiente-resolucion",
+    "resolucion": "en-recurso",
+    "recurso": "pendiente-resolucion",
+    "cierre": "resuelto",
+}
+EVENT_DATES = {
+    "presentacion": "fecha_presentacion",
+    "resolucion": "fecha_resolucion",
+    "recurso": "fecha_recurso",
+}
 
 
 def revision(folder):
@@ -60,15 +69,24 @@ def validate_event(folder, event):
             raise ValueError("Resultado de resolución desconocido.")
         result["sha256"] = evidence(folder, event["documento"])
         for point in event["planteos"]:
-            if point.get("resultado") not in OUTCOMES or not all(point.get(key) for key in ("id", "pagina", "pasaje")):
+            if point.get("resultado") not in OUTCOMES or not all(
+                point.get(key) for key in ("id", "pagina", "pasaje")
+            ):
                 raise ValueError("Relacionar cada planteo con su tratamiento, página y pasaje.")
         if event.get("notificacion"):
             if not event.get("constancia") or date.fromisoformat(event["notificacion"]) < when:
                 raise ValueError("Verificar fecha y constancia de notificación.")
-            result.update(notificacion=event["notificacion"], constancia=event["constancia"],
-                          acuse_sha256=evidence(folder, event["constancia"]))
+            result.update(
+                notificacion=event["notificacion"],
+                constancia=event["constancia"],
+                acuse_sha256=evidence(folder, event["constancia"]),
+            )
         if event.get("vencimiento"):
-            if not result.get("notificacion") or not event.get("computo") or date.fromisoformat(event["vencimiento"]) < date.fromisoformat(result["notificacion"]):
+            if (
+                not result.get("notificacion")
+                or not event.get("computo")
+                or date.fromisoformat(event["vencimiento"]) < date.fromisoformat(result["notificacion"])
+            ):
                 raise ValueError("Acreditar recepción y documentar el cómputo del recurso.")
             result.update(vencimiento=event["vencimiento"], computo=event["computo"])
     return result
@@ -91,7 +109,12 @@ def history(folder):
     analysis = inside(folder, ANALYSIS)
     if not analysis.is_file():
         return []
-    return [json.loads(payload) for payload in re.findall(r"^```actuacion\n(.+)\n```$", analysis.read_text(encoding="utf-8"), re.MULTILINE)]
+    return [
+        json.loads(payload)
+        for payload in re.findall(
+            r"^```actuacion\n(.+)\n```$", analysis.read_text(encoding="utf-8"), re.MULTILINE
+        )
+    ]
 
 
 def add_event(workspace, relative, event, expected):
@@ -115,8 +138,10 @@ def add_event(workspace, relative, event, expected):
         if kind in EVENT_DATES:
             changes[EVENT_DATES[kind]] = entry["fecha"]
         if kind == "resolucion":
-            changes.update(fecha_notificacion_resolucion=entry.get("notificacion", ""),
-                           vencimiento_recurso=entry.get("vencimiento", ""))
+            changes.update(
+                fecha_notificacion_resolucion=entry.get("notificacion", ""),
+                vencimiento_recurso=entry.get("vencimiento", ""),
+            )
         elif kind in {"recurso", "cierre"}:
             changes.update(vencimiento_recurso="")
         updated = replace_fields(analysis.read_text(encoding="utf-8"), changes)

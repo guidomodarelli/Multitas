@@ -1,78 +1,185 @@
 <!doctype html>
 <html lang="es-AR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Expedientes · Margen</title>
-<link rel="stylesheet" href="panel.css">
-<script type="module" src="panel.js"></script>
-</head>
-<body>
-<header><b>Margen</b><span>Archivo local</span><button id="intake">Revisar entrada</button></header>
-<main>
-<div class="title"><h1>Expedientes</h1><button id="stats" aria-expanded="false" aria-controls="results">Ver resultados</button></div>
-<p id="message" role="status"></p>
-<form id="filters">
-<label>Persona, acta o juzgado<input type="search" name="buscar" placeholder="Buscar en el archivo"></label>
-<label>Estado<select name="estado"><option value="">Todos</option><option value="en-preparacion">En preparación</option><option value="presentado">Presentado</option><option value="pendiente-resolucion">Pendiente de resolución</option><option value="en-recurso">En recurso</option><option value="resuelto">Resuelto</option><option value="archivado">Archivado</option></select></label>
-<label>Infracción<input name="cargo" placeholder="Ej. velocidad"></label>
-<label>Alerta en días hábiles<select name="umbral"><option>5</option><option>1</option><option>3</option><option>10</option><option>15</option></select></label>
-<label class="check"><input type="checkbox" name="alertas" value="1">Solo alertas</label>
-<details><summary>Más filtros</summary><div class="more">
-<label>Juzgado<input name="juzgado"></label>
-<label>Fecha desde<input name="desde" type="date"></label>
-<label>Fecha hasta<input name="hasta" type="date"></label>
-<label>Falta documentación<select name="pendientes"><option value="">Todos</option><option>sí</option><option>no</option></select></label>
-<label>Resultado<select name="resultado"><option value="">Todos</option><option>favorable</option><option>parcial</option><option>desfavorable</option><option>pendiente</option><option>indeterminado</option></select></label>
-</div></details>
-<button type="submit" class="primary">Filtrar</button><button type="reset">Limpiar</button>
-</form>
-<section id="results" hidden aria-label="Resultados del período"></section>
-<p id="count" aria-live="polite"></p>
-<div class="table-area" role="region" aria-label="Listado desplazable" tabindex="0">
-<table><thead><tr><th scope="col">Persona y acta</th><th scope="col">Juzgado</th><th scope="col">Infracción</th><th scope="col">Estado</th><th scope="col">Próxima acción</th></tr></thead><tbody id="records"></tbody></table>
-</div>
-<nav aria-label="Paginación"><button id="previous">Anterior</button><span id="page"></span><button id="next">Siguiente</button></nav>
-<footer id="copies"></footer>
-<details><summary>Respaldar o restaurar el archivo</summary>
-<p>Elegí una ubicación en otra unidad. Guardá la contraseña en tu gestor privado. Sin ella no se puede recuperar el respaldo.</p>
-<form id="backup">
-<label>Operación<select name="operacion"><option value="respaldar">Crear una copia cifrada</option><option value="restaurar">Restaurar en una carpeta nueva</option></select></label>
-<label>Ruta completa del archivo de respaldo<input required name="archivo"></label>
-<label id="restoreTarget" hidden>Ruta de la nueva carpeta<input name="destino"></label>
-<label>Contraseña del respaldo<input name="clave" type="password" required minlength="12" autocomplete="off"></label>
-<label id="repeat">Repetí la contraseña<input name="confirmacion" type="password" autocomplete="off"></label>
-<button class="primary">Continuar</button><p role="status" id="backupStatus"></p>
-</form></details>
-</main>
-<dialog id="detail" aria-labelledby="caseTitle">
-<div class="title"><h2 id="caseTitle">Expediente</h2><button id="close">Cerrar</button></div>
-<p id="feedback" role="status"></p><div id="actions"></div>
-<h3>Documentos del expediente</h3><div id="files"></div>
-<details><summary>Escrito</summary><pre id="brief"></pre></details>
-<details><summary>Análisis interno · no presentar</summary><pre id="analysis"></pre></details>
-<h3>Actuaciones</h3><ol id="events"></ol>
-<form id="event">
-<label>Actuación<select name="tipo"><option value="presentacion">Presentación</option><option value="resolucion">Resolución</option><option value="cierre">Cierre</option></select></label>
-<label>Fecha<input required type="date" name="fecha"></label>
-<fieldset id="presentation"><legend>Presentación</legend>
-<label>Medio<input name="medio" required></label>
-<label>Constancia<select name="cargo"></select></label>
-<label>Copia presentada<select name="presentado"></select></label></fieldset>
-<fieldset id="resolution" hidden disabled><legend>Resolución</legend>
-<label>Autoridad<input name="autoridad" required></label>
-<label>Documento<select name="documento" required></select></label>
-<label>Resultado<select name="resultado"><option>parcial</option><option>favorable</option><option>desfavorable</option><option>indeterminado</option></select></label>
-<label>Parte dispositiva<textarea required name="dispositivo"></textarea></label>
-<div id="points"></div><button type="button" id="addPoint">Agregar planteo</button>
-<label>Próxima acción<input required name="accion"></label>
-<label>Notificación acreditada<input type="date" name="notificacion"></label>
-<label>Constancia<select name="constancia"></select></label>
-<label>Vencimiento verificado<input type="date" name="vencimiento"></label>
-<label>Fundamento del cómputo<input name="computo"></label></fieldset>
-<fieldset id="closing" hidden disabled><legend>Cierre</legend><label>Motivo<input name="motivo" required></label></fieldset>
-<button class="primary">Registrar actuación</button>
-</form>
-</dialog>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Expedientes · Margen</title>
+    <link rel="stylesheet" href="panel.css" />
+    <script type="module" src="panel.js"></script>
+  </head>
+  <body>
+    <header><b>Margen</b><span>Archivo local</span><button id="intake">Revisar entrada</button></header>
+    <main>
+      <div class="title">
+        <h1>Expedientes</h1>
+        <button id="stats" aria-expanded="false" aria-controls="results">Ver resultados</button>
+      </div>
+      <p id="message" role="status"></p>
+      <form id="filters">
+        <label
+          >Persona, acta o juzgado<input type="search" name="buscar" placeholder="Buscar en el archivo"
+        /></label>
+        <label
+          >Estado<select name="estado">
+            <option value="">Todos</option>
+            <option value="en-preparacion">En preparación</option>
+            <option value="presentado">Presentado</option>
+            <option value="pendiente-resolucion">Pendiente de resolución</option>
+            <option value="en-recurso">En recurso</option>
+            <option value="resuelto">Resuelto</option>
+            <option value="archivado">Archivado</option>
+          </select></label
+        >
+        <label>Infracción<input name="cargo" placeholder="Ej. velocidad" /></label>
+        <label
+          >Alerta en días hábiles<select name="umbral">
+            <option>5</option>
+            <option>1</option>
+            <option>3</option>
+            <option>10</option>
+            <option>15</option>
+          </select></label
+        >
+        <label class="check"><input type="checkbox" name="alertas" value="1" />Solo alertas</label>
+        <details>
+          <summary>Más filtros</summary>
+          <div class="more">
+            <label>Juzgado<input name="juzgado" /></label>
+            <label>Fecha desde<input name="desde" type="date" /></label>
+            <label>Fecha hasta<input name="hasta" type="date" /></label>
+            <label
+              >Falta documentación<select name="pendientes">
+                <option value="">Todos</option>
+                <option>sí</option>
+                <option>no</option>
+              </select></label
+            >
+            <label
+              >Resultado<select name="resultado">
+                <option value="">Todos</option>
+                <option>favorable</option>
+                <option>parcial</option>
+                <option>desfavorable</option>
+                <option>pendiente</option>
+                <option>indeterminado</option>
+              </select></label
+            >
+          </div>
+        </details>
+        <button type="submit" class="primary">Filtrar</button><button type="reset">Limpiar</button>
+      </form>
+      <section id="results" hidden aria-label="Resultados del período"></section>
+      <p id="count" aria-live="polite"></p>
+      <div class="table-area" role="region" aria-label="Listado desplazable" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Persona y acta</th>
+              <th scope="col">Juzgado</th>
+              <th scope="col">Infracción</th>
+              <th scope="col">Estado</th>
+              <th scope="col">Próxima acción</th>
+            </tr>
+          </thead>
+          <tbody id="records"></tbody>
+        </table>
+      </div>
+      <nav aria-label="Paginación">
+        <button id="previous">Anterior</button><span id="page"></span><button id="next">Siguiente</button>
+      </nav>
+      <footer id="copies"></footer>
+      <details>
+        <summary>Respaldar o restaurar el archivo</summary>
+        <p>
+          Elegí una ubicación en otra unidad. Guardá la contraseña en tu gestor privado. Sin ella no se puede
+          recuperar el respaldo.
+        </p>
+        <form id="backup">
+          <label
+            >Operación<select name="operacion">
+              <option value="respaldar">Crear una copia cifrada</option>
+              <option value="restaurar">Restaurar en una carpeta nueva</option>
+            </select></label
+          >
+          <label>Ruta completa del archivo de respaldo<input required name="archivo" /></label>
+          <label id="restoreTarget" hidden>Ruta de la nueva carpeta<input name="destino" /></label>
+          <label
+            >Contraseña del respaldo<input
+              name="clave"
+              type="password"
+              required
+              minlength="12"
+              autocomplete="off"
+          /></label>
+          <label id="repeat"
+            >Repetí la contraseña<input name="confirmacion" type="password" autocomplete="off"
+          /></label>
+          <button class="primary">Continuar</button>
+          <p role="status" id="backupStatus"></p>
+        </form>
+      </details>
+    </main>
+    <dialog id="detail" aria-labelledby="caseTitle">
+      <div class="title">
+        <h2 id="caseTitle">Expediente</h2>
+        <button id="close">Cerrar</button>
+      </div>
+      <p id="feedback" role="status"></p>
+      <div id="actions"></div>
+      <h3>Documentos del expediente</h3>
+      <div id="files"></div>
+      <details>
+        <summary>Escrito</summary>
+        <pre id="brief"></pre>
+      </details>
+      <details>
+        <summary>Análisis interno · no presentar</summary>
+        <pre id="analysis"></pre>
+      </details>
+      <h3>Actuaciones</h3>
+      <ol id="events"></ol>
+      <form id="event">
+        <label
+          >Actuación<select name="tipo">
+            <option value="presentacion">Presentación</option>
+            <option value="resolucion">Resolución</option>
+            <option value="cierre">Cierre</option>
+          </select></label
+        >
+        <label>Fecha<input required type="date" name="fecha" /></label>
+        <fieldset id="presentation">
+          <legend>Presentación</legend>
+          <label>Medio<input name="medio" required /></label>
+          <label>Constancia<select name="cargo"></select></label>
+          <label>Copia presentada<select name="presentado"></select></label>
+        </fieldset>
+        <fieldset id="resolution" hidden disabled>
+          <legend>Resolución</legend>
+          <label>Autoridad<input name="autoridad" required /></label>
+          <label>Documento<select name="documento" required></select></label>
+          <label
+            >Resultado<select name="resultado">
+              <option>parcial</option>
+              <option>favorable</option>
+              <option>desfavorable</option>
+              <option>indeterminado</option>
+            </select></label
+          >
+          <label>Parte dispositiva<textarea required name="dispositivo"></textarea></label>
+          <div id="points"></div>
+          <button type="button" id="addPoint">Agregar planteo</button>
+          <label>Próxima acción<input required name="accion" /></label>
+          <label>Notificación acreditada<input type="date" name="notificacion" /></label>
+          <label>Constancia<select name="constancia"></select></label>
+          <label>Vencimiento verificado<input type="date" name="vencimiento" /></label>
+          <label>Fundamento del cómputo<input name="computo" /></label>
+        </fieldset>
+        <fieldset id="closing" hidden disabled>
+          <legend>Cierre</legend>
+          <label>Motivo<input name="motivo" required /></label>
+        </fieldset>
+        <button class="primary">Registrar actuación</button>
+      </form>
+    </dialog>
+  </body>
 </html>

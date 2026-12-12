@@ -1,4 +1,5 @@
 """Respaldo cifrado y transición voluntaria. Ninguna operación elimina el árbol original."""
+
 import hashlib
 import json
 import os
@@ -25,7 +26,6 @@ TAG_LENGTH = 16
 CHUNK = 1024 * 1024
 MANIFEST = "inventario.json"
 DATA_FOLDERS = (CASES, INBOX, PRIVATE + "/lotes", PRIVATE + "/evidencia")
-
 
 
 def inventory(space):
@@ -56,7 +56,9 @@ def raise_access_error(error):
 
 
 def separate(source, destination):
-    if source.resolve().is_relative_to(destination.resolve()) or destination.resolve().is_relative_to(source.resolve()):
+    if source.resolve().is_relative_to(destination.resolve()) or destination.resolve().is_relative_to(
+        source.resolve()
+    ):
         raise ValueError("Elegí un destino independiente de los datos y del programa.")
 
 
@@ -229,7 +231,9 @@ def migrate(program, destination, target, password):
         if inventory(current) != records or inventory(source) != records:
             raise ValueError("La migración no coincide con el respaldo.")
         stamp(current, "ultima_copia")
-        write_json(config, {**read_json(config, {}), "datos": str(destination), "datos_anteriores": str(source.root)})
+        write_json(
+            config, {**read_json(config, {}), "datos": str(destination), "datos_anteriores": str(source.root)}
+        )
         journal.unlink()
         return len(records)
 
