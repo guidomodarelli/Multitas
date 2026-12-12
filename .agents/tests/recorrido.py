@@ -55,7 +55,11 @@ def exercise_chat_commands(program, interpreter, data):
     path, review = create_case(data)
     (path.parent / "aviso.txt").unlink()
     archived = path.parent / original.name
-    original.rename(archived)
+    result = assistant("incorporar", original.name, checksum, CASE)
+    if not result["archivado"] or original.exists() or digest(archived) != checksum:
+        raise ValueError("El ingreso desde la raíz no conservó un único original íntegro.")
+    if (data / "entrada").exists() or (data / ".privado/lotes").exists():
+        raise ValueError("La carga individual activó la bandeja o creó un lote.")
     review["documentos"] = {archived.name: checksum}
     analysis = path.parent / "analisis.md"
     fields = {**FIELDS, "documento_competencia": archived.name}

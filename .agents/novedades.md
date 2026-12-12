@@ -1,3 +1,8 @@
+# 1.7.3
+
+- Si dejás un acta en la raíz, el asistente comprueba la copia en el expediente antes de completar el traslado.
+- El lector distingue el nombre del titular de su DNI y dominio cuando aparecen juntos en un aviso.
+
 # 1.7.2
 
 - Podés cancelar la instalación antes de activar una versión y volver a intentarlo.

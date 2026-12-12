@@ -31,10 +31,16 @@ DOCUMENT_TYPES = (
     ("acta", r"acta (?:de )?infracci[oó]n|acta\s*(?:n[°ºo.]?|:)"),
 )
 ACT_PATTERN = r"\b\d{2,3}-\d{2,3}-\d{5,}-\d\b"
+# El aviso puede continuar con otros campos en el mismo renglón. El separador
+# solo termina el nombre ante otra etiqueta, para preservar iniciales y apellidos.
+HOLDER_PATTERN = (
+    r"\b(?:titular|infractor)[ \t]*:[ \t]*([^\r\n|]{2,90}?)"
+    r"(?=[\r\n|]|$|[.,;]?[ \t]+(?:d\.?n\.?i\.?|cuit|cuil|dominio|patente|domicilio|titular|infractor)[ \t]*:)"
+)
 FIELD_PATTERNS = {
     "acta": ACT_PATTERN,
     "dominio": r"(?:dominio|patente)\s*:?\s*([a-z]{2}\s?\d{3}\s?[a-z]{2}|[a-z]{3}\s?\d{3})\b",
-    "titular": r"(?:titular|infractor)[ \t]*:[ \t]*([^\n|]{2,90})",
+    "titular": HOLDER_PATTERN,
     "juzgado": r"(juzgado[^\n|]{2,160})",
     "fecha_hecho": r"fecha (?:del )?hecho\s*:?\s*(\d{1,2}/\d{1,2}/\d{4})",
     "fecha_notificacion": r"fecha de recepci[oó]n\s*:?\s*(\d{1,2}/\d{1,2}/\d{4})",
