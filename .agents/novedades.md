@@ -1,3 +1,8 @@
+# 1.7.7
+
+- El panel y la consulta por terminal muestran la observación del caso junto a las fechas, aunque ya haya un vencimiento registrado.
+- Si hay fechas alternativas sin resolver, el análisis las identifica como hipótesis y conserva por separado los plazos comprobados.
+
 # 1.7.6
 
 - El resumen del lote indica por separado cuántas páginas requieren cotejo y cuántas actas tienen dudas por resolver.

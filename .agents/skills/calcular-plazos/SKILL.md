@@ -24,6 +24,8 @@ Los comandos se ejecutan desde la raíz del proyecto. El script usa solo la bibl
 4. **Asuetos locales:** buscar en fuentes oficiales los asuetos provinciales o municipales del partido del juzgado que caigan dentro del plazo y agregarlos con `--excluir`. El script no los conoce.
 5. **Informar** en el análisis (notas para el presentante): el vencimiento con el día de la semana, la norma de la que sale el plazo, la fecha de inicio usada, los días inhábiles que se saltaron y cualquier diferencia con el plazo que informa la notificación.
 
+Si hay cómputos alternativos por datos o criterios que siguen sin resolverse, distinguir cada hipótesis, su fuente y qué permitiría confirmarla. Registrar los escenarios en el análisis y la fecha más temprana de control con su salvedad en `observaciones`. Dejar vacío el vencimiento afectado (`vencimiento_pago_voluntario`, `vencimiento_descargo` o `vencimiento_recurso`) hasta verificar las premisas que permitan elegir un cómputo. Mantener las otras fechas comprobadas. Evitar presentar una hipótesis como vencimiento cierto o afirmar que la presentación está en plazo sin fundamento.
+
 ## Feriados oficiales (se actualizan solos)
 
 - **Fuente:** el JSON oficial que usa `https://www.argentina.gob.ar/feriados`, en `https://www.argentina.gob.ar/sites/default/files/holidays-<año>-es.json`. No hace falta cargarlos a mano.

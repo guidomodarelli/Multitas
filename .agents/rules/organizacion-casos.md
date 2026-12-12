@@ -57,7 +57,7 @@ observaciones: falta la fecha de recepción de la notificación
 - `estado`: `en-preparacion`, `presentado`, `pendiente-resolucion`, `en-recurso`, `resuelto` o `archivado`. Se actualiza cuando el usuario informa que presentó el escrito o que hubo resolución.
 - `tipo_infraccion`: conductas de la jurisdicción separadas por comas.
 - Fechas en formato `AAAA-MM-DD`. Un dato desconocido queda vacío; nunca se inventa. Los vencimientos se calculan con la skill `calcular-plazos` y solo se completan cuando la fecha de notificación fehaciente es conocida.
-- `observaciones`: una línea con lo que falta para controlar el plazo o con el dato relevante del estado.
+- `observaciones` contiene una línea con lo que falta para controlar el plazo o el dato relevante del estado. Si hay varias hipótesis, registrar ahí la referencia de control más temprana y qué falta resolver. Mantener vacío el vencimiento incierto y conservar los que estén respaldados. La salvedad debe seguir visible al mostrar las demás fechas.
 - Al empezar a trabajar en un caso, o cuando el usuario pregunta qué está pendiente, ejecutar `python .agents/scripts/estado_casos.py` (con `--todos` incluye los casos cerrados; con `--alertas` muestra solo los vencidos, urgentes y sin fecha) e informar las alertas.
 
 ## Nombres
