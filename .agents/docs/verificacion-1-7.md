@@ -1,6 +1,6 @@
 # Verificación por criterio de la serie 1.7
 
-El [último ensayo](#ensayo-177) distingue los resultados de la versión nueva de las limitaciones históricas. La [guía del piloto](piloto.md) identifica las comprobaciones pendientes en equipos nativos.
+El [último ensayo](#ensayo-178) distingue los resultados de la versión nueva de las limitaciones históricas. La [guía del piloto](piloto.md) identifica las comprobaciones pendientes en equipos nativos.
 
 ## Ensayo 1.7.0
 
@@ -235,3 +235,24 @@ Se repitieron el ensayo de [dos usuarios de Linux](#dos-usuarios-en-linux) por a
 |---|---:|---|---|
 | Windows x64 | 50.663.424 | `0e84e1e38aa042afdcf3530c26fc46225aa3ff4d5bec3ed447ce925a9f4aca69` | `0bf093b76d612c52fd1810065447fa25f3a472ebb498b0ab75920c7e312d98ae` |
 | Linux x64 | 73.220.256 | `32e5ea78960cce4ee024908cc20db9a509effff39f176a37b7e89d1df814f54c` | `986bb22c0c3319fed5c55f1bbc0a09ab1863e4e9b3be32572461649f60b9f9a9` |
+
+## Ensayo 1.7.8
+
+El 12/12/2026 se ejercitó el [cierre de lecturas temporales](https://github.com/guidomodarelli/Redaccion-de-actas/commit/9c022b25f3954340ff6cc9f5534d7fc45c3a8d69). En los ejercicios anteriores se encontraron cuatro carpetas automáticas con texto, metadatos y páginas de los PDF ficticios. Antes de retirar cada carpeta se reprodujo la extracción desde su original y se cotejaron los cuatro archivos.
+
+| Ejercicio | Procedimiento y resultado |
+|---|---|
+| Cierre ordinario | Las [pruebas del extractor](../tests/test_extraer_acta.py) ejecutan `extraer`, `ampliar` y `finalizar` en procesos separados. Desaparecieron el directorio de trabajo y la ampliación. La huella del original no cambió. El [recorrido instalado](../tests/recorrido.py) vuelve a comprobarlo antes del traslado al expediente. |
+| Error y cancelación | Un PDF dañado no dejó directorios. En Linux se generó un PDF sintético de 120 páginas y se interrumpió el proceso después de aparecer la primera imagen de trabajo. Se probó por separado con `SIGINT` y `SIGTERM`. Ambos procesos salieron con código 130, sin archivos temporales y sin alterar la huella de entrada. |
+| Protección de otros archivos | Se ensayaron una carpeta elegida con `--salida`, un texto editado, una nota añadida y un enlace. El cierre rechazó esos casos y conservó los archivos. Tras interrumpir el retiro de una lectura legítima se pudo reanudar el cierre de las piezas restantes. |
+| Ampliación interrumpida | La [corrección 53bda5e](https://github.com/guidomodarelli/Redaccion-de-actas/commit/53bda5ef270d444107f7adb528686a4a52cc78bd) registra la huella pendiente antes del reemplazo. En Linux se fijó un límite de 214 bytes por archivo solo en el proceso de ampliación del área `0 0 4 4`. Se probó sin imagen previa y con una anterior de `0 0 6 6`. Antes, la imagen se publicaba aunque fallara el inventario y quedaba bloqueado el cierre. En el paquete corregido se preservó el estado previo y funcionaron el reintento y el cierre en ambos casos. La suite también interrumpe la confirmación después de publicar la imagen y comprueba que no se admitan imágenes ajenas. |
+| Cierre antes de pedir un dato | En la primera compilación de ensayo de 1.7.8 en Linux, dos instalaciones independientes recibieron el PDF con autoridades distintas. Claude Code y Codex detectaron el conflicto y mantuvieron la entrada. Se verificó que no quedaron imágenes de las páginas ni inventarios temporales y que no se creó un expediente. |
+
+Una interrupción abrupta después de publicar la lectura y antes de ejecutar el cierre puede impedir que el agente termine la limpieza. La [guía de análisis](../skills/analizar-acta/SKILL.md) explica cómo retomar solo la lectura propia. No se realiza un borrado general del directorio temporal del equipo.
+
+En la compilación corregida de Linux x64 pasaron 205 pruebas con Python 3.14.10 y otras 205 con Python 3.10.22. En Windows bajo Wine pasaron 196 y se omitieron nueve, ocho exclusivas de POSIX y una que requiere permisos de creación de enlaces. En Linux y bajo Wine se verificaron el arranque, el recorrido de 1.6.3 a 1.7.8, la lectura, el cierre de los temporales, la corrección, las exportaciones, la reversión y el retiro sin alterar el original. Se repitió el aislamiento entre dos usuarios en Linux. Se cotejaron los 72 recursos autorizados y el inventario completo de 861 archivos de Windows y 1.402 de Linux. Se mantiene el [límite del ensayo sobre plazos](#diferencia-de-plazos-y-verificación-posterior).
+
+| Plataforma | Bytes del instalador | SHA-256 del instalador | SHA-256 del paquete de actualización |
+|---|---:|---|---|
+| Windows x64 | 50.666.496 | `d8b2561abf97a8ea06402560ec302c9c10be8347b401a40ad83b9a75801dd478` | `29c49c449b74c741c01db9cbf0aa6aed3cc8829b03ef2ea31e7b223478d8a2e2` |
+| Linux x64 | 73.224.352 | `d563cdec4d90ee8d3d98ff505316cb1471f6d6080693f3d882f48393e26a722d` | `a4483b1ee02eff0e69f4262f11a9c903418e54f2d074cb5dc139378f25c3033c` |

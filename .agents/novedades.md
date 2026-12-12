@@ -1,3 +1,8 @@
+# 1.7.8
+
+- El asistente retira el texto y las imágenes temporales al terminar la lectura del acta, incluso si necesita pedirte una aclaración.
+- Si modificaste la carpeta temporal o guardaste una copia por separado, se conserva tu trabajo.
+
 # 1.7.7
 
 - El panel y la consulta por terminal muestran la observación del caso junto a las fechas, aunque ya haya un vencimiento registrado.

@@ -3,6 +3,8 @@
 import json
 import os
 import subprocess
+import tempfile
+from pathlib import Path
 
 from expediente import ACT, CASE, FIELDS, create_case, write_analysis
 from motor.storage import digest
@@ -16,13 +18,16 @@ def exercise_chat_commands(program, interpreter, data):
         raise ValueError("El recorrido de prueba requiere un archivo vacío.")
     environment = dict(os.environ, PATH=str(program / "sin-herramientas"), PYTHONIOENCODING="utf-8")
 
-    def command(script, *arguments, expected=0):
+    def command(script, *arguments, expected=0, temporary=None):
+        settings = environment.copy()
+        if temporary is not None:
+            settings.update(TMPDIR=temporary, TMP=temporary, TEMP=temporary)
         process = subprocess.run(
             [str(interpreter), "-B", "-X", "utf8", script, *map(str, arguments)],
             capture_output=True,
             text=True,
             encoding="utf-8",
-            env=environment,
+            env=settings,
             cwd=program,
             timeout=45,
             check=False,
@@ -47,10 +52,15 @@ def exercise_chat_commands(program, interpreter, data):
         )
         document.save(original)
     checksum = digest(original)
-    extracted = data / ".privado/lectura"
-    command(".agents/skills/analizar-acta/scripts/extraer_acta.py", "extraer", original, "--salida", extracted)
-    if ACT not in (extracted / "texto.txt").read_text(encoding="utf-8"):
-        raise ValueError("El PDF sintético no conservó el número literal.")
+    reader = ".agents/skills/analizar-acta/scripts/extraer_acta.py"
+    with tempfile.TemporaryDirectory() as temporary:
+        command(reader, "extraer", original, temporary=temporary)
+        [extracted] = Path(temporary).glob("acta_*")
+        if ACT not in (extracted / "texto.txt").read_text(encoding="utf-8"):
+            raise ValueError("El PDF sintético no conservó el número literal.")
+        command(reader, "finalizar", extracted, temporary=temporary)
+        if any(Path(temporary).iterdir()) or digest(original) != checksum:
+            raise ValueError("No se retiró la lectura o cambió el original.")
     # El texto de prueba representa la salida editorial de la primera lectura, no un dictamen.
     path, review = create_case(data)
     (path.parent / "aviso.txt").unlink()

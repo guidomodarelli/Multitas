@@ -2,6 +2,9 @@
 import contextlib
 import io
 import json
+import os
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -88,6 +91,139 @@ class ExtractActaTest(unittest.TestCase):
         with self.assertRaises(SystemExit) as raised:
             quiet(extraer_acta.extract_acta, broken, self.directory / "salida")
         self.assertIn("no se pudo abrir el PDF", str(raised.exception))
+
+    def run_extractor(self, *arguments, success=True, python_options=()):
+        scratch = self.directory / "temporal"
+        scratch.mkdir(exist_ok=True)
+        result = subprocess.run(
+            [sys.executable, "-B", "-X", "utf8", *python_options, extraer_acta.__file__, *map(str, arguments)],
+            env={**os.environ, "TMPDIR": str(scratch), "TMP": str(scratch), "TEMP": str(scratch)},
+            text=True, encoding="utf-8", capture_output=True, timeout=30,
+        )
+        self.assertEqual(result.returncode == 0, success, result.stderr)
+        return scratch
+
+    def test_finalizar_retira_la_lectura_y_el_zoom_sin_tocar_el_pdf(self):
+        original = digest(self.pdf_path)
+        scratch = self.run_extractor("extraer", self.pdf_path)
+        [folder] = scratch.glob("acta_*")
+        self.assertIn(ACTA_TEXT, (folder / "texto.txt").read_text(encoding="utf-8"))
+        self.run_extractor("ampliar", folder / "imagen-1-1.png", 0, 0, 40, 40)
+        self.assertTrue((folder / "imagen-1-1-ampliada.png").is_file())
+        self.run_extractor("finalizar", folder)
+        self.assertEqual(list(scratch.iterdir()), [])
+        self.assertEqual(digest(self.pdf_path), original)
+
+    def test_una_extraccion_fallida_no_deja_archivos_ni_directorios(self):
+        damaged = self.directory / "error.pdf"
+        damaged.write_text("archivo dañado", encoding="utf-8")
+        scratch = self.run_extractor("extraer", damaged, success=False)
+        self.assertEqual(list(scratch.iterdir()), [])
+        self.assertEqual(damaged.read_text(encoding="utf-8"), "archivo dañado")
+
+    def interrupt_enlargement(self, *, regenerate=False):
+        # El intérprete hijo interrumpe el reemplazo real del inventario después de publicar el PNG.
+        script = """
+import runpy
+import sys
+from pathlib import Path
+sys.argv = sys.argv[1:]
+folder = Path(sys.argv[2]).resolve().parent
+published = False
+def interrupt(event, arguments):
+    global published
+    if event == "os.rename":
+        destination = Path(arguments[1])
+        if destination == folder / "pagina-1-ampliada.png":
+            published = True
+        elif published and destination == folder / ".lectura.json":
+            raise KeyboardInterrupt
+sys.addaudithook(interrupt)
+runpy.run_path(sys.argv[0], run_name="__main__")
+"""
+        scratch = self.run_extractor("extraer", self.pdf_path)
+        [folder] = scratch.glob("acta_*")
+        image = folder / "pagina-1.png"
+        if regenerate:
+            self.run_extractor("ampliar", image, 0, 0, 6, 6)
+        self.run_extractor("ampliar", image, 0, 0, 4, 4, success=False, python_options=("-c", script))
+        enlarged = folder / "pagina-1-ampliada.png"
+        self.assertEqual(pymupdf.Pixmap(str(enlarged)).width, 8)
+        return enlarged
+
+    def test_finalizar_una_ampliacion_interrumpida_al_confirmar_el_inventario(self):
+        enlarged = self.interrupt_enlargement()
+        folder = enlarged.parent
+        self.run_extractor("finalizar", folder)
+        self.assertEqual(list(folder.parent.iterdir()), [])
+
+    def test_reintentar_una_ampliacion_interrumpida_al_reemplazar_otra(self):
+        enlarged = self.interrupt_enlargement(regenerate=True)
+        folder = enlarged.parent
+        self.run_extractor("ampliar", folder / "pagina-1.png", 0, 0, 8, 8)
+        self.assertEqual(pymupdf.Pixmap(str(enlarged)).width, 16)
+        self.run_extractor("finalizar", folder)
+        self.assertEqual(list(folder.parent.iterdir()), [])
+
+    def test_ampliacion_interrumpida_no_autoriza_otras_imagenes_ni_ediciones(self):
+        enlarged = self.interrupt_enlargement()
+        folder = enlarged.parent
+        foreign = folder / "pagina-2-ampliada.png"
+        foreign.write_bytes(enlarged.read_bytes())
+        self.run_extractor("finalizar", folder, success=False)
+        self.assertEqual(foreign.read_bytes(), enlarged.read_bytes())
+        foreign.unlink()
+        enlarged.write_bytes(b"cambio")
+        self.run_extractor("finalizar", folder, success=False)
+        self.assertEqual(enlarged.read_bytes(), b"cambio")
+        self.assertTrue((folder / "texto.txt").exists())
+
+    def test_cancelar_una_lectura_parcial_la_descarta_sin_publicarla(self):
+        from motor.extractions import extraction_directory
+
+        with self.assertRaises(KeyboardInterrupt):
+            with extraction_directory() as (working, final):
+                (working / "texto.txt").write_text("lectura parcial", encoding="utf-8")
+                raise KeyboardInterrupt()
+        self.assertFalse(working.parent.exists())
+        self.assertFalse(final.exists())
+
+    def test_reintento_despues_de_un_cierre_parcial(self):
+        scratch = self.run_extractor("extraer", self.pdf_path)
+        [folder] = scratch.glob("acta_*")
+        (folder / "texto.txt").unlink()
+        self.run_extractor("finalizar", folder)
+        self.assertEqual(list(scratch.iterdir()), [])
+        self.assertTrue(self.pdf_path.exists())
+
+    @unittest.skipIf(os.name == "nt", "La creación de enlaces en Windows requiere permisos específicos")
+    def test_finalizar_no_sigue_enlaces_ni_borra_los_otros_archivos(self):
+        scratch = self.run_extractor("extraer", self.pdf_path)
+        [folder] = scratch.glob("acta_*")
+        saved = self.directory / "original.txt"
+        (folder / "texto.txt").rename(saved)
+        (folder / "texto.txt").symlink_to(saved)
+        self.run_extractor("finalizar", folder, success=False)
+        self.assertIn(ACTA_TEXT, saved.read_text(encoding="utf-8"))
+        self.assertTrue((folder / "pagina-1.png").is_file())
+
+    def test_salida_elegida_archivos_agregados_y_ediciones_quedan_protegidos(self):
+        chosen = self.directory / "acta_elegida"
+        self.run_extractor("extraer", self.pdf_path, "--salida", chosen)
+        self.run_extractor("finalizar", chosen, success=False)
+        self.assertTrue((chosen / "texto.txt").exists())
+        scratch = self.run_extractor("extraer", self.pdf_path)
+        [folder] = scratch.glob("acta_*")
+        personal = folder / "nota.md"
+        personal.write_text("Conservar", encoding="utf-8")
+        self.run_extractor("finalizar", folder, success=False)
+        self.assertTrue((folder / "pagina-1.png").is_file())
+        self.assertEqual(personal.read_text(encoding="utf-8"), "Conservar")
+        personal.rename(self.directory / "nota.md")
+        (folder / "texto.txt").write_text("Cambio", encoding="utf-8")
+        self.run_extractor("finalizar", folder, success=False)
+        self.assertEqual((folder / "texto.txt").read_text(encoding="utf-8"), "Cambio")
+        self.assertTrue((folder / "pagina-1.png").exists())
 
     def test_zoom_uses_pixel_coordinates_of_the_original_image(self):
         output = self.directory / "ampliada.png"
