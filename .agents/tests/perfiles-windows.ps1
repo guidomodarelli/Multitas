@@ -3,6 +3,15 @@ $ErrorActionPreference = 'Stop'
 if ($env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or $env:RUNNER_OS -ne 'Windows' -or $env:GITHUB_ACTIONS -ne 'true') {
     throw 'Esta prueba requiere un ejecutor de Windows descartable de GitHub'
 }
+# Preparar el perfil real sin necesitar una sesión gráfica interactiva.
+Add-Type -TypeDefinition @'
+using System.Runtime.InteropServices;
+using System.Text;
+public static class TrialProfile {
+    [DllImport("userenv.dll", CharSet = CharSet.Unicode, ExactSpelling = true)]
+    public static extern int CreateProfile(string sid, string name, StringBuilder path, uint size);
+}
+'@
 $group = Get-LocalGroup -SID 'S-1-5-32-545'
 $identifier = [guid]::NewGuid().ToString('N').Substring(0, 10)
 $accounts = @("ActasA$identifier", "ActasB$identifier")
@@ -20,6 +29,9 @@ try {
         if ($user.SID -notin (Get-LocalGroupMember -Group $group).SID) {
             Add-LocalGroupMember -Group $group -Member $user
         }
+        $profilePath = [System.Text.StringBuilder]::new(260)
+        $result = [TrialProfile]::CreateProfile($user.SID.Value, $account, $profilePath, $profilePath.Capacity)
+        if ($result -ne 0) { throw "No se pudo inicializar el perfil descartable (HRESULT $result)" }
         $profiles[$account] = [pscredential]::new("$env:COMPUTERNAME\$account", $secret)
     }
     foreach ($action in 'instalar', 'comprobar') {

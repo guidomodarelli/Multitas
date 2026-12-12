@@ -1,5 +1,6 @@
 """Comprobar con el intérprete distribuido una cuenta de ensayo recién creada."""
 
+import csv
 import os
 import subprocess
 import sys
@@ -10,30 +11,29 @@ from motor.release import Installation, verify_installed
 from motor.storage import digest
 
 
-CSIDL_PROFILE = 40
-CSIDL_LOCAL_APPDATA = 28
+PROFILE_LIST = r"SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList"
+USER_FOLDERS = r"Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders"
 
 
 def verify_profile(root, action, account, other):
-    """Probar instalación por usuario y lectura propia después de reinstalar."""
-    # El anfitrión de CI puede heredar variables de la cuenta que lanzó el proceso.
-    # Consultar las carpetas de la identidad cargada, sin apuntar a las de otra cuenta.
-    import ctypes
+    """Comprobar el SID en ejecución y usar las carpetas del perfil registrado por Windows."""
+    import winreg
 
-    def known_folder(identifier):
-        path = ctypes.create_unicode_buffer(260)
-        if ctypes.windll.shell32.SHGetFolderPathW(None, identifier, None, 0, path):
-            raise RuntimeError("No se pudo identificar la carpeta del perfil.")
-        return Path(path.value)
-
-    if os.name != "nt" or known_folder(CSIDL_PROFILE).name.lower() != account.lower():
-        raise RuntimeError("La prueba necesita el perfil descartable indicado.")
-    home = known_folder(CSIDL_PROFILE)
-    local = known_folder(CSIDL_LOCAL_APPDATA)
+    identity = subprocess.check_output(["whoami.exe", "/user", "/fo", "csv", "/nh"], text=True)
+    [name, sid] = next(csv.reader(identity.splitlines()))
+    if name.split("\\")[-1].lower() != account.lower():
+        raise RuntimeError("La identidad en ejecución no es la cuenta de prueba.")
+    with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, PROFILE_LIST + "\\" + sid) as profile:
+        home = Path(os.path.expandvars(winreg.QueryValueEx(profile, "ProfileImagePath")[0]))
+    if not home.is_dir() or home.name.lower() != account.lower():
+        raise RuntimeError("La cuenta no tiene un perfil de prueba independiente.")
+    os.environ["USERPROFILE"] = str(home)
+    with winreg.OpenKey(winreg.HKEY_CURRENT_USER, USER_FOLDERS) as folders:
+        local = Path(os.path.expandvars(winreg.QueryValueEx(folders, "Local AppData")[0]))
     if not local.is_relative_to(home):
         raise RuntimeError("El almacenamiento local no pertenece a la identidad actual.")
     temporary = local / "Temp"
-    temporary.mkdir(exist_ok=True)
+    temporary.mkdir(parents=True, exist_ok=True)
     os.environ.update(USERPROFILE=str(home), LOCALAPPDATA=str(local), TEMP=str(temporary), TMP=str(temporary))
     package = root / "Margen-1.7.9-windows-x64.margen"
     key = (root / "publica.txt").read_text(encoding="ascii").strip()
