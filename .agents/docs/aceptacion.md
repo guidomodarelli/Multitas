@@ -1,6 +1,6 @@
 # Línea A · evidencia de ensayo del 12 de diciembre de 2026
 
-La épica #14 agrupa siete entregas. Las pruebas se hicieron en Linux x64 con archivos sintéticos. Las comprobaciones Windows ejecutaron el binario y el intérprete de Windows con Wine 11.23. El piloto requiere todavía una computadora con Windows nativo. Este registro no habilita venta, publicación de binarios ni migración de datos reales.
+La épica #14 agrupa seis entregas del programa. Las pruebas se hicieron en Linux x64 con archivos sintéticos. Las comprobaciones Windows ejecutaron el binario y el intérprete de Windows con Wine 11.23. El piloto requiere todavía una computadora con Windows nativo. Este registro no habilita publicación de binarios ni migración de datos reales.
 
 ## Qué se pudo reproducir
 
@@ -12,7 +12,6 @@ La épica #14 agrupa siete entregas. Las pruebas se hicieron en Linux x64 con ar
 | A4 · #4 | El extractor distingue dos artículos repetidos y detecta una negación diferente. Se controlaron vigencia, pedido descartado, constancia faltante y una resolución parcial con un punto omitido. Los enlaces de la Ley 13.927, Ley 15.402, Decreto 532/09 y Decreto Ley 8751/77 se actualizaron al comprobar que los anteriores devolvían 404. | Comprobar aplicabilidad y texto nuevamente por caso. Registrar observaciones incluso si perjudican la defensa. |
 | A5 · #5 | Creación y restauración cifrada, rechazo de archivo alterado, cambios posteriores que impiden deshacer una migración, dos versiones de Word y PDF, ZIP de dos adjuntos y rechazo de un tercero. El panel se probó en Chrome a 375 y 1280 píxeles. Se abrió un DOCX con LibreOffice y se verificó el destino del enlace. | Pendientes Word nativo y validación de políticas de respaldo de cada cliente. |
 | A6 · #7 | Ambos ejecutables instalaron una copia privada y procesaron un PDF sintético. Dos paquetes del mismo canal permitieron pasar de 1.6.0 a 1.6.2, volver y retirar la aplicación conservando los datos. Se rechazaron firma, archivo y contenido adicional alterados. Se probó descarga reanudada y arranque fallido. | Faltan firma del editor, equipos objetivo, prueba de permisos y acceso directo en Windows nativo y decisión de publicación. Ver [distribución](distribucion.md). |
-| A7 · #8 | En Chrome a 375 y 1360 píxeles se probaron consulta, registro de interés, orden ficticia, espera, rechazo, acreditación y descarga. Los archivos coincidieron por SHA-256 con la salida firmada. Se verificaron reenvío, duplicado, importe incorrecto, expiración, recuperación, revocación y privacidad entre órdenes. | Solo proveedor local y buzón de ensayo. Aplicar las [condiciones previas](tienda.md) antes de ofrecer un producto real. |
 
 ## Pruebas de herramientas
 
@@ -28,4 +27,4 @@ Se agregaron cinco pruebas para listas anidadas y para recuperación y uso del p
 
 ## Custodia
 
-El instalador, las actualizaciones, las claves de prueba y los buzones quedan fuera de Git. El registro de evidencia no contiene datos de clientes. Para el control de ingreso, soporte, privacidad y reversión consultar [datos y recuperación](datos.md), [distribución](distribucion.md) y [operación comercial](tienda.md).
+El instalador, las actualizaciones, y las claves de prueba quedan fuera de Git. El registro de evidencia no contiene datos de clientes. Para el control de ingreso, soporte, privacidad y reversión consultar [datos y recuperación](datos.md) y [distribución](distribucion.md).

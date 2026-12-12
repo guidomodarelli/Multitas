@@ -1,4 +1,4 @@
-"""El catálogo es el mismo para el análisis documental y para la tienda."""
+"""Catálogo de alcance documental y territorial de cada procedimiento."""
 
 import re
 from dataclasses import dataclass
@@ -18,7 +18,6 @@ class Decision:
     module: str = ""
     version: str = ""
     available: bool = False
-    sale: bool = False
 
 
 def catalog(resources=RESOURCES):
@@ -62,7 +61,7 @@ def catalog(resources=RESOURCES):
 
 
 def coverage(modules, territory, authority, charge, municipality="", procedure=PROCEDURE):
-    """Resolver la combinación exacta. Una instalación compatible no autoriza la venta."""
+    """Resolver la combinación exacta. Una cobertura parcial permite únicamente análisis documental."""
     module = modules.get(territory)
     if not module:
         return Decision("pendiente", "Sin módulo validado para este territorio.")
@@ -79,7 +78,7 @@ def coverage(modules, territory, authority, charge, municipality="", procedure=P
     ]
     if len(matches) != 1 or status == "parcial" or matches[0].get("estado", status) != status:
         return Decision("parcial", "Falta validar esta combinación de autoridad, trámite y conducta.")
-    return Decision(status, "Alcance identificado.", territory, module["version"], True, status == "validado")
+    return Decision(status, "Alcance identificado.", territory, module["version"], True)
 
 
 def select(modules, fields):

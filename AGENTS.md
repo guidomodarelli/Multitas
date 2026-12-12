@@ -47,7 +47,7 @@ juzgados/<juzgado>/<persona>/<acta>/<archivo>
 
 ## Panel opcional
 
-Al pedir el panel, abrir `.agents/scripts/asistente.py panel` con el intérprete de la instalación. Para respaldo y recuperación usar `.agents/docs/datos.md`. Los archivos de desarrollo y de la tienda no se distribuyen con los expedientes.
+Al pedir el panel, abrir `.agents/scripts/asistente.py panel` con el intérprete de la instalación. Para respaldo y recuperación usar `.agents/docs/datos.md`. La distribución incluye solo los recursos aprobados, sin datos de expedientes.
 
 ## Rol en el módulo bonaerense
 
