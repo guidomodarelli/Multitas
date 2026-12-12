@@ -4,7 +4,7 @@ La épica #14 agrupa seis entregas del programa. Las pruebas se hicieron en Linu
 
 ## Evidencia actual por criterio
 
-Consultar [el registro de la versión 1.7.0](verificacion-1-7.md), que identifica los comandos ejecutados, resultados, entornos y límites. La prueba conversacional sobre 1.6.3 se distingue de la prueba de comandos sobre 1.7.0. El cambio de alcance del titular separó la venta manual de las seis entregas del programa.
+El [registro de la serie 1.7](verificacion-1-7.md) distingue las conversaciones con los dos agentes, los ensayos del instalador y las pruebas de scripts en cada versión. La [guía del piloto](piloto.md) indica qué falta registrar en los equipos objetivo. La entrega manual quedó a cargo del titular, fuera de las seis entregas del programa.
 
 ## Qué se pudo reproducir
 
