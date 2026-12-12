@@ -10,6 +10,8 @@ Historial de las instrucciones generales del usuario que fijaron o cambiaron una
 
 | Fecha | Decisión | Dónde quedó | Commit | Reemplaza |
 |---|---|---|---|---|
+| 12/12/2026 | Unificar los cómputos de Claude Code y Codex mediante la misma sede y la comparación de escenarios. | skills/calcular-plazos y skills/analizar-acta | Commit que incorpora esta fila | Exclusión local exclusivamente manual |
+| 12/12/2026 | Definir Windows y macOS como plataformas objetivo del producto. | docs/piloto.md y docs/distribucion.md | Commit que incorpora esta fila | Propuesta inicial de Windows |
 | 12/12/2026 | Conservar la VM de ensayo y documentar cómo repetir las pruebas de Windows desde Linux sin sobrescribirla. | docs/windows-desde-linux.md y docs/piloto.md | Commit que incorpora esta fila | — |
 | 11/12/2026 | Autorizar el remoto configurado `guidomodarelli/Redaccion-de-actas` para publicar los cambios del proyecto. | `scripts/versionar_cambios.py` y `rules/revision-y-versionado.md` | Commit que incorpora esta fila | Destino anterior `consultoriojuridicoo/Redaccion-de-actas` |
 | 11/12/2026 | Automatizar el commit y push validados con hooks compartidos y ofrecer un script para cambios pendientes ya autorizados. | `hooks/versionar-cambios.sh`, `scripts/versionar_cambios.py`, `rules/revision-y-versionado.md`, configuraciones de Claude Code y Codex | Commit que incorpora esta fila | Ejecución manual por el agente al cierre (63e3d83, cf856eb) |

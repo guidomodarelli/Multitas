@@ -256,3 +256,34 @@ En la compilación corregida de Linux x64 pasaron 205 pruebas con Python 3.14.10
 |---|---:|---|---|
 | Windows x64 | 50.666.496 | `d8b2561abf97a8ea06402560ec302c9c10be8347b401a40ad83b9a75801dd478` | `29c49c449b74c741c01db9cbf0aa6aed3cc8829b03ef2ea31e7b223478d8a2e2` |
 | Linux x64 | 73.224.352 | `d563cdec4d90ee8d3d98ff505316cb1471f6d6080693f3d882f48393e26a722d` | `a4483b1ee02eff0e69f4262f11a9c903418e54f2d074cb5dc139378f25c3033c` |
+
+### Cómputo compartido del 12/12/2026
+
+En el [ejemplo sintético de La Plata](../tests/acta_sintetica.py) la fecha de recepción y la impresa en el cupón difieren. Para comparar, usar la [misma guía](../skills/calcular-plazos/SKILL.md) en Claude Code y Codex y ejecutar desde la raíz de cada copia de ensayo.
+
+```bash
+python .agents/skills/calcular-plazos/scripts/calcular_plazo.py --comparar-pba --desde 07/10/2026 --cupon 17/11/2026 --sede jait-la-plata
+```
+
+La [Resolución 516/2026, artículo 1](https://normas.gba.gob.ar/documentos/7KDNZ4cz.pdf) y su [anexo](https://normas.gba.gob.ar/anexos/descargar/o6mgmP17.pdf) identifican el 19/11/2026 como día no laborable local de la administración pública. El calendario de la sede lo aplica en ambos tramos. La comparación del [artículo 35 del reglamento](https://normas.gba.gob.ar/documentos/6RALZtnb.html) usa los tramos de 30 y 15 días para este ensayo.
+
+| Hipótesis | Pago o inicio alternativo | Descargo |
+|---|---|---|
+| Recepción, hábiles en la sede | 25/11 | 18/12 |
+| Cupón, hábiles en la sede | 17/11 | 14/12 |
+| Recepción, corridos | 06/11 | 24/11 |
+| Cupón, corridos | 17/11 | 02/12 |
+
+Con todas las hipótesis abiertas, el primer control de pago es el 06/11 y el de descargo el 24/11. Son fechas preventivas del ensayo. No se registra un vencimiento cierto. El 17/12 aparece al usar el calendario general en lugar del local. Los [controles de regresión](../tests/test_calcular_plazo.py) verifican el límite territorial y temporal, el cómputo conjunto y el rechazo de fechas contradictorias.
+
+### Actualización de 1.8.1 a 1.8.2 en Windows 11
+
+El 12/12/2026 se usó una copia independiente del disco, TPM y variables UEFI del [ensayo en Windows 11 x64](windows-desde-linux.md), compilación 26300.9457, sin red. Para poder iniciar la versión anterior se instaló en esa copia [Visual C++ Redistributable x64 de Microsoft](https://learn.microsoft.com/es-es/cpp/windows/latest-supported-vc-redist/) 14.52.37025. El equipo original quedó intacto.
+
+Con el intérprete incluido en 1.8.2, ejecutar [aceptacion.py](../distribucion/aceptacion.py) sobre los dos paquetes de ensayo y la clave pública del mismo canal, en ese orden. Se utilizó una carpeta temporal vacía. El proceso devolvió código 0. Se activó 1.8.1, se actualizó a 1.8.2 y se verificó el acceso a la ubicación previa. Pasaron ingreso, contradicción, corrección, PDF, Word, reversión a 1.8.1 y desinstalación con la huella del original intacta. Es una prueba nativa del motor de instalación, sin conversación con modelos ni interacción manual con la pantalla de actualización.
+
+| Archivo de ensayo | SHA-256 |
+|---|---|
+| Paquete Windows 1.8.1 | `7998c86f7e92c04f30fe11f1e09fe330d19274921a3b14bf9296a643cb47357b` |
+| Paquete Windows 1.8.2 | `44f6bbae4e3d30985cfa8b6c14856b50cba0596d0380a54e00f5e99c1712a789` |
+| Captura privada del resultado | `48e8022092da62a27cab5e0efd59c42aa9c6c7a8a632656005abfed3ff276a7b` |

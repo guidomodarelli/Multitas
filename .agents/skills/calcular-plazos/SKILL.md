@@ -13,15 +13,24 @@ Los comandos se ejecutan desde la raíz del proyecto. El script usa solo la bibl
 
 1. **Identificar el plazo en la norma verificada** (skill `verificar-normativa`): cantidad de días, si son hábiles o corridos y desde cuándo corren. Por ejemplo, el art. 35 inc. G del Decreto 532/09 fija 30 días para el pago voluntario desde la notificación y 15 días para el descargo desde el día siguiente al vencimiento del pago voluntario.
 2. **Confirmar la fecha de inicio** con un documento: la fecha de recepción de la notificación (aviso de retorno, sobre, captura del correo). Si no consta, preguntarla al usuario con la herramienta de preguntas (ver `AGENTS.md`); no suponerla.
-3. **Calcular:**
+3. **Usar un calendario común para todo el expediente.** Seleccionar la sede por la autoridad de juzgamiento confirmada. No usar el domicilio del titular ni el lugar de la infracción. Si hay contradicción documental, resolverla antes de elegir sede. Para el Juzgado Administrativo de Infracciones de Tránsito de La Plata usar siempre `--sede jait-la-plata` en cada tramo. El [registro local](references/asuetos-pba.json) incluye el 19/11/2026 solo para esa sede según el [artículo 1 de la Resolución 516/2026](https://normas.gba.gob.ar/documentos/7KDNZ4cz.pdf) y su [anexo](https://normas.gba.gob.ar/anexos/descargar/o6mgmP17.pdf). Revisar otras exclusiones en fuentes oficiales y pasar las adicionales en `--excluir`. Para sedes sin registro usar `--sede general` con los asuetos que correspondan, previa verificación.
+
+   **Si se discute el cómputo bonaerense de 30 y 15 días**, tanto Claude Code como Codex deben ejecutar una sola comparación con la recepción acreditada y, si existe, la fecha del cupón. Omitir `--cupon` si no hay fecha impresa. No elegir entre los resultados por criterio del agente. Si una constancia o norma descarta una hipótesis, descartarla con su fundamento antes de registrar controles. Si la recepción es posterior al cupón, aclarar la discrepancia documental. Una citación posterior o una ampliación requieren revisar el inicio por separado.
+
    ```bash
-   python .agents/skills/calcular-plazos/scripts/calcular_plazo.py --desde <DD/MM/AAAA> --dias <N> --tipo habiles|corridos [--excluir <DD/MM/AAAA>,...]
+   python .agents/skills/calcular-plazos/scripts/calcular_plazo.py --comparar-pba --desde <recepción> --cupon <fecha> --sede <sede> [--excluir <fechas>]
+   ```
+
+   Conservar las hipótesis, el calendario aplicado y la fecha de control más temprana de cada etapa aún plausible en observaciones. No sustituir esa fecha por la última ni confirmar un vencimiento sin respaldo. Si el régimen está comprobado, calcular únicamente el plazo aplicable.
+
+4. **Calcular un plazo individual.**
+   ```bash
+   python .agents/skills/calcular-plazos/scripts/calcular_plazo.py --desde <DD/MM/AAAA> --dias <N> --tipo habiles|corridos --sede <sede> [--excluir <DD/MM/AAAA>,...]
    ```
    - El día de `--desde` no se cuenta: el plazo corre desde el día siguiente.
    - **Hábiles:** se saltan sábados, domingos, feriados nacionales, días no laborables con fines turísticos, feriados especiales que alcanzan a la Provincia, y los días de `--excluir`.
    - **Corridos:** se cuentan todos los días; si el vencimiento cae en un día inhábil, se corre al siguiente hábil.
    - **Plazos encadenados** (pago voluntario y después descargo): calcular el primero y usar su vencimiento como `--desde` del segundo.
-4. **Asuetos locales:** buscar en fuentes oficiales los asuetos provinciales o municipales del partido del juzgado que caigan dentro del plazo y agregarlos con `--excluir`. El script no los conoce.
 5. **Informar** en el análisis (notas para el presentante): el vencimiento con el día de la semana, la norma de la que sale el plazo, la fecha de inicio usada, los días inhábiles que se saltaron y cualquier diferencia con el plazo que informa la notificación.
 
 Si la fecha impresa y la recepción conducen a resultados distintos, aplicar `alcance.md`. Comparar el cupón, el aviso y las constancias de entrega. Si falta un hecho que la persona pueda conocer, preguntar, por ejemplo, «El cupón indica <fecha> y el aviso registra la recepción el <fecha>. Para revisar el plazo de defensa, ¿recibiste después otra citación para hacer el descargo? Si la recibiste, ¿cuándo te llegó y podés adjuntarla?». Adaptar la pregunta a lo que ya aportó. Una respuesta negativa no acredita por sí sola la inexistencia de una actuación. No pedir que decida entre días hábiles y corridos ni que seleccione una fecha calculada.

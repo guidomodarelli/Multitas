@@ -14,7 +14,7 @@ Reglas del cómputo (ver la skill calcular-plazos):
 Feriados (se actualizan solos):
   - Fuente: el JSON oficial que usa https://www.argentina.gob.ar/feriados
     (https://www.argentina.gob.ar/sites/default/files/holidays-<año>-es.json).
-  - Se guardan en references/feriados-<año>.json. Si falta el año, o el año en curso o uno futuro se
+  - La referencia inicial está en references/ y la actualización en .privado/calendarios/. Si falta el año, o el año en curso o uno futuro se
     consultó hace más de REFRESH_AFTER_DAYS días, se descargan de nuevo.
   - Si la descarga falla y hay datos guardados, se usan con un aviso. Si no hay datos (por ejemplo, el
     Gobierno todavía no publicó el año), no calcula: nunca supone los feriados.
@@ -154,11 +154,31 @@ def load_holidays(year, holidays_directory=HOLIDAYS_DIRECTORY, today=None, downl
     return {date.fromisoformat(entry["fecha"]): entry["motivo"] for entry in cached["inhabiles"]}
 
 
+LOCAL_CALENDAR = HOLIDAYS_DIRECTORY / "asuetos-pba.json"
+PAYMENT_DAYS = 30
+DEFENSE_DAYS = 15
+
+
+def local_holidays(office):
+    """Aplicar únicamente las exclusiones documentadas para la sede administrativa elegida."""
+    if not office or office == "general":
+        return {}
+    try:
+        records = json.loads(LOCAL_CALENDAR.read_text(encoding="utf-8"))[office]
+        return {
+            date.fromisoformat(day): f"{item['motivo']} ({item['fuente']} y {item['anexo']})"
+            for day, item in records.items()
+        }
+    except (OSError, KeyError, ValueError, TypeError, AttributeError) as error:
+        raise ValueError(f"No se pudo verificar el calendario local de {office}. Revisá la sede y sus fuentes.") from error
+
+
 class NonWorkingDays:
     """Días inhábiles: fines de semana, feriados oficiales por año (carga perezosa) y exclusiones manuales."""
 
-    def __init__(self, extra_excluded=(), holiday_loader=load_holidays):
+    def __init__(self, extra_excluded=(), holiday_loader=load_holidays, *, office=None):
         self.extra_excluded = {day: "excluido manualmente (asueto o día inhábil local)" for day in extra_excluded}
+        self.extra_excluded.update(local_holidays(office))
         self.holiday_loader = holiday_loader
         self.holidays_by_year = {}
 
@@ -199,25 +219,66 @@ def compute_deadline(start, days, kind, non_working_days):
     return current, skipped, moved
 
 
+def compare_pba(received, coupon, calendar):
+    """Comparar hipótesis del art. 35 sin elegir el régimen ni confirmar vencimientos."""
+    if coupon and coupon < received:
+        raise ValueError("El cupón es anterior a la recepción. Revisá las constancias antes de calcular.")
+    scenarios = []
+    for kind in (BUSINESS_DAYS, CALENDAR_DAYS):
+        payment = compute_deadline(received, PAYMENT_DAYS, kind, calendar)[0]
+        defense = compute_deadline(payment, DEFENSE_DAYS, kind, calendar)[0]
+        scenarios.append((kind, payment, defense, "recepción"))
+        if coupon:
+            alternative = compute_deadline(coupon, DEFENSE_DAYS, kind, calendar)[0]
+            scenarios.append((kind, coupon, alternative, "cupón"))
+    return scenarios
+
+
+def print_comparison(received, coupon, calendar):
+    scenarios = compare_pba(received, coupon, calendar)
+    print("Hipótesis de control. Vencimientos sin confirmar.")
+    for kind, payment, defense, origin in scenarios:
+        print(f"{origin}, {KIND_LABELS[kind]}: pago {format_date(payment)}, descargo {format_date(defense)}.")
+    for label, position in (("pago", 1), ("descargo", 2)):
+        earliest = min(row[position] for row in scenarios)
+        print(f"Control preventivo de {label}: {format_date(earliest)}.")
+    last = max(row[2] for row in scenarios)
+    for day, reason in sorted(calendar.extra_excluded.items()):
+        if received < day <= last:
+            print(f"Exclusión local: {format_date(day)} — {reason}.")
+
+
 def main(arguments=None):
     parser = argparse.ArgumentParser(description="Calcula el vencimiento de un plazo con los feriados oficiales.")
     parser.add_argument("--desde", type=parse_date, help="Fecha desde la que corre el plazo (no se cuenta), DD/MM/AAAA.")
     parser.add_argument("--dias", type=int, help="Cantidad de días del plazo.")
     parser.add_argument("--tipo", choices=(BUSINESS_DAYS, CALENDAR_DAYS), help="Días hábiles o corridos.")
+    parser.add_argument("--sede", help="Identificador del juzgado con asueto registrado o general.")
+    parser.add_argument("--comparar-pba", action="store_true", help="Comparar escenarios de pago y descargo.")
+    parser.add_argument("--cupon", type=parse_date, help="Fecha impresa del cupón, solo para comparar.")
     parser.add_argument("--excluir", default="", help="Asuetos o días inhábiles locales, separados por coma (DD/MM/AAAA).")
     parser.add_argument("--actualizar", type=int, metavar="AÑO", help="Solo descarga y guarda los feriados oficiales de ese año.")
     options = parser.parse_args(arguments)
+    if options.cupon and not options.comparar_pba:
+        parser.error("--cupon requiere --comparar-pba")
+    if options.comparar_pba and (not options.desde or not options.sede or options.actualizar is not None
+                                 or options.dias is not None or options.tipo):
+        parser.error("--comparar-pba requiere --desde y --sede, sin --actualizar, --dias ni --tipo")
     warnings = []
     try:
         if options.actualizar:
             holidays = load_holidays(options.actualizar, force_refresh=True, warnings=warnings)
             print(f"Feriados oficiales de {options.actualizar} actualizados: {len(holidays)} días inhábiles.")
         else:
-            if options.desde is None or options.dias is None or options.tipo is None:
+            if not options.comparar_pba and (options.desde is None or options.dias is None or options.tipo is None):
                 parser.error("--desde, --dias y --tipo son obligatorios para calcular un plazo")
             extra = [parse_date(text) for text in options.excluir.split(",") if text.strip()]
             loader = lambda year: load_holidays(year, warnings=warnings)  # noqa: E731 (carga con los avisos de esta ejecución)
-            deadline, skipped, moved = compute_deadline(options.desde, options.dias, options.tipo, NonWorkingDays(extra, loader))
+            calendar = NonWorkingDays(extra, loader, office=options.sede)
+            if options.comparar_pba:
+                print_comparison(options.desde, options.cupon, calendar)
+                return 0
+            deadline, skipped, moved = compute_deadline(options.desde, options.dias, options.tipo, calendar)
             print(f"Plazo: {options.dias} días {KIND_LABELS[options.tipo]}, contados desde el día siguiente al {format_date(options.desde)}.")
             print(f"Vencimiento: {format_date(deadline)}.")
             if moved:

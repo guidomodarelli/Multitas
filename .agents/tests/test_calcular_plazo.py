@@ -36,6 +36,47 @@ OFFICIAL_SAMPLE = {
 }
 
 
+class LocalCalendarTest(unittest.TestCase):
+    def setUp(self):
+        self.received = date(2026, 10, 7)
+        self.coupon = date(2026, 11, 17)
+        reference = calcular_plazo.HOLIDAYS_DIRECTORY / "feriados-2026.json"
+        holidays = json.loads(reference.read_text(encoding="utf-8"))["inhabiles"]
+        self.years = {2026: {date.fromisoformat(item["fecha"]): item["motivo"] for item in holidays}}
+
+    def calendar(self, office, extra=()):
+        return calcular_plazo.NonWorkingDays(extra, self.years.__getitem__, office=office)
+
+    def test_office_applies_to_both_stages_without_affecting_general_calendar(self):
+        local = self.calendar("jait-la-plata")
+        actual = calcular_plazo.compare_pba(self.received, self.coupon, local)
+        self.assertEqual(actual, [
+            ("habiles", date(2026, 11, 25), date(2026, 12, 18), "recepción"),
+            ("habiles", self.coupon, date(2026, 12, 14), "cupón"),
+            ("corridos", date(2026, 11, 6), date(2026, 11, 24), "recepción"),
+            ("corridos", self.coupon, date(2026, 12, 2), "cupón"),
+        ])
+        general = calcular_plazo.compare_pba(self.received, None, self.calendar("general"))
+        self.assertEqual(len(general), 2)
+        self.assertEqual(general[0][1:3], (date(2026, 11, 24), date(2026, 12, 17)))
+        self.assertEqual(general[1], actual[2])
+
+    def test_local_holiday_is_dated_and_duplicate_exclusion_preserves_its_source(self):
+        holiday = date(2026, 11, 19)
+        local = self.calendar("jait-la-plata", [holiday])
+        self.assertIn("516/2026", local.reason(holiday))
+        self.assertTrue(self.calendar("general").is_business_day(holiday))
+        self.assertNotIn(date(2027, 11, 19), local.extra_excluded)
+        result, skipped, moved = calcular_plazo.compute_deadline(date(2026, 11, 18), 1, "corridos", local)
+        self.assertEqual((result, len(skipped), moved), (date(2026, 11, 20), 1, True))
+
+    def test_unrecognized_office_and_conflicting_dates_require_clarification(self):
+        with self.assertRaisesRegex(ValueError, "calendario local"):
+            self.calendar("jait-no-identificado")
+        with self.assertRaisesRegex(ValueError, "anterior"):
+            calcular_plazo.compare_pba(self.coupon, self.received, self.calendar("general"))
+
+
 class ComputeDeadlineTest(unittest.TestCase):
     def setUp(self):
         self.non_working = calcular_plazo.NonWorkingDays(holiday_loader=lambda year: HOLIDAYS_2026)
