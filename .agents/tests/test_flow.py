@@ -1,5 +1,6 @@
 """Instalación privada sin Git, con el mismo recorrido desde ambas entradas de skills."""
 
+import shutil
 import sys
 import tempfile
 import unittest
@@ -28,7 +29,13 @@ class IntegratedFlow(unittest.TestCase):
                 path.write_bytes(content)
             write_json(program / "instalacion.json", {"version": "1.6.1"})
             write_json(root / "configuracion.json", {"datos": str(data)})
-            result = exercise_chat_commands(program, Path(sys.executable), data)
+            interpreter = Path(sys.executable)
+            if interpreter.parent.name == "runtime" and any(interpreter.parent.glob("python*._pth")):
+                # La distribución embebida de Windows importa desde rutas relativas al
+                # intérprete. Ubicarlo dentro de la instalación que estamos probando.
+                shutil.copytree(interpreter.parent, program / "runtime")
+                interpreter = program / "runtime" / interpreter.name
+            result = exercise_chat_commands(program, interpreter, data)
             self.assertTrue(all(result.values()))
             self.assertFalse((program / "juzgados").exists())
             self.assertFalse((program / ".git").exists())
