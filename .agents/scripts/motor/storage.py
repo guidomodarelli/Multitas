@@ -117,7 +117,12 @@ class Workspace:
                 yield inside(self.cases, folder.relative_to(self.cases).as_posix())
 
 
+PROJECT_RECEIPT = ".agents/proyecto.json"
+
+
 def configuration(program=PROGRAM):
+    if (program / PROJECT_RECEIPT).is_file():
+        return inside(Path.home(), ".margen/configuracion.json")
     if (program / "instalacion.json").is_file():
         return program.parent.parent / "configuracion.json"
     return program / PRIVATE / "configuracion.json"
@@ -125,6 +130,8 @@ def configuration(program=PROGRAM):
 
 def workspace(program=PROGRAM):
     config = configuration(program)
+    if not config.exists() and (program / PROJECT_RECEIPT).is_file():
+        raise ValueError("Primero pedí preparar el proyecto en el chat.")
     if not config.exists() and not (program / "instalacion.json").exists():
         return Workspace(program)
     settings = read_json(config, {})

@@ -1,0 +1,282 @@
+{
+  ".agents/docs/datos.md": {
+    "origen": ".agents/docs/datos.md",
+    "sha256": "28122158ef51d3aa826157b5e68e2659223493cb217d550604b1c14521430542"
+  },
+  ".agents/novedades.md": {
+    "origen": ".agents/distribucion/cliente/novedades.md",
+    "sha256": "fd2e8a09452ec88ecb7ae6e768699ee68c884affd37ff4e74cc68419a1077411"
+  },
+  ".agents/requisitos.txt": {
+    "origen": ".agents/distribucion/requisitos.txt",
+    "sha256": "f53c26fcdef1a55a227dc99fed4d8ee212d3993cae8a8a7ccf7a7e76d2056eab"
+  },
+  ".agents/rules/alcance.md": {
+    "origen": ".agents/rules/alcance.md",
+    "sha256": "42900f01219702cb73c5eabf710f1bfa10f98f21acae3d2e8574e7af07bc5580"
+  },
+  ".agents/rules/entorno.md": {
+    "origen": ".agents/distribucion/cliente/entorno.md",
+    "sha256": "d3bff4ebdbd1d9d89b5e6263329210ce2597e14cfdb757288f8d3651d66942ac"
+  },
+  ".agents/rules/formato-salida.md": {
+    "origen": ".agents/rules/formato-salida.md",
+    "sha256": "19ef39a7b13c0ba014c14f9f2f627362b4e24a040bf4d5a0970eaada49b1b58d"
+  },
+  ".agents/rules/organizacion-casos.md": {
+    "origen": ".agents/rules/organizacion-casos.md",
+    "sha256": "fc796c7c8dcb96d3a95c274347b1f80d4a0b1fedd0cf4246ca06749b2ac226c1"
+  },
+  ".agents/rules/redaccion-escrito.md": {
+    "origen": ".agents/rules/redaccion-escrito.md",
+    "sha256": "0baa0316c52592031386fd9c8ebb5d512b0d1d925937ed44042ffd46de0c977d"
+  },
+  ".agents/rules/verificacion-normativa.md": {
+    "origen": ".agents/rules/verificacion-normativa.md",
+    "sha256": "b6fbe2ec2be8b4762434d03226ae49bd685d905bca032f05fa634b260a132fd1"
+  },
+  ".agents/scripts/asistente.py": {
+    "origen": ".agents/scripts/asistente.py",
+    "sha256": "2d64317f3795f6d08b84b4e163f269c1413b791b05e218b40fa614dd8dc8a5cc"
+  },
+  ".agents/scripts/comprobar.py": {
+    "origen": ".agents/distribucion/cliente/comprobar.py",
+    "sha256": "a66aa29f67fef667a2e1d4c33f986ecbd9a06d974baf69ccf7698e36e27318de"
+  },
+  ".agents/scripts/estado_casos.py": {
+    "origen": ".agents/scripts/estado_casos.py",
+    "sha256": "19b915983406dce67fd1a5ea8001e85466e254899c240ecdb9346d4bc49e008c"
+  },
+  ".agents/scripts/motor/__init__.py": {
+    "origen": ".agents/scripts/motor/__init__.py",
+    "sha256": "01a8e923e8a2fdaa981a90090b38e676697a41fb482f79ef1662254b241a44d1"
+  },
+  ".agents/scripts/motor/backups.py": {
+    "origen": ".agents/scripts/motor/backups.py",
+    "sha256": "0a4a35dffdcaf088ff025623c2b883678ecb47e6778b20409113e07e1b37876e"
+  },
+  ".agents/scripts/motor/batches.py": {
+    "origen": ".agents/scripts/motor/batches.py",
+    "sha256": "9197ad9f52b1c216875c9de5324aa4607802fc07713d9688405e2426e9daad2b"
+  },
+  ".agents/scripts/motor/constants/__init__.py": {
+    "origen": ".agents/scripts/motor/constants/__init__.py",
+    "sha256": "de9691923f6cf07a224acc24b3fdb008904a0d91cfcf752ddffa78c14b5b2388"
+  },
+  ".agents/scripts/motor/documents.py": {
+    "origen": ".agents/scripts/motor/documents.py",
+    "sha256": "e04a07b306b87d505c93320d3b81952452bd936d358d353362c1d43361b8c90b"
+  },
+  ".agents/scripts/motor/events.py": {
+    "origen": ".agents/scripts/motor/events.py",
+    "sha256": "ba9f0f710288b4c8764367a750ee0c5c7a8c663713c3650513decb555fec701b"
+  },
+  ".agents/scripts/motor/exports.py": {
+    "origen": ".agents/scripts/motor/exports.py",
+    "sha256": "ca892b1798165e9ddc27cdc83d016551aa5dc4f00737e40bd0743cdfb484aeb1"
+  },
+  ".agents/scripts/motor/extractions.py": {
+    "origen": ".agents/scripts/motor/extractions.py",
+    "sha256": "c2ac51015c671809c6984edff273e688ad62ebe2ca1b57982adb877ff412b0e6"
+  },
+  ".agents/scripts/motor/locking.py": {
+    "origen": ".agents/scripts/motor/locking.py",
+    "sha256": "67a8ac219f381e21faf3504ec7033c80e3900336ef7385695fd66b604ed7fbcd"
+  },
+  ".agents/scripts/motor/originals.py": {
+    "origen": ".agents/scripts/motor/originals.py",
+    "sha256": "ad69fbafa2899e36ac69ea8c08f6ec6ba900e8bd2813f28d472e7b9324b3123a"
+  },
+  ".agents/scripts/motor/paths.py": {
+    "origen": ".agents/scripts/motor/paths.py",
+    "sha256": "ed2225d21df96aac9c63a992b27c8f2a979bb51906ae01c033ae348c6470b68c"
+  },
+  ".agents/scripts/motor/pba.py": {
+    "origen": ".agents/scripts/motor/pba.py",
+    "sha256": "c2b6a75f328464a5e989ab0b7c23ae1d0ed9eec49d10bbefea1a02e63873a753"
+  },
+  ".agents/scripts/motor/queries.py": {
+    "origen": ".agents/scripts/motor/queries.py",
+    "sha256": "82e466ceaa442e898c7c788507495cf5cc421ab93b3bebf45d409aec73469a61"
+  },
+  ".agents/scripts/motor/registries.py": {
+    "origen": ".agents/scripts/motor/registries.py",
+    "sha256": "6834f31e2de79af60036af843752d9459247ae42ec47d39fbc81ce9df7f86e08"
+  },
+  ".agents/scripts/motor/retention.py": {
+    "origen": ".agents/scripts/motor/retention.py",
+    "sha256": "2602357d6373f27111db99dbac2c1d15de7553095b2268f73f8829b4812ed9d0"
+  },
+  ".agents/scripts/motor/review.py": {
+    "origen": ".agents/scripts/motor/review.py",
+    "sha256": "62c9a67f955ff6cd2d7a0cbda10b42eb0dcf98dbcf29dc7fc857ac54c1c7f30a"
+  },
+  ".agents/scripts/motor/storage.py": {
+    "origen": ".agents/scripts/motor/storage.py",
+    "sha256": "cc02f2966ab36d32c4f95c930452c418ed88fa6ed8fafe3f20c6f004c1849286"
+  },
+  ".agents/scripts/motor/strategy.py": {
+    "origen": ".agents/scripts/motor/strategy.py",
+    "sha256": "30657df6c935fd92655b7d2d1a7964e47a807f133433e207b51cd34ef97c0dad"
+  },
+  ".agents/scripts/motor/terminal.py": {
+    "origen": ".agents/scripts/motor/terminal.py",
+    "sha256": "a22553dce1f92e70fe203eb343dc593269ce36452450f067607a444b4bf34d76"
+  },
+  ".agents/scripts/motor/territories.py": {
+    "origen": ".agents/scripts/motor/territories.py",
+    "sha256": "1afe4195d3ccd2de7d02e2abf2d703163b8c4278373eb0ab2679707752e1cb18"
+  },
+  ".agents/scripts/motor/word.py": {
+    "origen": ".agents/scripts/motor/word.py",
+    "sha256": "bfea9c85b01445b8ba626489b04add5c7b5f8ee2457f8dbef418fab5d1eec747"
+  },
+  ".agents/scripts/preparar.ps1": {
+    "origen": ".agents/distribucion/cliente/preparar.ps1",
+    "sha256": "5e00a2a79c1893053e26820b7247e65e780de1dab009721d6ca764c36015d3a6"
+  },
+  ".agents/scripts/preparar.sh": {
+    "origen": ".agents/distribucion/cliente/preparar.sh",
+    "sha256": "cdbb92120a62e18240db3f3bec7b6f49633ba903707b921a735baa418684e8a2"
+  },
+  ".agents/scripts/verificar_escritos.py": {
+    "origen": ".agents/scripts/verificar_escritos.py",
+    "sha256": "8ca71ae37aaf67fed58a37ab60d4fbc33e9f1468f6162b96097babcdfe10e6b2"
+  },
+  ".agents/scripts/verificar_rutas.py": {
+    "origen": ".agents/scripts/verificar_rutas.py",
+    "sha256": "d352e0662e67cea7d4e3a2248a59dd053a84659b8f624b02b1344a4ebb07c488"
+  },
+  ".agents/skills/analizar-acta/SKILL.md": {
+    "origen": ".agents/skills/analizar-acta/SKILL.md",
+    "sha256": "014be493f55ea2dc60e3cb819276cf42382ae87d559134acbdab363ebedd19bb"
+  },
+  ".agents/skills/analizar-acta/assets/plantilla-analisis.md": {
+    "origen": ".agents/skills/analizar-acta/assets/plantilla-analisis.md",
+    "sha256": "9e6be56aebe1444c7ffdfda74495d8548faf0194350251acd93e413d28b7ef1d"
+  },
+  ".agents/skills/analizar-acta/scripts/extraer_acta.py": {
+    "origen": ".agents/skills/analizar-acta/scripts/extraer_acta.py",
+    "sha256": "c11697448690edab54736c83fa3a27972ba398c6d61dcf0569bb20d0ad28f256"
+  },
+  ".agents/skills/analizar-resolucion/SKILL.md": {
+    "origen": ".agents/skills/analizar-resolucion/SKILL.md",
+    "sha256": "79ce552c06fa22d76786691de1ee667f1c1b3e1d5be4ce740fe20a7f2772c794"
+  },
+  ".agents/skills/calcular-plazos/SKILL.md": {
+    "origen": ".agents/skills/calcular-plazos/SKILL.md",
+    "sha256": "472c8ce3a59847497af17733932ff2287225618f7307d604b7a0a4ca6bdfd836"
+  },
+  ".agents/skills/calcular-plazos/references/asuetos-pba.json": {
+    "origen": ".agents/skills/calcular-plazos/references/asuetos-pba.json",
+    "sha256": "d3b88251e8b07c756abbbb572d26a4c48c1d95d662e91a313ce07198b0f37b55"
+  },
+  ".agents/skills/calcular-plazos/references/feriados-2025.json": {
+    "origen": ".agents/skills/calcular-plazos/references/feriados-2025.json",
+    "sha256": "e0121f73395669b0fa4cbb55416e154ea07bcf4921bfc685e0627e68caa39a22"
+  },
+  ".agents/skills/calcular-plazos/references/feriados-2026.json": {
+    "origen": ".agents/skills/calcular-plazos/references/feriados-2026.json",
+    "sha256": "eedba664cc6e712324f4b786db4b50ef29f6273ca37f93dbfc7cef5dbcc2f4af"
+  },
+  ".agents/skills/calcular-plazos/scripts/calcular_plazo.py": {
+    "origen": ".agents/skills/calcular-plazos/scripts/calcular_plazo.py",
+    "sha256": "3be90fade076e2e6307334cf83c898ad287eab08d6e97c3d8534603408e41080"
+  },
+  ".agents/skills/generar-pdf/SKILL.md": {
+    "origen": ".agents/skills/generar-pdf/SKILL.md",
+    "sha256": "f7817a7b1e71dcc35210d18c18524a03c26ad24256880d657f2adc2f456722ac"
+  },
+  ".agents/skills/generar-pdf/scripts/md_to_pdf.py": {
+    "origen": ".agents/skills/generar-pdf/scripts/md_to_pdf.py",
+    "sha256": "3b3cb7b26b37304ff3acbadf125236ea8c55b40f8256fddd168e5489d5a95c3f"
+  },
+  ".agents/skills/generar-pdf/scripts/previsualizar_pdf.py": {
+    "origen": ".agents/skills/generar-pdf/scripts/previsualizar_pdf.py",
+    "sha256": "207b8f0b2eee71673fd43a6bdd6d18ecb923c952d9b47c2d1678e86a020b9a56"
+  },
+  ".agents/skills/redactar-descargo/SKILL.md": {
+    "origen": ".agents/skills/redactar-descargo/SKILL.md",
+    "sha256": "0ed98788c1b17b1a442ffeed4a82c0db38858660834f3ce2507006748a98a83d"
+  },
+  ".agents/skills/redactar-descargo/assets/plantilla-descargo.md": {
+    "origen": ".agents/skills/redactar-descargo/assets/plantilla-descargo.md",
+    "sha256": "1e661d1ff098b67ed52c432db57a44336d004b023a3411373a3447ae853a0e2a"
+  },
+  ".agents/skills/redactar-descargo/references/argumentos.md": {
+    "origen": ".agents/skills/redactar-descargo/references/argumentos.md",
+    "sha256": "eaa7391e18961c9e4ff02aa1d817dba809e7d09e93e6b3fe6291a57b80188cf9"
+  },
+  ".agents/skills/revisar-descargo/SKILL.md": {
+    "origen": ".agents/skills/revisar-descargo/SKILL.md",
+    "sha256": "685922ab61788d5537ec5ba0b858d1fce6fc9b42d63d8bc39f45a4aea8ecea24"
+  },
+  ".agents/skills/verificar-normativa/SKILL.md": {
+    "origen": ".agents/skills/verificar-normativa/SKILL.md",
+    "sha256": "a883d5e21ac4a7312685224a012c5acce8340974589beba2cc6cc08833bd526b"
+  },
+  ".agents/skills/verificar-normativa/references/control-cinemometros.md": {
+    "origen": ".agents/skills/verificar-normativa/references/control-cinemometros.md",
+    "sha256": "9aefe074f84ffd7bf763b4d28b22465798b49fb78c110e61a22a1c9b86efe7c5"
+  },
+  ".agents/skills/verificar-normativa/references/fuentes-oficiales.md": {
+    "origen": ".agents/skills/verificar-normativa/references/fuentes-oficiales.md",
+    "sha256": "ad1d9526e5eaf14c6f19ce57ab3cb64ad116c84b698bfcb50c8e4f7389fb4474"
+  },
+  ".agents/skills/verificar-normativa/references/senalizacion.md": {
+    "origen": ".agents/skills/verificar-normativa/references/senalizacion.md",
+    "sha256": "dfd85ad7e6f3975b369c478bb7fd38176c67e378c747b1b3df81f3a5732ca141"
+  },
+  ".agents/skills/verificar-normativa/scripts/extraer_articulo.py": {
+    "origen": ".agents/skills/verificar-normativa/scripts/extraer_articulo.py",
+    "sha256": "1872d4195370430eb7e674530fdde4aedbdb4ea310d443a45173bc90db281734"
+  },
+  ".agents/territorios/ar-b/casos.json": {
+    "origen": ".agents/territorios/ar-b/casos.json",
+    "sha256": "2324c4859bfa3deeba30db713ea0aa4c6781c5a5859260602117924f37f72cde"
+  },
+  ".agents/territorios/ar-b/modulo.json": {
+    "origen": ".agents/territorios/ar-b/modulo.json",
+    "sha256": "3b03953d3a48de1497b3aa7fc6db0eb7850f0bfdba25ba8bed7d90b568667f9d"
+  },
+  ".claude/skills/analizar-acta/SKILL.md": {
+    "origen": ".claude/skills/analizar-acta/SKILL.md",
+    "sha256": "73c8d97552c5f6ff4de89ca9da5925101f2b6f3a14289d888378d3fbb41e3161"
+  },
+  ".claude/skills/analizar-resolucion/SKILL.md": {
+    "origen": ".claude/skills/analizar-resolucion/SKILL.md",
+    "sha256": "c3a68957d5ba839225325921d8c59eb47056c6e44e710dd254d95585ad062dc4"
+  },
+  ".claude/skills/calcular-plazos/SKILL.md": {
+    "origen": ".claude/skills/calcular-plazos/SKILL.md",
+    "sha256": "daaf3cdce988225469b3856dad9c438807b8b984e18865648a961e0abada812b"
+  },
+  ".claude/skills/generar-pdf/SKILL.md": {
+    "origen": ".claude/skills/generar-pdf/SKILL.md",
+    "sha256": "224b4dc22d9db02ab14dda95ad5b0634f7b6febffbdf1b7aef264b57879b6b88"
+  },
+  ".claude/skills/redactar-descargo/SKILL.md": {
+    "origen": ".claude/skills/redactar-descargo/SKILL.md",
+    "sha256": "1f6b65475787e568a4bc8dd995a285ea007897e855f615c8b7e64e29d76dc374"
+  },
+  ".claude/skills/revisar-descargo/SKILL.md": {
+    "origen": ".claude/skills/revisar-descargo/SKILL.md",
+    "sha256": "6810bf6ebb73b4c3b28701537f91d59e99e46457289941796151e3bb06360fac"
+  },
+  ".claude/skills/verificar-normativa/SKILL.md": {
+    "origen": ".claude/skills/verificar-normativa/SKILL.md",
+    "sha256": "050d6cca2e045ce9e727159be5e1414b44f7c0c8a35a62cc76bd2063bbe38146"
+  },
+  "AGENTS.md": {
+    "origen": ".agents/distribucion/cliente/inicio.md",
+    "sha256": "379a96494821f43d5dd68259f20018fce296c016c44fb0168bd579b29cf0bb74"
+  },
+  "CLAUDE.md": {
+    "origen": ".agents/distribucion/cliente/claude.md",
+    "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+  },
+  "EMPEZA-ACA.md": {
+    "origen": ".agents/distribucion/cliente/EMPEZA-ACA.md",
+    "sha256": "2c799084faba590d401878b2efd39b142e4fbf357eb32178c1da22618133d608"
+  }
+}
