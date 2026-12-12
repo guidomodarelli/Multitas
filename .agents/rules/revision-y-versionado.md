@@ -22,22 +22,11 @@ Codex requiere revisar y confiar en las nuevas definiciones de hook desde su int
 
 ## Sincronización con el remoto
 
-El hook `.agents/hooks/sincronizar-remoto.sh` mantiene la rama al día aunque el usuario continúe una conversación sin abrir otra. Se registra en dos eventos, con el nombre del evento como argumento:
+Claude Code (`.claude/settings.json`) y Codex (`.codex/hooks.json`) ejecutan `.agents/hooks/sincronizar-remoto.sh` al abrir, retomar o limpiar la conversación (`SessionStart`) y antes de cada pedido (`UserPromptSubmit`). En Windows, Codex usa `ejecutar-hook.ps1` y Git Bash. La copia del cliente debe estar en `master` con seguimiento de `origin/master`, acceso al repositorio y los hooks habilitados y autorizados. Una rama de desarrollo sigue su propio remoto.
 
-- **`SessionStart`** (matcher `startup|resume|clear`: al abrir, retomar o limpiar una conversación): hace `git fetch` en el momento, integra los commits nuevos e informa siempre el resultado.
-- **`UserPromptSubmit`** (en cada mensaje del usuario): no espera a la red. Integra lo que trajo el fetch anterior y lanza un `git fetch` nuevo en segundo plano, desacoplado del agente, para el mensaje siguiente. Solo informa si integró commits o si no pudo hacerlo. Los commits remotos se detectan, por lo tanto, con un mensaje de demora.
+- Consultar e integrar en el mismo evento. Hacer hasta dos intentos separados por un segundo, con un límite de red por intento de 12 segundos al iniciar y 3 segundos por pedido. Si fallan ambos, avisar, continuar con la copia local y reintentar en el próximo evento. Con el proyecto cerrado no se ejecutan tareas.
+- Si no hay novedades, guardar silencio. Al actualizar, informar la versión, la hora local y un resumen por área sin rutas, datos de expedientes ni títulos de commits. Al publicar una versión del sistema, agregar al inicio de `.agents/novedades.md` un título `# X.Y.Z` y hasta tres viñetas breves en lenguaje simple. El identificador corto de Git distingue cada revisión, incluso si solo cambiaron expedientes. Una sesión nueva permite cargar cambios de configuración e instrucciones.
+- Permitir el avance directo con ediciones locales compatibles. Nunca aplicar un guardado temporal automático ni sobrescribir archivos ignorados. Si las ramas divergieron, hacer rebase solo con el árbol limpio y tras comprobar colisiones con archivos locales. Abortar si hay conflictos y avisar. Si hay una operación en curso o falta configurar el seguimiento, conservar la copia local e informar el impedimento.
+- Para consultar la versión, la fecha de la última integración automática registrada en esa copia, la rama, la conectividad y los commits pendientes, ejecutar `bash .agents/hooks/sincronizar-remoto.sh --diagnostico`. Actualiza referencias sin integrar archivos. El estado queda en el directorio interno de Git. Si el bloqueo persiste tras un cierre forzado, verificar que no haya otra sincronización antes de retirar el directorio indicado por `git rev-parse --git-path sincronizacion/lock`.
 
-El fetch en segundo plano no toca el árbol de trabajo. El `rebase` siempre es sincrónico y local, para no cambiar archivos mientras el agente los edita. No se usan opciones asíncronas propias de un solo agente.
-
-Está configurado para los dos agentes:
-
-- **Claude Code:** `.claude/settings.json`.
-- **Codex:** `.codex/hooks.json`. En Windows lo ejecuta a través de `.agents/hooks/ejecutar-hook.ps1`, que busca el bash de Git para Windows y le reenvía los argumentos.
-
-El hook nunca bloquea la sesión y no deja el repositorio a medio rebase:
-
-- si hay cambios sin commitear, un rebase en curso o la rama no tiene remoto, no integra nada y avisa cuántos commits remotos faltan;
-- si el rebase tiene conflictos, lo aborta y la rama queda como estaba;
-- si el remoto no responde al iniciar la sesión, sigue con la copia local y lo informa.
-
-Si el hook avisa que no pudo sincronizar, el versionado verifica por su cuenta el estado remoto antes del push. El script de sincronización solo depende de git y bash y funciona desde cualquier subcarpeta del repositorio.
+El versionado al cierre verifica el remoto por separado antes del push. La sincronización funciona sin Python y no modifica la confianza del usuario.
