@@ -31,7 +31,7 @@ from motor.constants import BRIEF, CLOSED, PBA, STAGES, STATES
 from motor.territories import catalog, select
 from motor.storage import read_front_matter, workspace
 
-CASES_DIRECTORY = workspace().cases
+CASES_DIRECTORY = None  # Compatibilidad con consumidores que proveen otra ubicación.
 DEADLINES_SCRIPT = PROJECT_ROOT / ".agents" / "skills" / "calcular-plazos" / "scripts" / "calcular_plazo.py"
 # Estados internos del listado: analisis.md sin bloque de seguimiento, o caso sin analisis.md.
 NO_DATA_STATE = "sin-datos"
@@ -83,7 +83,8 @@ def parse_iso_date(value):
 def collect_cases(include_all, cases_directory=None):
     """Conservar expedientes históricos y señalar datos rotos sin ocultar los demás casos."""
     cases = []
-    for folder in sorted((cases_directory or CASES_DIRECTORY).glob("*/*/*")):
+    cases_directory = cases_directory or CASES_DIRECTORY or workspace().cases
+    for folder in sorted(cases_directory.glob("*/*/*")):
         if not folder.is_dir():
             continue
         analysis = folder / ANALYSIS_FILE_NAME
@@ -124,7 +125,7 @@ def collect_cases(include_all, cases_directory=None):
                 stage = "revision"
                 issues.append("repetir el control de entrega")
         cases.append({
-            "relative": folder.relative_to(cases_directory or CASES_DIRECTORY).as_posix(),
+            "relative": folder.relative_to(cases_directory).as_posix(),
             "state": state, "stage": stage, "scope": data.get("alcance"),
             "deadlines": sorted(deadlines), "notification": notification,
             "notes": data.get("observaciones"), "coupon": data.get("fecha_cupon"),

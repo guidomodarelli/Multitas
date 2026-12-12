@@ -1,0 +1,321 @@
+"""Paquetes privados firmados. Nunca ejecutar un archivo antes de verificar todo el inventario."""
+
+import base64
+import json
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+from zipfile import BadZipFile, ZipFile
+
+from cryptography.exceptions import InvalidSignature
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+
+from .constants import CASES, ENGINE_VERSION, SCHEMA
+from .locking import exclusive
+from .storage import Workspace, digest, inside, read_json, write_json
+from .territories import catalog
+
+PLATFORM = "windows-x64" if os.name == "nt" else "linux-x64"
+MANIFEST = "inventario.json"
+SIGNATURE = "firma.ed25519"
+DESCRIPTOR = "instalacion.json"
+CONFIG = "configuracion.json"
+VERSIONS = "versiones"
+VERSION = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+")
+MAX_PACKAGE = 512 * 1024 * 1024
+MAX_UNPACKED = 1024 * 1024 * 1024
+RUNTIME_PATH = {"windows-x64": "runtime/python.exe", "linux-x64": "runtime/bin/python3.13"}
+ENTRY_POINT = ".agents/scripts/escritorio.py"
+CHUNK = 1024 * 1024
+
+
+def verify_signature(key, signature, message):
+    try:
+        Ed25519PublicKey.from_public_bytes(base64.b64decode(key, validate=True)).verify(signature, message)
+    except (ValueError, InvalidSignature) as error:
+        raise ValueError("Firma inválida. Solicitá otra descarga al distribuidor.") from error
+
+
+def validate_manifest(data, platform):
+    if (data.get("esquema") != SCHEMA or data.get("motor") != ENGINE_VERSION or
+            data.get("plataforma") != platform or not VERSION.fullmatch(data.get("version", ""))):
+        raise ValueError("Plataforma, motor o versión incompatible.")
+    files = data.get("archivos", {})
+    if not {DESCRIPTOR, ENTRY_POINT, RUNTIME_PATH[platform], "AGENTS.md"} <= files.keys():
+        raise ValueError("Paquete sin los componentes de arranque.")
+    if len({name.casefold() for name in files}) != len(files):
+        raise ValueError("Rutas incompatibles con Windows.")
+    return files
+
+
+def unpack(package, destination, key, platform=PLATFORM):
+    if package.stat().st_size > MAX_PACKAGE:
+        raise ValueError("El paquete excede el límite del instalador.")
+    try:
+        with ZipFile(package) as archive:
+            if archive.getinfo(MANIFEST).file_size > 4 * CHUNK or archive.getinfo(SIGNATURE).file_size != 64:
+                raise ValueError("Inventario o firma con formato inesperado.")
+            manifest = archive.read(MANIFEST)
+            verify_signature(key, archive.read(SIGNATURE), manifest)
+            data = json.loads(manifest)
+            files = validate_manifest(data, platform)
+            names = archive.namelist()
+            if len(set(names)) != len(names) or set(names) != {MANIFEST, SIGNATURE, *files}:
+                raise ValueError("Hay archivos ajenos al inventario firmado.")
+            total = sum(info.file_size for info in archive.infolist())
+            if total > MAX_UNPACKED or shutil.disk_usage(destination).free < total + CHUNK:
+                raise ValueError("Espacio insuficiente para instalar sin tocar la versión activa.")
+            for name, expected in files.items():
+                target = inside(destination, name)
+                target.parent.mkdir(exist_ok=True, parents=True)
+                with archive.open(name) as source, target.open("xb") as output:
+                    shutil.copyfileobj(source, output, CHUNK)
+                if digest(target) != expected:
+                    raise ValueError("Una huella del paquete no coincide.")
+                if name == RUNTIME_PATH[platform]:
+                    target.chmod(0o700)
+            (destination / MANIFEST).write_bytes(manifest)
+            (destination / SIGNATURE).write_bytes(archive.read(SIGNATURE))
+    except (BadZipFile, KeyError) as error:
+        raise ValueError("Paquete incompleto o alterado. Descargalo de nuevo.") from error
+    check_resources(destination, data, key)
+    return data
+
+
+def check_resources(program, data, key):
+    actual = catalog(program / ".agents")
+    if not actual or {name: module["version"] for name, module in actual.items()} != data["modulos"]:
+        raise ValueError("El catálogo instalado difiere del declarado.")
+    info = read_json(program / DESCRIPTOR)
+    if info.get("clave_publica") != key or info.get("version") != data["version"]:
+        raise ValueError("El descriptor tiene otra versión o un firmante no autorizado.")
+
+
+def verify_installed(program, key):
+    raw = inside(program, MANIFEST).read_bytes()
+    verify_signature(key, inside(program, SIGNATURE).read_bytes(), raw)
+    data = json.loads(raw)
+    for name, expected in validate_manifest(data, PLATFORM).items():
+        if digest(inside(program, name)) != expected:
+            raise ValueError("Se detectaron cambios en el programa. Recuperá una copia firmada.")
+    check_resources(program, data, key)
+    return data
+
+
+def smoke_test(program):
+    """Abrir el intérprete del artefacto y comprobar sus dependencias sin consultar servicios."""
+    result = subprocess.run([str(program / RUNTIME_PATH[PLATFORM]), "-I", "-B", str(program / ENTRY_POINT), "--comprobar"],
+                            cwd=program, capture_output=True, timeout=60, check=False,
+                            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    if result.returncode or b"MARGEN_OK" not in result.stdout:
+        raise ValueError("Falló la prueba de arranque. Se conserva la versión anterior.")
+
+
+def version_tuple(value):
+    return tuple(int(component) for component in value.split("."))
+
+
+def download(url, destination, expected, opener=urllib.request.urlopen):
+    """Conservar la parte descargada para reintentar. No guardar la URL privada en los registros."""
+    if not url.startswith("https://") or not re.fullmatch("[0-9a-f]{64}", expected):
+        raise ValueError("Descarga sin origen HTTPS o huella de distribución.")
+    temporary = destination.with_suffix(".parcial")
+    offset = temporary.stat().st_size if temporary.exists() else 0
+    request = urllib.request.Request(url, headers={"Range": f"bytes={offset}-"} if offset else {})
+    try:
+        with opener(request, timeout=25) as response:
+            if not response.geturl().startswith("https://"):
+                raise ValueError("Redirección de descarga insegura.")
+            resume = response.status == 206 and offset > 0
+            if resume and not response.headers.get("Content-Range", "").startswith(f"bytes {offset}-"):
+                raise ValueError("El servidor no confirmó la posición de la descarga.")
+            total = offset if resume else 0
+            with temporary.open("ab" if resume else "wb") as output:
+                for chunk in iter(lambda: response.read(CHUNK), b""):
+                    total += len(chunk)
+                    if total > MAX_PACKAGE:
+                        raise ValueError("Descarga demasiado grande.")
+                    output.write(chunk)
+    except OSError as error:
+        raise ValueError("La descarga se interrumpió. Revisá la conexión y reintentá.") from error
+    if digest(temporary) != expected:
+        temporary.unlink()
+        raise ValueError("La descarga no coincide con su huella. Reintentá desde el inicio.")
+    temporary.replace(destination)
+
+
+def verify_bulletin(bulletin, key):
+    """La huella del instalador y del paquete de actualización se firman juntas."""
+    metadata = {name: value for name, value in bulletin.items() if name != "firma"}
+    raw = json.dumps(metadata, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
+    verify_signature(key, base64.b64decode(bulletin.get("firma", ""), validate=True), raw)
+    if (metadata.get("plataforma") != PLATFORM or not VERSION.fullmatch(metadata.get("version", ""))
+            or not all(re.fullmatch("[0-9a-f]{64}", metadata.get(name, "")) for name in ("paquete", "instalador"))):
+        raise ValueError("El catálogo de actualizaciones no es compatible con este equipo.")
+    return bulletin
+
+
+class Installation:
+    """La activación es el reemplazo atómico de un único archivo de configuración."""
+
+    def __init__(self, root, public_key):
+        self.root = root.resolve()
+        self.key = public_key
+
+    @property
+    def settings(self):
+        return read_json(self.root / CONFIG, {})
+
+    @property
+    def active(self):
+        version = self.settings.get("activa")
+        return inside(self.root, f"{VERSIONS}/{version}") if version else None
+
+    @property
+    def space(self):
+        selected = self.settings.get("datos")
+        if selected:
+            root = Path(selected)
+            if not root.is_absolute() or not root.is_dir() or not (root / CASES).is_dir():
+                raise ValueError("Datos privados inaccesibles. Reconectá la unidad.")
+            return Workspace(root.resolve())
+        return Workspace(self.root / "datos")
+
+    def activate(self, program, config, data, space):
+        smoke_test(program)
+        space.cases.mkdir(parents=True, exist_ok=True)
+        with os.scandir(space.cases) as entries:
+            next(entries, None)
+        active = config.get("activa")
+        if active and active != data["version"]:
+            config["anterior"] = active
+        config.update(datos=str(space.root), activa=data["version"], clave_publica=self.key,
+                      ultima_instalacion=datetime.now(timezone.utc).isoformat())
+        write_json(self.root / CONFIG, config)
+        return data
+
+    def install(self, package):
+        self.root.mkdir(parents=True, exist_ok=True)
+        with exclusive(self.root / "instalacion.lock"):
+            config = self.settings
+            if config.get("clave_publica", self.key) != self.key:
+                raise ValueError("Esta instalación pertenece a otro firmante.")
+            space = self.space
+            versions = inside(self.root, VERSIONS)
+            versions.mkdir(exist_ok=True)
+            with tempfile.TemporaryDirectory(dir=versions) as temporary:
+                staging = Path(temporary)
+                program = staging / "programa"
+                program.mkdir()
+                data = unpack(package, program, self.key)
+                version = data["version"]
+                if self.active and version_tuple(config["activa"]) > version_tuple(version):
+                    raise ValueError("Para volver a una versión previa usá la restauración confirmada.")
+                target = inside(versions, version)
+                with exclusive(space.private / "escritura.lock"):
+                    if target.exists():
+                        installed = verify_installed(target, self.key)
+                        if installed != data:
+                            raise ValueError("La versión ya existe con otro contenido.")
+                    else:
+                        program.rename(target)
+                    try:
+                        return self.activate(target, config, data, space)
+                    except (ValueError, OSError, subprocess.SubprocessError):
+                        if target != self.active and not program.exists():
+                            target.rename(program)
+                        raise
+
+    def rollback(self, confirm_withdrawn=False):
+        with exclusive(self.root / "instalacion.lock"), exclusive(self.space.private / "escritura.lock"):
+            config = self.settings
+            previous = config.get("anterior")
+            if not previous:
+                raise ValueError("No hay una versión anterior disponible.")
+            target = inside(self.root, f"{VERSIONS}/{previous}")
+            data = verify_installed(target, self.key)
+            if not confirm_withdrawn:
+                raise ValueError("La versión anterior puede contener reglas retiradas. Confirmá la revisión de su cobertura.")
+            return self.activate(target, config, data, self.space)
+
+    def consult(self, url):
+        """Aceptar metadatos firmados sin almacenar un enlace que pueda contener credenciales."""
+        if not url.startswith("https://"):
+            raise ValueError("La consulta de versiones requiere HTTPS.")
+        with exclusive(self.root / "instalacion.lock"):
+            config = self.settings
+            config["ultima_consulta"] = datetime.now(timezone.utc).isoformat()
+            try:
+                with urllib.request.urlopen(url, timeout=12) as response:
+                    if not response.geturl().startswith("https://"):
+                        raise ValueError("Origen de actualización no seguro.")
+                    bulletin = json.loads(response.read(CHUNK))
+                result = verify_bulletin(bulletin, self.key)
+            except OSError as error:
+                config["conexion"] = "sin conexión al canal de actualizaciones"
+                write_json(self.root / CONFIG, config)
+                raise ValueError("Sin conexión al canal. No se pudo comprobar la versión vigente.") from error
+            config["conexion"] = "consulta verificada"
+            write_json(self.root / CONFIG, config)
+            return result
+
+    def update(self, url, bulletin):
+        info = verify_bulletin(bulletin, self.key)
+        target = inside(self.root, "descargas/" + info["paquete"] + ".margen")
+        target.parent.mkdir(exist_ok=True)
+        with exclusive(self.root / "descarga.lock"):
+            if not target.exists() or digest(target) != info["paquete"]:
+                download(url, target, info["paquete"])
+            return self.install(target)
+
+    def use_restored(self, location):
+        """Cambiar el puntero solo a una restauración verificada, sin borrar la carpeta anterior."""
+        from .backups import inventory
+        selected = Workspace(location.resolve())
+        if selected.root.is_relative_to(self.root) or not selected.cases.is_dir():
+            raise ValueError("Elegí una restauración independiente de la aplicación.")
+        report = read_json(inside(selected.private, "respaldos.json"), {})
+        if not report.get("ultima_restauracion"):
+            raise ValueError("Restaurá y verificá primero una copia independiente.")
+        with exclusive(self.root / "instalacion.lock"), exclusive(self.space.private / "escritura.lock"):
+            inventory(selected)
+            write_json(self.root / CONFIG, {**self.settings, "datos": str(selected.root),
+                                           "datos_anteriores": str(self.space.root)})
+
+    def uninstall(self):
+        """Solo desde el asistente externo. Rechazar versiones con originales no clasificados."""
+        with exclusive(self.root / "instalacion.lock"), exclusive(self.space.private / "escritura.lock"):
+            versions = inside(self.root, VERSIONS)
+            plans = {}
+            for folder in versions.iterdir():
+                if not VERSION.fullmatch(folder.name) or folder.is_symlink():
+                    raise ValueError("Hay contenido no reconocido en las versiones. Revisalo antes de quitar la aplicación.")
+                files = verify_installed(folder, self.key)["archivos"]
+                owned = set(files) | {MANIFEST, SIGNATURE}
+                if any(entry.is_symlink() or (entry.is_file() and entry.relative_to(folder).as_posix() not in owned)
+                       for entry in folder.rglob("*")):
+                    raise ValueError("Guardá los archivos agregados al programa antes de desinstalar.")
+                plans[folder] = owned
+            config = self.settings
+            config.pop("activa", None)
+            config.pop("anterior", None)
+            write_json(self.root / CONFIG, config)
+            for folder, names in plans.items():
+                for name in names:
+                    inside(folder, name).unlink()
+                for entry in sorted(folder.rglob("*"), reverse=True):
+                    if entry.is_dir():
+                        entry.rmdir()
+                folder.rmdir()
+
+    def diagnostics(self):
+        config = self.settings
+        return {"plataforma": PLATFORM, "motor": ENGINE_VERSION, "version": config.get("activa"),
+                "anterior": config.get("anterior"), "ultima_instalacion": config.get("ultima_instalacion"),
+                "ultima_consulta": config.get("ultima_consulta"), "conexion": config.get("conexion", "sin comprobar")}

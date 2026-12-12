@@ -26,7 +26,6 @@ from motor.review import Finding, delivery_findings, export_warnings
 from motor.storage import read_front_matter, workspace
 from motor.territories import catalog, select
 
-CASES_DIRECTORY = workspace().cases
 
 
 def formal_check(path):
@@ -63,7 +62,7 @@ def main(arguments):
     if options.entrega and len(options.paths) != 1:
         parser.error("Para la entrega indicá un único descargo.md.")
     arguments = options.paths
-    paths = [Path(argument).resolve() for argument in arguments] or sorted(CASES_DIRECTORY.glob(f"*/*/*/{DESCARGO_FILE_NAME}"))
+    paths = [Path(argument).resolve() for argument in arguments] or sorted(workspace().cases.glob(f"*/*/*/{DESCARGO_FILE_NAME}"))
     failed = False
     for path in paths:
         problems, notices = check_descargo(path, delivery=options.entrega)

@@ -1,3 +1,8 @@
+# 1.6.1
+
+- La edición de ensayo instala y verifica su propio intérprete.
+- Las actualizaciones permiten recuperar la última versión funcional sin trasladar expedientes.
+
 # 1.5.0
 
 - Podés usar el panel local o seguir por chat.

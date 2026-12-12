@@ -15,6 +15,7 @@ from cryptography.hazmat.primitives.kdf.scrypt import Scrypt
 
 from .constants import CASES, INBOX, PRIVATE, PROGRAM
 from .locking import exclusive
+from .paths import MAX_RELATIVE_PATH_LENGTH
 from .storage import Workspace, configuration, digest, inside, read_json, workspace, write_json
 
 MAGIC = b"DESCARGOS-1\n"
@@ -24,7 +25,7 @@ TAG_LENGTH = 16
 CHUNK = 1024 * 1024
 MANIFEST = "inventario.json"
 DATA_FOLDERS = (CASES, INBOX, PRIVATE + "/lotes", PRIVATE + "/evidencia")
-MAX_DATA_PATH = 100
+
 
 
 def inventory(space):
@@ -40,7 +41,7 @@ def inventory(space):
             for part in sorted(folders + filenames):
                 relative = (Path(directory) / part).relative_to(space.root).as_posix()
                 path = inside(space.root, relative)
-                if relative.casefold() in collisions or len(relative) > MAX_DATA_PATH:
+                if relative.casefold() in collisions or len(relative) > MAX_RELATIVE_PATH_LENGTH:
                     raise ValueError("Colisión o ruta demasiado larga. Revisá la simulación antes de copiar.")
                 collisions.add(relative.casefold())
                 if not path.is_dir():
@@ -228,7 +229,7 @@ def migrate(program, destination, target, password):
         if inventory(current) != records or inventory(source) != records:
             raise ValueError("La migración no coincide con el respaldo.")
         stamp(current, "ultima_copia")
-        write_json(config, {**read_json(config, {}), "datos": str(destination), "anterior": str(source.root)})
+        write_json(config, {**read_json(config, {}), "datos": str(destination), "datos_anteriores": str(source.root)})
         journal.unlink()
         return len(records)
 
@@ -237,14 +238,14 @@ def revert(program):
     current = workspace(program)
     config = configuration(program)
     settings = read_json(config, {})
-    if not settings.get("anterior"):
+    if not settings.get("datos_anteriores"):
         raise ValueError("No hay una ubicación previa registrada.")
-    prior = Workspace(Path(settings["anterior"]))
+    prior = Workspace(Path(settings["datos_anteriores"]))
     with exclusive(current.private / "escritura.lock"):
         if not prior.cases.is_dir() or inventory(prior) != inventory(current):
             raise ValueError("Hay cambios posteriores. No se revertirá sin conciliarlos.")
         if prior.root == program and not (program / "instalacion.json").exists():
             config.unlink()
         else:
-            settings.pop("anterior")
+            settings.pop("datos_anteriores")
             write_json(config, {**settings, "datos": str(prior.root)})

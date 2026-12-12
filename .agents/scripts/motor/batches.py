@@ -5,7 +5,7 @@ import shutil
 import tempfile
 from pathlib import Path
 
-from verificar_rutas import MAX_RELATIVE_PATH_LENGTH, case_path_problems
+from .paths import MAX_RELATIVE_PATH_LENGTH, case_path_problems
 from .constants import CASES
 from .documents import inspect_document
 from .locking import exclusive
@@ -113,7 +113,7 @@ def destination(workspace, case, filename, checksum):
     if any(folder.name == parts[2] and folder != inside(workspace.cases, case) for folder in workspace.folders()):
         raise ValueError("El acta ya figura en otra carpeta. Resolver la discrepancia.")
     relative = f"{CASES}/{case}/{filename}"
-    if case_path_problems(relative):
+    if case_path_problems(relative, workspace.root):
         raise ValueError("La carpeta del expediente o el nombre del archivo no es válido.")
     if len(relative) > MAX_RELATIVE_PATH_LENGTH:
         relative = f"{CASES}/{case}/entrada-{checksum[:8]}{Path(filename).suffix.lower()}"

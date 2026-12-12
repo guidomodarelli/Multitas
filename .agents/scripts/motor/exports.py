@@ -9,6 +9,7 @@ from lxml import html, etree
 import pymupdf
 
 from .constants import ANALYSIS, BRIEF, CONTROL_FILE, RESOURCES
+from .paths import MAX_RELATIVE_PATH_LENGTH
 from .review import control, record
 from .storage import digest, inside, write_json
 
@@ -68,7 +69,7 @@ def unique_path(folder, stem, suffix):
         name = f"{stem}{'-' + str(number) if number > 1 else ''}.{suffix}"
         target = inside(folder, name)
         if not target.exists():
-            if len("/".join(target.parts[-5:])) > 100:
+            if len("/".join(target.parts[-5:])) > MAX_RELATIVE_PATH_LENGTH:
                 raise ValueError("El nombre de la exportación excede el máximo de ruta.")
             return target
     raise ValueError("Demasiadas versiones de este documento.")
