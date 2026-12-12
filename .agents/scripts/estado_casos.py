@@ -155,6 +155,10 @@ def describe(case, today, business_days_between, threshold=URGENT_BUSINESS_DAYS,
     elif state == "pendiente-resolucion":
         messages.append("controlar si se recibió la resolución")
     urgent = bool(messages)
+    # Una fecha de pago no resuelve una duda sobre el descargo. Conservar la
+    # salvedad junto a los cálculos sin convertir toda nota en una alerta.
+    if case["deadlines"] and case["notes"]:
+        messages.append(f"Observaciones · {case['notes']}")
     if case["coupon"]:
         messages.append(f"cupón impreso {case['coupon']}")
     for deadline, label in case["deadlines"]:

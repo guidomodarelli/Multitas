@@ -30,7 +30,7 @@ vencimiento_recurso:
 fecha_notificacion:               # AAAA-MM-DD de la notificación fehaciente; vacío si no consta
 vencimiento_pago_voluntario:      # calculado con la skill calcular-plazos; vacío si falta la notificación
 vencimiento_descargo:
-observaciones: <qué falta para controlar el plazo, o vacío>
+observaciones: <qué falta y primera fecha de control si hay escenarios alternativos, o vacío>
 ---
 
 # Análisis previo y notas internas — NO PRESENTAR
@@ -65,6 +65,8 @@ observaciones: <qué falta para controlar el plazo, o vacío>
 | Plazos (pago voluntario y descargo) | |
 
 ### Fuente y motivo de cada fecha conocida
+
+<Identificar los supuestos alternativos por separado. Dejar vacío el vencimiento incierto del bloque inicial, indicar la salvedad en observaciones y conservar las fechas ya verificadas.>
 
 | Campo | Documento y página o norma y cálculo | Motivo |
 |---|---|---|

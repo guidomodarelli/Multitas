@@ -1,7 +1,7 @@
 """Ensayos de los criterios de A5 en raíces privadas descartables."""
 
 import contextlib
-from datetime import date
+from datetime import date, timedelta
 import io
 from pathlib import Path
 import shutil
@@ -238,6 +238,32 @@ class DatosIntegrales(unittest.TestCase):
         self.assertEqual(report["total"], 1)
         self.assertIn(report["casos"][0]["accion"], output.getvalue())
         self.assertIn(report["casos"][0]["acta"], output.getvalue())
+
+    def test_panel_y_terminal_conservan_la_salvedad_de_fechas_condicionales(self):
+        note = "Fechas de control condicionales. Revisar la constancia pendiente."
+        # Las dos referencias ya transcurrieron para que este control de presentación
+        # no consulte calendarios por red ni dependa del cambio de año.
+        today = date.today()
+        payment = today - timedelta(days=8)
+        defense = today - timedelta(days=1)
+        coupon = today - timedelta(days=9)
+        fields = dict(
+            FIELDS,
+            fecha_notificacion=(today - timedelta(days=15)).isoformat(),
+            fecha_cupon=coupon.isoformat(),
+            vencimiento_pago_voluntario=payment.isoformat(),
+            vencimiento_descargo=defense.isoformat(),
+            observaciones=note,
+        )
+        write_analysis(self.folder, self.record, fields)
+        [case] = estado_casos.collect_cases(False, self.space.cases)
+        _, line, _ = estado_casos.describe(case, today, None)
+        [row] = self.panel.handle("GET", "/casos", {})["casos"]
+        for message in (line, row["accion"]):
+            self.assertEqual(message.count(note), 1)
+            self.assertIn(payment.strftime("%d/%m/%Y"), message)
+            self.assertIn(defense.strftime("%d/%m/%Y"), message)
+            self.assertIn(coupon.isoformat(), message)
 
     def test_aptitud_de_lote_separa_pendientes_sin_exportar(self):
         from motor.review import batch_readiness

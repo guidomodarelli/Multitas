@@ -80,6 +80,25 @@ class DescribeCasesTest(CasesTestBase):
         self.assertFalse(alert)
         self.assertIn("30/11/2026", line)
 
+    def test_la_advertencia_del_otro_plazo_no_desaparece_al_registrar_un_vencimiento(self):
+        note = "Falta confirmar el inicio del plazo del descargo"
+        _, line, alert = self.describe_only_case(
+            front_matter(fecha_notificacion="2026-10-01", vencimiento_pago_voluntario="2026-10-09", observaciones=note)
+        )
+        self.assertTrue(alert)
+        self.assertIn("pago voluntario", line)
+        self.assertEqual(line.count(note), 1)
+        self.assertNotIn("descargo vence", line)
+
+    def test_una_nota_de_seguimiento_no_modifica_el_umbral_ni_el_orden(self):
+        note = "Documento contrastado con el aviso"
+        order, line, alert = self.describe_only_case(
+            front_matter(vencimiento_descargo="2026-11-30", observaciones=note)
+        )
+        self.assertEqual(order, date(2026, 11, 30))
+        self.assertFalse(alert)
+        self.assertEqual(line.count(note), 1)
+
     def test_nearest_future_deadline_is_shown(self):
         _, line, _ = self.describe_only_case(front_matter(vencimiento_pago_voluntario="2026-10-01", vencimiento_descargo="2026-11-30"))
         self.assertIn("descargo vence el 30/11/2026", line)
