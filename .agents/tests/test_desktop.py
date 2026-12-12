@@ -111,6 +111,25 @@ class DesktopTest(unittest.TestCase):
         self.assertEqual(state["datos"], str(destination))
         self.assertFalse(self.original.root.parent.exists())
 
+    def test_detectar_copia_anterior_sin_leer_documentos_ni_cambiar_su_configuracion(self):
+        previous = self.root / "clon previo"
+        (previous / ".git").mkdir(parents=True)
+        (previous / ".agents/skills/analizar-acta").mkdir(parents=True)
+        (previous / ".agents/skills/analizar-acta/SKILL.md").write_text("prueba", encoding="utf-8")
+        case = previous / "juzgados/privado"
+        case.mkdir(parents=True)
+        (case / "nombre-reservado.pdf").write_bytes(b"contenido privado")
+        config = (self.install.root / CONFIG).read_bytes()
+        before = sorted(previous.rglob("*"))
+        detected = self.call("/otra-copia", {"carpeta": str(previous)})
+        self.assertEqual(detected["tipo"], "clon")
+        self.assertNotIn("reservado", str(detected))
+        self.assertIn("respaldo", detected["mensaje"])
+        self.assertEqual(self.call("/otra-copia", {"carpeta": str(self.first)})["tipo"], "version")
+        self.call("/otra-copia", {"carpeta": str(case)}, expected=409)
+        self.assertEqual((self.install.root / CONFIG).read_bytes(), config)
+        self.assertEqual(sorted(previous.rglob("*")), before)
+
     def test_only_the_active_version_can_serve_the_panel(self):
         self.assertFalse(self.call("/estado")["requiere_reapertura"])
         second = self.version("2.0.0")

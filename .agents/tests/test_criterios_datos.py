@@ -256,3 +256,29 @@ class DatosIntegrales(unittest.TestCase):
         self.assertTrue(report[1]["motivos"])
         self.assertFalse(list(self.space.cases.rglob("*.pdf")))
         self.assertFalse(list(self.space.cases.rglob("*.docx")))
+
+    def test_tabla_extensa_mantiene_las_filas_y_repite_encabezados_en_word(self):
+        import pymupdf
+        from expediente import SOURCE
+
+        rows = ["# Prueba de paginación", "", "| Campo | Comprobación |", "|---|---|"]
+        rows.extend(
+            f"| Prueba {number:03} | Cotejo de la fila {number:03} en una tabla que ocupa varias páginas del análisis. |"
+            for number in range(1, 91)
+        )
+        rows.extend(["", "## Texto posterior", "", f"Enlace a [ejemplo]({SOURCE})."])
+        (self.folder / "analisis.md").write_text("\n".join(rows), encoding="utf-8")
+        for format_name in ("docx", "pdf"):
+            result = export(self.folder, format_name, source="analisis.md")
+            self.assertEqual(result["enlaces"], 1)
+        with pymupdf.open(self.folder / "analisis.pdf") as document:
+            self.assertGreater(len(document), 1)
+            self.assertTrue(all(page.get_text().strip() for page in document))
+            self.assertIn("Texto posterior", document[-1].get_text())
+        with ZipFile(self.folder / "analisis.docx") as archive:
+            content = etree.fromstring(archive.read("word/document.xml"))
+            table_rows = content.xpath('//*[local-name()="tr"]')
+            self.assertEqual(len(table_rows), 91)
+            self.assertEqual(len(content.xpath('//*[local-name()="tblHeader"]')), 1)
+            for row in table_rows:
+                self.assertTrue(row.xpath('.//*[local-name()="cantSplit"]'))

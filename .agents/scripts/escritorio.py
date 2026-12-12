@@ -47,6 +47,28 @@ def install_directory():
     return root / "Margen"
 
 
+def identify_copy(location):
+    """Distinguir los recursos de instalación en la ruta elegida, sin explorar el archivo privado."""
+    if not location.is_absolute() or location.is_symlink() or not location.is_dir():
+        raise ValueError("Indicá la carpeta del programa anterior en este equipo.")
+    if inside(location, ".agents/skills/analizar-acta/SKILL.md").is_file():
+        if inside(location, DESCRIPTOR).is_file() and inside(location, ENTRY_POINT).is_file():
+            kind = "version"
+        elif inside(location, ".git").exists():
+            kind = "clon"
+        else:
+            raise ValueError("No se identificó el tipo de instalación.")
+    else:
+        raise ValueError("No se detectó el programa. Elegí su carpeta y no una carpeta de expedientes.")
+    label = "un clon de desarrollo" if kind == "clon" else "una versión instalada"
+    return {
+        "tipo": kind,
+        "mensaje": f"Se reconoció {label}. Podés conservarla y trabajar por separado. "
+        "Si querés importar los expedientes, generá un respaldo cifrado en la copia anterior y "
+        "usá Recuperar datos en la instalación nueva. No se movió ningún documento.",
+    }
+
+
 def shortcut(program):
     if os.name == "nt":
         executable = program / "runtime/pythonw.exe"
@@ -168,6 +190,8 @@ class Desktop:
             return Download("diagnostico.json", json.dumps(install.diagnostics()).encode())
         if method != "POST":
             raise FileNotFoundError()
+        if route == "/otra-copia":
+            return identify_copy(Path(values["carpeta"]))
         if route == "/salir":
             self.close_panels()
             Thread(target=self.server.shutdown, daemon=True).start()

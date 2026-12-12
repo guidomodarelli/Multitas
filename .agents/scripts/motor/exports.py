@@ -14,7 +14,7 @@ from .paths import MAX_RELATIVE_PATH_LENGTH
 from .review import control, record
 from .storage import digest, inside, read_json, write_json
 
-EXPORT_VERSION = 2
+EXPORT_VERSION = 3
 PDF_SCRIPT = RESOURCES / "skills/generar-pdf/scripts/md_to_pdf.py"
 FORMATS = {"pdf", "docx"}
 ATTACHMENTS = {".pdf", ".png", ".jpg", ".jpeg"}

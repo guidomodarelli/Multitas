@@ -80,6 +80,7 @@ function bind(id, route, payload = () => ({})) {
     }
   };
 }
+bind("identify", "/otra-copia", () => ({ carpeta: byId("previous").value }));
 bind("install", "/instalar");
 bind("cancel", "/salir");
 bind("program", "/abrir");

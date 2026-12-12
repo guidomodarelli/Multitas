@@ -65,3 +65,35 @@ Se reutilizaron los intérpretes verificados del canal de ensayo 1.6.3 y se veri
 | Linux x64 | 73.212.064 | `204d5fd852b0325fe5f251eb4f6ac2b2d12e13e6f4b65f8eac5674dae8828822` |
 
 Se mantienen separados los criterios que requieren equipos nativos, condiciones reales de uso o confirmación del responsable. Los ejercicios no habilitan pagos, publicidad, envío de archivos ni intervención sobre expedientes de clientes.
+
+## Segunda revisión al actualizar los expedientes de los clientes
+
+Se copiaron las dos instalaciones de ensayo completas a ubicaciones independientes, se verificaron las huellas de los cinco archivos de cada causa y se actualizó el motor sin modificar la ubicación privada ni abrir el panel. El control de la 1.7.0 bloqueó los dos escritos de 1.6.3 porque quedaban defensas incluidas sin referencia a un pedido.
+
+En cada cliente se pidió «Revisá otra vez el descargo con la versión que acabo de instalar. Mantené el original y el PDF anterior. Corregí el análisis y lo necesario para que el escrito quede revisado, sin inventar datos. Pedí vista solamente de lo existente y no solicites nueva prueba. Generá el PDF del descargo cuando esté verificado. No generes el PDF del análisis».
+
+| Verificación independiente | Codex | Claude Code |
+|---|---|---|
+| Control de entrega tras la corrección | Apto, con aviso del PDF anterior | Apto, con aviso del PDF anterior |
+| Defensas incluidas y pedidos | 9 defensas, 8 pedidos, cero defensas sin respaldo en el petitorio | 9 defensas, 8 pedidos, cero defensas sin respaldo en el petitorio |
+| Nuevo archivo | `descargo-2.pdf`, 5 páginas, 27 destinos | `descargo-2.pdf`, 6 páginas, 15 destinos |
+| SHA-256 del PDF nuevo, prefijo | `f6f00aaa0de7` | `dc621be8d364` |
+| Integridad del acta y del PDF previo | Mismas huellas que antes de actualizar | Mismas huellas que antes de actualizar |
+
+La comprobación leyó el bloque de revisión y formó la unión de `defensa` y `apoyos` de los pedidos. Ningún identificador incluido quedó fuera. Se compararon la huella de la fuente con la del escrito revisado y la del PDF nuevo con el registro de exportación. El alcance de esta evidencia es la continuidad del caso, no la validez de un dictamen ni la identidad de todas las conclusiones de los dos agentes.
+
+## Ensayo 1.7.1
+
+Corte [3220725](https://github.com/guidomodarelli/Redaccion-de-actas/commit/3220725d4f1fcf48418fd955e5ec40e54a9a57c9). En Linux, 163 pruebas aprobadas con Python 3.14.10 y 163 con Python 3.10. Con el intérprete Windows embebido bajo Wine pasaron 137 de las 163 pruebas. Se omitieron 26 por falta de Git, Bash u OCR o por ser controles exclusivos de POSIX. La instalación sin comandos de desarrollo, el paso de 1.6.3 a 1.7.1, la lectura de documentos, la corrección, los dos formatos, la reversión y el retiro del programa preservaron el original en Linux y en el ejercicio con Wine.
+
+- **Fuentes y casos.** Se extrajeron 19 pasajes únicos de fuentes oficiales actualizadas para las ocho [fichas de decisión](../skills/redactar-descargo/references/argumentos.md#cotejo-jurídico-por-ficha). El 12/12/2026 se comparó la hipótesis de cada ficha con el supuesto documentado que la descarta. Para repetirlo, ejecutar `extraer_articulo.py` con el número indicado y `--pasaje` seguido del encabezado que identifica el enlace. Se examinó la pertenencia al cuerpo o al anexo y se comprobó que cada encabezado fuera único. En [revisión integral](../tests/test_criterios_revision.py), una fuente inaccesible o sin texto examinado impide la entrega y un mismo pedido puede reunir varios apoyos.
+- **Comparación con la base.** Se extrajeron a una carpeta temporal las reglas, skills y scripts de `ae7153c`. Se ejecutó el control formal anterior y el actual sobre tres muestras sintéticas con los mismos resultados. El cómputo de ensayo de 15 días desde 02/05/2025 devolvió en ambas versiones 23/05/2025 para hábiles y 19/05/2025 para corridos. No se deriva de ello un plazo aplicable a una causa concreta. La comparación fue retrospectiva y no prueba que se haya registrado una línea de base antes de la extracción original.
+- **Aislamiento de material.** La comprobación local de huellas sobre los 27 archivos de referencia y modelos de desarrollo encontró cero coincidencias con los recursos permitidos. Se inspeccionó texto y contenido de paquetes de documentos y se aplicó OCR a las imágenes. Diez documentos tenían patrones que podían identificar personas, vehículos o casos. Se excluyó el conjunto completo. No se publican las cadenas, rutas ni contenido de dichos archivos.
+- **Copias.** [Ensayo de jornadas](../tests/test_jornadas.py) y [sincronización](../tests/test_hooks.py). Se migró y revirtió el registro local de rotación y última prueba mensual. Los datos portátiles no trasladan la ruta de otra máquina. Una restricción real de tamaño de archivo en un proceso POSIX descartable interrumpió una escritura. El respaldo válido sobrevivió y el incompleto no se publicó. Este ejercicio no agotó la capacidad física del disco. El diagnóstico de permisos insuficientes se distinguió del bloqueo de otra sesión.
+- **Documentos extensos.** [Prueba de paginación](../tests/test_criterios_datos.py). Una tabla de 90 filas produjo tres páginas PDF con 35, 38 y 17 filas y cuatro páginas de Word abiertas en LibreOffice. La primera exportación Word dividía una fila al final de las páginas 1 y 3. Tras la corrección se observaron 25, 27, 27 y 11 filas completas, con título de columnas en cada página y el enlace final activo. La composición exacta depende del lector y las tipografías disponibles.
+- **Instalación.** [Asistente](../tests/test_desktop.py) y [descargas](../tests/test_release.py). Se identificaron por su ruta un clon y una versión anterior sin cambiar su configuración ni exponer nombres del archivo privado. Se reprodujo una respuesta truncada en el byte 125 y la siguiente petición reanudó desde el byte 125. La descarga final coincidió con el archivo firmado. La respuesta de red de esta prueba es simulada.
+
+| Instalador privado | Bytes | SHA-256 |
+|---|---:|---|
+| Windows x64 | 50.657.280 | `ee190100b7be018da655bda4cb084d785da5007e40adab2a0a4f9723e1e40c9f` |
+| Linux x64 | 73.216.160 | `9f655d7e207b2c584cf35e3e4ddb032e812f5aa850f2b115df83e331c7e08510` |

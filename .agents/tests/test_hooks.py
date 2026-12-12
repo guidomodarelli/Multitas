@@ -126,6 +126,19 @@ class SyncWithRemoteTest(unittest.TestCase):
         self.assertTrue((updated / "acta.pdf").is_file())
         self.assertEqual(self.git(self.local, "status", "--porcelain").stdout, "")
 
+    @unittest.skipUnless(os.name == "posix" and os.geteuid() != 0, "Se requieren permisos POSIX no privilegiados")
+    def test_sin_permiso_de_bloqueo_no_indica_otra_sesion(self):
+        state = self.local / ".git/sincronizacion"
+        state.mkdir()
+        state.chmod(0o500)
+        self.addCleanup(state.chmod, 0o700)
+        self.commit(self.other, "nueva-version.txt")
+        message = self.run_hook("UserPromptSubmit")
+        self.assertIn("permisos", message)
+        self.assertNotIn("sincronización activa", message)
+        self.assertFalse((self.local / "nueva-version.txt").exists())
+        self.assertFalse((state / "lock").exists())
+
     def test_unknown_owner_blocks_update_and_diagnosis_preserves_state(self):
         lock = self.local / ".git/sincronizacion/lock"
         lock.mkdir(parents=True)

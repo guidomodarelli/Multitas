@@ -115,6 +115,24 @@ class RevisionIntegral(unittest.TestCase):
         self.assertTrue(alert)
         self.assertIn("falta calendario", note)
 
+    def test_fuente_pendiente_y_texto_sin_apoyo_impiden_entregar(self):
+        source = self.record["fuentes"][0]
+        source["estado"] = "fuente inaccesible"
+        self.assertIn("pendiente de verificación", self.findings())
+        source["estado"] = "verificada"
+        source["texto"] = ""
+        self.assertIn("sin datos", self.findings())
+        source["texto"] = "Pasaje contrastado de prueba"
+        self.assertEqual(self.findings(), "")
+
+    def test_una_solicitud_puede_reunir_varias_defensas(self):
+        self.record["defensas"].append(dict(self.record["defensas"][0], id="segunda"))
+        self.assertIn("sin pedido", self.findings())
+        self.record["pedidos"][0]["apoyos"] = ["segunda"]
+        self.assertEqual(self.findings(), "")
+        self.record["defensas"][1]["decision"] = "descartar"
+        self.assertIn("descartada", self.findings())
+
     def test_pasaje_ausente_informa_articulo_sin_exponer_url(self):
         other = SOURCE.replace("28.", "29.")
         finding = self.findings()
