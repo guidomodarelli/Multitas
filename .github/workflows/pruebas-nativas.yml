@@ -1,0 +1,87 @@
+name: Pruebas nativas con datos sintéticos
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/pruebas-nativas]
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    if: github.event.repository.private == false
+    strategy:
+      fail-fast: false
+      matrix:
+        sistema: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.sistema }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+    steps:
+      - name: Obtener solo los archivos de desarrollo necesarios
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.agents/
+            !/.agents/materiales/
+            !/.agents/archivo/
+            /.claude/
+            /.codex/
+            /.gitignore
+            /AGENTS.md
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Comprobar aislamiento y entorno
+        run: |
+          test ! -e juzgados
+          test ! -e .agents/materiales
+          test ! -e .privado
+          git rev-parse HEAD
+          git --version
+          bash --version
+          python -c 'import platform; print(platform.system(), platform.release(), platform.machine(), platform.python_version())'
+          python -m pip install --disable-pip-version-check -q -r .agents/requirements.txt
+      - name: Preparar OCR en Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $installer = Join-Path $env:RUNNER_TEMP 'ocr.exe'
+          $folder = Join-Path $env:RUNNER_TEMP 'ocr'
+          Invoke-WebRequest https://github.com/UB-Mannheim/tesseract/releases/download/v5.4.0.20240606/tesseract-ocr-w64-setup-5.4.0.20240606.exe -OutFile $installer
+          if ((Get-FileHash $installer).Hash -ne 'C885FFF6998E0608BA4BB8AB51436E1C6775C2BAFC2559A19B423E18678B60C9') { throw 'Huella de Tesseract inesperada' }
+          7z x "-o$folder" $installer | Out-Null
+          if ($LASTEXITCODE -gt 1) { throw 'Falló la extracción de Tesseract' }
+          $folder >> $env:GITHUB_PATH
+          'C:\Program Files\Git\bin' >> $env:GITHUB_PATH
+          exit 0
+      - name: Preparar OCR en macOS
+        if: runner.os == 'macOS'
+        run: command -v tesseract || brew install tesseract
+      - name: Verificar herramientas, rutas, paridad y escrito de prueba
+        run: |
+          python .agents/scripts/preparar_ocr.py
+          tesseract --version
+          python -c 'import shutil; assert all(shutil.which(tool) for tool in ("git","bash","tesseract"))'
+          python .agents/scripts/verificar_rutas.py
+          python .agents/scripts/verificar_paridad.py
+          python - <<'PY'
+          import subprocess, sys, tempfile
+          sys.path.insert(0, '.agents/tests')
+          from expediente import create_case
+          with tempfile.TemporaryDirectory() as directory:
+              brief, _ = create_case(directory)
+              subprocess.run([sys.executable, '.agents/scripts/verificar_escritos.py', '--entrega', str(brief)], check=True)
+          PY
+      - name: Ejecutar la suite y comprobar los controles de sincronización
+        run: |
+          python -m unittest discover -s .agents/tests -v

@@ -18,6 +18,21 @@ from motor.storage import Workspace, digest, workspace
 
 
 class WorkspaceTest(unittest.TestCase):
+    def test_ruta_equivalente_admite_consulta_migracion_y_reversion(self):
+        from estado_casos import collect_cases
+        from motor.storage import configuration
+
+        alias = self.program / "juzgados" / ".."
+        expected = inventory(self.space)
+        [case] = collect_cases(True, alias / "juzgados")
+        self.assertEqual(case["relative"], self.folder.relative_to(self.space.cases).as_posix())
+        self.assertEqual(inventory(workspace(alias)), expected)
+        migrate(alias, self.destination, self.backup, self.password)
+        self.assertEqual(inventory(workspace(alias)), expected)
+        revert(alias)
+        self.assertFalse(configuration(self.program).exists())
+        self.assertEqual(inventory(workspace(alias)), expected)
+
     def setUp(self):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
