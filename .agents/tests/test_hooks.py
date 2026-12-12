@@ -90,24 +90,105 @@ class SyncWithRemoteTest(unittest.TestCase):
         self.assertIn("actualizada", self.run_hook("SessionStart"))
         self.assertTrue((self.local / "nuevo.txt").is_file())
 
-    def test_session_start_reports_when_up_to_date(self):
-        self.assertIn("al día", self.run_hook("SessionStart"))
+    def test_session_start_is_silent_when_up_to_date(self):
+        self.assertEqual("", self.run_hook("SessionStart"))
 
-    def test_uncommitted_changes_are_never_touched(self):
+    def test_independent_edits_survive_update(self):
         self.commit(self.other, "nuevo.txt")
         (self.local / "base.txt").write_text("cambio local", encoding="utf-8")
-        self.assertIn("sin commitear", self.run_hook("SessionStart"))
-        self.assertFalse((self.local / "nuevo.txt").exists())
+        self.assertIn("actualizada", self.run_hook("SessionStart"))
+        self.assertTrue((self.local / "nuevo.txt").exists())
         self.assertEqual((self.local / "base.txt").read_text(encoding="utf-8"), "cambio local")
 
     def test_prompt_is_silent_when_nothing_was_fetched(self):
         self.assertEqual(self.run_hook("UserPromptSubmit"), "")
 
-    def test_prompt_integrates_commits_from_a_previous_fetch(self):
+    def test_prompt_integrates_without_waiting_for_another_message(self):
         self.commit(self.other, "nuevo.txt")
-        self.git(self.local, "fetch", "--quiet")  # Lo que dejó el fetch en segundo plano del mensaje anterior.
         self.assertIn("actualizada", self.run_hook("UserPromptSubmit"))
         self.assertTrue((self.local / "nuevo.txt").is_file())
+
+    def test_local_edits_and_untracked_files_block_overwrite(self):
+        for name in ("nuevo.txt", "base.txt", "ignorado.txt"):
+            with self.subTest(name=name):
+                if name == "ignorado.txt":
+                    (self.local / ".git/info/exclude").write_text(name, encoding="utf-8")
+                (self.local / name).write_text("local", encoding="utf-8")
+                (self.other / name).write_text("remoto", encoding="utf-8")
+                self.git(self.other, "add", name)
+                self.git(self.other, "commit", "-m", "edición")
+                self.git(self.other, "push")
+                self.assertIn("pendiente", self.run_hook("UserPromptSubmit"))
+                self.assertEqual((self.local / name).read_text(), "local")
+                if name == "base.txt":
+                    self.git(self.local, "restore", name)
+                else:
+                    (self.local / name).unlink()
+                self.assertIn("actualizada", self.run_hook("UserPromptSubmit"))
+
+    def test_reports_version_and_categories_only_once(self):
+        (self.other / "juzgados").mkdir()
+        self.commit(self.other, "juzgados/privado.txt")
+        message = self.run_hook("SessionStart")
+        self.assertIn(self.git(self.local, "rev-parse", "--short", "HEAD").stdout.strip(), message)
+        self.assertIn("expedientes", message)
+        self.assertNotIn("privado", message)
+        self.assertEqual("", self.run_hook("UserPromptSubmit"))
+        result = run_bash(f'bash "{(HOOKS_DIRECTORY / "sincronizar-remoto.sh").as_posix()}" --diagnostico',
+                          extra_environment={"CLAUDE_PROJECT_DIR": str(self.local)})
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("pendientes 0", result.stdout)
+        self.assertNotIn("sin registro", result.stdout)
+
+    def test_release_notes_and_version_come_from_incoming_commit(self):
+        (self.other / ".agents").mkdir()
+        (self.other / ".agents/novedades.md").write_text(
+            "# 1.2.3\n\n- Se mejoró el cálculo.\n\n# 1.2.2\n- Anterior.\n", encoding="utf-8")
+        self.git(self.other, "add", ".agents/novedades.md")
+        self.git(self.other, "commit", "-m", "novedades")
+        self.git(self.other, "push")
+        message = self.run_hook("UserPromptSubmit")
+        self.assertIn("1.2.3", message)
+        self.assertIn("Se mejoró el cálculo.", message)
+        self.assertNotIn("Anterior", message)
+
+    def test_network_failure_is_visible_then_recovers(self):
+        self.commit(self.other, "nuevo.txt")
+        remote = self.directory / "remoto.git"
+        offline = remote.rename(self.directory / "sin-red")
+        message = self.run_hook("UserPromptSubmit")
+        self.assertIn("2 intentos", message)
+        self.assertNotIn(str(self.directory), message)
+        self.assertFalse((self.local / "nuevo.txt").exists())
+        offline.rename(remote)
+        self.assertIn("actualizada", self.run_hook("UserPromptSubmit"))
+
+    def test_staged_changes_keep_their_index_and_working_copy(self):
+        self.commit(self.other, "nuevo.txt")
+        (self.local / "base.txt").write_text("preparado", encoding="utf-8")
+        self.git(self.local, "add", "base.txt")
+        (self.local / "base.txt").write_text("pendiente", encoding="utf-8")
+        self.assertIn("actualizada", self.run_hook("UserPromptSubmit"))
+        self.assertEqual(self.git(self.local, "show", ":base.txt").stdout, "preparado")
+        self.assertEqual((self.local / "base.txt").read_text(), "pendiente")
+
+    def test_missing_upstream_is_reported(self):
+        self.git(self.local, "branch", "--unset-upstream")
+        self.assertIn("seguimiento", self.run_hook("UserPromptSubmit"))
+
+    def test_in_progress_operation_blocks_update(self):
+        self.commit(self.other, "nuevo.txt")
+        (self.local / ".git/rebase-merge").mkdir()
+        self.assertIn("en curso", self.run_hook("SessionStart"))
+        self.assertFalse((self.local / "nuevo.txt").exists())
+
+    def test_rebase_preserves_ignored_files(self):
+        self.commit(self.other, "ignorado.txt")
+        (self.local / ".git/info/exclude").write_text("ignorado.txt", encoding="utf-8")
+        (self.local / "ignorado.txt").write_text("local", encoding="utf-8")
+        self.git(self.local, "commit", "--allow-empty", "-m", "local")
+        self.run_hook("SessionStart")
+        self.assertEqual((self.local / "ignorado.txt").read_text(), "local")
 
     def test_conflicting_rebase_is_aborted(self):
         self.commit(self.other, "conflicto.txt")
