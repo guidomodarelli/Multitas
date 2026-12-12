@@ -13,14 +13,7 @@ Los comandos se ejecutan desde la raíz del proyecto. Antes de empezar, leer y a
 
 1. **Confirmar que corresponde:** el usuario eligió el PDF en la herramienta de preguntas (después de confirmar que todo está bien) o lo pidió directamente. Si no, no generar nada.
 2. **Preparar el entorno** con el script de instalación de `entorno.md`. Instala lo que falte y, si ya está todo, solo lo verifica.
-3. **Convertir cada `.md` elegido.** El PDF queda junto al `.md`, con el mismo nombre:
-   ```bash
-   # Windows
-   .venv/Scripts/python.exe .agents/skills/generar-pdf/scripts/md_to_pdf.py <carpeta del acta>/descargo.md <carpeta del acta>/descargo.pdf
-   # macOS y Linux
-   .venv/bin/python .agents/skills/generar-pdf/scripts/md_to_pdf.py <carpeta del acta>/descargo.md <carpeta del acta>/descargo.pdf
-   ```
-   El script imprime la cantidad de páginas y de URL únicas enlazadas. Comprobar que los destinos únicos coincidan con los enlaces del Markdown: una misma norma puede tener varios enlaces a artículos o pasajes distintos.
+3. **Convertir cada documento elegido.** Usar el intérprete de la instalación con `.agents/scripts/asistente.py exportar <juzgado/persona/acta> pdf`. Para el análisis añadir `--fuente analisis.md`. Para un pedido de Word usar `docx` en lugar de `pdf`. La autorización para un formato no habilita los demás. Se verifican texto y destinos. Si el cliente solicita directamente un escrito incompleto, agregar `--borrador` y explicar los pendientes. El archivo queda identificado y no pisa versiones anteriores. El conversor de bajo nivel se reserva para pruebas de maquetación.
 4. **Revisar visualmente.** Renderizar la primera página, la del petitorio y la última, y mirarlas:
    ```bash
    <python de .venv> .agents/skills/generar-pdf/scripts/previsualizar_pdf.py <archivo.pdf>

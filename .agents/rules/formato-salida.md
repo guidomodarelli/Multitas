@@ -45,3 +45,5 @@ Si el encargo es únicamente organizar documentación existente de casos resuelt
 ## Estado de entrega
 
 Un borrador puede conservar advertencias. Antes de llamarlo listo, completar la segunda lectura y ejecutar el control de entrega sobre ese escrito. La revisión, la aprobación del texto y su presentación son hechos distintos. Si se solicita directamente un archivo con pendientes críticos, rotularlo como borrador, indicar los pendientes y preservar el último aprobado.
+
+Para Word y ZIP, esperar un pedido explícito del formato. Mantener los derivados en el expediente y fuera de Git. Si el interesado solicita un paquete, cotejar la lista de adjuntos individuales con los originales y registrar en la revisión `adjuntos_individuales` con los nombres autorizados, nunca archivos compartidos entre personas. Ejecutar `asistente.py paquete <juzgado/persona/acta> <escrito-exportado> <adjuntos...>` para verificar la selección previa y agregar `--confirmado` al generar exactamente lo autorizado. Excluir borradores, controles internos y el análisis.

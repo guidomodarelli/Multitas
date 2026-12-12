@@ -16,7 +16,8 @@ except ImportError as import_error:
 
 CSS = """
 body { font-family: serif; font-size: 11pt; line-height: 1.45; text-align: justify; }
-h1, h2, h3, h4, h5, h6 { text-align: left; }
+h1, h2, h3, h4, h5, h6 { text-align: left; page-break-after: avoid; }
+p { orphans: 2; widows: 2; }
 h1 { font-size: 13pt; line-height: 1.25; margin-bottom: 12pt; }
 h2 { font-size: 12pt; margin-top: 12pt; }
 table { border-collapse: collapse; width: 100%; font-size: 8pt; }
@@ -160,23 +161,46 @@ def wrap_visible_url(match):
     return ">" + "\u200b".join(pieces) + "</a>"
 
 
-def main(source_path, output_path):
-    raw_markdown = normalize_markdown(Path(source_path).read_text(encoding="utf-8"))
+def render_html(markdown_text):
+    """Conversión compartida con Word, sin datos de control ni registros internos."""
+    markdown_text = re.sub(r"(?ms)^```(?:revision|actuacion)\n.*?^```\s*$", "", markdown_text)
+    raw_markdown = normalize_markdown(markdown_text)
     raw_markdown = keep_short_link_texts_together(raw_markdown)
     raw_markdown = source_tables_to_blocks(raw_markdown)
     html = markdown.markdown(raw_markdown, extensions=["tables", "nl2br", "md_in_html"])
     html = BARE_URL_PATTERN.sub(r'<a href="\1">\1</a>', html)
     html = VISIBLE_URL_PATTERN.sub(wrap_visible_url, html)
-    story = pymupdf.Story(html=html, user_css=CSS)
+    return html
+
+
+def render_pdf(html, output_path):
     page = pymupdf.paper_rect(PAGE_FORMAT)
     left, top, right, bottom = PAGE_MARGINS_PT
     content = page + (left, top, -right, -bottom)
-    document = story.write_with_links(lambda rect_number, filled: (page, content, None))
+    def layout(markup):
+        story = pymupdf.Story(html=markup, user_css=CSS)
+        return story.write_with_links(lambda rect_number, filled: (page, content, None))
+
+    document = layout(html)
+    if len(document) > 1 and "Saludo a Ud." in document[-1].get_text() and "A la espera" not in document[-1].get_text():
+        document.close()
+        marker = "<p>A la espera"
+        if "<h2>X." in html and len(html.split("<h2>X.")[-1]) < 700:
+            marker = "<h2>X."
+        document = layout(html.replace(marker, marker.replace(">", ' style="page-break-before:always">'), 1))
     rectangles_before, rectangles_after = merge_link_rectangles(document)
     document.save(output_path)
     unique_urls = {link["uri"] for pdf_page in document for link in pdf_page.get_links() if link.get("uri")}
+    pages = document.page_count
+    document.close()
+    return pages, unique_urls, rectangles_before, rectangles_after
+
+
+def main(source_path, output_path):
+    pages, unique_urls, rectangles_before, rectangles_after = render_pdf(
+        render_html(Path(source_path).read_text(encoding="utf-8")), output_path)
     print(
-        output_path, document.page_count, "páginas;", len(unique_urls), "URLs únicas enlazadas;",
+        output_path, pages, "páginas;", len(unique_urls), "URLs únicas enlazadas;",
         f"rectángulos de link unidos: {rectangles_before} -> {rectangles_after}",
     )
 

@@ -1,3 +1,9 @@
+# 1.5.0
+
+- Podés usar el panel local o seguir por chat.
+- Se incorporan Word, ZIP por expediente y copias privadas recuperables.
+- La migración queda a tu elección.
+
 # 1.4.0
 
 - El análisis distingue las defensas por cargo y registra cada pasaje consultado.

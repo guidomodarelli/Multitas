@@ -38,7 +38,62 @@ def execute(arguments=None):
         if operation == "actuacion":
             action.add_argument("version")
             action.add_argument("datos", type=Path)
+    commands.add_parser("panel")
+    commands.add_parser("simular")
+    commands.add_parser("revertir")
+    for operation in ("respaldar", "restaurar", "migrar"):
+        copy = commands.add_parser(operation)
+        copy.add_argument("respaldo", type=Path)
+        if operation != "respaldar":
+            copy.add_argument("destino", type=Path)
+    for operation in ("exportar", "paquete"):
+        document = commands.add_parser(operation)
+        document.add_argument("caso")
+        if operation == "exportar":
+            document.add_argument("formato", choices=("pdf", "docx"))
+            document.add_argument("--fuente", default="descargo.md")
+            document.add_argument("--borrador", action="store_true")
+        else:
+            document.add_argument("nombre")
+            document.add_argument("adjuntos", nargs="+")
+            document.add_argument("--confirmado", action="store_true")
     options = parser.parse_args(arguments)
+    if options.operation == "panel":
+        from motor.local_http import run
+        from motor.panel import Panel
+        run(Panel(workspace()))
+        return {"panel": "cerrado"}
+    if options.operation in ("exportar", "paquete"):
+        from motor.exports import export, bundle
+        from motor.storage import inside
+        space = workspace()
+        folder = inside(space.cases, options.caso)
+        if len(options.caso.split("/")) != 3:
+            raise ValueError("Seleccioná una única acta.")
+        with exclusive(space.private / "escritura.lock"):
+            if options.operation == "exportar":
+                return export(folder, options.formato, options.fuente, options.borrador)
+            return bundle(folder, options.nombre, options.adjuntos, not options.confirmado)
+    if options.operation in ("simular", "revertir", "respaldar", "restaurar", "migrar"):
+        from motor import backups
+        from motor.constants import PROGRAM
+        from getpass import getpass
+        if options.operation == "simular":
+            entries = backups.inventory(workspace())
+            return {"archivos": len(entries), "bytes": sum(item["bytes"] for item in entries.values())}
+        if options.operation == "revertir":
+            backups.revert(PROGRAM)
+            return {"ubicacion_anterior": True}
+        if not sys.stdin.isatty():
+            raise ValueError("Ingresá la contraseña en una terminal privada del equipo, nunca en el chat.")
+        password = getpass("Contraseña del respaldo: ")
+        if options.operation == "restaurar":
+            return backups.restore(options.respaldo, options.destino, password)
+        if getpass("Repetí la contraseña: ") != password:
+            raise ValueError("Las contraseñas no coinciden.")
+        if options.operation == "migrar":
+            return backups.migrate(PROGRAM, options.destino, options.respaldo, password)
+        return backups.backup(workspace(), options.respaldo, password)
     if options.operation in ("version-caso", "actuacion"):
         from motor.events import revision, add_event
         from motor.storage import inside, read_json

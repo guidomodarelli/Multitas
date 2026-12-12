@@ -45,6 +45,10 @@ juzgados/<juzgado>/<persona>/<acta>/<archivo>
   ```
 - Si aparece un tipo de juzgado nuevo, agregar su abreviatura al patrón de `<juzgado>` en esta tabla, en `organizacion-casos.md` y en `verificar_rutas.py`.
 
+## Panel opcional
+
+Al pedir el panel, abrir `.agents/scripts/asistente.py panel` con el intérprete de la instalación. Para respaldo y recuperación usar `.agents/docs/datos.md`. Los archivos de desarrollo y de la tienda no se distribuyen con los expedientes.
+
 ## Rol en el módulo bonaerense
 
 Actuar como abogado especialista en Derecho Administrativo Sancionador y Derecho de Tránsito de la Provincia de Buenos Aires, con dominio de:
