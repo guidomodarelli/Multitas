@@ -125,7 +125,7 @@ class DesktopTest(unittest.TestCase):
         state = self.call("/estado")
         self.assertEqual(state["datos"], str(self.original.root))
         self.assertFalse(state["datos_disponibles"])
-        self.call("/panel", {}, expected=409)
+        self.call("/ejemplo", {}, expected=409)
         destination = self.root / "recuperada"
         values = {"archivo": str(archive), "destino": str(destination), "clave": password}
         self.call("/restaurar", dict(values, clave="otra clave incorrecta"), expected=409)
@@ -160,7 +160,18 @@ class DesktopTest(unittest.TestCase):
         self.assertEqual((self.install.root / CONFIG).read_bytes(), config)
         self.assertEqual(sorted(previous.rglob("*")), before)
 
-    def test_only_the_active_version_can_serve_the_panel(self):
+    def test_instalador_no_sirve_expedientes_ni_admite_otros_origenes(self):
+        for route in ("/casos", "/estadisticas", "/casos/id/archivo", "/panel.js"):
+            self.call(route, expected=404)
+        self.call("/panel", {}, expected=404)
+        for headers in ({"Origin": "https://tercero.invalid", "X-Sesion": self.token}, {"Origin": self.origin}):
+            request = urllib.request.Request(self.origin + "/estado", headers=headers)
+            with self.assertRaises(urllib.error.HTTPError) as denied:
+                urllib.request.urlopen(request, timeout=5)
+            self.assertEqual(denied.exception.code, 403)
+            denied.exception.close()
+
+    def test_only_the_active_version_can_create_an_example(self):
         self.assertFalse(self.call("/estado")["requiere_reapertura"])
         second = self.version("2.0.0")
         self.select(second)
@@ -168,7 +179,7 @@ class DesktopTest(unittest.TestCase):
         self.assertTrue(state["requiere_reapertura"])
         self.assertEqual(state["version"], "2.0.0")
         self.assertEqual(state["candidata"], "1.0.0")
-        self.assertIn("activa", self.call("/panel", {}, expected=409)["error"])
+        self.assertIn("activa", self.call("/ejemplo", {}, expected=409)["error"])
         (second / ".agents/novedades.md").write_text("Novedades de prueba", encoding="utf-8")
         self.assertEqual(self.call("/estado")["novedades"], "Novedades de prueba")
         self.assertIn("cambios", self.call("/reabrir", {}, expected=409)["error"])

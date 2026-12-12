@@ -15,9 +15,9 @@ require_modules("pymupdf", "cryptography", "lxml", "docx", "markdown")
 from lxml import etree
 from expediente import CASE, FIELDS, create_case, write_analysis
 from motor.backups import backup, inventory, migrate, restore
-from motor.events import revision
+from motor.events import add_event, revision
 from motor.exports import export, bundle
-from motor.panel import Panel, case_id
+from motor.queries import detail, list_cases, statistics
 from motor.review import approve, current_approval, export_warnings
 from motor.storage import digest, read_front_matter, workspace, write_json
 import estado_casos
@@ -35,8 +35,6 @@ class DatosIntegrales(unittest.TestCase):
         self.target = self.root / "área privada"
         self.copy = self.root / "cifrada"
         self.secret = "contraseña exclusiva del ensayo"
-        self.panel = Panel(self.space)
-        self.url = "/casos/" + case_id(CASE)
 
     def test_restauracion_abrir_muestra_y_regenerar_sin_perder_documentos(self):
         approve(self.path)
@@ -159,18 +157,16 @@ class DatosIntegrales(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Adjunto"):
             bundle(self.folder, name, [shared.name], preview=False)
 
-    def test_panel_de_versiones_actuaciones_y_estadisticas(self):
-        view = self.panel.handle("GET", self.url, {})
+    def test_consulta_de_versiones_actuaciones_y_estadisticas(self):
+        view = detail(self.space, CASE)
         self.assertFalse(view["aprobado"])
         self.assertEqual(view["problemas"], [])
         approve(self.path)
-        view = self.panel.handle("GET", self.url, {})
+        view = detail(self.space, CASE)
         self.assertTrue(view["aprobado"])
         self.assertEqual(view["huella"], digest(self.path))
         self.assertIn("notificación", view["accion"])
-        pdf = self.panel.handle(
-            "POST", self.url + "/exportaciones", {"formato": "pdf", "version": view["version"]}
-        )
+        pdf = export(self.folder, "pdf")
         self.assertEqual(pdf["archivo"], "descargo.pdf")
         committed = self.folder / "presentado.pdf"
         shutil.copyfile(self.folder / pdf["archivo"], committed)
@@ -178,9 +174,7 @@ class DatosIntegrales(unittest.TestCase):
         (self.folder / "resolucion.pdf").write_bytes(b"resultado")
 
         def store(event):
-            self.panel.handle(
-                "POST", self.url + "/actuaciones", dict(version=revision(self.folder), evento=event)
-            )
+            add_event(self.space, CASE, event, revision(self.folder))
 
         document = dict(
             tipo="presentacion",
@@ -204,10 +198,9 @@ class DatosIntegrales(unittest.TestCase):
         store(result)
         store(dict(tipo="recurso", fecha="2026-10-05", medio="sede", fundamento="ensayo", autoridad="Demo"))
         store(dict(result, fecha="2026-10-09", resultado="favorable"))
-        self.assertEqual(len(self.panel.handle("GET", self.url, {})["actuaciones"]), 4)
-        report = self.panel.handle(
-            "GET",
-            "/estadisticas",
+        self.assertEqual(len(detail(self.space, CASE)["actuaciones"]), 4)
+        report = statistics(
+            self.space,
             dict(
                 persona="ana",
                 juzgado="demo",
@@ -221,9 +214,9 @@ class DatosIntegrales(unittest.TestCase):
         self.assertEqual(report["total"], 1)
         self.assertEqual(report["conteos"]["resultado"], {"favorable": 1})
         self.assertEqual(report["conteos"]["planteos"], {"prueba · omitido": 1})
-        self.assertEqual(self.panel.handle("GET", "/casos", dict(resultado="parcial"))["total"], 0)
+        self.assertEqual(list_cases(self.space, dict(resultado="parcial"))["total"], 0)
 
-    def test_mismo_listado_y_alertas_en_panel_y_terminal(self):
+    def test_mismo_listado_y_alertas_en_chat_y_terminal(self):
         original = estado_casos.CASES_DIRECTORY
         self.addCleanup(setattr, estado_casos, "CASES_DIRECTORY", original)
         estado_casos.CASES_DIRECTORY = self.space.cases
@@ -234,12 +227,12 @@ class DatosIntegrales(unittest.TestCase):
                 ),
                 1,
             )
-        report = self.panel.handle("GET", "/casos", {"alertas": "1", "umbral": "10"})
+        report = list_cases(self.space, {"alertas": "1", "umbral": "10"})
         self.assertEqual(report["total"], 1)
         self.assertIn(report["casos"][0]["accion"], output.getvalue())
         self.assertIn(report["casos"][0]["acta"], output.getvalue())
 
-    def test_panel_y_terminal_conservan_la_salvedad_de_fechas_condicionales(self):
+    def test_chat_y_terminal_conservan_la_salvedad_de_fechas_condicionales(self):
         note = "Fechas de control condicionales. Revisar la constancia pendiente."
         # Las dos referencias ya transcurrieron para que este control de presentación
         # no consulte calendarios por red ni dependa del cambio de año.
@@ -258,7 +251,7 @@ class DatosIntegrales(unittest.TestCase):
         write_analysis(self.folder, self.record, fields)
         [case] = estado_casos.collect_cases(False, self.space.cases)
         _, line, _ = estado_casos.describe(case, today, None)
-        [row] = self.panel.handle("GET", "/casos", {})["casos"]
+        [row] = list_cases(self.space, {})["casos"]
         for message in (line, row["accion"]):
             self.assertEqual(message.count(note), 1)
             self.assertIn(payment.strftime("%d/%m/%Y"), message)

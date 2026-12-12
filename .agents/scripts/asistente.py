@@ -45,7 +45,18 @@ def execute(arguments=None):
             action.add_argument("version")
             action.add_argument("datos", type=Path)
     commands.add_parser("estado-entrega").add_argument("casos", nargs="+")
-    commands.add_parser("panel")
+    commands.add_parser("detalle").add_argument("caso")
+    for operation in ("casos", "estadisticas"):
+        query = commands.add_parser(operation)
+        for field in ("buscar", "persona", "juzgado", "acta", "cargo", "estado", "resultado"):
+            query.add_argument("--" + field)
+        query.add_argument("--pendientes", choices=("sí", "no"))
+        query.add_argument("--alertas", action="store_true")
+        query.add_argument("--umbral", type=int, choices=(1, 3, 5, 10, 15), default=5)
+        query.add_argument("--desde")
+        query.add_argument("--hasta")
+        if operation == "casos":
+            query.add_argument("--pagina", type=int, default=1)
     commands.add_parser("simular")
     commands.add_parser("revertir")
     for operation in ("respaldar", "restaurar", "migrar", "cerrar-jornada"):
@@ -56,6 +67,7 @@ def execute(arguments=None):
     for operation in ("exportar", "paquete"):
         document = commands.add_parser(operation)
         document.add_argument("caso")
+        document.add_argument("--version")
         if operation == "exportar":
             document.add_argument("formato", choices=("pdf", "docx"))
             document.add_argument("--fuente", default="descargo.md")
@@ -69,12 +81,19 @@ def execute(arguments=None):
         from motor.review import batch_readiness
 
         return batch_readiness(workspace(), options.casos)
-    if options.operation == "panel":
-        from motor.local_http import run
-        from motor.panel import Panel
+    if options.operation in ("casos", "estadisticas", "detalle"):
+        from motor.queries import detail, list_cases, statistics
+        from estado_casos import parse_iso_date
 
-        run(Panel(workspace()))
-        return {"panel": "cerrado"}
+        if options.operation == "detalle":
+            return detail(workspace(), options.caso)
+        for value in (options.desde, options.hasta):
+            if value and not parse_iso_date(value):
+                raise ValueError("Usá fechas válidas en formato AAAA-MM-DD.")
+        if options.desde and options.hasta and options.desde > options.hasta:
+            raise ValueError("El inicio del período debe preceder al fin.")
+        query = list_cases if options.operation == "casos" else statistics
+        return query(workspace(), vars(options))
     if options.operation in ("exportar", "paquete"):
         from motor.exports import export, bundle
         from motor.storage import inside
@@ -84,6 +103,11 @@ def execute(arguments=None):
         if len(options.caso.split("/")) != 3:
             raise ValueError("Seleccioná una única acta.")
         with exclusive(space.private / "escritura.lock"):
+            if options.version:
+                from motor.events import revision
+
+                if revision(folder) != options.version:
+                    raise ValueError("El expediente cambió. Consultá el detalle antes de exportar.")
             if options.operation == "exportar":
                 return export(folder, options.formato, options.fuente, options.borrador)
             return bundle(folder, options.nombre, options.adjuntos, not options.confirmado)

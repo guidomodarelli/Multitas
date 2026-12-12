@@ -394,7 +394,7 @@ class Installation:
             return self.install(target, attempt=attempt)
 
     def restore_backup(self, archive, destination, password):
-        """Descifrar y verificar en otra unidad sin activar los datos ni abrir el panel anterior."""
+        """Descifrar y verificar en otra unidad sin activar los datos ni abrir la versión anterior."""
         from .backups import restore
 
         if not archive.is_absolute() or not destination.is_absolute():

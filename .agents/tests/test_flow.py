@@ -13,6 +13,7 @@ from soporte import load_script, require_modules
 require_modules("pymupdf", "lxml", "docx", "cryptography", "markdown")
 
 from acta_sintetica import generate_fixture
+from expediente import CASE, create_case
 from motor.storage import read_json, write_json
 from recorrido import exercise_chat_commands
 
@@ -65,3 +66,31 @@ class IntegratedFlow(unittest.TestCase):
         report = read_json(self.data / ".privado/lotes/ejercicio.json")
         self.assertEqual(report["grupos"]["00-000-00000001-0"]["conflictos"], ["juzgado"])
         self.assertFalse(list((self.data / "juzgados").iterdir()))
+
+    def test_gestion_desde_el_agente_rechaza_versiones_obsoletas(self):
+        def request(*args, expected=0):
+            result = subprocess.run(
+                [self.interpreter, "-B", "-X", "utf8", ".agents/scripts/asistente.py", *args],
+                cwd=self.program, capture_output=True, encoding="utf-8", timeout=30,
+            )
+            self.assertEqual(result.returncode, expected, result.stderr)
+            return result.stderr if expected else json.loads(result.stdout)
+
+        path, _ = create_case(self.data)
+        generate_fixture(path.parent / "acta.pdf")
+        rows = request("casos", "--persona", "ana", "--juzgado", "demo", "--alertas")
+        self.assertEqual(rows["total"], 1)
+        self.assertEqual(rows["casos"][0]["caso"], CASE)
+        self.assertEqual(request("estadisticas", "--cargo", "otra")["total"], 1)
+        self.assertEqual(request("casos", "--cargo", "velocidad")["total"], 0)
+        self.assertIn("fechas", request("casos", "--desde", "2026-02-30", expected=1))
+        view = request("detalle", CASE)
+        self.assertFalse(view["aprobado"])
+        self.assertIn("acta.pdf", view["archivos"])
+        path.write_text("Edición posterior", encoding="utf-8")
+        failure = request("exportar", CASE, "pdf", "--version", view["version"], expected=1)
+        self.assertIn("cambió", failure)
+        self.assertFalse(path.with_suffix(".pdf").exists())
+        request("panel", expected=2)
+        self.data.rename(self.data.with_name("desconectado"))
+        self.assertIn("inaccesibles", request("casos", expected=1))
