@@ -21,7 +21,7 @@ Paso previo a `redactar-descargo`. Los comandos se ejecutan desde la raíz del p
    ```bash
    <python de .venv> .agents/skills/analizar-acta/scripts/extraer_acta.py extraer "<ruta del acta>.pdf"
    ```
-   Imprime el directorio de salida, que es temporal por defecto. Revisar todo lo que genera:
+   El comando imprime el directorio temporal de salida. Leer cada archivo por su ruta completa con el lector del agente desde la raíz del programa. Evitar cambiar de directorio o encadenar órdenes de terminal para abrirlos. Revisar todos los resultados.
    - `texto.txt`: los campos del formulario y el texto de la notificación;
    - `metadatos.json`: el generador y la fecha de creación del PDF. Sirven para contrastar la fecha de creación con la fecha de emisión que declara el acta;
    - `pagina-N.png`: la página completa. Hay que verla, porque los campos vacíos del formulario no aparecen en el texto;
@@ -34,6 +34,8 @@ Paso previo a `redactar-descargo`. Los comandos se ejecutan desde la raíz del p
    Usarlo para leyendas sobreimpresas (fecha, hora, tiempos de luz roja y amarilla, velocidad), contadores de semáforo, patentes y la ubicación del vehículo respecto de la línea de detención.
 
 4. **Consultar los datos faltantes y crear la carpeta del caso.** Revisar lo extraído del acta y la notificación junto con lo que ya aportó el usuario. Si faltan datos relevantes para el caso (por ejemplo, identidad del presentante, DNI, domicilio real, autoridad de juzgamiento, número de acta o fecha de recepción), agrupar las dudas y consultarlas con `AskUserQuestion` en Claude Code; en Codex, escribirlas en el chat y terminar el turno hasta la respuesta, sin herramienta de preguntas (ver `AGENTS.md`). Esperar la respuesta para las tareas que dependan de esos datos. Si falta identificar juzgado, persona o acta, no crear la carpeta ni mover los originales: conservarlos en su ubicación de entrada y continuar solo con tareas independientes. No usar `juzgados/por-identificar/` ni `sin-titular` para casos nuevos; esa ubicación se reserva al archivo de casos ya resueltos. Con los datos de clasificación confirmados, crear o reutilizar la carpeta según `organizacion-casos.md` y mover allí los originales, conservando sus nombres.
+
+   Antes de pedir intervención, separar las dudas de clasificación de los impedimentos técnicos. Un rechazo de una operación de lectura no demuestra que falte permiso para ejecutar el intérprete. Si ya se comprobó el dato, no pedir acceso adicional para esa lectura. Respetar las restricciones vigentes y pedir un permiso solo cuando una tarea indispensable y actual esté efectivamente bloqueada. Al esperar una aclaración de competencia, dejar pendientes el traslado y la preparación del escrito sin anticipar permisos para esos pasos.
 
    Para un PDF, JPEG o PNG de un único expediente dejado directamente en la raíz del programa, hacer el traslado con el intérprete de la instalación. Ejecutar cada comando por separado desde esa raíz.
 
