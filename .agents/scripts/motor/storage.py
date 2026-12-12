@@ -7,7 +7,27 @@ import tempfile
 from dataclasses import dataclass
 from pathlib import Path, PureWindowsPath
 
-from .constants import CASES, INBOX, PRIVATE, PROGRAM
+from .constants import CASES, INBOX, PRIVATE, PRIVATE_DIRECTORY_MODE, PROGRAM
+
+
+def protect_private_directory(root, *, managed):
+    """Comprobar la raíz sin seguir enlaces. Solo restringir una carpeta propia ya identificada."""
+    if os.name != "posix":
+        return
+    # El descriptor fija el directorio comprobado hasta terminar el cambio de modo.
+    descriptor = os.open(root, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        current = os.fstat(descriptor)
+        if current.st_uid != os.geteuid():
+            raise ValueError("La ubicación de datos pertenece a otra cuenta. Elegí una carpeta propia.")
+        if current.st_mode & 0o077:
+            if not managed:
+                raise ValueError("La carpeta permite el acceso de otras cuentas. Elegí una ubicación privada.")
+            os.fchmod(descriptor, current.st_mode & PRIVATE_DIRECTORY_MODE)
+            if os.fstat(descriptor).st_mode & 0o077:
+                raise ValueError("El sistema de archivos no permite proteger los datos. Elegí otra unidad.")
+    finally:
+        os.close(descriptor)
 
 
 def inside(root, relative):

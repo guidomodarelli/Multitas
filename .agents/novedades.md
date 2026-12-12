@@ -1,3 +1,8 @@
+# 1.7.4
+
+- La instalación, la migración y la restauración crean carpetas de datos privadas aunque la carpeta superior sea compartida.
+- En Linux, la reinstalación restringe los permisos de la carpeta de datos propia de la aplicación. Las ubicaciones externas que ya elegiste conservan sus permisos.
+
 # 1.7.3
 
 - Si dejás un acta en la raíz, el asistente comprueba la copia en el expediente antes de completar el traslado.

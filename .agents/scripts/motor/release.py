@@ -19,9 +19,9 @@ from zipfile import BadZipFile, ZipFile
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
-from .constants import CASES, ENGINE_VERSION, SCHEMA
+from .constants import CASES, ENGINE_VERSION, PRIVATE_DIRECTORY_MODE, SCHEMA
 from .locking import exclusive
-from .storage import Workspace, digest, inside, read_json, write_json
+from .storage import Workspace, digest, inside, protect_private_directory, read_json, write_json
 from .territories import catalog
 
 PLATFORM = "windows-x64" if os.name == "nt" else "linux-x64"
@@ -29,6 +29,7 @@ MANIFEST = "inventario.json"
 SIGNATURE = "firma.ed25519"
 DESCRIPTOR = "instalacion.json"
 CONFIG = "configuracion.json"
+DEFAULT_DATA = "datos"
 INSTALL_LOCK = "instalacion.lock"
 WRITE_LOCK = "escritura.lock"
 VERSIONS = "versiones"
@@ -163,6 +164,24 @@ def smoke_test(program):
         raise ValueError("Falló la prueba de arranque. Se conserva la versión anterior.")
 
 
+def protect_upgrade(program):
+    """Completar la protección durante la activación iniciada por un instalador anterior."""
+    if os.name != "posix" or program.parent.name != VERSIONS or not VERSION.fullmatch(program.name):
+        return
+    root = program.parent.parent
+    config = read_json(inside(root, CONFIG), {})
+    if not config.get("activa") or config["activa"] == program.name:
+        return
+    # --comprobar corre después de extraer y antes de cambiar la versión.
+    # El instalador previo no establecía los permisos del programa nuevo ni de los datos.
+    signed = verify_installed(program, config.get("clave_publica", ""))
+    if signed["version"] != program.name:
+        raise ValueError("La carpeta de actualización no coincide con la versión firmada.")
+    protect_private_directory(program, managed=True)
+    if config.get("datos") == str(root / DEFAULT_DATA):
+        protect_private_directory(inside(root, DEFAULT_DATA), managed=True)
+
+
 def version_tuple(value):
     return tuple(int(component) for component in value.split("."))
 
@@ -241,7 +260,7 @@ class Installation:
         """Informar la ruta elegida aun sin la unidad. Solo la instalación inicial admite una carpeta nueva."""
         config = self.settings if config is None else config
         if not config.get("datos"):
-            return self.root / "datos", True
+            return self.root / DEFAULT_DATA, True
         root = Path(config["datos"])
         try:
             available = root.is_absolute() and (root / CASES).is_dir()
@@ -256,6 +275,21 @@ class Installation:
         if not available:
             raise ValueError("Datos privados inaccesibles. Reconectá la unidad o restaurá un respaldo.")
         return Workspace(root.resolve())
+
+    def prepare_local_data(self, config, space):
+        """Preparar únicamente el directorio propio antes de que el bloqueo cree sus padres."""
+        configured = config.get("datos")
+        if configured and Path(configured) != self.root / DEFAULT_DATA:
+            return
+        local = inside(self.root, DEFAULT_DATA)
+        if local != space.root:
+            raise ValueError("Cambió la ubicación de los datos. Revisala antes de instalar.")
+        local.mkdir(mode=PRIVATE_DIRECTORY_MODE, exist_ok=True)
+        # Si otro proceso inició la primera instalación, el bloqueo debe decidir
+        # el acceso antes de inspeccionar un directorio aún sin configurar.
+        if not configured and inside(space.private, WRITE_LOCK).is_file():
+            return
+        protect_private_directory(local, managed=bool(configured))
 
     def activate(self, program, config, data, space, *, attempt=None):
         smoke_test(program)
@@ -277,7 +311,7 @@ class Installation:
         return data
 
     def install(self, package, *, attempt=None):
-        self.root.mkdir(parents=True, exist_ok=True)
+        self.root.mkdir(mode=PRIVATE_DIRECTORY_MODE, parents=True, exist_ok=True)
         with exclusive(self.root / INSTALL_LOCK):
             config = self.settings
             if config.get("clave_publica", self.key) != self.key:
@@ -292,13 +326,16 @@ class Installation:
             with tempfile.TemporaryDirectory(dir=preparation) as temporary:
                 staging = Path(temporary)
                 program = staging / "programa"
-                program.mkdir()
+                program.mkdir(mode=PRIVATE_DIRECTORY_MODE)
                 data = unpack(package, program, self.key, attempt=attempt)
                 version = data["version"]
                 if self.active and version_tuple(config["activa"]) > version_tuple(version):
                     raise ValueError("Para volver a una versión previa usá la restauración confirmada.")
                 target = inside(versions, version)
+                self.prepare_local_data(config, space)
                 with exclusive(space.private / WRITE_LOCK):
+                    if not config.get("datos"):
+                        protect_private_directory(space.root, managed=False)
                     if target.exists():
                         installed = verify_installed(target, self.key)
                         if installed != data:

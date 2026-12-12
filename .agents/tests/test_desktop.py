@@ -2,6 +2,7 @@
 
 import base64
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -84,6 +85,35 @@ class DesktopTest(unittest.TestCase):
             result = json.load(response)
             self.assertEqual(response.status, expected, result)
             return result
+
+    @unittest.skipUnless(os.name == "posix", "Permisos POSIX de una instalación anterior")
+    def test_arranque_de_actualizacion_desde_el_asistente_anterior(self):
+        second = self.version("1.1.0")
+        data = self.install.root / "datos"
+        (data / "juzgados").mkdir(parents=True)
+        original = data / "juzgados/ejemplo.pdf"
+        original.write_bytes(b"prueba")
+        for folder in (second, data, self.original.root):
+            folder.chmod(0o755)
+        # La versión anterior extraía el programa con permisos heredados y
+        # ejecutaba --comprobar desde el nuevo antes de cambiar la versión activa.
+        for location in (self.original.root, data):
+            config = {"activa": self.first.name, "datos": str(location), "clave_publica": self.install.key}
+            write_json(self.install.root / CONFIG, config)
+            result = subprocess.run(
+                [sys.executable, "-I", "-B", ".agents/scripts/escritorio.py", "--comprobar"],
+                cwd=second,
+                capture_output=True,
+                text=True,
+                timeout=15,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("MARGEN_OK", result.stdout)
+            self.assertEqual(second.stat().st_mode & 0o777, 0o700)
+            self.assertEqual(self.original.root.stat().st_mode & 0o777, 0o755)
+            self.assertEqual(data.stat().st_mode & 0o777, 0o700 if location == data else 0o755)
+            self.assertEqual(original.read_bytes(), b"prueba")
+            self.assertEqual(self.install.settings, config)
 
     def test_restore_and_switch_from_the_assistant_without_the_original_drive(self):
         document = self.original.cases / "ejemplo.txt"
