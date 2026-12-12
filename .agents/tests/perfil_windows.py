@@ -10,10 +10,31 @@ from motor.release import Installation, verify_installed
 from motor.storage import digest
 
 
+CSIDL_PROFILE = 40
+CSIDL_LOCAL_APPDATA = 28
+
+
 def verify_profile(root, action, account, other):
     """Probar instalación por usuario y lectura propia después de reinstalar."""
-    if os.name != "nt" or Path.home().name.lower() != account.lower():
+    # El anfitrión de CI puede heredar variables de la cuenta que lanzó el proceso.
+    # Consultar las carpetas de la identidad cargada, sin apuntar a las de otra cuenta.
+    import ctypes
+
+    def known_folder(identifier):
+        path = ctypes.create_unicode_buffer(260)
+        if ctypes.windll.shell32.SHGetFolderPathW(None, identifier, None, 0, path):
+            raise RuntimeError("No se pudo identificar la carpeta del perfil.")
+        return Path(path.value)
+
+    if os.name != "nt" or known_folder(CSIDL_PROFILE).name.lower() != account.lower():
         raise RuntimeError("La prueba necesita el perfil descartable indicado.")
+    home = known_folder(CSIDL_PROFILE)
+    local = known_folder(CSIDL_LOCAL_APPDATA)
+    if not local.is_relative_to(home):
+        raise RuntimeError("El almacenamiento local no pertenece a la identidad actual.")
+    temporary = local / "Temp"
+    temporary.mkdir(exist_ok=True)
+    os.environ.update(USERPROFILE=str(home), LOCALAPPDATA=str(local), TEMP=str(temporary), TMP=str(temporary))
     package = root / "Margen-1.7.9-windows-x64.margen"
     key = (root / "publica.txt").read_text(encoding="ascii").strip()
     app = Installation(install_directory(), key)
@@ -61,7 +82,5 @@ if __name__ == "__main__":
         # La consola del segundo perfil no está conectada al registro del trabajo.
         frame = traceback.extract_tb(error.__traceback__)[-1]
         detail = str(error) if type(error) is RuntimeError else type(error).__name__
-        Path("resultado-" + sys.argv[3] + ".txt").write_text(
-            f"{frame.name}, línea {frame.lineno}. {detail}", encoding="utf-8"
-        )
-        raise
+        print(f"ENSAYO: {frame.name}, línea {frame.lineno}. {detail}", file=sys.stderr)
+        sys.exit(1)

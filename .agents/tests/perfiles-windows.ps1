@@ -26,13 +26,13 @@ try {
         foreach ($index in 0, 1) {
             $account = $accounts[$index]
             $other = $accounts[1 - $index]
+            $diagnostic = Join-Path $env:RUNNER_TEMP "error-$action-$index.txt"
             $process = Start-Process -FilePath "$stage\lector\runtime\python.exe" -WorkingDirectory $stage `
                 -ArgumentList "-I -B perfil_windows.py $action $account $other" -Credential $profiles[$account] `
-                -LoadUserProfile -PassThru -Wait
+                -LoadUserProfile -PassThru -Wait -RedirectStandardError $diagnostic
             if ($process.ExitCode -ne 0) {
-                if (Test-Path "$stage\resultado-$account.txt") {
-                    Get-Content "$stage\resultado-$account.txt"
-                }
+                Get-Content $diagnostic | Where-Object { $_ -match '^ENSAYO:|^[A-Za-z]+Error:' } |
+                    ForEach-Object { ($_ -replace [regex]::Escape($account), 'prueba') -replace '([A-Z]:\\).*', '[ruta omitida]' }
                 throw "No se pudo completar $action en el perfil $index (código $($process.ExitCode))"
             }
             Write-Output "Perfil $index completó $action"
