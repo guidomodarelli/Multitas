@@ -8,7 +8,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from threading import Thread
+from threading import Lock, Thread
 import webbrowser
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -22,6 +22,7 @@ from motor.release import (
     PLATFORM,
     RUNTIME_PATH,
     Installation,
+    InstallAttempt,
     verify_installed,
 )
 from motor.storage import Workspace, atomic_write, read_json, inside
@@ -156,6 +157,8 @@ class Desktop:
         self.package = package
         self.panels = []
         self.server = None
+        self.operation = Lock()
+        self.attempt = None
 
     def close_panels(self):
         """Cerrar los paneles de esta sesión antes de seguir trabajando con otro programa o datos."""
@@ -190,6 +193,11 @@ class Desktop:
             return Download("diagnostico.json", json.dumps(install.diagnostics()).encode())
         if method != "POST":
             raise FileNotFoundError()
+        if route == "/cancelar":
+            current = self.attempt
+            if not current or not current.cancel():
+                raise ValueError("No hay una instalación que pueda cancelarse.")
+            return {"mensaje": "Cancelación solicitada. Esperá la confirmación."}
         if route == "/otra-copia":
             return identify_copy(Path(values["carpeta"]))
         if route == "/salir":
@@ -227,15 +235,23 @@ class Desktop:
             self.close_panels()
             return {"mensaje": "Datos recuperados. Volvé a abrir el panel para verlos."}
         if route in ("/instalar", "/volver", "/actualizar"):
-            if route == "/actualizar":
-                install.update(values["url"], values["boletin"])
-            elif route == "/volver":
-                install.rollback(values.get("confirmar") is True)
-            else:
-                package = self.package if not values.get("ruta") else Path(values["ruta"])
-                if not package or not package.is_file():
-                    raise ValueError("Elegí el archivo de actualización firmado.")
-                install.install(package)
+            if not self.operation.acquire(blocking=False):
+                raise ValueError("Ya hay una instalación en curso.")
+            try:
+                if route == "/volver":
+                    install.rollback(values.get("confirmar") is True)
+                else:
+                    self.attempt = InstallAttempt()
+                    if route == "/actualizar":
+                        install.update(values["url"], values["boletin"], attempt=self.attempt)
+                    else:
+                        package = self.package if not values.get("ruta") else Path(values["ruta"])
+                        if not package or not package.is_file():
+                            raise ValueError("Elegí el archivo de actualización firmado.")
+                        install.install(package, attempt=self.attempt)
+            finally:
+                self.attempt = None
+                self.operation.release()
             self.close_panels()
             try:
                 shortcut(install.active)

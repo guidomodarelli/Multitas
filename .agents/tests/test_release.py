@@ -217,3 +217,58 @@ class TestRelease(unittest.TestCase):
         self.assertEqual(destination.with_suffix(".parcial").stat().st_size, 125)
         download(url, destination, digest(self.package), remaining)
         self.assertEqual(digest(destination), digest(self.package))
+
+    def test_interrupcion_anterior_no_bloquea_el_retiro_ni_borra_temporales_ajenos(self):
+        installation = Installation(self.root / "equipo", self.public)
+        previous = installation.root / "versiones" / "1.8.0"
+        previous.mkdir(parents=True)
+        unpack(self.package, previous, self.public)
+        original = installation.space.cases / "acta.pdf"
+        original.parent.mkdir(parents=True)
+        original.write_bytes(b"archivo privado")
+        write_json(installation.root / CONFIG, {"activa": "1.8.0"})
+        abandoned = previous.parent / "tmpx_abc123" / "programa"
+        abandoned.mkdir(parents=True)
+        temporary = abandoned / "pendiente.txt"
+        temporary.write_bytes(b"sin clasificar")
+        installation.uninstall()
+        self.assertFalse(previous.exists())
+        self.assertIsNone(installation.active)
+        self.assertEqual(original.read_bytes(), b"archivo privado")
+        self.assertEqual(temporary.read_bytes(), b"sin clasificar")
+
+    def test_el_retiro_sigue_rechazando_carpetas_ajenas(self):
+        installation = Installation(self.root / "equipo", self.public)
+        folder = installation.root / "versiones" / "tmpx_abc123"
+        folder.mkdir(parents=True)
+        file = folder / "privado.txt"
+        file.write_bytes(b"conservar")
+        with self.assertRaisesRegex(ValueError, "no reconocido"):
+            installation.uninstall()
+        self.assertTrue(file.is_file())
+
+    def test_cancelar_y_retomar_no_altera_la_configuracion_vigente(self):
+        from motor.release import InstallAttempt
+
+        install = Installation(self.root / "proyecto", self.public)
+        configuration = install.root / CONFIG
+        original = {"activa": "1.0.0", "clave_publica": self.public}
+        write_json(configuration, original)
+        before = configuration.read_bytes()
+        attempt = InstallAttempt()
+        self.assertTrue(attempt.cancel())
+        with self.assertRaisesRegex(ValueError, "cancelada"):
+            install.install(self.package, attempt=attempt)
+        self.assertEqual(configuration.read_bytes(), before)
+        self.assertEqual(list((install.root / "versiones").iterdir()), [])
+        pending = InstallAttempt()
+        unpack(self.package, self.destination, self.public, attempt=pending)
+        pending.check(publishing=True)
+        self.assertFalse(pending.cancel())
+
+    def test_limite_de_espacio_antes_de_activar(self):
+        from motor.release import check_capacity, CHUNK
+
+        check_capacity(2048, 2048 + CHUNK)
+        with self.assertRaisesRegex(ValueError, "Espacio insuficiente"):
+            check_capacity(2048, 2048 + CHUNK - 1)

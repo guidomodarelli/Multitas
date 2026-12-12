@@ -8,6 +8,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+from threading import Lock
 import urllib.error
 import urllib.request
 from contextlib import nullcontext
@@ -31,12 +32,43 @@ CONFIG = "configuracion.json"
 INSTALL_LOCK = "instalacion.lock"
 WRITE_LOCK = "escritura.lock"
 VERSIONS = "versiones"
+PREPARATION = "preparacion"
+LEGACY_EXTRACTION = re.compile(r"tmp[a-z0-9_]{8}")
 VERSION = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+")
 MAX_PACKAGE = 512 * 1024 * 1024
 MAX_UNPACKED = 1024 * 1024 * 1024
 RUNTIME_PATH = {"windows-x64": "runtime/python.exe", "linux-x64": "runtime/bin/python3.13"}
 ENTRY_POINT = ".agents/scripts/escritorio.py"
 CHUNK = 1024 * 1024
+
+
+class InstallAttempt:
+    """Cancelar solo hasta el instante previo al cambio atómico de versión."""
+
+    def __init__(self):
+        self.gate = Lock()
+        self.cancelled = False
+        self.publishing = False
+
+    def cancel(self):
+        with self.gate:
+            if self.publishing:
+                return False
+            self.cancelled = True
+            return True
+
+    def check(self, *, publishing=False):
+        with self.gate:
+            if self.cancelled:
+                raise ValueError("Instalación cancelada. Podés reintentar sin perder la versión anterior.")
+            if publishing:
+                self.publishing = True
+
+
+def check_capacity(required, available):
+    """Reservar un margen para los metadatos antes de abrir cualquier archivo de salida."""
+    if required > MAX_UNPACKED or available < required + CHUNK:
+        raise ValueError("Espacio insuficiente para instalar sin tocar la versión activa.")
 
 
 def verify_signature(key, signature, message):
@@ -62,7 +94,7 @@ def validate_manifest(data, platform):
     return files
 
 
-def unpack(package, destination, key, platform=PLATFORM):
+def unpack(package, destination, key, platform=PLATFORM, *, attempt=None):
     if package.stat().st_size > MAX_PACKAGE:
         raise ValueError("El paquete excede el límite del instalador.")
     try:
@@ -77,9 +109,10 @@ def unpack(package, destination, key, platform=PLATFORM):
             if len(set(names)) != len(names) or set(names) != {MANIFEST, SIGNATURE, *files}:
                 raise ValueError("Hay archivos ajenos al inventario firmado.")
             total = sum(info.file_size for info in archive.infolist())
-            if total > MAX_UNPACKED or shutil.disk_usage(destination).free < total + CHUNK:
-                raise ValueError("Espacio insuficiente para instalar sin tocar la versión activa.")
+            check_capacity(total, shutil.disk_usage(destination).free)
             for name, expected in files.items():
+                if attempt:
+                    attempt.check()
                 target = inside(destination, name)
                 target.parent.mkdir(exist_ok=True, parents=True)
                 with archive.open(name) as source, target.open("xb") as output:
@@ -134,7 +167,7 @@ def version_tuple(value):
     return tuple(int(component) for component in value.split("."))
 
 
-def download(url, destination, expected, opener=urllib.request.urlopen):
+def download(url, destination, expected, opener=urllib.request.urlopen, *, attempt=None):
     """Conservar la parte descargada para reintentar. No guardar la URL privada en los registros."""
     if not url.startswith("https://") or not re.fullmatch("[0-9a-f]{64}", expected):
         raise ValueError("Descarga sin origen HTTPS o huella de distribución.")
@@ -158,6 +191,8 @@ def download(url, destination, expected, opener=urllib.request.urlopen):
                 raise ValueError("Descarga demasiado grande.")
             with temporary.open("ab" if resume else "wb") as output:
                 for chunk in iter(lambda: response.read(CHUNK), b""):
+                    if attempt:
+                        attempt.check()
                     total += len(chunk)
                     if total > MAX_PACKAGE:
                         raise ValueError("Descarga demasiado grande.")
@@ -222,7 +257,7 @@ class Installation:
             raise ValueError("Datos privados inaccesibles. Reconectá la unidad o restaurá un respaldo.")
         return Workspace(root.resolve())
 
-    def activate(self, program, config, data, space):
+    def activate(self, program, config, data, space, *, attempt=None):
         smoke_test(program)
         space.cases.mkdir(parents=True, exist_ok=True)
         with os.scandir(space.cases) as entries:
@@ -236,10 +271,12 @@ class Installation:
             clave_publica=self.key,
             ultima_instalacion=datetime.now(timezone.utc).isoformat(),
         )
+        if attempt:
+            attempt.check(publishing=True)
         write_json(self.root / CONFIG, config)
         return data
 
-    def install(self, package):
+    def install(self, package, *, attempt=None):
         self.root.mkdir(parents=True, exist_ok=True)
         with exclusive(self.root / INSTALL_LOCK):
             config = self.settings
@@ -248,11 +285,15 @@ class Installation:
             space = self.space
             versions = inside(self.root, VERSIONS)
             versions.mkdir(exist_ok=True)
-            with tempfile.TemporaryDirectory(dir=versions) as temporary:
+            # Una terminación forzada puede impedir la limpieza del temporal.
+            # Separarlo de las versiones instaladas y conservar el mismo volumen.
+            preparation = inside(self.root, PREPARATION)
+            preparation.mkdir(exist_ok=True)
+            with tempfile.TemporaryDirectory(dir=preparation) as temporary:
                 staging = Path(temporary)
                 program = staging / "programa"
                 program.mkdir()
-                data = unpack(package, program, self.key)
+                data = unpack(package, program, self.key, attempt=attempt)
                 version = data["version"]
                 if self.active and version_tuple(config["activa"]) > version_tuple(version):
                     raise ValueError("Para volver a una versión previa usá la restauración confirmada.")
@@ -265,7 +306,7 @@ class Installation:
                     else:
                         program.rename(target)
                     try:
-                        return self.activate(target, config, data, space)
+                        return self.activate(target, config, data, space, attempt=attempt)
                     except (ValueError, OSError, subprocess.SubprocessError):
                         if target != self.active and not program.exists():
                             target.rename(program)
@@ -306,14 +347,14 @@ class Installation:
             write_json(self.root / CONFIG, config)
             return result
 
-    def update(self, url, bulletin):
+    def update(self, url, bulletin, *, attempt=None):
         info = verify_bulletin(bulletin, self.key)
         target = inside(self.root, "descargas/" + info["paquete"] + ".margen")
         target.parent.mkdir(exist_ok=True)
         with exclusive(self.root / "descarga.lock"):
             if not target.exists() or digest(target) != info["paquete"]:
-                download(url, target, info["paquete"])
-            return self.install(target)
+                download(url, target, info["paquete"], attempt=attempt)
+            return self.install(target, attempt=attempt)
 
     def restore_backup(self, archive, destination, password):
         """Descifrar y verificar en otra unidad sin activar los datos ni abrir el panel anterior."""
@@ -366,6 +407,16 @@ class Installation:
             versions = inside(self.root, VERSIONS)
             plans = {}
             for folder in versions.iterdir():
+                # Hasta 1.7.1 se extraía dentro de versiones/tmp________/programa.
+                # Omitir esos restos sin ejecutarlos ni eliminar contenido desconocido.
+                if (
+                    LEGACY_EXTRACTION.fullmatch(folder.name)
+                    and folder.is_dir()
+                    and not folder.is_symlink()
+                    and inside(folder, "programa").is_dir()
+                    and all(child.name == "programa" for child in folder.iterdir())
+                ):
+                    continue
                 if not VERSION.fullmatch(folder.name) or folder.is_symlink():
                     raise ValueError(
                         "Hay contenido no reconocido en las versiones. Revisalo antes de quitar la aplicación."

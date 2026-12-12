@@ -1,3 +1,8 @@
+# 1.7.2
+
+- Podés cancelar la instalación antes de activar una versión y volver a intentarlo.
+- Si se corta la extracción, la carpeta temporal no bloquea el retiro de la aplicación.
+
 # 1.7.1
 
 - La migración conserva el historial de copias y la prueba mensual de restauración.
