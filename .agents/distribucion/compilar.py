@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import tarfile
 import tempfile
 from zipfile import ZipFile, ZIP_DEFLATED
 
@@ -17,7 +18,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "scripts"))
 from motor.constants import PROGRAM, SCHEMA, ENGINE_VERSION
-from motor.release import DESCRIPTOR, MANIFEST, SIGNATURE, VERSION, RUNTIME_PATH
+from motor.release import DESCRIPTOR, MANIFEST, SIGNATURE, VERSION, RUNTIME_PATH, MAC_TARGETS
 from motor.storage import inside, digest, read_json
 from motor.territories import catalog
 
@@ -26,7 +27,7 @@ SOURCES = read_json(HERE / "archivos.json")
 PROHIBITED = re.compile(
     r"(?i)(?:BEGIN .*PRIVATE KEY|gh[pousr]_[a-z0-9]{25,}|sk-[a-z0-9]{30,}|/home/[^/]+/|github\.com/guidomodarelli|(?:\d{2,3}-\d{3}-\d{6,}-\d)(?<!00-000-00000001-0))"
 )
-LINUX_STDLIB = "lib/python3.13/"
+POSIX_STDLIB = "lib/python3.13/"
 
 
 def approved_files(root=PROGRAM):
@@ -59,6 +60,23 @@ def wheel_files(path, checksum, packages, selection=None):
                 yield packages + name, distribution.read(name)
 
 
+def mac_interpreter(runtime, checksum):
+    """Leer la distribución autónoma sin extraer enlaces ni herramientas de instalación."""
+    if digest(runtime) != checksum:
+        raise ValueError("La distribución de Python para macOS no coincide con la huella aprobada.")
+    with tarfile.open(runtime, "r:gz") as archive:
+        for member in archive:
+            if not member.isfile() or not member.name.startswith("python/"):
+                continue
+            name = member.name.removeprefix("python/")
+            if name.startswith(POSIX_STDLIB):
+                if name.startswith(POSIX_STDLIB + "site-packages/") or "__pycache__" in name.split("/"):
+                    continue
+            elif name not in {"bin/python3.13", "lib/libpython3.13.dylib"}:
+                continue
+            yield "runtime/" + name, archive.extractfile(member).read()
+
+
 def runtime_files(platform, runtime, wheel_directory):
     """Solo intérprete y bibliotecas de una distribución limpia, con huellas fijadas."""
     pins = TRUSTED[platform]
@@ -72,6 +90,11 @@ def runtime_files(platform, runtime, wheel_directory):
                     content = b"python314.zip\n.\nLib/site-packages\n../.agents/scripts\n"
                 yield "runtime/" + name, content
         packages = "runtime/Lib/site-packages/"
+    elif platform in MAC_TARGETS.values():
+        if not any(name.startswith("cryptography-") for name in pins["wheels"]):
+            raise ValueError("Falta la biblioteca criptográfica verificada para el ensayo de macOS.")
+        yield from mac_interpreter(runtime, pins["python"])
+        packages = "runtime/" + POSIX_STDLIB + "site-packages/"
     else:
         if digest(runtime / "bin/python3.13") != pins["python"]:
             raise ValueError("Intérprete Linux inesperado.")
@@ -80,7 +103,7 @@ def runtime_files(platform, runtime, wheel_directory):
             if digest(path) != expected:
                 raise ValueError("La biblioteca de Python difiere de la distribución revisada.")
             yield "runtime/" + name, path.read_bytes()
-        packages = "runtime/" + LINUX_STDLIB + "site-packages/"
+        packages = "runtime/" + POSIX_STDLIB + "site-packages/"
     for wheel, checksum in pins["wheels"].items():
         path = inside(wheel_directory, wheel)
         selection = pins.get("seleccion", {}).get(wheel)
@@ -137,10 +160,12 @@ def launcher(package, output, key, platform):
         options = f"-s -w -X main.publicKey={public} -X main.signature={signature}"
         if platform == "windows-x64":
             options += " -H=windowsgui"
+        system, architecture = platform.split("-")
         result = subprocess.run(
             ["go", "build", "-trimpath", "-ldflags", options, "-o", str(output.resolve()), "inicio.go"],
             cwd=root,
-            env={**os.environ, "GOOS": platform.split("-")[0], "GOARCH": "amd64", "CGO_ENABLED": "0"},
+            env={**os.environ, "GOOS": "darwin" if system == "macos" else system,
+                 "GOARCH": "amd64" if architecture == "x64" else architecture, "CGO_ENABLED": "0"},
             check=False,
         )
         if result.returncode:

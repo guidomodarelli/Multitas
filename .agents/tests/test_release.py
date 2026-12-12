@@ -3,6 +3,7 @@
 import base64
 import io
 import os
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -27,10 +28,41 @@ from motor.release import (
     unpack,
     verify_bulletin,
     verify_installed,
+    runtime_platform,
 )
 from motor.storage import Workspace, digest, write_json
 
 compiler = load_script(".agents/distribucion/compilar.py", "compilar")
+
+
+class MacOSReleaseTest(unittest.TestCase):
+    def test_selects_only_the_matching_darwin_package(self):
+        self.assertEqual(runtime_platform("darwin", "arm64"), "macos-arm64")
+        self.assertEqual(runtime_platform("darwin", "x86_64"), "macos-x64")
+        with self.assertRaisesRegex(ValueError, "Arquitectura"):
+            runtime_platform("darwin", "desconocida")
+
+    @unittest.skipUnless(os.name == "posix", "El acceso de Finder ejecuta un proceso POSIX")
+    def test_finder_entry_opens_installed_program_even_with_spaces_and_quotes(self):
+        import plistlib
+        import sys
+        from escritorio import mac_shortcut
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder).resolve()
+            program = root / "Ensayo 'local' con espacios"
+            interpreter = program / RUNTIME_PATH[PLATFORM]
+            interpreter.parent.mkdir(parents=True)
+            interpreter.symlink_to(sys.executable)
+            entry = program / ".agents/scripts/escritorio.py"
+            entry.parent.mkdir(parents=True)
+            entry.write_text("print(42)", encoding="utf-8")
+            mac_shortcut(root, program)
+            contents = root / "Margen.app/Contents"
+            metadata = plistlib.loads((contents / "Info.plist").read_bytes())
+            executable = contents / "MacOS" / metadata["CFBundleExecutable"]
+            self.assertEqual(subprocess.check_output([executable]).strip(), b"42")
+            mac_shortcut(root, None)
+            self.assertFalse(executable.exists())
 
 
 class TestWindowsDependencies(unittest.TestCase):
