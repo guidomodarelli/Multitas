@@ -10,6 +10,8 @@ from .constants import PRIVATE_DIRECTORY_MODE
 from .storage import digest, inside, read_json, write_json
 
 MANIFEST = ".lectura.json"
+PENDING_ENLARGEMENT = "ampliacion_pendiente"
+ENLARGEMENT_SUFFIX = "-ampliada.png"
 TEMP_NAME = re.compile(r"acta_[0-9a-f]{32}")
 OUTPUT_NAME = re.compile(
     r"(?:texto\.txt|metadatos\.json|(?:pagina-\d+|imagen-\d+-\d+)(?:-ampliada)*\.png)"
@@ -45,8 +47,18 @@ def verify(folder, *, finishing=False):
         not isinstance(expected, dict)
         or record.get("lectura") != checked.name
         or not {"texto.txt", "metadatos.json"} <= expected.keys()
-        or (not finishing and files != expected)
-        or any(expected.get(name) != checksum for name, checksum in files.items())
+    ):
+        raise ValueError("El inventario de la lectura no es válido. Se conservan los archivos.")
+    if PENDING_ENLARGEMENT in record:
+        # El reemplazo atómico del PNG deja en disco la versión anterior o la anunciada.
+        pending = record[PENDING_ENLARGEMENT]
+        if not isinstance(pending, dict) or len(pending) != 1:
+            raise ValueError("El registro de la ampliación está dañado. Se conservan los archivos.")
+        name, checksum = next(iter(pending.items()))
+        if name.endswith(ENLARGEMENT_SUFFIX) and name in files and files[name] == checksum:
+            expected[name] = checksum
+    if (not finishing and files != expected) or any(
+        expected.get(name) != checksum for name, checksum in files.items()
     ):
         raise ValueError("La lectura cambió o contiene archivos ajenos. Se conserva la carpeta completa.")
     return checked, files
@@ -73,7 +85,7 @@ def extraction_directory(chosen=None):
 @contextmanager
 def enlargement_path(image, chosen=None):
     """Una ampliación automática pertenece a la lectura. Las salidas elegidas quedan aparte."""
-    target = chosen or image.with_name(image.stem + "-ampliada.png")
+    target = chosen or image.with_name(image.stem + ENLARGEMENT_SUFFIX)
     if not (target.parent / MANIFEST).is_file():
         yield target, target
         return
@@ -82,12 +94,24 @@ def enlargement_path(image, chosen=None):
     folder, files = verify(image.parent)
     if image.name not in files or not OUTPUT_NAME.fullmatch(target.name):
         raise ValueError("La imagen no pertenece a esta lectura temporal.")
-    with tempfile.TemporaryDirectory(dir=folder) as temporary:
+    # Preparar en el mismo volumen, fuera de la lectura, para que un fallo de escritura
+    # no mezcle temporales incompletos con las copias inventariadas.
+    with tempfile.TemporaryDirectory(dir=folder.parent) as temporary:
         staged = Path(temporary) / target.name
         yield staged, target
-        files[target.name] = digest(staged)
-        staged.replace(inside(folder, target.name))
-    write_json(folder / MANIFEST, {"lectura": folder.name, "archivos": files})
+        change = {target.name: digest(staged)}
+        pending = Path(temporary) / "pendiente.json"
+        final = Path(temporary) / MANIFEST
+        write_json(pending, {"lectura": folder.name, "archivos": files, PENDING_ENLARGEMENT: change})
+        write_json(final, {"lectura": folder.name, "archivos": files | change})
+        marker = inside(folder, MANIFEST)
+        destination = inside(folder, target.name)
+        previous = digest(destination) if destination.exists() else None
+        if previous != files.get(target.name):
+            raise ValueError("La ampliación cambió durante la lectura. Se conserva el archivo.")
+        pending.replace(marker)
+        staged.replace(destination)
+        final.replace(marker)
 
 
 def finish_extraction(folder):

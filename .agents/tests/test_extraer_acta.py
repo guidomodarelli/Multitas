@@ -92,11 +92,11 @@ class ExtractActaTest(unittest.TestCase):
             quiet(extraer_acta.extract_acta, broken, self.directory / "salida")
         self.assertIn("no se pudo abrir el PDF", str(raised.exception))
 
-    def run_extractor(self, *arguments, success=True):
+    def run_extractor(self, *arguments, success=True, python_options=()):
         scratch = self.directory / "temporal"
         scratch.mkdir(exist_ok=True)
         result = subprocess.run(
-            [sys.executable, "-B", "-X", "utf8", extraer_acta.__file__, *map(str, arguments)],
+            [sys.executable, "-B", "-X", "utf8", *python_options, extraer_acta.__file__, *map(str, arguments)],
             env={**os.environ, "TMPDIR": str(scratch), "TMP": str(scratch), "TEMP": str(scratch)},
             text=True, encoding="utf-8", capture_output=True, timeout=30,
         )
@@ -120,6 +120,63 @@ class ExtractActaTest(unittest.TestCase):
         scratch = self.run_extractor("extraer", damaged, success=False)
         self.assertEqual(list(scratch.iterdir()), [])
         self.assertEqual(damaged.read_text(encoding="utf-8"), "archivo dañado")
+
+    def interrupt_enlargement(self, *, regenerate=False):
+        # El intérprete hijo interrumpe el reemplazo real del inventario después de publicar el PNG.
+        script = """
+import runpy
+import sys
+from pathlib import Path
+sys.argv = sys.argv[1:]
+folder = Path(sys.argv[2]).resolve().parent
+published = False
+def interrupt(event, arguments):
+    global published
+    if event == "os.rename":
+        destination = Path(arguments[1])
+        if destination == folder / "pagina-1-ampliada.png":
+            published = True
+        elif published and destination == folder / ".lectura.json":
+            raise KeyboardInterrupt
+sys.addaudithook(interrupt)
+runpy.run_path(sys.argv[0], run_name="__main__")
+"""
+        scratch = self.run_extractor("extraer", self.pdf_path)
+        [folder] = scratch.glob("acta_*")
+        image = folder / "pagina-1.png"
+        if regenerate:
+            self.run_extractor("ampliar", image, 0, 0, 6, 6)
+        self.run_extractor("ampliar", image, 0, 0, 4, 4, success=False, python_options=("-c", script))
+        enlarged = folder / "pagina-1-ampliada.png"
+        self.assertEqual(pymupdf.Pixmap(str(enlarged)).width, 8)
+        return enlarged
+
+    def test_finalizar_una_ampliacion_interrumpida_al_confirmar_el_inventario(self):
+        enlarged = self.interrupt_enlargement()
+        folder = enlarged.parent
+        self.run_extractor("finalizar", folder)
+        self.assertEqual(list(folder.parent.iterdir()), [])
+
+    def test_reintentar_una_ampliacion_interrumpida_al_reemplazar_otra(self):
+        enlarged = self.interrupt_enlargement(regenerate=True)
+        folder = enlarged.parent
+        self.run_extractor("ampliar", folder / "pagina-1.png", 0, 0, 8, 8)
+        self.assertEqual(pymupdf.Pixmap(str(enlarged)).width, 16)
+        self.run_extractor("finalizar", folder)
+        self.assertEqual(list(folder.parent.iterdir()), [])
+
+    def test_ampliacion_interrumpida_no_autoriza_otras_imagenes_ni_ediciones(self):
+        enlarged = self.interrupt_enlargement()
+        folder = enlarged.parent
+        foreign = folder / "pagina-2-ampliada.png"
+        foreign.write_bytes(enlarged.read_bytes())
+        self.run_extractor("finalizar", folder, success=False)
+        self.assertEqual(foreign.read_bytes(), enlarged.read_bytes())
+        foreign.unlink()
+        enlarged.write_bytes(b"cambio")
+        self.run_extractor("finalizar", folder, success=False)
+        self.assertEqual(enlarged.read_bytes(), b"cambio")
+        self.assertTrue((folder / "texto.txt").exists())
 
     def test_cancelar_una_lectura_parcial_la_descarta_sin_publicarla(self):
         from motor.extractions import extraction_directory
