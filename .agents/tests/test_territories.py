@@ -153,7 +153,8 @@ class TerritoryTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             program = Path(directory) / "programa"
             data = Path(directory) / "privado"
-            self.assertEqual(workspace(program).root, program)
+            program.mkdir()
+            self.assertTrue(workspace(program).root.samefile(program))
             write_json(configuration(program), {"datos": str(data)})
             with self.assertRaisesRegex(ValueError, "inaccesibles"):
                 workspace(program)
