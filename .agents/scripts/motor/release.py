@@ -9,6 +9,7 @@ import subprocess
 import tempfile
 import urllib.error
 import urllib.request
+from contextlib import nullcontext
 from datetime import datetime, timezone
 from pathlib import Path
 from zipfile import BadZipFile, ZipFile
@@ -26,6 +27,8 @@ MANIFEST = "inventario.json"
 SIGNATURE = "firma.ed25519"
 DESCRIPTOR = "instalacion.json"
 CONFIG = "configuracion.json"
+INSTALL_LOCK = "instalacion.lock"
+WRITE_LOCK = "escritura.lock"
 VERSIONS = "versiones"
 VERSION = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+")
 MAX_PACKAGE = 512 * 1024 * 1024
@@ -189,15 +192,25 @@ class Installation:
         version = self.settings.get("activa")
         return inside(self.root, f"{VERSIONS}/{version}") if version else None
 
+    def data_status(self, config=None):
+        """Informar la ruta elegida aun sin la unidad. Solo la instalación inicial admite una carpeta nueva."""
+        config = self.settings if config is None else config
+        if not config.get("datos"):
+            return self.root / "datos", True
+        root = Path(config["datos"])
+        try:
+            available = root.is_absolute() and (root / CASES).is_dir()
+        except OSError:
+            # Una unidad extraíble o de red puede fallar incluso al consultar si existe.
+            available = False
+        return root, available
+
     @property
     def space(self):
-        selected = self.settings.get("datos")
-        if selected:
-            root = Path(selected)
-            if not root.is_absolute() or not root.is_dir() or not (root / CASES).is_dir():
-                raise ValueError("Datos privados inaccesibles. Reconectá la unidad.")
-            return Workspace(root.resolve())
-        return Workspace(self.root / "datos")
+        root, available = self.data_status()
+        if not available:
+            raise ValueError("Datos privados inaccesibles. Reconectá la unidad o restaurá un respaldo.")
+        return Workspace(root.resolve())
 
     def activate(self, program, config, data, space):
         smoke_test(program)
@@ -218,7 +231,7 @@ class Installation:
 
     def install(self, package):
         self.root.mkdir(parents=True, exist_ok=True)
-        with exclusive(self.root / "instalacion.lock"):
+        with exclusive(self.root / INSTALL_LOCK):
             config = self.settings
             if config.get("clave_publica", self.key) != self.key:
                 raise ValueError("Esta instalación pertenece a otro firmante.")
@@ -234,7 +247,7 @@ class Installation:
                 if self.active and version_tuple(config["activa"]) > version_tuple(version):
                     raise ValueError("Para volver a una versión previa usá la restauración confirmada.")
                 target = inside(versions, version)
-                with exclusive(space.private / "escritura.lock"):
+                with exclusive(space.private / WRITE_LOCK):
                     if target.exists():
                         installed = verify_installed(target, self.key)
                         if installed != data:
@@ -249,7 +262,7 @@ class Installation:
                         raise
 
     def rollback(self, confirm_withdrawn=False):
-        with exclusive(self.root / "instalacion.lock"), exclusive(self.space.private / "escritura.lock"):
+        with exclusive(self.root / INSTALL_LOCK), exclusive(self.space.private / WRITE_LOCK):
             config = self.settings
             previous = config.get("anterior")
             if not previous:
@@ -266,7 +279,7 @@ class Installation:
         """Aceptar metadatos firmados sin almacenar un enlace que pueda contener credenciales."""
         if not url.startswith("https://"):
             raise ValueError("La consulta de versiones requiere HTTPS.")
-        with exclusive(self.root / "instalacion.lock"):
+        with exclusive(self.root / INSTALL_LOCK):
             config = self.settings
             config["ultima_consulta"] = datetime.now(timezone.utc).isoformat()
             try:
@@ -292,26 +305,54 @@ class Installation:
                 download(url, target, info["paquete"])
             return self.install(target)
 
+    def restore_backup(self, archive, destination, password):
+        """Descifrar y verificar en otra unidad sin activar los datos ni abrir el panel anterior."""
+        from .backups import restore
+
+        if not archive.is_absolute() or not destination.is_absolute():
+            raise ValueError("Indicá las rutas completas del respaldo y de la nueva carpeta.")
+        with exclusive(self.root / INSTALL_LOCK):
+            previous, _ = self.data_status()
+            target = destination.resolve()
+            if target.is_relative_to(previous) or previous.is_relative_to(target):
+                raise ValueError("Elegí una carpeta nueva fuera de los datos activos.")
+            return restore(archive, destination, password, program=self.root)
+
     def use_restored(self, location):
-        """Cambiar el puntero solo a una restauración verificada, sin borrar la carpeta anterior."""
+        """Validar y bloquear la copia antes de sustituir el puntero, incluso sin la unidad original."""
         from .backups import inventory
 
         selected = Workspace(location.resolve())
-        if selected.root.is_relative_to(self.root) or not selected.cases.is_dir():
+        if (
+            not location.is_absolute()
+            or selected.root.is_relative_to(self.root)
+            or self.root.is_relative_to(selected.root)
+            or not selected.cases.is_dir()
+            or not selected.private.is_dir()
+        ):
             raise ValueError("Elegí una restauración independiente de la aplicación.")
-        report = read_json(inside(selected.private, "respaldos.json"), {})
-        if not report.get("ultima_restauracion"):
-            raise ValueError("Restaurá y verificá primero una copia independiente.")
-        with exclusive(self.root / "instalacion.lock"), exclusive(self.space.private / "escritura.lock"):
-            inventory(selected)
-            write_json(
-                self.root / CONFIG,
-                {**self.settings, "datos": str(selected.root), "datos_anteriores": str(self.space.root)},
+        with exclusive(self.root / INSTALL_LOCK):
+            config = self.settings
+            previous, available = self.data_status(config)
+            if selected.root.is_relative_to(previous) or previous.is_relative_to(selected.root):
+                raise ValueError("Elegí una restauración independiente de la ubicación activa.")
+            # exclusive crea sus carpetas. Nunca invocarlo sobre una unidad desconectada.
+            prior_lock = (
+                exclusive(inside(Workspace(previous).private, WRITE_LOCK))
+                if available and config.get("datos")
+                else nullcontext()
             )
+            with prior_lock, exclusive(inside(selected.private, WRITE_LOCK)):
+                report = read_json(inside(selected.private, "respaldos.json"), {})
+                if not report.get("ultima_restauracion"):
+                    raise ValueError("Restaurá y verificá primero una copia independiente.")
+                inventory(selected)
+                config.update(datos=str(selected.root), datos_anteriores=str(previous))
+                write_json(self.root / CONFIG, config)
 
     def uninstall(self):
         """Solo desde el asistente externo. Rechazar versiones con originales no clasificados."""
-        with exclusive(self.root / "instalacion.lock"), exclusive(self.space.private / "escritura.lock"):
+        with exclusive(self.root / INSTALL_LOCK), exclusive(self.space.private / WRITE_LOCK):
             versions = inside(self.root, VERSIONS)
             plans = {}
             for folder in versions.iterdir():

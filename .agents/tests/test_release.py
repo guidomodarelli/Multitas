@@ -14,8 +14,10 @@ from zipfile import ZipFile
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 from soporte import load_script
+from motor.backups import backup, inventory, restore
 from motor.locking import exclusive
 from motor.release import (
+    CONFIG,
     PLATFORM,
     RUNTIME_PATH,
     SIGNATURE,
@@ -25,7 +27,7 @@ from motor.release import (
     verify_bulletin,
     verify_installed,
 )
-from motor.storage import digest
+from motor.storage import Workspace, digest, write_json
 
 compiler = load_script(".agents/distribucion/compilar.py", "compilar")
 
@@ -103,6 +105,54 @@ class TestRelease(unittest.TestCase):
         with self.assertRaises((ValueError, OSError)):
             install.install(self.package)
         self.assertIsNone(install.active)
+
+    def test_recovery_without_the_original_drive_locks_and_verifies_the_destination(self):
+        install = Installation(self.root / "instalacion", self.public)
+        original = Workspace(self.root / "unidad" / "archivo")
+        original.cases.mkdir(parents=True)
+        (original.cases / "ejemplo.txt").write_bytes(b"Ejercicio ficticio")
+        settings = {"activa": "1.8.0", "datos": str(original.root), "clave_publica": self.public}
+        write_json(install.root / CONFIG, settings)
+        password = "contraseña de pruebas sintéticas"
+        archive = self.root / "prueba.copia"
+        expected = inventory(original)
+        backup(original, archive, password)
+        restored = Workspace(self.root / "recuperación")
+        restore(archive, restored.root, password)
+        with (
+            exclusive(original.private / "escritura.lock"),
+            self.assertRaisesRegex(RuntimeError, "Otra operación"),
+        ):
+            install.use_restored(restored.root)
+        original.root.parent.rename(self.root / "desconectada")
+        with self.assertRaisesRegex(ValueError, "inaccesibles"):
+            _ = install.space
+        with (
+            exclusive(restored.private / "escritura.lock"),
+            self.assertRaisesRegex(RuntimeError, "Otra operación"),
+        ):
+            install.use_restored(restored.root)
+        self.assertEqual(install.settings, settings)
+        unverified = Workspace(self.root / "sin-verificar")
+        unverified.cases.mkdir(parents=True)
+        unverified.private.mkdir()
+        with self.assertRaisesRegex(ValueError, "verificá"):
+            install.use_restored(unverified.root)
+        self.assertEqual(install.settings, settings)
+        restored.inbox.write_text("No es una carpeta", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "carpeta"):
+            install.use_restored(restored.root)
+        restored.inbox.unlink()
+        self.assertEqual(install.settings, settings)
+        install.use_restored(restored.root)
+        self.assertEqual(
+            install.settings, dict(settings, datos=str(restored.root), datos_anteriores=str(original.root))
+        )
+        self.assertEqual(inventory(install.space), expected)
+        self.assertFalse(original.root.parent.exists())
+        with self.assertRaisesRegex(ValueError, "activa"):
+            install.use_restored(restored.root)
+        self.assertEqual(install.settings["datos_anteriores"], str(original.root))
 
     def test_signed_channel_and_recovery(self):
         expected = digest(self.package)

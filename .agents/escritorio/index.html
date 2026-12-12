@@ -41,19 +41,40 @@
       </div>
       <progress hidden aria-label="Procesando" id="busy"></progress>
       <p id="message" role="status"></p>
+      <details id="recovery" hidden>
+        <summary>Recuperar datos</summary>
+        <p>Si ya verificaste la restauración, podés usar la carpeta directamente.</p>
+        <label>Carpeta de destino de la restauración<input id="restored" autocomplete="off" /></label>
+        <details>
+          <summary>Restaurar un respaldo cifrado en una carpeta nueva</summary>
+          <label>Ruta completa del respaldo<input id="backup" autocomplete="off" /></label>
+          <label>Contraseña del respaldo<input id="password" type="password" autocomplete="off" /></label>
+          <p>La verificación se hace en este equipo. La ubicación activa se conserva hasta que confirmes.</p>
+          <button id="restore">Restaurar y verificar</button>
+        </details>
+        <button id="recover">Usar la copia restaurada</button>
+      </details>
       <section id="work" hidden>
-        <h2>Empezá con un ejemplo</h2>
-        <p>
-          Generá un acta ficticia. Abrí la carpeta del programa en tu agente, adjuntá el ejemplo de la bandeja
-          de datos y pedile «Analizá esta acta de práctica». Verificá el contenido y probá una corrección
-          antes de pedir el PDF.
+        <p id="reopen-help" hidden>
+          Para usar las reglas y los recursos activos, abrí la aplicación instalada.
         </p>
+        <button id="reopen" hidden>Abrir versión activa</button>
+        <div id="practice">
+          <h2>Empezá con un ejemplo</h2>
+          <p>
+            Generá un acta ficticia. Abrí la carpeta del programa en tu agente, adjuntá el ejemplo de la
+            bandeja de datos y pedile «Analizá esta acta de práctica». Verificá el contenido y probá una
+            corrección antes de pedir el PDF.
+          </p>
+          <div class="actions">
+            <button id="example">Crear ejemplo</button><button id="panel">Abrir panel</button>
+          </div>
+        </div>
         <div class="actions">
-          <button id="example">Crear ejemplo</button><button id="data">Ver mis archivos</button
-          ><button id="program">Abrir programa</button><button id="panel">Abrir panel</button>
+          <button id="data">Ver mis archivos</button><button id="program">Abrir programa</button>
         </div>
         <details>
-          <summary>Actualizar o recuperar</summary>
+          <summary>Administrar versiones</summary>
           <p>
             Usá una descarga firmada de la misma instalación. Si estás sin conexión, podés usar un paquete ya
             descargado.
@@ -67,9 +88,6 @@
           <p id="available"></p>
           <label>Enlace de actualización<input type="url" id="download" autocomplete="off" /></label>
           <button id="online" hidden>Descargar y actualizar</button>
-          <h3>Datos recuperados</h3>
-          <label>Carpeta restaurada y verificada<input id="restored" /></label>
-          <button id="recover">Usar la copia restaurada</button>
           <button id="remove" hidden>Desinstalar y conservar los datos</button>
         </details>
       </section>

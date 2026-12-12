@@ -14,7 +14,16 @@ import webbrowser
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from motor.constants import PROGRAM
 from motor.local_http import LocalServer, Download
-from motor.release import Installation, DESCRIPTOR, PLATFORM, RUNTIME_PATH, ENTRY_POINT
+from motor.locking import exclusive
+from motor.release import (
+    DESCRIPTOR,
+    ENTRY_POINT,
+    INSTALL_LOCK,
+    PLATFORM,
+    RUNTIME_PATH,
+    Installation,
+    verify_installed,
+)
 from motor.storage import Workspace, atomic_write, read_json, inside
 from motor.territories import catalog
 
@@ -69,6 +78,21 @@ $link.Save()"""
         desktop.chmod(0o700)
 
 
+def open_active(install):
+    """Reabrir con el intérprete y el programa firmados de la versión activa."""
+    with exclusive(install.root / INSTALL_LOCK):
+        program = install.active
+        if not program:
+            raise ValueError("Primero completá la instalación.")
+        verify_installed(program, install.key)
+        process = subprocess.Popen(
+            [str(program / RUNTIME_PATH[PLATFORM]), "-I", "-B", str(program / ENTRY_POINT)],
+            cwd=program,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        )
+        Thread(target=process.wait, daemon=True).start()
+
+
 def launch_panel(space):
     from motor.panel import Panel
 
@@ -111,34 +135,48 @@ class Desktop:
         self.panels = []
         self.server = None
 
+    def close_panels(self):
+        """Cerrar los paneles de esta sesión antes de seguir trabajando con otro programa o datos."""
+        for panel in self.panels:
+            panel.shutdown()
+            panel.server_close()
+        self.panels.clear()
+
+    def status(self):
+        install = self.installation
+        active = install.active
+        resources = (active or PROGRAM) / ".agents"
+        location, available = install.data_status()
+        return {
+            **install.diagnostics(),
+            "candidata": read_json(PROGRAM / DESCRIPTOR)["version"],
+            "instalador": bool(self.package),
+            "programa": str(active or ""),
+            "requiere_reapertura": bool(active and active != PROGRAM),
+            "datos": str(location),
+            "datos_disponibles": available,
+            "agentes": [agent for agent in ("claude", "codex") if shutil.which(agent)],
+            "modulos": {item["nombre"]: item["estado"] for item in catalog(resources).values()},
+            "novedades": (resources / "novedades.md").read_text(encoding="utf-8").split("\n# ")[0],
+        }
+
     def handle(self, method, route, values):
         install = self.installation
         if method == "GET" and route == "/estado":
-            info = read_json(PROGRAM / DESCRIPTOR)
-            return {
-                **install.diagnostics(),
-                "candidata": info["version"],
-                "instalador": bool(self.package),
-                "programa": str(install.active or ""),
-                "datos": str(install.space.root),
-                "agentes": [agent for agent in ("claude", "codex") if shutil.which(agent)],
-                "modulos": {item["nombre"]: item["estado"] for item in catalog().values()},
-                "novedades": (PROGRAM / ".agents/novedades.md").read_text(encoding="utf-8").split("\n# ")[0],
-            }
+            return self.status()
         if method == "GET" and route == "/diagnostico":
             return Download("diagnostico.json", json.dumps(install.diagnostics()).encode())
         if method != "POST":
             raise FileNotFoundError()
         if route == "/salir":
-            for panel in self.panels:
-                panel.shutdown()
-                panel.server_close()
+            self.close_panels()
             Thread(target=self.server.shutdown, daemon=True).start()
             return {"mensaje": "Aplicación cerrada. Podés cerrar esta página."}
         if route == "/consultar":
             return install.consult(values["url"])
         if route == "/desinstalar" and self.package and values.get("confirmar") is True:
             install.uninstall()
+            self.close_panels()
             if os.name == "nt":
                 subprocess.run(
                     [
@@ -155,8 +193,14 @@ class Desktop:
             else:
                 (Path.home() / ".local/share/applications/margen.desktop").unlink(missing_ok=True)
             return {"mensaje": "Aplicación retirada. Los expedientes y las copias se conservaron."}
+        if route == "/restaurar":
+            install.restore_backup(Path(values["archivo"]), Path(values["destino"]), values["clave"])
+            return {
+                "mensaje": "Copia verificada. Revisá los archivos y confirmá la carpeta para empezar a usarla."
+            }
         if route == "/recuperar":
             install.use_restored(Path(values["datos"]))
+            self.close_panels()
             return {"mensaje": "Datos recuperados. Volvé a abrir el panel para verlos."}
         if route in ("/instalar", "/volver", "/actualizar"):
             if route == "/actualizar":
@@ -168,15 +212,19 @@ class Desktop:
                 if not package or not package.is_file():
                     raise ValueError("Elegí el archivo de actualización firmado.")
                 install.install(package)
+            self.close_panels()
             try:
                 shortcut(install.active)
             except (OSError, subprocess.SubprocessError):
-                return {
-                    "mensaje": "Versión activa. No se pudo crear el acceso. Volvé a abrir el instalador para reintentar."
-                }
-            return {"mensaje": "Versión comprobada. Ya podés abrir el archivo local."}
+                return {"mensaje": "Versión activa. Falló el acceso directo. Usá «Abrir versión activa»."}
+            return {"mensaje": "Versión comprobada. Abrí la versión activa para continuar."}
         if not install.active:
             raise ValueError("Primero completá la instalación.")
+        if route == "/reabrir":
+            open_active(install)
+            return {"mensaje": "La versión activa se abre en otra ventana. Podés cerrar este asistente."}
+        if route in ("/panel", "/ejemplo") and install.active != PROGRAM:
+            raise ValueError("Abrí la versión activa para trabajar con sus reglas y recursos.")
         if route == "/panel":
             self.panels.append(launch_panel(install.space))
             return {"mensaje": "Panel abierto en el navegador de este equipo."}

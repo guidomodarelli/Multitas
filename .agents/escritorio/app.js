@@ -17,6 +17,10 @@ async function request(route, values) {
   return result;
 }
 
+/**
+ * Mantiene la recuperación accesible aunque la ubicación configurada no esté conectada.
+ * @returns {Promise<void>} Finaliza al mostrar el estado de la instalación.
+ */
 async function load() {
   const state = await request("/estado");
   byId("heading").textContent = state.version ? "Tu espacio de trabajo" : "Instalá Margen";
@@ -25,11 +29,19 @@ async function load() {
     : "La instalación incluye el intérprete. No requiere Git ni una terminal.";
   byId("system").textContent =
     state.plataforma + " · " + (state.agentes.join(", ") || "No se detectó un agente en el sistema");
-  byId("location").textContent = state.datos;
+  byId("location").textContent = state.datos_disponibles
+    ? state.datos
+    : state.datos + " · Ubicación inaccesible. Reconectá la unidad o recuperá un respaldo.";
+  byId("recovery").hidden = !state.version && state.datos_disponibles;
+  if (!state.datos_disponibles) byId("recovery").open = true;
+  byId("data").hidden = !state.datos_disponibles;
+  byId("practice").hidden = !state.datos_disponibles || state.requiere_reapertura;
+  byId("reopen").hidden = !state.requiere_reapertura;
+  byId("reopen-help").hidden = !state.requiere_reapertura;
   byId("version").textContent =
     "Versión activa " +
     (state.version || "sin instalar") +
-    " · Disponible " +
+    " · Asistente abierto " +
     state.candidata +
     " · Conexión " +
     state.conexion +
@@ -41,7 +53,7 @@ async function load() {
       .join("\n") +
     "\n" +
     state.novedades;
-  byId("install").hidden = !state.instalador;
+  byId("install").hidden = !state.instalador || !state.datos_disponibles;
   byId("remove").hidden = !state.instalador || !state.version;
   byId("install").textContent = state.version ? "Comprobar e instalar versión" : "Instalar y comprobar";
   byId("back").hidden = !state.anterior;
@@ -72,6 +84,7 @@ bind("install", "/instalar");
 bind("cancel", "/salir");
 bind("program", "/abrir");
 bind("data", "/abrir", () => ({ datos: true }));
+bind("reopen", "/reabrir");
 bind("panel", "/panel");
 bind("example", "/ejemplo");
 bind(
@@ -110,6 +123,12 @@ byId("check").onclick = async () => {
   }
 };
 bind("online", "/actualizar", () => ({ url: byId("download").value, boletin: bulletin }));
+bind("restore", "/restaurar", () => {
+  const password = byId("password");
+  const payload = { archivo: byId("backup").value, destino: byId("restored").value, clave: password.value };
+  password.value = "";
+  return payload;
+});
 bind(
   "recover",
   "/recuperar",
