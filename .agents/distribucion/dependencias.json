@@ -585,11 +585,18 @@
       "cryptography-51.0.1-cp311-abi3-win_amd64.whl": "4cff43c6fde29acf0466adca952a9be5832e08fc4486d2e2bc500578b15c4854",
       "lxml-6.2.1-cp314-cp314-win_amd64.whl": "4507e3c6e0586c7d26aae76afe0c397a438f428ec8b9924ed60b2a482b6c24c7",
       "markdown-3.11-py3-none-any.whl": "cd6c89e7eb308c8b332ed673215a52d208a43f8bacc030b1419376129408719e",
+      "msvc_runtime-14.51.36231-cp314-cp314-win_amd64.whl": "55a017355394fa78f87dbab6967cf2131398671ca0a77f8c97dadfc6c6f3de38",
       "pillow-13.0.0-cp314-cp314-win_amd64.whl": "f7cbb7a64e7ec664775195e4f81923bc8a93d9451b963f844e59118f63147a7a",
       "pycparser-3.12-py3-none-any.whl": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e",
       "pymupdf-1.28.2-cp310-abi3-win_amd64.whl": "ebd244918798502d7b4504c90410d1711a4d7675a32584ca30f1bab419ecbffe",
       "python_docx-1.2.0-py3-none-any.whl": "3fd478f3250fbbbfd3b94fe1e985955737c145627498896a8a6bf81f4baf66c7",
       "typing_extensions-4.16.0-py3-none-any.whl": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+    },
+    "seleccion": {
+      "msvc_runtime-14.51.36231-cp314-cp314-win_amd64.whl": {
+        "msvc_runtime-14.51.36231.data/data/msvcp140.dll": "msvcp140.dll",
+        "msvc_runtime-14.51.36231.dist-info/licenses/LICENSE": "licencias/msvc-runtime.txt"
+      }
     }
   }
 }

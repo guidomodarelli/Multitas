@@ -8,6 +8,8 @@ Registrar la edición y versión del sistema operativo, arquitectura, espacio di
 
 ## Instalación y uso en Windows
 
+Para repetir el ensayo local, seguir [Windows desde Linux](windows-desde-linux.md). La VM existente se conserva para pruebas posteriores.
+
 La propuesta inicial es Windows 11 x64. Preparar dos cuentas locales de prueba independientes en un equipo sin Git ni Python y sin expedientes. La persona que prueba el chat necesita acceso autorizado al cliente de IA. La comprobación del instalador se realiza antes de instalar herramientas de desarrollo.
 
 | Ejercicio | Qué hacer | Evidencia necesaria |

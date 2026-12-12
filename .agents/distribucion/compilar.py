@@ -45,6 +45,20 @@ def approved_files(root=PROGRAM):
         yield destination, content
 
 
+def wheel_files(path, checksum, packages, selection=None):
+    """Copiar solo las entradas autorizadas de los wheels con datos fuera de site-packages."""
+    if digest(path) != checksum:
+        raise ValueError(f"Dependencia alterada. Revisar {path.name}.")
+    with ZipFile(path) as distribution:
+        if selection is not None:
+            for member, destination in selection.items():
+                yield "runtime/" + destination, distribution.read(member)
+            return
+        for name in distribution.namelist():
+            if not name.endswith("/"):
+                yield packages + name, distribution.read(name)
+
+
 def runtime_files(platform, runtime, wheel_directory):
     """Solo intérprete y bibliotecas de una distribución limpia, con huellas fijadas."""
     pins = TRUSTED[platform]
@@ -69,12 +83,8 @@ def runtime_files(platform, runtime, wheel_directory):
         packages = "runtime/" + LINUX_STDLIB + "site-packages/"
     for wheel, checksum in pins["wheels"].items():
         path = inside(wheel_directory, wheel)
-        if digest(path) != checksum:
-            raise ValueError(f"Dependencia alterada. Revisar {wheel}.")
-        with ZipFile(path) as distribution:
-            for name in distribution.namelist():
-                if not name.endswith("/"):
-                    yield packages + name, distribution.read(name)
+        selection = pins.get("seleccion", {}).get(wheel)
+        yield from wheel_files(path, checksum, packages, selection)
 
 
 def canonical(value):

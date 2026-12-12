@@ -35,7 +35,7 @@ def verify_profile(root, action, account, other):
     temporary = local / "Temp"
     temporary.mkdir(parents=True, exist_ok=True)
     os.environ.update(USERPROFILE=str(home), LOCALAPPDATA=str(local), TEMP=str(temporary), TMP=str(temporary))
-    package = root / "Margen-1.8.0-windows-x64.margen"
+    package = root / "Margen-1.8.2-windows-x64.margen"
     key = (root / "publica.txt").read_text(encoding="ascii").strip()
     app = Installation(install_directory(), key)
     if not app.root.is_relative_to(Path.home().resolve()):

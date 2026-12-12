@@ -10,6 +10,7 @@ Historial de las instrucciones generales del usuario que fijaron o cambiaron una
 
 | Fecha | Decisión | Dónde quedó | Commit | Reemplaza |
 |---|---|---|---|---|
+| 12/12/2026 | Conservar la VM de ensayo y documentar cómo repetir las pruebas de Windows desde Linux sin sobrescribirla. | docs/windows-desde-linux.md y docs/piloto.md | Commit que incorpora esta fila | — |
 | 11/12/2026 | Autorizar el remoto configurado `guidomodarelli/Redaccion-de-actas` para publicar los cambios del proyecto. | `scripts/versionar_cambios.py` y `rules/revision-y-versionado.md` | Commit que incorpora esta fila | Destino anterior `consultoriojuridicoo/Redaccion-de-actas` |
 | 11/12/2026 | Automatizar el commit y push validados con hooks compartidos y ofrecer un script para cambios pendientes ya autorizados. | `hooks/versionar-cambios.sh`, `scripts/versionar_cambios.py`, `rules/revision-y-versionado.md`, configuraciones de Claude Code y Codex | Commit que incorpora esta fila | Ejecución manual por el agente al cierre (63e3d83, cf856eb) |
 | 02/12/2026 | Tratar el código o modalidad 01 como acta manual labrada por personal policial y notificada en la constatación; no inferir de ese código la conducta, el artículo, el inciso ni la escala, que se determinan con el acta concreta. | skills/analizar-acta/SKILL.md | Commit que incorpora esta fila | — |
