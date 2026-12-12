@@ -41,3 +41,7 @@ El descargo en Markdown y PDF no lleva anexo de normativa ni una página o lista
 ## Archivo de casos resueltos
 
 Si el encargo es únicamente organizar documentación existente de casos resueltos, se conservan los archivos originales sin crear `analisis.md`, redactar descargos ni convertir formatos. Se aplica la organización y verificación de integridad de `organizacion-casos.md`.
+
+## Estado de entrega
+
+Un borrador puede conservar advertencias. Antes de llamarlo listo, completar la segunda lectura y ejecutar el control de entrega sobre ese escrito. La revisión, la aprobación del texto y su presentación son hechos distintos. Si se solicita directamente un archivo con pendientes críticos, rotularlo como borrador, indicar los pendientes y preservar el último aprobado.

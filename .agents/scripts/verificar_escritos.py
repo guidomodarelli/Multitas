@@ -16,18 +16,20 @@ Uso (desde la raíz del proyecto, con cualquier Python 3.10 o superior):
   python .agents/scripts/verificar_escritos.py [descargo.md ...]
 Sin argumentos revisa todos los descargos de juzgados/. Sale con 1 si algún escrito no cumple.
 """
+import argparse
 import sys
 from pathlib import Path
 
 from motor.constants import ANALYSIS, BRIEF as DESCARGO_FILE_NAME, PROGRAM as PROJECT_ROOT
 from motor.pba import check_descargo as check_pba
+from motor.review import Finding, delivery_findings, export_warnings
 from motor.storage import read_front_matter, workspace
 from motor.territories import catalog, select
 
 CASES_DIRECTORY = workspace().cases
 
 
-def check_descargo(path):
+def formal_check(path):
     """Los escritos anteriores al contrato territorial conservan su control original."""
     analysis = path.with_name(ANALYSIS)
     fields = read_front_matter(analysis) if analysis.is_file() else {}
@@ -41,12 +43,31 @@ def check_descargo(path):
     return check_pba(path)
 
 
+def check_descargo(path, delivery=False):
+    if not path.is_file():
+        return ["No se encontró el escrito solicitado."], []
+    problems, notices = formal_check(path)
+    notices.extend(export_warnings(path))
+    if delivery:
+        problems = [str(Finding(problem.split("https://")[0].split("http://")[0], "forma",
+                                DESCARGO_FILE_NAME, "Revisar la regla de redacción.")) for problem in problems]
+        problems.extend(map(str, delivery_findings(path)))
+    return problems, notices
+
+
 def main(arguments):
+    parser = argparse.ArgumentParser(description="Control de borrador o entrega del descargo.")
+    parser.add_argument("--entrega", action="store_true")
+    parser.add_argument("paths", nargs="*")
+    options = parser.parse_args(arguments)
+    if options.entrega and len(options.paths) != 1:
+        parser.error("Para la entrega indicá un único descargo.md.")
+    arguments = options.paths
     paths = [Path(argument).resolve() for argument in arguments] or sorted(CASES_DIRECTORY.glob(f"*/*/*/{DESCARGO_FILE_NAME}"))
     failed = False
     for path in paths:
-        problems, notices = check_descargo(path)
-        relative = path.relative_to(PROJECT_ROOT) if path.is_relative_to(PROJECT_ROOT) else path
+        problems, notices = check_descargo(path, delivery=options.entrega)
+        relative = path.relative_to(PROJECT_ROOT) if path.is_relative_to(PROJECT_ROOT) and not options.entrega else path.name
         status = "OK" if not problems else "NO CUMPLE"
         print(f"{status}: {relative}")
         for problem in problems:

@@ -1,3 +1,9 @@
+# 1.2.0
+
+- El escrito se revisa de nuevo antes de la entrega. Las correcciones invalidan la aprobación anterior.
+- Podés consultar pago, descargo y recursos por separado.
+- La sincronización reconoce cierres inesperados de otras sesiones.
+
 # 1.1.0
 
 - Cada acta conserva su autoridad y su documentación por separado.

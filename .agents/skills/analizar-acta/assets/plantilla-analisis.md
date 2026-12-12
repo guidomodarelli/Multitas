@@ -1,5 +1,8 @@
 ---
 esquema: 1
+acta:
+titular:
+dominio:
 territorio:
 municipio:
 autoridad:
@@ -16,6 +19,13 @@ etapa: recibido
 estado: en-preparacion            # en-preparacion | presentado | resuelto | archivado
 tipo_infraccion:  # conductas del módulo separadas por comas
 fecha_hecho: <AAAA-MM-DD>
+fecha_emision:
+fecha_despacho:
+fecha_cupon:
+fecha_presentacion:
+fecha_resolucion:
+fecha_notificacion_resolucion:
+vencimiento_recurso:
 fecha_notificacion:               # AAAA-MM-DD de la notificación fehaciente; vacío si no consta
 vencimiento_pago_voluntario:      # calculado con la skill calcular-plazos; vacío si falta la notificación
 vencimiento_descargo:
@@ -52,6 +62,12 @@ observaciones: <qué falta para controlar el plazo, o vacío>
 | Multa | |
 | Juzgado | |
 | Plazos (pago voluntario y descargo) | |
+
+### Fuente y motivo de cada fecha conocida
+
+| Campo | Documento y página o norma y cálculo | Motivo |
+|---|---|---|
+| | | |
 
 ## 2. Vicios detectados (de más fuerte a más débil)
 

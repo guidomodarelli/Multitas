@@ -38,6 +38,8 @@ Los patrones exactos (regex) de cada nivel están en la tabla **"Rutas y nombres
 
 ## Seguimiento de estado y vencimientos
 
+Para los casos nuevos usar el bloque completo de la plantilla de análisis. Separar el alcance (`analisis` o `descargo`), la etapa de trabajo (`recibido`, `pendiente-documentacion`, `analisis`, `redaccion`, `revision`, `listo`) y el estado procesal. Un pedido de solo análisis no exige escrito. Registrar separadamente hecho, emisión, despacho, recepción fehaciente, cupón, presentación, resolución, su notificación y vencimientos, con fuente y motivo en la tabla interna. Un cupón no acredita recepción. El seguimiento acepta `--umbral 1|3|5|10|15` y `--vista-previa` para detectar casos históricos ambiguos sin modificarlos.
+
 Cada `analisis.md` empieza con un bloque de datos de seguimiento entre líneas `---`. No se imprime en el PDF. Lo lee `python .agents/scripts/estado_casos.py`, que lista los casos activos ordenados por vencimiento y marca los vencidos, los urgentes (5 días hábiles o menos) y los que no tienen fecha.
 
 ```
@@ -52,8 +54,8 @@ observaciones: falta la fecha de recepción de la notificación
 ---
 ```
 
-- `estado`: `en-preparacion`, `presentado`, `resuelto` o `archivado`. Se actualiza cuando el usuario informa que presentó el escrito o que hubo resolución.
-- `tipo_infraccion`: `velocidad`, `semaforo` u `otra`.
+- `estado`: `en-preparacion`, `presentado`, `pendiente-resolucion`, `en-recurso`, `resuelto` o `archivado`. Se actualiza cuando el usuario informa que presentó el escrito o que hubo resolución.
+- `tipo_infraccion`: conductas de la jurisdicción separadas por comas.
 - Fechas en formato `AAAA-MM-DD`. Un dato desconocido queda vacío; nunca se inventa. Los vencimientos se calculan con la skill `calcular-plazos` y solo se completan cuando la fecha de notificación fehaciente es conocida.
 - `observaciones`: una línea con lo que falta para controlar el plazo o con el dato relevante del estado.
 - Al empezar a trabajar en un caso, o cuando el usuario pregunta qué está pendiente, ejecutar `python .agents/scripts/estado_casos.py` (con `--todos` incluye los casos cerrados; con `--alertas` muestra solo los vencidos, urgentes y sin fecha) e informar las alertas.

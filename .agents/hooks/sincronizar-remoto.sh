@@ -4,6 +4,7 @@ event="${1:-SessionStart}"
 hook_directory="$(dirname "${BASH_SOURCE[0]}")"
 source "$hook_directory/comun.sh"
 source "$hook_directory/estado-sincronizacion.sh"
+source "$hook_directory/bloqueo.sh"
 
 # Dos intentos dentro del presupuesto del hook. Cualquier evento posterior vuelve a consultar.
 attempt_seconds=3
@@ -120,8 +121,7 @@ synchronize() {
   fi
   state_directory="$(git rev-parse --git-path sincronizacion)" || report "No se pudo localizar el estado local de Git."
   mkdir -p "$state_directory" || report "Revisá los permisos de escritura de Git."
-  mkdir "$state_directory/lock" 2>/dev/null || report "Hay otra sincronización en curso. Si persiste, revisá el bloqueo en Git."
-  trap 'rm -f "$state_directory/lock/altas" && rmdir "$state_directory/lock"' EXIT
+  acquire_lock
   check_operations
   refresh_remote
   target="$(git rev-parse --verify "$upstream^{commit}")" || report "No se encontró el commit remoto."

@@ -6,7 +6,9 @@ import sys
 from dataclasses import asdict
 from pathlib import Path
 
-from motor.storage import read_front_matter, workspace
+from motor.storage import digest, read_front_matter, workspace
+from motor.locking import exclusive
+from motor.review import approve
 from motor.territories import catalog, select
 
 
@@ -15,9 +17,16 @@ def execute(arguments=None):
     commands = parser.add_subparsers(dest="operation", required=True)
     commands.add_parser("ubicacion")
     commands.add_parser("alcance").add_argument("analysis", type=Path)
+    for operation in ("huella", "aprobar"):
+        commands.add_parser(operation).add_argument("file", type=Path)
     options = parser.parse_args(arguments)
     if options.operation == "ubicacion":
         return {"datos": str(workspace().root)}
+    if options.operation == "huella":
+        return {"huella": digest(options.file)}
+    if options.operation == "aprobar":
+        with exclusive(workspace().private / "escritura.lock"):
+            return approve(options.file)
     return asdict(select(catalog(), read_front_matter(options.analysis)))
 
 
