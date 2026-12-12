@@ -104,6 +104,10 @@ def blocks(document, root):
             table.style = "Table Grid"
             for row in rows:
                 target = table.add_row()
+                properties = target._tr.get_or_add_trPr()
+                properties.append(OxmlElement("w:cantSplit"))
+                if row.getparent().tag == "thead":
+                    properties.append(OxmlElement("w:tblHeader"))
                 for cell, column in zip(target.cells, row):
                     inline(cell.paragraphs[0], column, ("strong",) if column.tag == "th" else ())
         elif element.tag in ("div", "blockquote"):

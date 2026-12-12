@@ -1,6 +1,7 @@
 """Paquetes privados firmados. Nunca ejecutar un archivo antes de verificar todo el inventario."""
 
 import base64
+import http.client
 import json
 import os
 import re
@@ -144,17 +145,26 @@ def download(url, destination, expected, opener=urllib.request.urlopen):
         with opener(request, timeout=25) as response:
             if not response.geturl().startswith("https://"):
                 raise ValueError("Redirección de descarga insegura.")
-            resume = response.status == 206 and offset > 0
-            if resume and not response.headers.get("Content-Range", "").startswith(f"bytes {offset}-"):
-                raise ValueError("El servidor no confirmó la posición de la descarga.")
+            resume = response.status == 206
             total = offset if resume else 0
+            length = response.headers.get("Content-Length")
+            target_size = total + int(length) if length and length.isdecimal() else None
+            if resume:
+                bounds = re.fullmatch(r"bytes (\d+)-(\d+)/(\d+)", response.headers.get("Content-Range", ""))
+                if not bounds or int(bounds[1]) != offset or not offset <= int(bounds[2]) < int(bounds[3]):
+                    raise ValueError("El servidor no confirmó la posición de la descarga.")
+                target_size = int(bounds[3])
+            if target_size is not None and target_size > MAX_PACKAGE:
+                raise ValueError("Descarga demasiado grande.")
             with temporary.open("ab" if resume else "wb") as output:
                 for chunk in iter(lambda: response.read(CHUNK), b""):
                     total += len(chunk)
                     if total > MAX_PACKAGE:
                         raise ValueError("Descarga demasiado grande.")
                     output.write(chunk)
-    except OSError as error:
+            if target_size is not None and total < target_size:
+                raise ValueError("La descarga se interrumpió. Se guardó el avance para reintentar.")
+    except (OSError, http.client.IncompleteRead) as error:
         raise ValueError("La descarga se interrumpió. Revisá la conexión y reintentá.") from error
     if digest(temporary) != expected:
         temporary.unlink()

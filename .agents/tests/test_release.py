@@ -185,3 +185,35 @@ class TestRelease(unittest.TestCase):
 
         download(url, output, expected, resume)
         self.assertEqual(digest(output), expected)
+
+    def test_retomar_tras_corte_real_de_lectura_con_longitud_incompleta(self):
+        payload = self.package.read_bytes()
+        destination = self.root / "paquete.margen"
+        url = "https://descargas.invalid/prueba"
+
+        class Part(io.BytesIO):
+            def geturl(self):
+                return url
+
+        def interrupted(request, timeout):
+            response = Part(payload[:125])
+            response.status = 200
+            response.headers = {"Content-Length": str(len(payload))}
+            return response
+
+        def remaining(request, timeout):
+            self.assertEqual(request.headers["Range"], "bytes=125-")
+            response = Part(payload[125:])
+            response.status = 206
+            response.headers = {
+                "Content-Length": str(len(payload) - 125),
+                "Content-Range": f"bytes 125-{len(payload) - 1}/{len(payload)}",
+            }
+            return response
+
+        with self.assertRaisesRegex(ValueError, "interrumpió"):
+            download(url, destination, digest(self.package), interrupted)
+        self.assertFalse(destination.exists())
+        self.assertEqual(destination.with_suffix(".parcial").stat().st_size, 125)
+        download(url, destination, digest(self.package), remaining)
+        self.assertEqual(digest(destination), digest(self.package))

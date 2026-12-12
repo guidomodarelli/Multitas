@@ -1,11 +1,14 @@
 """A5. Retención y recuperación bajo control del cliente, sin credenciales reales."""
 
+import os
+import subprocess
+import sys
 import tempfile
 import unittest
 from datetime import date, timedelta
 from pathlib import Path
 
-from soporte import require_modules
+from soporte import PROJECT_ROOT, require_modules
 
 require_modules("cryptography")
 from motor.backups import backup, inventory, migrate, restore, revert
@@ -25,6 +28,40 @@ class JornadaTest(unittest.TestCase):
         self.copies.mkdir()
         self.secret = "contraseña de ejercicio"
         self.day = date(2026, 10, 1)
+
+    @unittest.skipUnless(os.name == "posix", "La limitación de escritura de esta prueba es POSIX")
+    def test_interrumpir_escritura_con_limite_real_preserva_respaldo_anterior(self):
+        self.document.write_bytes(b"original")
+        preserved = self.copies / "primera.copia"
+        backup(self.space, preserved, self.secret)
+        expected = digest(preserved)
+        self.document.write_bytes(os.urandom(8192))
+        incomplete = self.copies / "interrumpida.copia"
+        script = """
+from pathlib import Path
+import errno
+import resource
+import sys
+from motor.backups import backup
+from motor.storage import Workspace
+resource.setrlimit(resource.RLIMIT_FSIZE, (1024, 1024))
+try:
+    backup(Workspace(Path(sys.argv[1])), Path(sys.argv[2]), 'contraseña de ejercicio')
+except OSError as error:
+    if error.errno != errno.EFBIG:
+        raise
+else:
+    raise AssertionError('La escritura debió superar el límite real del proceso de ensayo.')
+"""
+        subprocess.run(
+            [sys.executable, "-B", "-c", script, str(self.space.root), str(incomplete)],
+            cwd=PROJECT_ROOT / ".agents/scripts",
+            check=True,
+            timeout=15,
+        )
+        self.assertFalse(incomplete.exists())
+        self.assertEqual(digest(preserved), expected)
+        self.assertEqual(list(self.copies.iterdir()), [preserved])
 
     def test_politica_selecciona_siete_jornadas_y_cuatro_semanas(self):
         days = [self.day + timedelta(days=offset) for offset in range(60)]

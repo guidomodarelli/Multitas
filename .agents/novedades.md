@@ -1,3 +1,9 @@
+# 1.7.1
+
+- La migración conserva el historial de copias y la prueba mensual de restauración.
+- Las tablas de Word repiten el encabezado y mantienen juntas las filas.
+- Podés identificar una instalación anterior sin mover sus documentos y reanudar una descarga interrumpida.
+
 # 1.7.0
 
 - Al cerrar la jornada, podés guardar una copia cifrada y comprobar la restauración mensual.
