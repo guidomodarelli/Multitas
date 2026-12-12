@@ -77,6 +77,14 @@ observaciones: <qué falta para controlar el plazo, o vacío>
 **Argumentos descartados por la verificación:**
 - *<Argumento>:* <qué dice la norma y por qué no aplica>.
 
+### Matriz interna por cargo
+
+<Una fila por argumento, incluidos los descartados. Distinguir hecho documentado, manifestación del interesado, ausencia en la copia e hipótesis. Si se redacta, mantener los mismos identificadores en la segunda revisión.>
+
+| Cargo y ficha | Planteo | Hecho y página | Prueba y fuente | Evidencia adversa y objeción | Solidez y motivo | Decisión | Apartado y pedido |
+|---|---|---|---|---|---|---|---|
+| | | | | | | | |
+
 ## 3. Notas para el presentante
 
 <Máximo 10 viñetas: plazo para presentar, qué completar, qué documentación adjuntar, riesgos de algún argumento, domicilio constituido o patrocinio si conviene (nunca dentro del escrito).>

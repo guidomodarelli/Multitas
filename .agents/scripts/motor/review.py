@@ -233,3 +233,30 @@ def export_warnings(path):
         if artifact.exists() and saved.get("fuente", BRIEF) == path.name:
             if saved.get("huella") != digest(path) or saved.get("archivo") != digest(artifact):
                 yield f"El {artifact.suffix.upper()[1:]} existente está desactualizado, editado o sin verificar."
+
+
+def batch_readiness(space, cases):
+    """Mostrar qué puede entregarse por acta, sin generar documentos ni sustituir la aprobación."""
+    from verificar_escritos import check_descargo
+
+    rows = []
+    for relative in dict.fromkeys(cases):
+        if len(relative.split("/")) != 3:
+            raise ValueError("Usá una referencia de expediente con tres niveles.")
+        folder = inside(space.cases, relative)
+        brief = inside(folder, BRIEF)
+        analysis = inside(folder, ANALYSIS)
+        if analysis.is_file() and read_front_matter(analysis).get("alcance") == "analisis":
+            rows.append({"acta": folder.name, "estado": "solo análisis", "motivos": []})
+            continue
+        problems, notices = check_descargo(brief, delivery=True)
+        rows.append(
+            {
+                "acta": folder.name,
+                "estado": "pendiente" if problems else "apto",
+                "aprobado": current_approval(folder),
+                "motivos": problems,
+                "avisos": notices,
+            }
+        )
+    return rows

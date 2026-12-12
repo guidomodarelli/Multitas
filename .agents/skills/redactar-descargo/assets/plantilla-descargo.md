@@ -66,6 +66,8 @@ Me reservo el derecho de interponer los recursos de revocatoria y apelación pre
 
 ## X. PETITORIO
 
+<Conservar solo las solicitudes fundadas en este caso. Cotejar el orden de cada petición y sus argumentos con el análisis interno. Retirar esta indicación antes de entregar.>
+
 Por todo lo expuesto, solicito a V.S.:
 
 1. Que se me tenga por presentado, por parte y en el carácter invocado.

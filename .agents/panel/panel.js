@@ -106,7 +106,8 @@ async function refresh() {
     "Última copia · " +
     (backup.ultima_copia || "Sin registrar") +
     " / Restauración · " +
-    (backup.ultima_restauracion || "Sin registrar");
+    (backup.ultima_restauracion || "Sin registrar") +
+    " / Prueba de recuperación · " + (backup.ultima_prueba || "Sin registrar");
   if (!element("results").hidden) {
     const stats = await request("/estadisticas?" + query);
     if (serial !== requestNumber) return;
@@ -195,9 +196,13 @@ async function showCase(item) {
   element("caseTitle").textContent = item.acta;
   element("feedback").textContent = [
     info.problemas.length ? "Borrador" : info.aprobado ? "Aprobado" : "Revisado",
+    info.huella ? "Versión del escrito · " + info.huella.slice(0, 12) : "Sin escrito",
     ...info.problemas,
     ...info.avisos,
   ].join("\n");
+  element("nextAction").textContent = info.accion;
+  const sources = info.fechas.length ? info.fechas : ["Sin fuente registrada. Revisá el análisis interno."];
+  element("dateSources").replaceChildren(...sources.map(source => node("li", source)));
   const actions = element("actions");
   actions.replaceChildren(
     action("Revisar de nuevo", async () => {
@@ -329,6 +334,10 @@ perform(refresh);
 const backupForm = element("backup");
 backupForm.elements.operacion.onchange = () => {
   const restore = backupForm.elements.operacion.value === "restaurar";
+  const closing = backupForm.elements.operacion.value === "cerrar-jornada";
+  element("policy").hidden = !closing;
+  element("backupPathLabel").textContent = closing ? "Carpeta privada de copias en otra unidad" : "Ruta completa del archivo de respaldo";
+  backupForm.elements.archivo.value = "";
   element("repeat").hidden = restore;
   element("restoreTarget").hidden = !restore;
   backupForm.elements.destino.required = restore;
@@ -342,8 +351,14 @@ backupForm.onsubmit = (event) => {
     status.textContent = "Verificando archivos…";
     try {
       const result = await request("/respaldos", values);
-      status.textContent =
+      if (values.operacion === "cerrar-jornada") {
+        const message = result.cambio ? "Copia cifrada y verificada." : "Sin cambios. Se omitió la copia.";
+        status.textContent = message + " Copias diarias · " + result.diarias + ". Semanales · " + result.semanales + "." +
+          (result.prueba ? " Prueba de restauración completada." : "");
+      } else {
+        status.textContent =
         "Operación verificada · " + result.archivos + " archivos. Se conserva la ubicación activa.";
+      }
       await refresh();
     } catch (error) {
       status.textContent = error.message;

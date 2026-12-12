@@ -8,8 +8,8 @@ El panel es opcional. Pedí «Abrí el panel» o usá el acceso del asistente. B
 
 ## Copias y restauración
 
-1. En el panel abrí «Respaldar o restaurar el archivo». Usá la ruta de un archivo **nuevo** en otra unidad privada. Ingresá la contraseña en tu equipo y conservála en un gestor independiente. Nadie puede reconstruirla desde la copia. No la compartas en el chat.
-2. Acordá frecuencia, responsable y retención según el volumen del trabajo. Como punto de partida, realizar una copia al terminar cada jornada con cambios, conservar las últimas siete y cuatro cierres semanales y probar mensualmente la restauración. La herramienta no elimina copias automáticamente.
+1. Al terminar la jornada elegí «Respaldar o restaurar el archivo» y «Cerrar jornada con respaldo». Usá una carpeta privada existente en otra unidad. La persona que custodia las copias ingresa su contraseña **solo en el equipo** y la conserva en un gestor independiente. La aplicación no almacena la contraseña. Acordá con el cliente quién es titular y quién puede reemplazarlo.
+2. El cierre compara el inventario SHA-256 y cifra solo si hay cambios. Conserva el último cierre de siete jornadas distintas y el último de cuatro semanas anteriores, sin duplicar una copia para dos períodos. La rotación solo retira archivos propios identificados por nombre y huella después de verificar el nuevo respaldo. Las copias manuales quedan fuera de la rotación. En el primer cierre de cada mes se restaura una copia en un directorio temporal y se coteja el inventario aunque no haya cambios. Sin ejecutar el cierre no hay actividad en segundo plano.
 3. Elegí «Restaurar» con una carpeta de destino nueva. La operación comprueba la autenticidad y las huellas antes de publicar la carpeta. Abrí un original y su análisis, verificá las referencias compartidas y regenerá un derivado de prueba. Compará los resultados antes de cambiar de ubicación. Ante daño o contraseña incorrecta, conservá el original y probá la copia anterior.
 4. En una máquina nueva, instalar primero el programa por usuario. Restaurar a una carpeta vacía nueva y seleccionar los datos recuperados desde la instalación. Conservar el respaldo independiente. El panel informa los últimos eventos registrados para la ubicación actual.
 
@@ -21,6 +21,7 @@ Los comandos de mantenimiento usan el intérprete de la instalación y `.agents/
 |---|---|
 | Ver ruta activa o estimar el volumen | `ubicacion` o `simular` |
 | Verificar estados históricos sin cambios | `.agents/scripts/estado_casos.py --vista-previa` |
+| Cerrar jornada y aplicar la política aprobada | `cerrar-jornada <carpeta-privada>` |
 | Copiar sin cambiar la ubicación | `respaldar <archivo-nuevo>` |
 | Recuperar sin sustituir archivos | `restaurar <respaldo> <carpeta-nueva>` |
 | Migrar voluntariamente | `migrar <respaldo-nuevo> <carpeta-nueva>` |

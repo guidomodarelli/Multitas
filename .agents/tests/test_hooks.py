@@ -85,6 +85,47 @@ class SyncWithRemoteTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         return json.loads(result.stdout)["systemMessage"] if result.stdout.strip() else ""
 
+    def test_actualizar_clon_antes_y_despues_de_migrar_datos_privados(self):
+        """Dos avances reales contra el repositorio bare temporal, sin tocar el remoto del proyecto."""
+        from soporte import require_modules
+        require_modules("cryptography")
+        from expediente import create_case
+        from motor.backups import migrate
+        from motor.review import approve, current_approval
+        from motor.storage import digest, workspace
+
+        shutil.copyfile(PROJECT_ROOT / ".gitignore", self.other / ".gitignore")
+        self.git(self.other, "add", ".gitignore")
+        self.git(self.other, "commit", "--quiet", "-m", "Resguardar la configuración privada")
+        self.git(self.other, "push", "--quiet", "origin", "HEAD:master")
+        path, _ = create_case(self.local)
+        original = path.parent / "aviso.txt"
+        proof = digest(original)
+        approve(path)
+        self.assertIn("actualizada", self.run_hook("UserPromptSubmit"))
+        self.assertEqual(digest(original), proof)
+        self.assertTrue(current_approval(path.parent))
+        self.git(self.local, "add", str(path.relative_to(self.local)), str(original.relative_to(self.local)),
+                 str((path.parent / "analisis.md").relative_to(self.local)))
+        self.git(self.local, "commit", "--quiet", "-m", "Archivo sintético existente antes de migrar")
+        destination = self.directory / "privado"
+        migrate(self.local, destination, self.directory / "archivo.copia", "clave exclusivamente sintética")
+        migrated = destination / path.parent.relative_to(self.local)
+        self.assertTrue(current_approval(migrated))
+        updated = migrated.parent / "00-000-00000002-0"
+        updated.mkdir()
+        (updated / "acta.pdf").write_bytes(b"nuevo documento sintetico")
+        (migrated / "descargo.docx").write_bytes(b"edicion local")
+        self.assertEqual(self.git(self.local, "status", "--porcelain").stdout, "")
+        self.commit(self.other, "actualizacion.txt")
+        self.assertIn("actualizada", self.run_hook("UserPromptSubmit"))
+        self.assertEqual(workspace(self.local).root, destination.resolve())
+        self.assertEqual(digest(original), proof)
+        self.assertTrue(current_approval(migrated))
+        self.assertEqual((migrated / "descargo.docx").read_bytes(), b"edicion local")
+        self.assertTrue((updated / "acta.pdf").is_file())
+        self.assertEqual(self.git(self.local, "status", "--porcelain").stdout, "")
+
     def test_unknown_owner_blocks_update_and_diagnosis_preserves_state(self):
         lock = self.local / ".git/sincronizacion/lock"
         lock.mkdir(parents=True)

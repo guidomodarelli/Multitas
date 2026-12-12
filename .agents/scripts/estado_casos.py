@@ -81,11 +81,12 @@ def parse_iso_date(value):
         return None
 
 
-def collect_cases(include_all, cases_directory=None):
+def collect_cases(include_all, cases_directory=None, *, selected=None):
     """Conservar expedientes históricos y señalar datos rotos sin ocultar los demás casos."""
     cases = []
     cases_directory = cases_directory or CASES_DIRECTORY or workspace().cases
-    for folder in sorted(cases_directory.glob("*/*/*")):
+    folders = [inside(cases_directory, selected)] if selected else sorted(cases_directory.glob("*/*/*"))
+    for folder in folders:
         if not folder.is_dir():
             continue
         relative = folder.relative_to(cases_directory).as_posix()

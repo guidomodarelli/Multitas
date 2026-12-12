@@ -20,12 +20,19 @@ def citation_errors(text, analysis, review):
     urls = set(MARKDOWN_LINK_URL_PATTERN.findall(text))
     table = analysis.partition("Fuentes normativas verificadas")[2].partition("```revision")[0]
     registered = {entry.get("url") for entry in sources}
-    if not urls or not urls <= registered:
-        yield "Falta registrar uno o más pasajes enlazados."
+    if not urls:
+        yield "Faltan los enlaces a los pasajes citados."
+    for url in sorted(urls - registered):
+        article = PASSAGE.search(unquote(urlsplit(url).fragment))
+        detail = f"artículo {article[1]}" if article else "identificar el ancla o el inciso"
+        line = text.count(chr(10), 0, text.index(url)) + 1
+        yield f"Faltan pasajes en la revisión. Línea {line} del escrito, {detail}."
     for number, source in enumerate(sources, 1):
         if not all(source.get(key) for key in SOURCE_FIELDS):
             yield f"Fuente {number} sin datos de versión, pasaje o fundamento."
             continue
+        if source.get("estado", "verificada") != "verificada":
+            yield f"La fuente {number} está pendiente de verificación."
         url = source["url"]
         parts = urlsplit(url)
         if parts.hostname not in OFFICIAL_DOMAINS or parts.username or parts.scheme != "https":
@@ -77,8 +84,24 @@ def strategy_errors(text, fields, review):
                 entry.get("url") for entry in review.get("fuentes", [])
             }:
                 yield "La defensa no tiene una fuente cotejada."
+            equipment = review.get("control_equipo")
+            if (
+                item["cargo"] == "velocidad"
+                and item.get("supuesto") == "sin-verificacion"
+                and isinstance(equipment, dict)
+                and equipment.get("estado") == "compatible"
+            ):
+                yield "Hay un certificado compatible. Descartar la alegación de verificación inexistente."
+    linked = set()
     for request in review.get("pedidos", []):
-        if request.get("tipo") != "tramite" and request.get("defensa") not in included:
+        if request.get("tipo") == "tramite":
+            continue
+        arguments = {request.get("defensa"), *request.get("apoyos", [])}
+        if not arguments <= included:
             yield "Un pedido remite a una defensa ausente o descartada."
+        linked.update(arguments)
+    if included - linked:
+        yield "Hay defensas incluidas sin pedido asociado. Revisar el petitorio y los apoyos de cada solicitud."
+
     if "velocidad" in charges and not all(review.get(key) for key in ("control_equipo", "senalizacion")):
         yield "Completar el control del equipo y de la señalización."

@@ -51,6 +51,56 @@ def inventory(space):
     return records
 
 
+def validate_references(space, records):
+    """Comprobar vínculos por huella, incluso si un mismo documento cubre varias actas."""
+    count = 0
+    for name in records:
+        if not name.startswith(PRIVATE + "/lotes/") or not name.endswith(".json"):
+            continue
+        data = read_json(inside(space.root, name))
+        if not isinstance(data, dict) or not isinstance(data.get("documentos"), list):
+            raise ValueError("El índice de referencias del lote está incompleto.")
+        for item in data["documentos"]:
+            target = item.get("destino")
+            if not target:
+                continue
+            if (
+                not target.startswith(CASES + "/")
+                or target not in records
+                or records[target]["sha256"] != item.get("sha256")
+            ):
+                raise ValueError(
+                    "Una referencia del lote está rota. Conservar la fuente y revisar el original."
+                )
+            links = item.get("asociaciones", {})
+            if not links or not isinstance(links, dict):
+                raise ValueError("Faltan asociaciones de páginas en una referencia archivada.")
+            for relative, numbers in links.items():
+                inside(space.cases, relative)
+                if (
+                    len(relative.split("/")) != 3
+                    or not isinstance(numbers, list)
+                    or not numbers
+                    or not all(type(number) is int and number > 0 for number in numbers)
+                ):
+                    raise ValueError("La referencia de expediente o de páginas no es válida.")
+                count += 1
+    return count
+
+
+def preview(space):
+    """Contar originales y derivados sin divulgar nombres ni alterar la instalación."""
+    records = inventory(space)
+    return {
+        "archivos": len(records),
+        "bytes": sum(item["bytes"] for item in records.values()),
+        "referencias": validate_references(space, records),
+        "entrada": sum(name.startswith(INBOX + "/") for name in records),
+        "huellas_repetidas": len(records) - len({item["sha256"] for item in records.values()}),
+        "pdf": sum(name.lower().endswith(".pdf") for name in records),
+    }
+
+
 def raise_access_error(error):
     raise ValueError("No se pudo leer todo el espacio privado. Revisá los permisos.") from error
 
@@ -197,6 +247,7 @@ def migrate(program, destination, target, password):
     if not destination.parent.is_dir():
         raise ValueError("Comprobar que el destino de la migración está disponible.")
     with exclusive(source.private / "escritura.lock"):
+        preview(source)
         config = configuration(program)
         journal = source.private / "migracion.json"
         pending = read_json(journal, {})
@@ -230,6 +281,7 @@ def migrate(program, destination, target, password):
                 new.hardlink_to(staged)
         if inventory(current) != records or inventory(source) != records:
             raise ValueError("La migración no coincide con el respaldo.")
+        validate_references(current, records)
         stamp(current, "ultima_copia")
         write_json(
             config, {**read_json(config, {}), "datos": str(destination), "datos_anteriores": str(source.root)}

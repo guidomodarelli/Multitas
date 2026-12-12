@@ -106,6 +106,10 @@ Por ejemplo: "en la causa de referencia a acta de infracción número 00-000-000
 - El escrito termina con este cierre. No se agrega anexo de normativa ni una página o listado de enlaces; las fuentes se registran en el análisis interno.
 - En Markdown, separar las dos líneas con un salto de línea explícito (dos espacios al final de la primera línea), sin barras visibles al final.
 
+## Correspondencia con el análisis interno
+
+Conservar la matriz por cargo en el análisis. Revisar en ambos sentidos la correspondencia de cada defensa con los fundamentos del escrito y los pedidos de fondo. No presentar como argumento una ficha que quedó descartada. El pedido puede reunir apoyos compatibles sin duplicarse.
+
 ## Calidad
 
 - **No inventar normas, artículos, fallos ni números de resolución.** Todo lo citado debe estar verificado según `verificacion-normativa.md`. No se deja ninguna cita marcada como "a verificar".

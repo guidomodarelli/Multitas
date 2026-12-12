@@ -15,6 +15,9 @@ MAX_PAGES = 200
 MAX_PIXELS = 24_000_000
 OCR_TIMEOUT = 20
 OCR_DPI = 210
+MAX_SKEW_DEGREES = 6
+SAMPLE_WIDTH = 550
+MIN_SKEW_GAIN = 1.12
 TESSDATA = PROGRAM / ".venv" / "tessdata"
 FORMATS = {b"%PDF-": "pdf", b"\x89PNG\r\n\x1a\n": "png", b"\xff\xd8\xff": "jpeg"}
 DOCUMENT_TYPES = (
@@ -61,6 +64,23 @@ def fields_for(text, page=None):
     return fields
 
 
+def deskew_angle(image):
+    """Estimar la inclinación por concentración horizontal de tinta, sin tocar la imagen original."""
+    from PIL import Image
+
+    sample = image.copy()
+    sample.thumbnail((SAMPLE_WIDTH, SAMPLE_WIDTH))
+
+    def alignment(angle):
+        rotated = sample.rotate(angle, expand=True, fillcolor=255)
+        profile = rotated.resize((1, rotated.height), Image.Resampling.BOX).tobytes()
+        return sum((value - previous) ** 2 for value, previous in zip(profile[1:], profile))
+
+    straight = alignment(0)
+    score, angle = max((alignment(angle), angle) for angle in range(-MAX_SKEW_DEGREES, MAX_SKEW_DEGREES + 1))
+    return angle if score > straight * MIN_SKEW_GAIN else 0
+
+
 def recognize(page):
     """Probar orientaciones de una copia en memoria. Nunca aceptar OCR sin cotejo visual."""
     from PIL import Image, ImageOps
@@ -75,9 +95,12 @@ def recognize(page):
     if (TESSDATA / "spa.traineddata").is_file():
         command.extend(["--tessdata-dir", str(TESSDATA)])
     best = ("", 0, -1)
-    for angle in (0, 90, 270, 180):
+    for orientation in (0, 90, 270, 180):
+        angle = orientation + deskew_angle(image.rotate(orientation, expand=True))
         buffer = io.BytesIO()
-        image.rotate(angle, expand=True).save(buffer, format="PNG")
+        image.rotate(angle, expand=True, fillcolor=255, resample=Image.Resampling.BICUBIC).save(
+            buffer, format="PNG"
+        )
         result = subprocess.run(
             command,
             input=buffer.getvalue(),
@@ -142,6 +165,16 @@ def inspect_document(path, allow_ocr=True):
                     metodo=method,
                     giro=angle,
                     campos=fields,
+                    lectura={
+                        field: ("ilegible" if method == "visual" else "ausente")
+                        if field not in fields
+                        else "contradictorio"
+                        if len({item["valor"] for item in fields[field]}) > 1
+                        else "dudoso"
+                        if method == "ocr"
+                        else "leido"
+                        for field in FIELD_PATTERNS
+                    },
                     pendiente=issue,
                 )
             )

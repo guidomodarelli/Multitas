@@ -61,9 +61,28 @@ def summarize(entries):
             location = {"archivo": entry["archivo"], "pagina": page["pagina"]}
             if page["pendiente"] and not entry.get("destino"):
                 pending.append({**location, "motivo": page["pendiente"]})
-            for identifier in {item["valor"] for item in page["campos"].get("acta", [])}:
+            assigned = {
+                case.split("/")[-1]
+                for case, numbers in entry.get("asociaciones", {}).items()
+                if page["pagina"] in numbers
+            }
+            references = assigned or {item["valor"] for item in page["campos"].get("acta", [])}
+            for identifier in sorted(references):
                 group = groups.setdefault(identifier, {"paginas": [], "conflictos": [], "datos": {}})
                 group["paginas"].append(location)
+                ranges = group.setdefault("rangos", [])
+                if (
+                    ranges
+                    and ranges[-1]["archivo"] == entry["archivo"]
+                    and ranges[-1]["hasta"] + 1 == page["pagina"]
+                ):
+                    ranges[-1]["hasta"] = page["pagina"]
+                else:
+                    ranges.append(
+                        {"archivo": entry["archivo"], "desde": page["pagina"], "hasta": page["pagina"]}
+                    )
+                if not assigned and page["pendiente"]:
+                    group["cotejo_pendiente"] = True
                 for field, values in page["campos"].items():
                     known = group["datos"].setdefault(field, [])
                     for item in values:
@@ -71,6 +90,24 @@ def summarize(entries):
                             known.append(item["valor"])
                     if len(known) > 1 and field not in group["conflictos"]:
                         group["conflictos"].append(field)
+    questions = {}
+    for identifier, group in groups.items():
+        unresolved = [key for key in ("titular", "juzgado") if not group["datos"].get(key)]
+        group["faltantes"] = unresolved
+        if all(
+            any(entry.get("destino") and entry["archivo"] == location["archivo"] for entry in entries)
+            for location in group["paginas"]
+        ):
+            group["accion"] = "archivado"
+            continue
+        issues = [*unresolved, *group["conflictos"]]
+        if group.get("cotejo_pendiente"):
+            issues.append("cotejo visual")
+        group["accion"] = "resolver pendientes" if issues else "verificar asociación"
+        if issues:
+            people = group["datos"].get("titular", [])
+            owner = people[0] if len(people) == 1 else "sin identificar"
+            questions.setdefault(owner, {})[identifier] = issues
     duplicates = sum("duplicado" in item for item in entries)
     errors = sum("error" in item for item in entries)
     return {
@@ -80,6 +117,7 @@ def summarize(entries):
         "errores": errors,
         "pendientes": pending,
         "grupos": groups,
+        "consultas": questions,
         "documentos": entries,
     }
 
@@ -122,7 +160,18 @@ def inventory(workspace, name, paths=None, allow_ocr=True):
             try:
                 entry = survey(path, existing.get(path.name), allow_ocr)
                 checksum = entry["sha256"]
-                if checksum in seen and seen[checksum] != path.name:
+                # Un corte entre publicar la copia y actualizar el índice deja el
+                # original todavía en entrada. Mantener sus páginas para reanudar.
+                destination_seen = seen.get(checksum, "")
+                resuming = bool(
+                    prior
+                    and prior.get("paginas")
+                    and prior.get("sha256") == checksum
+                    and destination_seen.startswith(CASES + "/")
+                    and Path(destination_seen).name
+                    in {path.name, f"entrada-{checksum[:8]}{path.suffix.lower()}"}
+                )
+                if checksum in seen and seen[checksum] != path.name and not resuming:
                     entry = {
                         "archivo": path.name,
                         "sha256": checksum,
@@ -171,7 +220,7 @@ def destination(workspace, case, filename, checksum):
     return inside(workspace.root, relative)
 
 
-def archive(workspace, name, filename, checksum, links, source=None):
+def archive(workspace, name, filename, checksum, links, source=None, confirmations=None):
     """Una copia por original. Cada referencia confirmada enumera las páginas del caso."""
     index = index_path(workspace, name)
     with exclusive(workspace.private / "escritura.lock"):
@@ -196,6 +245,25 @@ def archive(workspace, name, filename, checksum, links, source=None):
             if entry["asociaciones"] == links and saved.is_file() and digest(saved) == checksum:
                 return entry
             raise ValueError("El destino o la asociación cambió. Revisar la evidencia.")
+        confirmations = confirmations or {}
+        # Un documento aislado puede leerse bien y contradecir a otra hoja del mismo lote.
+        groups = summarize(data["documentos"])["grupos"]
+        for page in entry["paginas"]:
+            conflicts = {
+                field
+                for case, numbers in links.items()
+                if page["pagina"] in numbers
+                for field in groups.get(case.split("/")[-1], {}).get("conflictos", [])
+                if field in page["campos"]
+            }
+            if not page.get("pendiente") and not conflicts:
+                continue
+            confirmation = confirmations.get(str(page["pagina"]), {})
+            if (
+                confirmation.get("origen") not in {"usuario", "visual", "documento"}
+                or not str(confirmation.get("motivo") or "").strip()
+            ):
+                raise ValueError(f"Registrar el cotejo de la página {page['pagina']} antes de asignarla.")
         original = source or inside(workspace.inbox, filename)
         if original.name != filename or original.is_symlink() or digest(original) != checksum:
             raise ValueError("Cambió el original. Volver a inventariar.")
@@ -211,7 +279,11 @@ def archive(workspace, name, filename, checksum, links, source=None):
                 target.hardlink_to(staging)
         if digest(target) != checksum:
             raise ValueError("La copia no coincide con el original.")
-        entry.update(destino=target.relative_to(workspace.root).as_posix(), asociaciones=links)
+        entry.update(
+            destino=target.relative_to(workspace.root).as_posix(),
+            asociaciones=links,
+            confirmaciones=confirmations,
+        )
         write_json(index, summarize(data["documentos"]))
         if original.parent.resolve() == workspace.inbox and digest(original) == checksum:
             original.unlink()

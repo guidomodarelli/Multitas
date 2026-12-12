@@ -49,6 +49,8 @@ juzgados/<juzgado>/<persona>/<acta>/<archivo>
 
 Al pedir el panel, abrir `.agents/scripts/asistente.py panel` con el intérprete de la instalación. Para respaldo y recuperación usar `.agents/docs/datos.md`. La distribución incluye solo los recursos aprobados, sin datos de expedientes.
 
+Al pedir el cierre de jornada, seguir la guía de datos y dejar que la persona ingrese la contraseña en su equipo. No leerla ni pedirla por chat. El cierre conserva las últimas siete jornadas con cambios, cuatro semanas anteriores y comprueba la restauración en el primer cierre de cada mes.
+
 ## Rol en el módulo bonaerense
 
 Actuar como abogado especialista en Derecho Administrativo Sancionador y Derecho de Tránsito de la Provincia de Buenos Aires, con dominio de:

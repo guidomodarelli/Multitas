@@ -13,7 +13,7 @@ from .exports import export, bundle
 from .local_http import Download
 from .locking import exclusive
 from .review import control, current_approval, record
-from .storage import inside, read_json
+from .storage import digest, inside, read_json
 
 
 DOCUMENT_FORMATS = {".pdf", ".doc", ".docx", ".png", ".jpg", ".jpeg", ".md", ".zip"}
@@ -32,14 +32,14 @@ def case_id(relative):
     return hashlib.sha256(relative.encode()).hexdigest()[:24]
 
 
-def summary(space, values):
+def summary(space, values, selected=None):
     today = date.today()
     threshold = int(values.get("umbral", 5))
     if threshold not in (1, 3, 5, 10, 15):
         raise ValueError("Revisá el umbral de alertas.")
     counter, missing = load_business_day_counter()
     rows = []
-    for case in collect_cases(True, space.cases):
+    for case in collect_cases(True, space.cases, selected=selected):
         relative = case["relative"]
         folder = inside(space.cases, relative)
         court, person, number = relative.split("/")
@@ -135,10 +135,16 @@ class Panel:
             source = Path(values["archivo"])
             if not source.is_absolute():
                 raise ValueError("Indicá la ruta completa del respaldo.")
-            if values["operacion"] == "respaldar":
+            if values["operacion"] in {"respaldar", "cerrar-jornada"}:
                 if values["clave"] != values.get("confirmacion"):
                     raise ValueError("Las contraseñas no coinciden.")
+                if values["operacion"] == "cerrar-jornada":
+                    from .retention import close_day
+
+                    return close_day(self.space, source, values["clave"])
                 return {"archivos": backup(self.space, source, values["clave"])}
+            if values["operacion"] != "restaurar":
+                raise ValueError("Seleccioná una operación de respaldo válida.")
             destination = Path(values["destino"])
             if not destination.is_absolute() or destination.resolve().is_relative_to(self.space.root):
                 raise ValueError("Elegí una carpeta nueva fuera de los datos activos.")
@@ -162,8 +168,20 @@ class Panel:
                     review = record(analysis.read_text(encoding="utf-8"))
                 except ValueError:
                     warnings.append("Falta completar la revisión estructurada.")
+            [row] = summary(self.space, {}, selected=relative)
+            content = analysis.read_text(encoding="utf-8") if analysis.is_file() else ""
+            date_sources = []
+            for line in content.splitlines():
+                if line.strip().startswith("|"):
+                    cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+                    if len(cells) >= 3 and cells[0].strip("`").startswith(("fecha_", "vencimiento_")):
+                        date_sources.append(" · ".join(cells[:3]))
             return dict(
                 version=revision(folder),
+                huella=digest(brief) if brief.is_file() else None,
+                accion=row["accion"],
+                fechas=date_sources,
+                estado=row["estado"],
                 problemas=problems,
                 avisos=warnings,
                 aprobado=current_approval(folder),
@@ -172,7 +190,7 @@ class Panel:
                 adjuntos=review.get("adjuntos_individuales", []),
                 exportaciones=list(control(folder).get("exportaciones", {})),
                 escrito=brief.read_text(encoding="utf-8") if brief.is_file() else "",
-                analisis=analysis.read_text(encoding="utf-8") if analysis.is_file() else "",
+                analisis=content,
             )
         if method == "GET" and action == "archivo":
             path = inside(folder, values["nombre"])
