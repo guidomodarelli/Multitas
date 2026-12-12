@@ -14,10 +14,12 @@ from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 from cryptography.hazmat.primitives.kdf.scrypt import Scrypt
 
-from .constants import BACKUP_STATUS, CASES, INBOX, PRIVATE, PROGRAM, RETENTION_JOURNAL
+from .constants import BACKUP_STATUS, CASES, INBOX, PRIVATE, PRIVATE_DIRECTORY_MODE, PROGRAM, RETENTION_JOURNAL
 from .locking import exclusive
 from .paths import MAX_RELATIVE_PATH_LENGTH
-from .storage import Workspace, atomic_write, configuration, digest, inside, read_json, workspace, write_json
+from .storage import (
+    Workspace, atomic_write, configuration, digest, inside, protect_private_directory, read_json, workspace, write_json,
+)
 
 MAGIC = b"DESCARGOS-1\n"
 SALT_LENGTH = 16
@@ -229,7 +231,9 @@ def restore(source, destination, password, program=PROGRAM):
     with tempfile.TemporaryFile() as plain, tempfile.TemporaryDirectory(dir=destination.parent) as staging:
         decrypt(source, plain, password)
         restored = Workspace(Path(staging) / "datos")
-        restored.cases.mkdir(parents=True)
+        restored.root.mkdir(mode=PRIVATE_DIRECTORY_MODE)
+        protect_private_directory(restored.root, managed=False)
+        restored.cases.mkdir()
         records = verify_archive(plain, restored.root)
         if inventory(restored) != records:
             raise ValueError("Restauración incompleta. Se conserva la configuración anterior.")
@@ -300,7 +304,9 @@ def migrate(program, destination, target, password):
             records = save_copy(source, target, password)
             write_json(journal, {"destino": str(destination), "respaldo": str(target.resolve())})
         current = Workspace(destination)
-        current.cases.mkdir(parents=True, exist_ok=True)
+        current.root.mkdir(mode=PRIVATE_DIRECTORY_MODE, exist_ok=bool(pending))
+        protect_private_directory(current.root, managed=bool(pending))
+        current.cases.mkdir(exist_ok=True)
         for name, record in records.items():
             new = inside(destination, name)
             if new.exists():

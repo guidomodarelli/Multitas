@@ -23,6 +23,7 @@ from motor.release import (
     RUNTIME_PATH,
     Installation,
     InstallAttempt,
+    protect_upgrade,
     verify_installed,
 )
 from motor.storage import Workspace, atomic_write, read_json, inside
@@ -288,6 +289,7 @@ def main():
     options = parser.parse_args()
     if options.comprobar:
         smoke()
+        protect_upgrade(PROGRAM)
         print("MARGEN_OK")
         return
     info = read_json(PROGRAM / DESCRIPTOR)

@@ -2,6 +2,7 @@
 
 import base64
 import io
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -104,6 +105,58 @@ class TestRelease(unittest.TestCase):
                 install.install(self.package)
         with self.assertRaises((ValueError, OSError)):
             install.install(self.package)
+        self.assertIsNone(install.active)
+
+    @unittest.skipUnless(os.name == "posix", "Modos de directorio POSIX")
+    def test_instalacion_privada_desde_el_primer_intento(self):
+        parent = self.root / "perfiles"
+        parent.mkdir()
+        parent.chmod(0o755)
+        previous = os.umask(0o022)
+        self.addCleanup(os.umask, previous)
+        install = Installation(parent / "Margen", self.public)
+        # El intérprete de esta prueba no arranca. Incluso una instalación
+        # interrumpida debe dejar privados sus directorios desde el comienzo.
+        with self.assertRaises((ValueError, OSError)):
+            install.install(self.package)
+        self.assertEqual(install.root.stat().st_mode & 0o777, 0o700)
+        self.assertEqual(install.space.root.stat().st_mode & 0o777, 0o700)
+        self.assertEqual(parent.stat().st_mode & 0o777, 0o755)
+        self.assertIsNone(install.active)
+
+    @unittest.skipUnless(os.name == "posix", "Modos de directorio POSIX")
+    def test_reinstalacion_restringe_solo_los_datos_locales_ya_configurados(self):
+        for local in (True, False):
+            with self.subTest(local=local):
+                install = Installation(self.root / ("actual" if local else "externa"), self.public)
+                folder = install.root / "datos" if local else self.root / "otra-unidad"
+                (folder / "juzgados").mkdir(parents=True)
+                folder.chmod(0o755)
+                original = folder / "juzgados/ejemplo.pdf"
+                original.write_bytes(b"prueba")
+                config = {"datos": str(folder), "clave_publica": self.public}
+                write_json(install.root / CONFIG, config)
+                with self.assertRaises((ValueError, OSError)):
+                    install.install(self.package)
+                self.assertEqual(folder.stat().st_mode & 0o777, 0o700 if local else 0o755)
+                self.assertEqual(original.read_bytes(), b"prueba")
+                self.assertEqual(install.settings, config)
+
+    @unittest.skipUnless(os.name == "posix", "Modos de directorio POSIX")
+    def test_no_asume_propiedad_de_datos_ajenos_ni_de_enlaces(self):
+        install = Installation(self.root / "sin-configurar", self.public)
+        unrelated = install.root / "datos"
+        unrelated.mkdir(parents=True)
+        unrelated.chmod(0o755)
+        with self.assertRaisesRegex(ValueError, "otras cuentas"):
+            install.install(self.package)
+        self.assertEqual(unrelated.stat().st_mode & 0o777, 0o755)
+        self.assertEqual(list(unrelated.iterdir()), [])
+        previous = unrelated.rename(self.root / "externa")
+        unrelated.symlink_to(previous, target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, "enlace"):
+            install.install(self.package)
+        self.assertEqual(previous.stat().st_mode & 0o777, 0o755)
         self.assertIsNone(install.active)
 
     def test_recovery_without_the_original_drive_locks_and_verifies_the_destination(self):

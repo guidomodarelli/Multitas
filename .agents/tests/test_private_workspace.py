@@ -1,3 +1,4 @@
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -28,6 +29,22 @@ class WorkspaceTest(unittest.TestCase):
         self.destination = self.root / "ubicación con acento"
         self.backup = self.root / "ensayo.copia"
         self.password = "contraseña de pruebas sintéticas"
+
+    @unittest.skipUnless(os.name == "posix", "Modos de directorio POSIX")
+    def test_migrar_y_restaurar_a_raices_privadas_sin_restringir_el_directorio_padre(self):
+        shared = self.root / "compartido"
+        shared.mkdir()
+        shared.chmod(0o755)
+        previous = os.umask(0o022)
+        self.addCleanup(os.umask, previous)
+        migrated, recovered = shared / "migrado", shared / "restaurado"
+        migrate(self.program, migrated, self.backup, self.password)
+        restore(self.backup, recovered, self.password)
+        for folder in (migrated, recovered):
+            with self.subTest(operacion=folder.name):
+                self.assertEqual(folder.stat().st_mode & 0o777, 0o700)
+                self.assertEqual(inventory(Workspace(folder)), inventory(self.space))
+        self.assertEqual(shared.stat().st_mode & 0o777, 0o755)
 
     def test_encrypted_backup_corruption_and_separate_restore(self):
         self.space.inbox.mkdir()
