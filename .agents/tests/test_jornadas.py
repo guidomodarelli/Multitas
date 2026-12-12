@@ -8,9 +8,9 @@ from pathlib import Path
 from soporte import require_modules
 
 require_modules("cryptography")
-from motor.backups import restore
+from motor.backups import backup, inventory, migrate, restore, revert
 from motor.retention import close_day, retention
-from motor.storage import Workspace, digest, read_json
+from motor.storage import Workspace, digest, read_json, workspace, write_json
 
 
 class JornadaTest(unittest.TestCase):
@@ -75,3 +75,82 @@ class JornadaTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             close_day(self.space, self.copies, self.secret, self.day)
         self.assertFalse(self.copies.exists())
+
+    def test_migrar_y_revertir_conservan_la_rotacion_y_la_prueba_del_mes(self):
+        program = self.space.root
+        destination = self.root / "traslado"
+        manual = self.copies / "migracion.copia"
+        # Cuatro domingos anteriores y los seis días previos al 1 de octubre.
+        for offset in (32, 25, 18, 11, *range(6, 0, -1)):
+            day = self.day - timedelta(days=offset)
+            self.document.write_bytes(day.isoformat().encode())
+            close_day(self.space, self.copies, self.secret, day)
+        retained = set(self.copies.iterdir())
+        self.document.write_bytes(b"primera")
+        first = close_day(self.space, self.copies, self.secret, self.day)
+        previous = self.copies / first["archivo"]
+        last_drill = read_json(self.space.private / "respaldos.json")["ultima_prueba"]
+        records = inventory(self.space)
+        self.assertEqual(migrate(program, destination, manual, self.secret), len(records))
+        checksum = digest(manual)
+        current = workspace(program)
+        self.assertEqual(inventory(current), records)
+        same = close_day(current, self.copies, self.secret, self.day)
+        self.assertFalse(same["cambio"] or same["prueba"])
+        self.assertEqual(same["archivo"], first["archivo"])
+        self.assertEqual((same["diarias"], same["semanales"]), (7, 4))
+        self.assertEqual(read_json(current.private / "respaldos.json")["ultima_prueba"], last_drill)
+
+        # Rotar dos veces el mismo día deja nuevamente los documentos iniciales.
+        document = current.cases / self.document.name
+        for content in (b"segunda", b"primera"):
+            document.write_bytes(content)
+            latest = close_day(current, self.copies, self.secret, self.day)
+            self.assertTrue(latest["cambio"])
+            self.assertFalse(latest["prueba"])
+        self.assertFalse(previous.exists())
+        next_month = date(2026, 11, 1)
+        self.assertTrue(close_day(current, self.copies, self.secret, next_month)["prueba"])
+        next_drill = read_json(current.private / "respaldos.json")["ultima_prueba"]
+        revert(program)
+        self.assertEqual(workspace(program), self.space)
+        again = close_day(self.space, self.copies, self.secret, next_month)
+        self.assertFalse(again["cambio"] or again["prueba"])
+        self.assertEqual(again["archivo"], latest["archivo"])
+        self.assertEqual(read_json(self.space.private / "respaldos.json")["ultima_prueba"], next_drill)
+        self.assertEqual(digest(manual), checksum)
+        self.assertEqual((again["diarias"], again["semanales"]), (7, 4))
+        self.assertEqual(set(self.copies.iterdir()), retained | {manual, self.copies / latest["archivo"]})
+
+        # El respaldo portátil no debe vincular otro equipo con la unidad original.
+        restored = Workspace(self.root / "recuperada")
+        restore(manual, restored.root, self.secret)
+        self.assertEqual(inventory(restored), records)
+        self.assertFalse((restored.private / "jornadas.json").exists())
+        self.assertNotIn("ultima_prueba", read_json(restored.private / "respaldos.json"))
+
+    def test_reanudar_y_revertir_respetan_un_registro_ajeno(self):
+        program = self.space.root
+        self.document.write_bytes(b"primera")
+        close_day(self.space, self.copies, self.secret, self.day)
+        destination = Workspace(self.root / "traslado")
+        manual = self.copies / "migracion.copia"
+        backup(self.space, manual, self.secret)
+        write_json(
+            self.space.private / "migracion.json", {"destino": str(destination.root), "respaldo": str(manual)}
+        )
+        other = {"destino": str(self.root / "otra unidad"), "copias": []}
+        journal = destination.private / "jornadas.json"
+        write_json(journal, other)
+        with self.assertRaisesRegex(ValueError, "otros cambios"):
+            migrate(program, destination.root, manual, self.secret)
+        self.assertEqual(read_json(journal), other)
+        self.assertEqual(workspace(program), self.space)
+        journal.unlink()
+        migrate(program, destination.root, manual, self.secret)
+        original = self.space.private / "jornadas.json"
+        write_json(original, other)
+        with self.assertRaisesRegex(ValueError, "otros cambios"):
+            revert(program)
+        self.assertEqual(read_json(original), other)
+        self.assertEqual(workspace(program), destination)

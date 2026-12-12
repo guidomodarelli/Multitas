@@ -9,13 +9,12 @@ from datetime import date, timedelta
 from pathlib import Path
 
 from .backups import decrypt, inventory, restore, save_copy, separate, stamp, verify_archive
-from .constants import PROGRAM
+from .constants import PROGRAM, RETENTION_JOURNAL as JOURNAL
 from .locking import exclusive
 from .storage import Workspace, digest, inside, read_json, write_json
 
 DAILY = 7
 WEEKLY = 4
-JOURNAL = "jornadas.json"
 FILENAME = re.compile(r"jornada-\d{4}-\d{2}-\d{2}-[0-9a-f]{16}\.copia")
 
 
