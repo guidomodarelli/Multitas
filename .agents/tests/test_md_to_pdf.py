@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 from soporte import load_script
+from motor.storage import digest
 
 try:
     md_to_pdf = load_script(".agents/skills/generar-pdf/scripts/md_to_pdf.py", "md_to_pdf")
@@ -52,6 +53,29 @@ class MarkdownPreparationTest(unittest.TestCase):
 
 @unittest.skipUnless(md_to_pdf, "falta el entorno .venv (PyMuPDF y markdown)")
 class GeneratedPdfLinksTest(unittest.TestCase):
+    def test_exportacion_larga_preserva_texto_acentuado_destinos_y_original(self):
+        import pymupdf
+
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "análisis.md"
+            output = source.with_suffix(".pdf")
+            links = [LEY_24449 + "#:~:text=" + name for name in ("Primero", "Segundo")]
+            paragraphs = [f"Renglón {index:03d} de la revisión del expediente." for index in range(1, 91)]
+            body = "\n\n".join([f"[Inicio]({links[0]})", *paragraphs, f"[Final]({links[1]})"])
+            source.write_text("---\nobservaciones: dato interno\n---\n" + body, encoding="utf-8")
+            checksum = digest(source)
+            md_to_pdf.main(str(source), str(output))
+            with pymupdf.open(output) as pdf:
+                self.assertGreater(len(pdf), 1)
+                pages = [page.get_text() for page in pdf]
+                self.assertTrue(all(page.strip() for page in pages))
+                text = " ".join(" ".join(pages).split())
+                self.assertNotIn("dato interno", text)
+                self.assertTrue(all(text.count(paragraph) == 1 for paragraph in paragraphs))
+                urls = {link["uri"] for page in pdf for link in page.get_links() if "uri" in link}
+                self.assertEqual(urls, set(links))
+            self.assertEqual(digest(source), checksum)
+
     def test_each_link_is_one_rectangle_per_line_and_annex_url_fits_one_line(self):
         import pymupdf
 

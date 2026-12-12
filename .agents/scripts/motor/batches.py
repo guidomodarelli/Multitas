@@ -119,11 +119,19 @@ def summarize(entries):
         "actas": len(groups),
         "duplicados": duplicates,
         "errores": errors,
+        "paginas_pendientes": len(pending),
+        "actas_con_consultas": sum(len(by_case) for by_case in questions.values()),
         "pendientes": pending,
         "grupos": groups,
         "consultas": questions,
         "documentos": entries,
     }
+
+
+def totals(report):
+    """Los totales públicos no exponen nombres, campos ni documentos del informe privado."""
+    fields = ("archivos", "actas", "duplicados", "errores", "paginas_pendientes", "actas_con_consultas")
+    return {field: report[field] for field in fields}
 
 
 def inventory(workspace, name, paths=None, allow_ocr=True):

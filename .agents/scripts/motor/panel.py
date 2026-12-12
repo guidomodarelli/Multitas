@@ -150,10 +150,10 @@ class Panel:
                 raise ValueError("Elegí una carpeta nueva fuera de los datos activos.")
             return {"archivos": restore(source, destination, values["clave"])}
         if method == "POST" and route == "/entrada":
-            from .batches import inventory
+            from .batches import inventory, totals
 
             result = inventory(self.space, "panel")
-            return {key: result[key] for key in ("archivos", "duplicados", "actas", "errores", "pendientes")}
+            return {**totals(result), "pendientes": result["pendientes"]}
         parts = route.strip("/").split("/")
         if parts[0] != "casos" or len(parts) not in (2, 3):
             raise FileNotFoundError()

@@ -4,6 +4,8 @@ import unittest
 from pathlib import Path
 
 from soporte import load_script
+from expediente import SOURCE, create_case, write_analysis
+from motor.storage import digest
 
 verificar_escritos = load_script(".agents/scripts/verificar_escritos.py", "verificar_escritos")
 
@@ -48,6 +50,30 @@ ANNEX = f"""
 
 
 class CheckDescargoTest(unittest.TestCase):
+    def test_entrega_exige_el_pasaje_exacto_aunque_coincida_la_norma(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path, review = create_case(directory)
+            self.assertEqual(verificar_escritos.check_descargo(path, delivery=True)[0], [])
+            change = SOURCE.replace("28.", "29.")
+            path.write_text(path.read_text(encoding="utf-8").replace(SOURCE, change), encoding="utf-8")
+            review["huella"] = digest(path)
+            write_analysis(path.parent, review)
+            problems, _ = verificar_escritos.check_descargo(path, delivery=True)
+            self.assertTrue(any("artículo 29" in problem for problem in problems))
+            self.assertFalse(any(change in problem for problem in problems))
+
+    def test_guardar_un_borrador_no_interfiere_en_la_entrega_del_otro_expediente(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path, _ = create_case(directory)
+            draft = path.parent.with_name("00-000-00000002-0")
+            draft.mkdir()
+            incomplete = draft / "descargo.md"
+            original = "Borrador de trabajo [COMPLETAR]"
+            incomplete.write_text(original, encoding="utf-8")
+            self.assertTrue(verificar_escritos.check_descargo(incomplete, delivery=True)[0])
+            self.assertEqual(verificar_escritos.check_descargo(path, delivery=True)[0], [])
+            self.assertEqual(incomplete.read_text(encoding="utf-8"), original)
+
     def check(self, content, analysis=ANALYSIS):
         with tempfile.TemporaryDirectory() as directory:
             case_directory = Path(directory) / ACTA

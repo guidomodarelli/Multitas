@@ -1,6 +1,7 @@
 """Recorrido real por HTTP sobre un expediente sintético."""
 
 import json
+import shutil
 import tempfile
 import unittest
 import urllib.error
@@ -12,6 +13,7 @@ from soporte import require_modules
 require_modules("lxml", "pymupdf", "markdown")
 from threading import Thread
 
+from acta_sintetica import generate_fixture
 from expediente import create_case
 from motor.local_http import LocalServer
 from motor.panel import Panel
@@ -37,6 +39,27 @@ class PanelTest(unittest.TestCase):
         request = urllib.request.Request(self.server.origin + route, headers=headers, data=payload)
         with urllib.request.urlopen(request, timeout=5) as response:
             return json.load(response)
+
+    def test_resumen_separa_paginas_sin_acta_y_actas_con_contradicciones(self):
+        import pymupdf
+
+        inbox = self.root / "entrada"
+        inbox.mkdir()
+        generate_fixture(inbox / "acta.pdf", conflict=True)
+        shutil.copyfile(inbox / "acta.pdf", inbox / "duplicado.pdf")
+        (inbox / "dañado.pdf").write_bytes(b"archivo incompleto")
+        with pymupdf.open() as receipt:
+            receipt.new_page().insert_text((50, 70), "Constancia de recepción sin número de expediente")
+            receipt.save(inbox / "constancia.pdf")
+        report = self.call("/entrada", {})
+        self.assertEqual(report["archivos"], 4)
+        self.assertEqual(report["actas"], 1)
+        self.assertEqual(report["duplicados"], 1)
+        self.assertEqual(report["errores"], 1)
+        self.assertEqual(report["paginas_pendientes"], 1)
+        self.assertEqual(len(report["pendientes"]), report["paginas_pendientes"])
+        self.assertEqual(report["actas_con_consultas"], 1)
+        self.assertEqual(report, self.call("/entrada", {}))
 
     def test_session_and_filters(self):
         for options in (dict(origin="https://tercero.invalid"), dict(authorized=False)):

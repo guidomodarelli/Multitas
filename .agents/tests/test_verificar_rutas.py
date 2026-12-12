@@ -4,11 +4,28 @@ import unittest
 from pathlib import Path
 
 from soporte import load_script
+from expediente import CASE
+from motor.storage import Workspace
 
 verificar_rutas = load_script(".agents/scripts/verificar_rutas.py", "verificar_rutas")
 
 
 class CasePathProblemsTest(unittest.TestCase):
+    def test_datos_privados_aceptan_derivados_pero_respetan_el_limite_de_ruta(self):
+        with tempfile.TemporaryDirectory() as directory:
+            space = Workspace(Path(directory).resolve() / "Archivo de prueba")
+            folder = space.cases / CASE
+            folder.mkdir(parents=True)
+            for name in ("descargo.md", "descargo.pdf", "descargo-2.docx", "Acta de infracción.pdf"):
+                (folder / name).touch()
+            prefix = folder.relative_to(space.root).as_posix() + "/"
+            remaining = verificar_rutas.MAX_RELATIVE_PATH_LENGTH - len(prefix) - len(".pdf")
+            boundary = folder / ("a" * remaining + ".pdf")
+            boundary.touch()
+            self.assertEqual(verificar_rutas.validate_data(space), [])
+            boundary.rename(folder / ("b" + boundary.name))
+            self.assertEqual(verificar_rutas.validate_data(space), ["Acortar la ruta del documento privado."])
+
     def test_valid_case_paths(self):
         for path in (
             "juzgados/faltas-3-avellaneda/anriquez-hernan/123-123-000489024-3/descargo.md",

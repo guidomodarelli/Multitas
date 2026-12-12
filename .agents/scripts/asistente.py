@@ -127,11 +127,11 @@ def execute(arguments=None):
         write_json(options.destino, results)
         return {item["tipo"]: item["estado"] for item in results}
     if options.operation in ("lote", "archivar", "incorporar"):
-        from motor.batches import archive, incorporate, inventory
+        from motor.batches import archive, incorporate, inventory, totals
 
         if options.operation == "lote":
             report = inventory(workspace(), options.nombre, options.archivos or None, not options.sin_ocr)
-            return {key: report[key] for key in ("archivos", "actas", "duplicados", "errores")}
+            return totals(report)
         from motor.storage import read_json
 
         confirmations = read_json(options.cotejo) if options.cotejo else {}

@@ -7,6 +7,7 @@ from datetime import date
 from pathlib import Path
 
 from soporte import load_script
+from expediente import CASE, FIELDS
 
 estado_casos = load_script(".agents/scripts/estado_casos.py", "estado_casos")
 calcular_plazo = estado_casos.load_deadlines_module()
@@ -101,6 +102,36 @@ class DescribeCasesTest(CasesTestBase):
 
 
 class CollectCasesTest(CasesTestBase):
+    def test_recurso_solo_con_recepcion_de_la_resolucion(self):
+        fields = dict(
+            FIELDS,
+            estado="en-recurso",
+            fecha_notificacion="2026-10-01",
+            vencimiento_descargo="2026-10-02",
+            vencimiento_recurso="2026-10-09",
+        )
+        self.add_case(CASE, front_matter(**fields))
+        pending, = estado_casos.collect_cases(False)
+        self.assertEqual(pending["deadlines"], [])
+        self.assertIn("vencimiento sin recepción acreditada", pending["issues"])
+        analysis = self.cases_directory / CASE / "analisis.md"
+        analysis.write_text(
+            front_matter(**fields, fecha_notificacion_resolucion="2026-10-06"), encoding="utf-8"
+        )
+        confirmed, = estado_casos.collect_cases(False)
+        self.assertEqual(confirmed["deadlines"], [(date(2026, 10, 9), "recurso")])
+        _, notice, urgent = estado_casos.describe(confirmed, TODAY, self.counter)
+        self.assertTrue(urgent)
+        self.assertIn("recurso", notice)
+        self.assertNotIn("VENCIDO", notice)
+
+    def test_solo_analisis_sin_escrito_no_invalida_la_etapa(self):
+        self.add_case(CASE, front_matter(**dict(FIELDS, alcance="analisis", etapa="listo")))
+        case, = estado_casos.collect_cases(False)
+        self.assertEqual(case["stage"], "listo")
+        self.assertNotIn("repetir el control de entrega", case["issues"])
+        self.assertIn("solo análisis", estado_casos.describe(case, TODAY, self.counter)[1])
+
     def test_closed_cases_and_cases_without_analysis_only_with_include_all(self):
         self.add_case("faltas-1-x/perez-juan/1-1", front_matter(estado="presentado"))
         self.add_case("faltas-1-x/perez-juan/2-2")
