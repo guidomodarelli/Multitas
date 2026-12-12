@@ -4,13 +4,13 @@ Usar una instalación de ensayo y documentos ficticios. Los resultados obtenidos
 
 ## Datos mínimos del primer equipo
 
-Registrar la edición y versión del sistema operativo, arquitectura, espacio disponible, si las cuentas son individuales o compartidas, permisos de instalación, conectividad, cliente de IA y versión. Identificar el rol que atenderá las consultas y por qué canal. No incluir nombres de clientes, claves, rutas de usuario, identificadores del equipo ni datos de actas.
+Registrar la edición y versión del sistema operativo, arquitectura, espacio disponible, si las cuentas son individuales o compartidas, permisos de instalación, conectividad, cliente de IA y versión. No incluir nombres de clientes, claves, rutas de usuario, identificadores del equipo ni datos de actas.
 
 ## Instalación y uso en Windows
 
 Para repetir el ensayo local, seguir [Windows desde Linux](windows-desde-linux.md). La VM existente se conserva para pruebas posteriores.
 
-La propuesta inicial es Windows 11 x64. Preparar dos cuentas locales de prueba independientes en un equipo sin Git ni Python y sin expedientes. La persona que prueba el chat necesita acceso autorizado al cliente de IA. La comprobación del instalador se realiza antes de instalar herramientas de desarrollo.
+Las plataformas objetivo son Windows y macOS. El primer entorno de prueba de Windows es Windows 11 x64. Preparar dos cuentas locales de prueba independientes en un equipo sin Git ni Python y sin expedientes. La persona que prueba el chat necesita acceso autorizado al cliente de IA. La comprobación del instalador se realiza antes de instalar herramientas de desarrollo.
 
 | Ejercicio | Qué hacer | Evidencia necesaria |
 |---|---|---|
@@ -22,6 +22,10 @@ La propuesta inicial es Windows 11 x64. Preparar dos cuentas locales de prueba i
 | Reinstalación y recuperación | Crear un respaldo cifrado de A, cerrar la aplicación, elegir «Desinstalar y conservar los datos» y reinstalar. En «Recuperar datos», restaurar en una carpeta nueva y verificar antes de usarla. | El acceso autorizado vuelve a funcionar, la copia conserva las huellas y el usuario B sigue sin tener acceso. La contraseña se ingresa solo en el equipo. |
 
 Usar «Descargar diagnóstico sin datos privados» para las versiones. Revisarlo antes de adjuntarlo. En las capturas recortar cuentas, rutas e identificadores. Identificar cada ejercicio por versión, entorno, resultado, fecha y enlace al comprobante. Si una política del equipo impide ejecutar una versión de ensayo, registrar el bloqueo y mantenerla vigente.
+
+## Instalación y uso en macOS
+
+En un Mac o en una VM autorizada sobre hardware Apple, registrar versión, arquitectura, espacio, permisos y conexión. Probar Intel y Apple Silicon por separado. Verificar la firma, la notarización y la apertura desde Finder con las protecciones del sistema activas. Repetir los ejercicios anteriores con dos cuentas estándar, instalación limpia, actualización, reversión, separación de archivos y recuperación. Registrar qué versiones se probaron. No presentar como disponible el instalador hasta demostrar el recorrido nativo.
 
 ## Verificación técnica en copias separadas
 
