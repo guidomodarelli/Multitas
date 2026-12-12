@@ -1,6 +1,6 @@
 # Verificación por criterio de la serie 1.7
 
-El [último ensayo](#ensayo-177) distingue los resultados de la versión nueva de las limitaciones históricas. La [guía del piloto](piloto.md) identifica las comprobaciones pendientes en equipos nativos.
+El [último ensayo](#ensayo-178) distingue los resultados de la versión nueva de las limitaciones históricas. La [guía del piloto](piloto.md) identifica las comprobaciones pendientes en equipos nativos.
 
 ## Ensayo 1.7.0
 
@@ -235,3 +235,23 @@ Se repitieron el ensayo de [dos usuarios de Linux](#dos-usuarios-en-linux) por a
 |---|---:|---|---|
 | Windows x64 | 50.663.424 | `0e84e1e38aa042afdcf3530c26fc46225aa3ff4d5bec3ed447ce925a9f4aca69` | `0bf093b76d612c52fd1810065447fa25f3a472ebb498b0ab75920c7e312d98ae` |
 | Linux x64 | 73.220.256 | `32e5ea78960cce4ee024908cc20db9a509effff39f176a37b7e89d1df814f54c` | `986bb22c0c3319fed5c55f1bbc0a09ab1863e4e9b3be32572461649f60b9f9a9` |
+
+## Ensayo 1.7.8
+
+El 12/12/2026 se ejercitó el [cierre de lecturas temporales](https://github.com/guidomodarelli/Redaccion-de-actas/commit/9c022b25f3954340ff6cc9f5534d7fc45c3a8d69). En los ejercicios anteriores se encontraron cuatro carpetas automáticas con texto, metadatos y páginas de los PDF ficticios. Antes de retirar cada carpeta se reprodujo la extracción desde su original y se cotejaron los cuatro archivos.
+
+| Ejercicio | Procedimiento y resultado |
+|---|---|
+| Cierre ordinario | Las [pruebas del extractor](../tests/test_extraer_acta.py) ejecutan `extraer`, `ampliar` y `finalizar` en procesos separados. Desaparecieron el directorio de trabajo y la ampliación. La huella del original no cambió. El [recorrido instalado](../tests/recorrido.py) vuelve a comprobarlo antes del traslado al expediente. |
+| Error y cancelación | Un PDF dañado no dejó directorios. En Linux se generó un PDF sintético de 120 páginas y se interrumpió el proceso después de aparecer la primera imagen de trabajo. Se probó por separado con `SIGINT` y `SIGTERM`. Ambos procesos salieron con código 130, sin archivos temporales y sin alterar la huella de entrada. |
+| Protección de otros archivos | Se ensayaron una carpeta elegida con `--salida`, un texto editado, una nota añadida y un enlace. El cierre rechazó esos casos y conservó los archivos. Tras interrumpir el retiro de una lectura legítima se pudo reanudar el cierre de las piezas restantes. |
+| Cierre antes de pedir un dato | En Linux, dos instalaciones independientes recibieron el PDF con autoridades distintas. Claude Code y Codex detectaron el conflicto y mantuvieron la entrada. Se verificó que no quedaron imágenes de las páginas ni inventarios temporales y que no se creó un expediente. |
+
+Una interrupción abrupta después de publicar la lectura y antes de ejecutar el cierre puede impedir que el agente termine la limpieza. La [guía de análisis](../skills/analizar-acta/SKILL.md) explica cómo retomar solo la lectura propia. No se realiza un borrado general del directorio temporal del equipo.
+
+En Linux x64 pasaron 202 pruebas con Python 3.14.10 y otras 202 con Python 3.10.22. En Windows bajo Wine pasaron 193 y se omitieron nueve, ocho exclusivas de POSIX y una que requiere permisos de creación de enlaces. En Linux y bajo Wine se verificaron el arranque, el recorrido de 1.6.3 a 1.7.8, la lectura, el cierre de los temporales, la corrección, las exportaciones, la reversión y el retiro sin alterar el original. Se repitió el aislamiento entre dos usuarios en Linux. Se cotejaron los 72 recursos autorizados y el inventario completo de 861 archivos de Windows y 1.402 de Linux. Se mantiene el [límite del ensayo sobre plazos](#diferencia-de-plazos-y-verificación-posterior).
+
+| Plataforma | Bytes del instalador | SHA-256 del instalador | SHA-256 del paquete de actualización |
+|---|---:|---|---|
+| Windows x64 | 50.665.984 | `f292e4090615c980f19ab0a78c70f339040f698653b38dacb7fcf16288798d93` | `bba989b3e2d6044ba0b00cd0a78631dd470efdd03ab1b8fa20b8e4dbbd50321c` |
+| Linux x64 | 73.224.352 | `60a95453065752be6de8e1182ab261d12a56162878f7074aa38633644dfdba3e` | `c724115c3caabeeb9ad1c144c04ad7052258521614bd10316438617f3e1a12e7` |
