@@ -1,5 +1,6 @@
 """A3. Comprobación de documentos sintéticos y reanudación sin reasignar originales."""
 
+import os
 import shutil
 import tempfile
 import unittest
@@ -11,10 +12,11 @@ require_modules("pymupdf", "PIL")
 import pymupdf
 from PIL import Image
 
+from acta_sintetica import generate_fixture
 from expediente import ACT, CASE
-from motor.batches import archive, inventory
+from motor.batches import archive, incorporate, index_path, inventory
 from motor.documents import TESSDATA, inspect_document
-from motor.storage import Workspace, digest
+from motor.storage import Workspace, digest, write_json
 
 OTHER = "00-000-00000002-0"
 
@@ -39,6 +41,100 @@ def pdf(path, pages, password=None):
         document.save(path, **options)
 
 
+class IngresoIndividual(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        root = Path(directory.name).resolve()
+        self.program = root / "programa"
+        self.program.mkdir()
+        self.workspace = Workspace(root / "datos")
+        self.source = self.program / "Acta de infracción.pdf"
+        self.target = self.workspace.cases / CASE / self.source.name
+
+    def ingest(self, checksum, case=CASE, confirmations=None):
+        return incorporate(
+            self.workspace, self.source.name, checksum, case, confirmations, program=self.program
+        )
+
+    def test_acta_y_aviso_verificados_sin_bandeja_admiten_reintento(self):
+        generate_fixture(self.source)
+        checksum = digest(self.source)
+        self.assertEqual(self.ingest(checksum), self.target)
+        self.assertFalse(self.source.exists())
+        self.assertEqual(self.ingest(checksum), self.target)
+        self.assertEqual(digest(self.target), checksum)
+        self.assertFalse(self.workspace.inbox.exists())
+        self.assertFalse((self.workspace.private / "lotes").exists())
+
+    def test_contradiccion_o_acta_ajena_detienen_el_traslado(self):
+        generate_fixture(self.source, conflict=True)
+        checksum = digest(self.source)
+        with self.assertRaisesRegex(ValueError, "cotejo"):
+            self.ingest(checksum)
+        with self.assertRaisesRegex(ValueError, "otra acta"):
+            self.ingest(checksum, CASE.replace(ACT, OTHER))
+        with self.assertRaisesRegex(ValueError, "confirmar"):
+            self.ingest(checksum, f"por-identificar/ejemplo-ana/{ACT}")
+        self.assertEqual(digest(self.source), checksum)
+        self.assertFalse(self.workspace.cases.exists())
+        reviewed = {
+            str(page): {"origen": "documento", "motivo": "Aclaración de competencia de ensayo"}
+            for page in (1, 2)
+        }
+        self.assertEqual(digest(self.ingest(checksum, confirmations=reviewed)), checksum)
+
+    def test_documento_compartido_requiere_asociaciones_incluso_con_cotejo(self):
+        pdf(self.source, [form() + f"\nActa de infracción {OTHER}"])
+        checksum = digest(self.source)
+        with self.assertRaisesRegex(ValueError, "otra acta"):
+            self.ingest(checksum, confirmations={"1": {"origen": "visual", "motivo": "Ambas actas"}})
+        self.assertEqual(digest(self.source), checksum)
+        self.assertFalse(self.workspace.cases.exists())
+
+    def test_no_pisa_el_destino_ni_retira_un_original_modificado(self):
+        generate_fixture(self.source)
+        checksum = digest(self.source)
+        with self.assertRaisesRegex(ValueError, "Cambió"):
+            self.ingest("0" * 64)
+        self.assertFalse(self.workspace.cases.exists())
+        self.target.parent.mkdir(parents=True)
+        self.target.write_bytes(b"anterior")
+        with self.assertRaisesRegex(ValueError, "diferente"):
+            self.ingest(checksum)
+        self.assertEqual(digest(self.source), checksum)
+        self.assertEqual(self.target.read_bytes(), b"anterior")
+
+    def test_un_adjunto_externo_no_es_una_entrada_de_la_raiz(self):
+        attachment = self.program.parent / "adjunto.pdf"
+        generate_fixture(attachment)
+        checksum = digest(attachment)
+        for filename in (str(attachment), "../adjunto.pdf", "subcarpeta/adjunto.pdf"):
+            with self.subTest(ruta=filename), self.assertRaises(ValueError):
+                incorporate(self.workspace, filename, checksum, CASE, program=self.program)
+        inventory(self.workspace, "externo", [attachment])
+        archive(self.workspace, "externo", attachment.name, checksum, {CASE: [1, 2]}, source=attachment)
+        self.assertEqual(digest(attachment), checksum)
+        self.assertEqual(digest(self.target.parent / attachment.name), checksum)
+
+    @unittest.skipIf(os.name == "nt" or getattr(os, "geteuid", lambda: 0)() == 0, "Permisos POSIX de usuario")
+    def test_reintento_despues_de_una_raiz_sin_permiso_de_escritura(self):
+        generate_fixture(self.source)
+        checksum = digest(self.source)
+        self.program.chmod(0o500)
+        try:
+            with self.assertRaisesRegex(ValueError, "permisos"):
+                self.ingest(checksum)
+            self.assertEqual(digest(self.source), checksum)
+            self.assertEqual(digest(self.target), checksum)
+        finally:
+            self.program.chmod(0o700)
+        self.assertEqual(self.ingest(checksum), self.target)
+        self.assertFalse(self.source.exists())
+        self.assertEqual(digest(self.target), checksum)
+        self.assertEqual(list(self.workspace.cases.rglob("*.pdf")), [self.target])
+
+
 class LotesIntegrales(unittest.TestCase):
     def setUp(self):
         directory = tempfile.TemporaryDirectory()
@@ -46,6 +142,43 @@ class LotesIntegrales(unittest.TestCase):
         self.workspace = Workspace(Path(directory.name).resolve())
         self.workspace.inbox.mkdir()
         self.source = self.workspace.inbox / "casos.pdf"
+
+    def test_aviso_con_dni_y_dominio_en_la_misma_linea_que_el_titular(self):
+        for conflict in (False, True):
+            with self.subTest(conflicto=conflict):
+                source = self.workspace.inbox / ("conflicto.pdf" if conflict else "coincidente.pdf")
+                generate_fixture(source, conflict=conflict)
+                report = inventory(self.workspace, source.stem, [source], allow_ocr=False)
+                group = report["grupos"][ACT]
+                self.assertEqual(group["datos"]["titular"], ["ANA EJEMPLO"])
+                self.assertEqual(group["datos"]["dominio"], ["ZZ000ZZ"])
+                self.assertEqual(group["conflictos"], ["juzgado"] if conflict else [])
+                self.assertEqual(bool(report["consultas"]), conflict)
+                notice = report["documentos"][0]["paginas"][1]
+                holder = notice["campos"]["titular"][0]
+                self.assertEqual(holder["literal"], "Ana Ejemplo")
+                self.assertTrue(holder["region"])
+                self.assertTrue(source.is_file())
+
+    def test_dos_titulares_en_la_misma_linea_siguen_en_conflicto(self):
+        pdf(self.source, [form(person="Ana M. Ejemplo. Infractor: Eva Prueba")])
+        group = inventory(self.workspace, "personas")["grupos"][ACT]
+        self.assertEqual(group["datos"]["titular"], ["ANA M. EJEMPLO", "EVA PRUEBA"])
+        self.assertIn("titular", group["conflictos"])
+
+    def test_reanudar_lectura_anterior_solo_actualiza_el_documento_pendiente(self):
+        generate_fixture(self.source)
+        report = inventory(self.workspace, "anterior")
+        document = report["documentos"][0]
+        document.pop("version_lectura", None)
+        document["paginas"][1]["campos"]["titular"][0]["valor"] = "ANA EJEMPLO. DNI: 00000000."
+        write_json(index_path(self.workspace, "anterior"), report)
+        with self.assertRaisesRegex(ValueError, "inventariar"):
+            archive(self.workspace, "anterior", self.source.name, digest(self.source), {CASE: [1, 2]})
+        refreshed = inventory(self.workspace, "anterior")
+        self.assertEqual(refreshed["grupos"][ACT]["conflictos"], [])
+        saved = archive(self.workspace, "anterior", self.source.name, digest(self.source), {CASE: [1, 2]})
+        self.assertEqual(inventory(self.workspace, "anterior")["documentos"], [saved])
 
     def test_documentos_protegidos_vacios_y_no_admitidos(self):
         pdf(self.source, [form()], "prueba")

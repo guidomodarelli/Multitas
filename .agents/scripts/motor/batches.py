@@ -1,18 +1,16 @@
 """Inventario reanudable por contenido y archivo de documentos con asociaciones confirmadas."""
 
 import re
-import shutil
-import tempfile
 from pathlib import Path
 
-from .paths import MAX_RELATIVE_PATH_LENGTH, case_path_problems
-from .constants import CASES
+from .constants import CASES, PROGRAM, ORIGINAL_EXTENSIONS
 from .documents import inspect_document
 from .locking import exclusive
+from .originals import copy_verified, destination, finish_transfer
 from .storage import digest, inside, read_json, write_json
 
 BATCH_ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
-SUPPORTED = {".pdf", ".jpg", ".jpeg", ".png"}
+READING_VERSION = 2  # Los índices sin versión podían mezclar titular y otros campos.
 
 
 def index_path(workspace, name):
@@ -26,11 +24,17 @@ def survey(path, previous, allow_ocr):
         raise ValueError("Se requiere un archivo directo.")
     before = path.stat()
     checksum = digest(path)
-    base = {"archivo": path.name, "sha256": checksum, "bytes": before.st_size}
+    base = {
+        "archivo": path.name,
+        "sha256": checksum,
+        "bytes": before.st_size,
+        "version_lectura": READING_VERSION,
+    }
     if (
         previous
         and previous.get("sha256") == checksum
         and previous.get("paginas")
+        and (previous.get("destino") or previous.get("version_lectura") == READING_VERSION)
         and (
             previous.get("destino")
             or not allow_ocr
@@ -140,7 +144,7 @@ def inventory(workspace, name, paths=None, allow_ocr=True):
                     seen[item["sha256"]] = key
         for folder in workspace.folders():
             for archived in folder.iterdir():
-                if archived.is_file() and not archived.is_symlink() and archived.suffix.lower() in SUPPORTED:
+                if archived.is_file() and not archived.is_symlink() and archived.suffix.lower() in ORIGINAL_EXTENSIONS:
                     if archived.with_suffix(".md").exists():
                         continue
                     seen.setdefault(digest(archived), archived.relative_to(workspace.root).as_posix())
@@ -200,24 +204,49 @@ def inventory(workspace, name, paths=None, allow_ocr=True):
         return result
 
 
-def destination(workspace, case, filename, checksum):
-    if Path(filename).suffix.lower() not in SUPPORTED:
-        raise ValueError("Formato de original no admitido.")
-    parts = case.split("/")
-    if len(parts) != 3 or "por-identificar" in parts or "sin-titular" in parts:
-        raise ValueError("Falta confirmar juzgado, titular o acta.")
-    if any(
-        folder.name == parts[2] and folder != inside(workspace.cases, case) for folder in workspace.folders()
-    ):
-        raise ValueError("El acta ya figura en otra carpeta. Resolver la discrepancia.")
-    relative = f"{CASES}/{case}/{filename}"
-    if case_path_problems(relative, workspace.root):
-        raise ValueError("La carpeta del expediente o el nombre del archivo no es válido.")
-    if len(relative) > MAX_RELATIVE_PATH_LENGTH:
-        relative = f"{CASES}/{case}/entrada-{checksum[:8]}{Path(filename).suffix.lower()}"
-    if len(relative) > MAX_RELATIVE_PATH_LENGTH:
-        raise ValueError("Acortar la ruta de la carpeta antes de archivar.")
-    return inside(workspace.root, relative)
+def verify_confirmations(entry, links, groups, confirmations):
+    """Exigir un motivo por cada página dudosa o que intervenga en una contradicción."""
+    for page in entry["paginas"]:
+        conflicts = {
+            field
+            for case, numbers in links.items()
+            if page["pagina"] in numbers
+            for field in groups.get(case.split("/")[-1], {}).get("conflictos", [])
+            if field in page["campos"]
+        }
+        if not page.get("pendiente") and not conflicts:
+            continue
+        confirmation = confirmations.get(str(page["pagina"]), {})
+        if (
+            confirmation.get("origen") not in {"usuario", "visual", "documento"}
+            or not str(confirmation.get("motivo") or "").strip()
+        ):
+            raise ValueError(f"Registrar el cotejo de la página {page['pagina']} antes de asignarla.")
+
+
+def incorporate(workspace, filename, checksum, case, confirmations=None, *, program=PROGRAM):
+    """Trasladar un documento identificado en la raíz, sin bandeja ni índice persistente de lotes."""
+    with exclusive(workspace.private / "escritura.lock"):
+        target = destination(workspace, case, filename, checksum)
+        original = inside(program, filename)
+        if not original.exists() and target.is_file() and digest(target) == checksum:
+            return target
+        entry = survey(original, None, allow_ocr=True)
+        if entry.get("error"):
+            raise ValueError(entry["error"])
+        if entry["sha256"] != checksum:
+            raise ValueError("Cambió el original desde la revisión. Volvé a comprobar el documento.")
+        identifier = case.split("/")[-1]
+        for page in entry["paginas"]:
+            references = {field["valor"] for field in page["campos"].get("acta", [])}
+            if page["metodo"] == "texto" and references - {identifier}:
+                raise ValueError("El documento menciona otra acta. Revisá las asociaciones por página.")
+        links = {case: [page["pagina"] for page in entry["paginas"]]}
+        groups = summarize([{**entry, "asociaciones": links}])["grupos"]
+        verify_confirmations(entry, links, groups, confirmations or {})
+        copy_verified(original, target, checksum)
+        finish_transfer(original, target, checksum)
+        return target
 
 
 def archive(workspace, name, filename, checksum, links, source=None, confirmations=None):
@@ -228,6 +257,8 @@ def archive(workspace, name, filename, checksum, links, source=None, confirmatio
         entry = next((row for row in data["documentos"] if row["archivo"] == filename), None)
         if not entry or not entry.get("paginas") or entry["sha256"] != checksum or not links:
             raise ValueError("Revisar inventario, huella y asociaciones antes de archivar.")
+        if not entry.get("destino") and entry.get("version_lectura") != READING_VERSION:
+            raise ValueError("Volvé a inventariar el lote para actualizar la lectura antes de archivar.")
         pages = {page["pagina"] for page in entry["paginas"]}
         if set().union(*map(set, links.values())) != pages or not all(links.values()):
             raise ValueError("Falta confirmar el expediente de alguna página.")
@@ -248,43 +279,17 @@ def archive(workspace, name, filename, checksum, links, source=None, confirmatio
         confirmations = confirmations or {}
         # Un documento aislado puede leerse bien y contradecir a otra hoja del mismo lote.
         groups = summarize(data["documentos"])["grupos"]
-        for page in entry["paginas"]:
-            conflicts = {
-                field
-                for case, numbers in links.items()
-                if page["pagina"] in numbers
-                for field in groups.get(case.split("/")[-1], {}).get("conflictos", [])
-                if field in page["campos"]
-            }
-            if not page.get("pendiente") and not conflicts:
-                continue
-            confirmation = confirmations.get(str(page["pagina"]), {})
-            if (
-                confirmation.get("origen") not in {"usuario", "visual", "documento"}
-                or not str(confirmation.get("motivo") or "").strip()
-            ):
-                raise ValueError(f"Registrar el cotejo de la página {page['pagina']} antes de asignarla.")
+        verify_confirmations(entry, links, groups, confirmations)
         original = source or inside(workspace.inbox, filename)
-        if original.name != filename or original.is_symlink() or digest(original) != checksum:
+        if original.name != filename:
             raise ValueError("Cambió el original. Volver a inventariar.")
-        if target.exists() and digest(target) != checksum:
-            raise ValueError("Ya existe un archivo diferente. Conservar ambos y resolver el nombre.")
-        target.parent.mkdir(parents=True, exist_ok=True)
-        if not target.exists():
-            with tempfile.TemporaryDirectory(dir=target.parent) as directory:
-                staging = Path(directory) / "copia"
-                shutil.copyfile(original, staging)
-                if digest(staging) != checksum:
-                    raise ValueError("Falló la verificación de copia. Se conservó la entrada.")
-                target.hardlink_to(staging)
-        if digest(target) != checksum:
-            raise ValueError("La copia no coincide con el original.")
+        copy_verified(original, target, checksum)
         entry.update(
             destino=target.relative_to(workspace.root).as_posix(),
             asociaciones=links,
             confirmaciones=confirmations,
         )
         write_json(index, summarize(data["documentos"]))
-        if original.parent.resolve() == workspace.inbox and digest(original) == checksum:
-            original.unlink()
+        if original.parent.resolve() == workspace.inbox:
+            finish_transfer(original, target, checksum)
         return entry

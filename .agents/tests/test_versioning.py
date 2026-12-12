@@ -18,6 +18,7 @@ class VersioningTest(unittest.TestCase):
             shutil.copyfile(PROJECT_ROOT / ".gitignore", root / ".gitignore")
             case = "juzgados/jait-demo/ejemplo-ana/00-000-00000001-0/"
             ignored = ["entrada/acta.pdf", ".privado/configuracion.json", ".privado/lotes/prueba.json"]
+            ignored.append("entrada/Acta de infracción.pdf")
             ignored += [case + name for name in ("control.json", "presentacion.zip", "presentacion-2.zip")]
             ignored += [
                 case + stem + suffix + "." + extension
@@ -31,18 +32,21 @@ class VersioningTest(unittest.TestCase):
                     "analisis.md",
                     "descargo.md",
                     "acta.pdf",
+                    "Acta de infracción.pdf",
                     "prueba.jpg",
                     "escrito-original.docx",
                     "descargo-anterior.pdf",
                     "pruebas.zip",
                 )
             ]
+            # El modo texto de Windows agrega CR a los nombres delimitados por LF.
+            # Git acepta rutas literales sin comillas al separar por NUL en ambos sentidos.
             result = subprocess.run(
-                ["git", "check-ignore", "--no-index", "--stdin"],
+                ["git", "check-ignore", "--no-index", "--stdin", "-z"],
                 cwd=root,
-                input="\n".join(ignored + originals) + "\n",
+                input=("\0".join(ignored + originals) + "\0").encode("utf-8"),
                 capture_output=True,
-                text=True,
                 check=True,
             )
-            self.assertEqual(set(result.stdout.splitlines()), set(ignored))
+            paths = result.stdout.decode("utf-8").removesuffix("\0").split("\0")
+            self.assertCountEqual(paths, ignored)

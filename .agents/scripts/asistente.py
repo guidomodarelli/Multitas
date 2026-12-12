@@ -30,6 +30,11 @@ def execute(arguments=None):
     organize.add_argument("asociaciones", type=json.loads)
     organize.add_argument("--origen", type=Path)
     organize.add_argument("--cotejo", type=Path)
+    individual = commands.add_parser("incorporar", help="Trasladar un original confirmado desde la raíz.")
+    individual.add_argument("archivo")
+    individual.add_argument("sha256")
+    individual.add_argument("caso")
+    individual.add_argument("--cotejo", type=Path)
     registries = commands.add_parser("registros")
     registries.add_argument("consulta", type=Path)
     registries.add_argument("destino", type=Path)
@@ -121,8 +126,8 @@ def execute(arguments=None):
         results = registry_report(read_json(options.consulta))
         write_json(options.destino, results)
         return {item["tipo"]: item["estado"] for item in results}
-    if options.operation in ("lote", "archivar"):
-        from motor.batches import archive, inventory
+    if options.operation in ("lote", "archivar", "incorporar"):
+        from motor.batches import archive, incorporate, inventory
 
         if options.operation == "lote":
             report = inventory(workspace(), options.nombre, options.archivos or None, not options.sin_ocr)
@@ -134,6 +139,9 @@ def execute(arguments=None):
             isinstance(item, dict) for item in confirmations.values()
         ):
             raise ValueError("Revisá el formato del cotejo por página.")
+        if options.operation == "incorporar":
+            incorporate(workspace(), options.archivo, options.sha256, options.caso, confirmations)
+            return {"archivado": True}
         result = archive(
             workspace(),
             options.nombre,

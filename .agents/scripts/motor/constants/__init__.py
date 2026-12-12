@@ -10,6 +10,7 @@ ANALYSIS = "analisis.md"
 BRIEF = "descargo.md"
 CASES = "juzgados"
 INBOX = "entrada"
+ORIGINAL_EXTENSIONS = frozenset({".pdf", ".jpg", ".jpeg", ".png"})
 PRIVATE = ".privado"
 RETENTION_JOURNAL = "jornadas.json"
 BACKUP_STATUS = "respaldos.json"

@@ -35,6 +35,15 @@ Paso previo a `redactar-descargo`. Los comandos se ejecutan desde la raíz del p
 
 4. **Consultar los datos faltantes y crear la carpeta del caso.** Revisar lo extraído del acta y la notificación junto con lo que ya aportó el usuario. Si faltan datos relevantes para el caso (por ejemplo, identidad del presentante, DNI, domicilio real, autoridad de juzgamiento, número de acta o fecha de recepción), agrupar las dudas y consultarlas con `AskUserQuestion` en Claude Code; en Codex, escribirlas en el chat y terminar el turno hasta la respuesta, sin herramienta de preguntas (ver `AGENTS.md`). Esperar la respuesta para las tareas que dependan de esos datos. Si falta identificar juzgado, persona o acta, no crear la carpeta ni mover los originales: conservarlos en su ubicación de entrada y continuar solo con tareas independientes. No usar `juzgados/por-identificar/` ni `sin-titular` para casos nuevos; esa ubicación se reserva al archivo de casos ya resueltos. Con los datos de clasificación confirmados, crear o reutilizar la carpeta según `organizacion-casos.md` y mover allí los originales, conservando sus nombres.
 
+   Para un PDF, JPEG o PNG de un único expediente dejado directamente en la raíz del programa, hacer el traslado con el intérprete de la instalación. Ejecutar cada comando por separado desde esa raíz.
+
+   ```bash
+   <python> -B .agents/scripts/asistente.py huella "<nombre-original>"
+   <python> -B .agents/scripts/asistente.py incorporar "<nombre-original>" <sha256> "<juzgado>/<persona>/<acta>"
+   ```
+
+   Usar la huella de la versión examinada. El comando comprueba la copia y completa el traslado sin activar la bandeja. Si detecta una contradicción o una página dudosa, conservar el original, resolver lo que se pueda con la evidencia y aplicar el cotejo por página de la sección de lotes mediante `--cotejo`. Dejar constancia en el análisis. Si falla el último paso por permisos, reintentar el mismo comando una vez resuelto el impedimento. Evitar cualquier borrado separado. Para un adjunto externo conservar el archivo de origen y verificar la copia privada. Para documentos compartidos entre actas usar las asociaciones por página.
+
 5. **Identificar la infracción en el nomenclador.** Con la skill `verificar-normativa`, buscar el artículo que cita el acta en el Anexo V del Decreto 532/09 (el que dice "refiere al artículo … de la Ley Nacional") y su norma sustantiva en la Ley 24.449. Anotar la escala de UF y la calificación de la falta (leve o grave).
 
    - Si el documento identifica el acta con código o modalidad **01**, tratarla como un acta labrada manualmente por personal policial y notificada en el momento de la constatación. Esa modalidad no identifica, por sí sola, la conducta imputada, el artículo, el inciso ni la escala de UF: determinarlos únicamente con los campos y la descripción del acta concreta.
