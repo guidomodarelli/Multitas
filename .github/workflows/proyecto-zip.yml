@@ -1,0 +1,95 @@
+name: Proyecto ZIP para Claude Code y Codex
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/proyecto-zip]
+
+permissions:
+  contents: read
+
+jobs:
+  proyecto:
+    if: github.event.repository.private == false
+    strategy:
+      fail-fast: false
+      matrix:
+        sistema: [windows-latest, macos-15, macos-15-intel]
+    runs-on: ${{ matrix.sistema }}
+    timeout-minutes: 25
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.agents/
+            !/.agents/materiales/
+            !/.agents/archivo/
+            /.claude/skills/
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13'
+      - name: Armar la entrega de prueba fuera del repositorio
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e juzgados && test ! -e .privado && test ! -e .agents/materiales || exit 1
+          if [[ "$RUNNER_OS" = macOS && "$(uname -m)" = x86_64 ]]; then
+            export OPENSSL_DIR="$(brew --prefix openssl@3)"
+            export OPENSSL_STATIC=1
+          fi
+          python -m pip install -q cryptography==51.0.1
+          python - <<'PY'
+          import os, pathlib, sys, zipfile
+          sys.path.insert(0, ".agents/distribucion")
+          from proyecto import build_project, Ed25519PrivateKey
+          root = pathlib.Path(os.environ["RUNNER_TEMP"])
+          profile = root / "perfil-zip"
+          profile.mkdir()
+          (profile / "perfil-sintetico").touch()
+          archive = build_project(root, Ed25519PrivateKey.generate())
+          with zipfile.ZipFile(archive) as package:
+              for folder in ("Primer proyecto", "Segunda copia"):
+                  package.extractall(root / folder)
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as settings:
+              print("ZIP_PROFILE=" + str(profile), file=settings)
+              print("ZIP_PROJECT=" + archive.stem, file=settings)
+          PY
+      - name: Preparar el proyecto en Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $env:USERPROFILE = $env:ZIP_PROFILE
+          $env:HOME = $env:ZIP_PROFILE
+          foreach ($folder in 'Primer proyecto', 'Segunda copia') {
+            Push-Location (Join-Path $env:RUNNER_TEMP "$folder/$env:ZIP_PROJECT")
+            & .\.agents\scripts\preparar.ps1
+            if ($folder -eq 'Primer proyecto') {
+              & .\.venv\Scripts\python.exe -B "$env:GITHUB_WORKSPACE/.agents/tests/ensayo_zip.py"
+            } else {
+              & .\.venv\Scripts\python.exe -B .agents/scripts/asistente.py casos
+            }
+            if ($LASTEXITCODE -ne 0) { throw 'Falló el recorrido del proyecto en Windows.' }
+            Pop-Location
+          }
+      - name: Preparar el proyecto en macOS
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          set -euo pipefail
+          sw_vers
+          uname -m
+          export RUSTUP_HOME="$HOME/.rustup" CARGO_HOME="$HOME/.cargo"
+          export HOME="$ZIP_PROFILE"
+          for folder in "Primer proyecto" "Segunda copia"; do
+            cd "$RUNNER_TEMP/$folder/$ZIP_PROJECT"
+            bash .agents/scripts/preparar.sh
+            if [[ "$folder" = "Primer proyecto" ]]; then
+              .venv/bin/python -B "$GITHUB_WORKSPACE/.agents/tests/ensayo_zip.py"
+            else
+              .venv/bin/python -B .agents/scripts/asistente.py casos
+            fi
+          done

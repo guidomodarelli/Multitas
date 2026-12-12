@@ -1,7 +1,7 @@
 {
   ".agents/distribucion/entorno-cliente.md": "a442d45e8a66a78113e06b56b75567abe14b20fcea317208a4f05627ab3ec0c6",
   ".agents/distribucion/instrucciones.md": "195db05fb1055c95e412c91db94ca7b4bddbb7cde0d67ec8afe8d55d3c20fd68",
-  ".agents/docs/datos.md": "b99ebf51a5d76ab285f8493d4f183269b656c4ae776e3276fc64537c7115c421",
+  ".agents/docs/datos.md": "bc032ee6a2d98aeb1704422e500c0a3da7770861b73912c7f86f79a2c4946b86",
   ".agents/escritorio/app.css": "225060de3aa8dd1f8377facb282e50a1a38856ce9148836c1f9f6d09df4023c7",
   ".agents/escritorio/app.js": "e2722986a097daa2a6f5927c50b0f94c43a4750baf59330320acf883b330d174",
   ".agents/escritorio/index.html": "30f4672222cc87385b5677fb3ed2997043ce17e623d999e618ba56010d0bebc4",
@@ -32,7 +32,7 @@
   ".agents/scripts/motor/release.py": "5825a9ab3c85701a86b3efded2156440c0b4815c068557090bf3cc9119097d59",
   ".agents/scripts/motor/retention.py": "2602357d6373f27111db99dbac2c1d15de7553095b2268f73f8829b4812ed9d0",
   ".agents/scripts/motor/review.py": "62c9a67f955ff6cd2d7a0cbda10b42eb0dcf98dbcf29dc7fc857ac54c1c7f30a",
-  ".agents/scripts/motor/storage.py": "554bcae4fe65bad66f05f74145f009cfeb8622c247134c435b0d713dd16b8969",
+  ".agents/scripts/motor/storage.py": "cc02f2966ab36d32c4f95c930452c418ed88fa6ed8fafe3f20c6f004c1849286",
   ".agents/scripts/motor/strategy.py": "30657df6c935fd92655b7d2d1a7964e47a807f133433e207b51cd34ef97c0dad",
   ".agents/scripts/motor/terminal.py": "a22553dce1f92e70fe203eb343dc593269ce36452450f067607a444b4bf34d76",
   ".agents/scripts/motor/territories.py": "1afe4195d3ccd2de7d02e2abf2d703163b8c4278373eb0ab2679707752e1cb18",
