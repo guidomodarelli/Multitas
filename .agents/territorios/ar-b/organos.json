@@ -53,10 +53,9 @@
       "partido": "06014",
       "presentacion": {
         "canales": [
-          "Presencial: Municipalidad, Bartolomé Mitre Nº 201 (sede de la Jueza de Faltas Municipal)",
-          "Correo publicado como contacto de la Jueza de Faltas: jfaltaschaves@gmail.com (cuenta NO institucional; la página no dice que acepte descargos por ese medio)"
+          "Presencial: Municipalidad, Bartolomé Mitre Nº 201 (sede de la Jueza de Faltas Municipal)"
         ],
-        "observaciones": "La página /contacto-de-areas/ del mismo sitio (https://gonzaleschaves.gob.ar/contacto-de-areas/) está desactualizada: nombra a otro Juez (Dr. Rubén Pellegrini) y otro mail (jfaltas@agrored.net.ar); prevalece /gobierno/ por traer a la titular actual. El sitio no describe ningún procedimiento de descargo.",
+        "observaciones": "La página /contacto-de-areas/ del mismo sitio (https://gonzaleschaves.gob.ar/contacto-de-areas/) está desactualizada: nombra a otro Juez (Dr. Rubén Pellegrini) y otro mail (jfaltas@agrored.net.ar); prevalece /gobierno/ por traer a la titular actual. El sitio no describe ningún procedimiento de descargo. No se cargan como canal de presentación los medios que la fuente ofrece para otro uso: Correo publicado como contacto de la Jueza de Faltas: jfaltaschaves@gmail.com (cuenta NO institucional; la página no dice que acepte descargos por ese medio)",
         "fuente": "https://gonzaleschaves.gob.ar/gobierno/",
         "consulta": "2026-12-13",
         "fuentes": [
@@ -269,10 +268,9 @@
       "partido": "06042",
       "presentacion": {
         "canales": [
-          "Presencial en la sede: Av. Solanet 534 (tel. 02296 451554)",
-          "Correo electrónico: tfaltas@ayacucho.mun.gba.gov.ar (la fuente lo publica como contacto del Juzgado; no dice expresamente que reciba descargos)"
+          "Presencial en la sede: Av. Solanet 534 (tel. 02296 451554)"
         ],
-        "observaciones": "La página describe las funciones del Juzgado pero no el procedimiento de descargo ni horarios.",
+        "observaciones": "La página describe las funciones del Juzgado pero no el procedimiento de descargo ni horarios. No se cargan como canal de presentación los medios que la fuente ofrece para otro uso: Correo electrónico: tfaltas@ayacucho.mun.gba.gov.ar (la fuente lo publica como contacto del Juzgado; no dice expresamente que reciba descargos)",
         "fuente": "https://www.ayacucho.gob.ar/?q=juzgado-faltas",
         "consulta": "2026-12-13",
         "fuentes": [
@@ -759,11 +757,10 @@
       "partido": "06134",
       "presentacion": {
         "canales": [
-          "Presencial en Mitre 1060, Cañuelas",
-          "Correo de contacto del juzgado: juzgadodefaltas1@canuelas.gob.ar y juzgadodefaltas2@canuelas.gob.ar (el listado provincial los publica como email del juzgado; no dice expresamente que reciban descargos). Teléfono 2226-478368"
+          "Presencial en Mitre 1060, Cañuelas"
         ],
         "horarios": "8:00 a 14:00 hs",
-        "observaciones": "En canuelas.gov.ar/.gob.ar solo hallé notas de prensa (operativos, fotomultas Ruta 205) sin procedimiento; una de las URLs de noticias devolvió 404 al abrirla. Nota: infraccionesba.gba.gob.ar/que-hago (provincial, general) indica para infracciones del sistema provincial: 'Puede descargar desde la web el formato de descargo que puede ser presentado en el juzgado presencialmente o por correo. 2) Puede realizar un descargo Web.'; no es específico de este juzgado y no se cargó en campos.",
+        "observaciones": "En canuelas.gov.ar/.gob.ar solo hallé notas de prensa (operativos, fotomultas Ruta 205) sin procedimiento; una de las URLs de noticias devolvió 404 al abrirla. Nota: infraccionesba.gba.gob.ar/que-hago (provincial, general) indica para infracciones del sistema provincial: 'Puede descargar desde la web el formato de descargo que puede ser presentado en el juzgado presencialmente o por correo. 2) Puede realizar un descargo Web.'; no es específico de este juzgado y no se cargó en campos. No se cargan como canal de presentación los medios que la fuente ofrece para otro uso: Correo de contacto del juzgado: juzgadodefaltas1@canuelas.gob.ar y juzgadodefaltas2@canuelas.gob.ar (el listado provincial los publica como email del juzgado; no dice expresamente que reciban descargos). Teléfono 2226-478368",
         "fuente": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado",
         "consulta": "2026-12-13",
         "fuentes": [
@@ -894,8 +891,7 @@
       "presentacion": {
         "canales": [
           "Presencial: Avenida 25 de Mayo 205",
-          "Descargo por infracción de radar: por correo postal certificado",
-          "Correo: juzgadodefaltascastelli@yahoo.com.ar (cuenta NO institucional, publicada en el sitio oficial; la página no dice que acepte descargos por mail)"
+          "Descargo por infracción de radar: por correo postal certificado"
         ],
         "horarios": "Lunes a viernes de 7 a 13 hs",
         "requisitos": [
@@ -910,7 +906,7 @@
           "Seguro",
           "VTV"
         ],
-        "observaciones": "El listado provincial (infraccionesba.gba.gob.ar/ubicacion-juzgado) da otro teléfono (02245-480059 INT 209). La página dice que los radares se consultan en infraccionesba.net (host no oficial, no usado). No se indica a qué domicilio postal enviar el descargo.",
+        "observaciones": "El listado provincial (infraccionesba.gba.gob.ar/ubicacion-juzgado) da otro teléfono (02245-480059 INT 209). La página dice que los radares se consultan en infraccionesba.net (host no oficial, no usado). No se indica a qué domicilio postal enviar el descargo. No se cargan como canal de presentación los medios que la fuente ofrece para otro uso: Correo: juzgadodefaltascastelli@yahoo.com.ar (cuenta NO institucional, publicada en el sitio oficial; la página no dice que acepte descargos por mail)",
         "fuente": "https://www.castelli.gob.ar/juzgado-de-faltas/",
         "consulta": "2026-12-13",
         "fuentes": [
@@ -1150,11 +1146,10 @@
       "presentacion": {
         "canales": [
           "Presencial: San Martin 81 (listado provincial)",
-          "Correo: juzgadochacabuco@gmail.com (cuenta NO institucional, publicada en el listado oficial provincial)",
-          "Consulta online de infracciones y de cédulas de notificación (solo consulta, no presentación de descargo)"
+          "Correo: juzgadochacabuco@gmail.com (cuenta NO institucional, publicada en el listado oficial provincial)"
         ],
         "horarios": "07:30 a 12:00 hs (listado provincial)",
-        "observaciones": "El sitio municipal no publica procedimiento, horarios ni requisitos del descargo. El horario proviene solo del listado provincial.",
+        "observaciones": "El sitio municipal no publica procedimiento, horarios ni requisitos del descargo. El horario proviene solo del listado provincial. No se cargan como canal de presentación los medios que la fuente ofrece para otro uso: Consulta online de infracciones y de cédulas de notificación (solo consulta, no presentación de descargo)",
         "fuente": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado",
         "consulta": "2026-12-13",
         "fuentes": [
@@ -1234,9 +1229,9 @@
       "partido": "06224",
       "presentacion": {
         "canales": [
-          "Presencial/telefónico: Juzgados de Faltas, Av. Soárez 279, tel. (02346) 429021 (Juzgado Nº 1) y 436303 (Juzgado Nº 2); la página solo publica contacto, no dice que reciban descargos por un canal determinado"
+          "Presencial en la sede del juzgado (Av. Soárez 279), según la Ley 13.927, art. 35, inc. g"
         ],
-        "observaciones": "Sin horario, correo ni procedimiento de descargo en fuentes oficiales abiertas. Chivilcoy tiene también juzgado provincial con asiento (Junín, asiento Chivilcoy: juzgadochivilcoy@transporte.gba.gob.ar en infraccionesba), que es otro organismo. Las ordenanzas municipales del boletín oficial (cinco días para alegar y probar) no se abrieron en detalle y no se cargan.",
+        "observaciones": "Sin horario, correo ni procedimiento de descargo en fuentes oficiales abiertas. Chivilcoy tiene también juzgado provincial con asiento (Junín, asiento Chivilcoy: juzgadochivilcoy@transporte.gba.gob.ar en infraccionesba), que es otro organismo. Las ordenanzas municipales del boletín oficial (cinco días para alegar y probar) no se abrieron en detalle y no se cargan. No se cargan como canal de presentación los medios que la fuente ofrece para otro uso: Presencial/telefónico: Juzgados de Faltas, Av. Soárez 279, tel. (02346) 429021 (Juzgado Nº 1) y 436303 (Juzgado Nº 2); la página solo publica contacto, no dice que reciban descargos por un canal determinado",
         "fuente": "https://chivilcoy.gov.ar/secretaria-de-gobierno/",
         "consulta": "2026-12-13",
         "fuentes": [
@@ -1244,6 +1239,14 @@
             "url": "https://chivilcoy.gov.ar/secretaria-de-gobierno/",
             "consulta": "2026-12-13",
             "texto": "Juzgados de Faltas Av. Soárez 279 (02346) 429021 (Juzgado Nº 1) / 436303 (Juzgado Nº 2)",
+            "respalda": [
+              "canales"
+            ]
+          },
+          {
+            "url": "https://normas.gba.gob.ar/documentos/62v1DFL6.html#:~:text=en%20el%20asiento%20del%20%C3%93rgano%20de%20Juzgamiento",
+            "consulta": "2026-12-13",
+            "texto": "en el asiento del Órgano de Juzgamiento o cuyo domicilio se transcribe en el acta y/o en el lugar y con las formas que establezca la reglamentación, presente el descargo que estime corresponder y ofrezca la prueba de su derecho, pudiendo ser asistido por un letrado",
             "respalda": [
               "canales"
             ]
@@ -1294,11 +1297,10 @@
       "partido": "06238",
       "presentacion": {
         "canales": [
-          "Presencial en Buenos Aires 545, Dolores",
-          "Consultas al Juzgado de Faltas Municipal N° 2 por WhatsApp al 2245508233 (el municipio lo informa para 'consultas'; no dice que sirva para presentar el descargo)"
+          "Presencial en Buenos Aires 545, Dolores"
         ],
         "horarios": "08:00 a 13:00 hs",
-        "observaciones": "La nota de dolores.gob.ar es de abril de 2021. No encontré en dolores.gob.ar una página de trámite de descargo. Nota: infraccionesba.gba.gob.ar/que-hago (provincial, general) indica para infracciones del sistema provincial: 'Puede descargar desde la web el formato de descargo que puede ser presentado en el juzgado presencialmente o por correo. 2) Puede realizar un descargo Web.'; no es específico de este juzgado y no se cargó en campos.",
+        "observaciones": "La nota de dolores.gob.ar es de abril de 2021. No encontré en dolores.gob.ar una página de trámite de descargo. Nota: infraccionesba.gba.gob.ar/que-hago (provincial, general) indica para infracciones del sistema provincial: 'Puede descargar desde la web el formato de descargo que puede ser presentado en el juzgado presencialmente o por correo. 2) Puede realizar un descargo Web.'; no es específico de este juzgado y no se cargó en campos. No se cargan como canal de presentación los medios que la fuente ofrece para otro uso: Consultas al Juzgado de Faltas Municipal N° 2 por WhatsApp al 2245508233 (el municipio lo informa para 'consultas'; no dice que sirva para presentar el descargo)",
         "fuente": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado",
         "consulta": "2026-12-13",
         "fuentes": [
@@ -2242,12 +2244,10 @@
       "partido": "06385",
       "presentacion": {
         "canales": [
-          "Correo electrónico: juzgadodefaltas@generalviamonte.gob.ar (la fuente lo ofrece para 'consultas de multas')",
-          "WhatsApp 2358410242 (la fuente lo ofrece para consultas de multas y envío de comprobantes de pago, no para descargos)",
           "Presencial en la sede: 6 de Agosto 448 (tel. 02358443697)"
         ],
         "horarios": "Lunes a Viernes de 7 a 13 hs.",
-        "observaciones": "La carga previa mezclaba WhatsApp y mail como canal de descargo; la fuente solo dice 'consultas de multas' y pago. /tramites devuelve 404.",
+        "observaciones": "La carga previa mezclaba WhatsApp y mail como canal de descargo; la fuente solo dice 'consultas de multas' y pago. /tramites devuelve 404. No se cargan como canal de presentación los medios que la fuente ofrece para otro uso: Correo electrónico: juzgadodefaltas@generalviamonte.gob.ar (la fuente lo ofrece para 'consultas de multas'); WhatsApp 2358410242 (la fuente lo ofrece para consultas de multas y envío de comprobantes de pago, no para descargos)",
         "fuente": "https://www.generalviamonte.gob.ar/juzgadodefaltas",
         "consulta": "2026-12-13",
         "fuentes": [
@@ -2705,10 +2705,21 @@
       "partido": "06434",
       "presentacion": {
         "canales": [
-          "Libre deuda: Box Mesa General de Entradas del CAV, Av. H. Yrigoyen 3863 (tramitesweb.lanus.gob.ar/tramites/179)"
+          "Presencial en la sede del juzgado (Gobernador Felipe Llavallol 333, Lanús Oeste), según la Ley 13.927, art. 35, inc. g"
         ],
         "consulta": "2026-12-13",
-        "fuente": "https://tramitesweb.lanus.gob.ar/tramites/181/ampliacion-licencia-de-conducir"
+        "fuente": "https://tramitesweb.lanus.gob.ar/tramites/181/ampliacion-licencia-de-conducir",
+        "fuentes": [
+          {
+            "url": "https://normas.gba.gob.ar/documentos/62v1DFL6.html#:~:text=en%20el%20asiento%20del%20%C3%93rgano%20de%20Juzgamiento",
+            "consulta": "2026-12-13",
+            "texto": "en el asiento del Órgano de Juzgamiento o cuyo domicilio se transcribe en el acta y/o en el lugar y con las formas que establezca la reglamentación, presente el descargo que estime corresponder y ofrezca la prueba de su derecho, pudiendo ser asistido por un letrado",
+            "respalda": [
+              "canales"
+            ]
+          }
+        ],
+        "observaciones": "No se cargan como canal de presentación los medios que la fuente ofrece para otro uso: Libre deuda: Box Mesa General de Entradas del CAV, Av. H. Yrigoyen 3863 (tramitesweb.lanus.gob.ar/tramites/179)"
       },
       "sedes": [
         {
@@ -3027,10 +3038,9 @@
       "presentacion": {
         "canales": [
           "Correo electrónico: juzgadofaltas@lobos.gov.ar (publicado como contacto; la guía de licencias lo usa para consultar el estado de deuda)",
-          "WhatsApp 2227 612387, solo 'consultas y/o libre deudas' (no se lo presenta como canal de descargo)",
           "Presencial en oficinas administrativas: Balcarce 134 (tel. (+54 2227) 424 132)"
         ],
-        "observaciones": "La carga previa presentaba el WhatsApp junto al mail como canal de presentación; la fuente solo lo acredita para consultas y libre deuda. Los datos son de consulta de deuda, no de descargo.",
+        "observaciones": "La carga previa presentaba el WhatsApp junto al mail como canal de presentación; la fuente solo lo acredita para consultas y libre deuda. Los datos son de consulta de deuda, no de descargo. No se cargan como canal de presentación los medios que la fuente ofrece para otro uso: WhatsApp 2227 612387, solo 'consultas y/o libre deudas' (no se lo presenta como canal de descargo)",
         "fuente": "https://www.lobos.gob.ar/telefonosUtil",
         "consulta": "2026-12-13",
         "fuentes": [
@@ -4152,9 +4162,9 @@
       "partido": "06644",
       "presentacion": {
         "canales": [
-          "Presencial en el Juzgado de Faltas Municipal: Avenida Shaw N° 87 y Constitución, Oficina N° 14, Piso 1º (la fuente lo indica para acreditar documentación de vehículos secuestrados, no para descargos)"
+          "Presencial en la sede del juzgado (Avenida Shaw N° 87 y Constitución, Oficina N° 14, Piso 1º, Pinamar), según la Ley 13.927, art. 35, inc. g"
         ],
-        "observaciones": "Sin canal de descargo publicado. La nota de cumplimiento alternativo (decreto 6148/2022) no define la forma de presentar el descargo; no se carga como requisito del escrito. /tramites devuelve 404.",
+        "observaciones": "Sin canal de descargo publicado. La nota de cumplimiento alternativo (decreto 6148/2022) no define la forma de presentar el descargo; no se carga como requisito del escrito. /tramites devuelve 404. No se cargan como canal de presentación los medios que la fuente ofrece para otro uso: Presencial en el Juzgado de Faltas Municipal: Avenida Shaw N° 87 y Constitución, Oficina N° 14, Piso 1º (la fuente lo indica para acreditar documentación de vehículos secuestrados, no para descargos)",
         "fuente": "https://pinamar.gob.ar/retiro-de-vehiculos/",
         "consulta": "2026-12-13",
         "fuentes": [
@@ -4172,6 +4182,14 @@
             "texto": "siempre y cuando se realice dentro del plazo legal para realizar el correspondiente descargo, se reconozca voluntariamente su comisión y que fehacientemente se acredite la imposibilidad de abonarla",
             "respalda": [
               "requisitos"
+            ]
+          },
+          {
+            "url": "https://normas.gba.gob.ar/documentos/62v1DFL6.html#:~:text=en%20el%20asiento%20del%20%C3%93rgano%20de%20Juzgamiento",
+            "consulta": "2026-12-13",
+            "texto": "en el asiento del Órgano de Juzgamiento o cuyo domicilio se transcribe en el acta y/o en el lugar y con las formas que establezca la reglamentación, presente el descargo que estime corresponder y ofrezca la prueba de su derecho, pudiendo ser asistido por un letrado",
+            "respalda": [
+              "canales"
             ]
           }
         ]
@@ -4754,7 +4772,6 @@
       "partido": "06749",
       "presentacion": {
         "canales": [
-          "Turno online (enlace del sitio oficial 'Turnos Juzgado de Faltas'; el formulario está en www1.diphot.com.ar, host NO oficial)",
           "Presencial: Centro Municipal de Tránsito y Gestión, Colectora Reguera 1447 (al lado del Cuartel de Bomberos)",
           "Correo: tfaltas@sanfernando.gov.ar"
         ],
@@ -4768,7 +4785,7 @@
           "DNI",
           "Infracciones de tránsito: registro de conducir y documentación del vehículo"
         ],
-        "observaciones": "El mail está en el dominio oficial sanfernando.gov.ar. Si la infracción es fotomulta, este canal no sirve: el sitio no dice dónde se tramita. Las costas se cobran solo con sentencia condenatoria.",
+        "observaciones": "El mail está en el dominio oficial sanfernando.gov.ar. Si la infracción es fotomulta, este canal no sirve: el sitio no dice dónde se tramita. Las costas se cobran solo con sentencia condenatoria. No se cargan como canal de presentación los medios que la fuente ofrece para otro uso: Turno online (enlace del sitio oficial 'Turnos Juzgado de Faltas'; el formulario está en www1.diphot.com.ar, host NO oficial)",
         "fuente": "https://www.sanfernando.gob.ar/municipio/secretarias/secretaria-de-gobierno/juzgado-de-faltas",
         "consulta": "2026-12-13",
         "fuentes": [
@@ -4956,11 +4973,10 @@
       "presentacion": {
         "canales": [
           "Correo electrónico: juzgadofaltassannicolas@sannicolas.gob.ar (contacto de los trámites del Juzgado)",
-          "WhatsApp 336 428 4703 (asistente virtual, opción 'Infracciones vehiculares'; la fuente lo describe para secuestros y libre deuda, no para descargos)",
           "Presencial en la sede: Av. Pte. Illia 1130 (tel. (+54) 336-4489100)"
         ],
         "horarios": "De lunes a viernes de 07:00 a 14:30 (sábados y domingos de 11:00 a 16:00 según el trámite de recuperación de vehículo)",
-        "observaciones": "Contradicción de domicilio: sannicolas.gob.ar (Libre Multa) dice 'Tenes multa, por favor acercate al Juzgado de faltas en Savio 22'; sannicolasciudad.gob.ar e infraccionesba dicen Av. Illia 1130. Los trámites online publicados (libre deuda, recuperación de vehículo) no incluyen descargo; los adjuntos son solo del trámite de vehículos. Los requisitos o adjuntos de esa página no se cargan porque la fuente no los vincula con el descargo de tránsito.",
+        "observaciones": "Contradicción de domicilio: sannicolas.gob.ar (Libre Multa) dice 'Tenes multa, por favor acercate al Juzgado de faltas en Savio 22'; sannicolasciudad.gob.ar e infraccionesba dicen Av. Illia 1130. Los trámites online publicados (libre deuda, recuperación de vehículo) no incluyen descargo; los adjuntos son solo del trámite de vehículos. Los requisitos o adjuntos de esa página no se cargan porque la fuente no los vincula con el descargo de tránsito. No se cargan como canal de presentación los medios que la fuente ofrece para otro uso: WhatsApp 336 428 4703 (asistente virtual, opción 'Infracciones vehiculares'; la fuente lo describe para secuestros y libre deuda, no para descargos)",
         "fuente": "https://www.sannicolasciudad.gob.ar/tramites/juzgado-de-faltas/recuperacion-de-vehiculo-por-retencion-y-o-remocion",
         "consulta": "2026-12-13",
         "fuentes": [
@@ -5484,12 +5500,10 @@
       "partido": "06861",
       "presentacion": {
         "canales": [
-          "Presencial en el Tribunal de Faltas, Pelliza 1401, Vicente López",
-          "Correo: tribunal.faltas@vicentelopez.gov.ar; teléfonos 147 o 4711-2800 (el sitio los ofrece 'si necesitás ayuda')",
-          "También en la Municipalidad (Av. Maipú 2609) o delegaciones"
+          "Presencial en el Tribunal de Faltas, Pelliza 1401, Vicente López"
         ],
         "horarios": "Lunes a Viernes de 08:00 a 16:00 h",
-        "observaciones": "El trámite oficial es 'Consulta de infracciones de tránsito' (modalidad 'Presencial, Online, WhatsApp Vicente', sin turno, sin costo): sirve para consultar y descargar cupón de pago, no describe el descargo. infracciones.vicentelopez.gov.ar/causas-vecino (portal de causas) respondió 'Acceso al sitio bloqueado' desde mi IP, así que no lo pude leer. La presentación ya cargada (mail y teléfonos) se confirma pero como canal de ayuda.",
+        "observaciones": "El trámite oficial es 'Consulta de infracciones de tránsito' (modalidad 'Presencial, Online, WhatsApp Vicente', sin turno, sin costo): sirve para consultar y descargar cupón de pago, no describe el descargo. infracciones.vicentelopez.gov.ar/causas-vecino (portal de causas) respondió 'Acceso al sitio bloqueado' desde mi IP, así que no lo pude leer. La presentación ya cargada (mail y teléfonos) se confirma pero como canal de ayuda. No se cargan como canal de presentación los medios que la fuente ofrece para otro uso: Correo: tribunal.faltas@vicentelopez.gov.ar; teléfonos 147 o 4711-2800 (el sitio los ofrece 'si necesitás ayuda'); También en la Municipalidad (Av. Maipú 2609) o delegaciones",
         "fuente": "https://www.vicentelopez.gov.ar/tramite/consulta-de-infracciones-de-transito/",
         "consulta": "2026-12-13",
         "fuentes": [

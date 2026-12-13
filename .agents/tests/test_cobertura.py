@@ -246,6 +246,18 @@ class OrganosYProcedimientos(unittest.TestCase):
                 self.assertIn("adjuntos", result["sin_acreditar"])
                 self.assertNotIn("5 días", json.dumps(result, ensure_ascii=False))
 
+    def test_canales_son_solo_medios_para_presentar_el_descargo(self):
+        import re
+
+        other_use = re.compile(r"no dice (que|expresamente)|no para descargos|solo consulta|consultas de multas|libre deuda|"
+                               r"si necesitás ayuda|delegaciones|acreditar documentación|host NO oficial", re.I)
+        for organ in self.modules[PBA]["_organos"]["organos"]:
+            for channel in organ.get("presentacion", {}).get("canales", []):
+                with self.subTest(organo=organ["id"]):
+                    self.assertIsNone(other_use.search(channel), channel)
+        result = instructions(dict(PBA_FALTAS, municipio="Vicente López", juzgado="Tribunal de Faltas de Vicente López"), self.modules)
+        self.assertEqual(result["canales"], ["Presencial en el Tribunal de Faltas, Pelliza 1401, Vicente López"])
+
     def test_registro_de_equipo_favorable_y_desfavorable(self):
         review = {
             "defensas": [
