@@ -5,9 +5,9 @@ import re
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
 
-from .constants import ANALYSIS, BRIEF, CASES, CONTROL_FILE, SCHEMA
-from .dominios import for_territory
+from .constants import ANALYSIS, BRIEF, CASES, CONTROL_FILE, PBA, PETITION_SECTIONS, SCHEMA
 from .strategy import citation_errors, strategy_errors
+from .territories import case_domains, catalog
 from .storage import digest, inside, read_front_matter, read_json, write_json
 
 REVIEW = re.compile(r"^```revision\s*\n(.*?)^```\s*$", re.M | re.S)
@@ -118,12 +118,14 @@ def compare_identity(path, text, fields, review):
             yield Finding(f"Discrepancia en {field}.", "fechas")
 
 
-def check_petitions(text, review):
-    heading = re.search(r"^##\s+X\.", text, re.M)
+def check_petitions(text, review, territory=PBA):
+    """Controla numeración y respaldo de los pedidos en la sección de petitorio de cada jurisdicción."""
+    petition, subsidiary_section = PETITION_SECTIONS.get(territory, PETITION_SECTIONS[PBA])
+    heading = re.search(rf"^##\s+{petition}\.", text, re.M)
     actual = PETITION.findall(text[heading.end() :]) if heading else []
     entries = review.get("pedidos", [])
     if not actual or [int(number) for number, _ in actual] != list(range(1, len(entries) + 1)):
-        yield Finding("Revisar la numeración y el respaldo de cada pedido.", "X")
+        yield Finding("Revisar la numeración y el respaldo de cada pedido.", petition)
         return
     subsidiary = False
     for (number, wording), entry in zip(actual, entries):
@@ -134,17 +136,17 @@ def check_petitions(text, review):
             or section not in SECTION.findall(text[: heading.start()])
             or kind not in (*PRIORITIES, "tramite")
         ):
-            yield Finding(f"Falta fundamentar el pedido {number}.", "X")
+            yield Finding(f"Falta fundamentar el pedido {number}.", petition)
         if kind == "subsidiario":
             subsidiary = True
             if (
                 not entry.get("condicion")
-                or section != "IX BIS"
+                or (subsidiary_section and section != subsidiary_section)
                 or not re.search("subsid|rechazo|desestim", wording, re.I)
             ):
-                yield Finding(f"El pedido {number} requiere condición y fundamento subsidiario.", "IX BIS")
+                yield Finding(f"El pedido {number} requiere condición y fundamento subsidiario.", subsidiary_section or petition)
         elif subsidiary and kind == "principal":
-            yield Finding("Una petición principal sigue a una subsidiaria.", "X")
+            yield Finding("Una petición principal sigue a una subsidiaria.", petition)
 
 
 def delivery_findings(path):
@@ -168,9 +170,9 @@ def delivery_findings(path):
         if data.get("huella") != digest(path):
             yield Finding("El escrito cambió o falta su huella.", action="Repetir la segunda lectura.")
         yield from compare_identity(path, text, fields, data)
-        yield from check_petitions(text, data)
+        yield from check_petitions(text, data, fields.get("territorio") or PBA)
         for error in citation_errors(
-            text, analysis.read_text(encoding="utf-8"), data, for_territory(fields.get("territorio"))
+            text, analysis.read_text(encoding="utf-8"), data, case_domains(catalog(), fields)
         ):
             yield Finding(error, "fuentes")
         for error in strategy_errors(text, fields, data):

@@ -4,7 +4,11 @@ import re
 from dataclasses import dataclass
 
 from . import municipios
+from urllib.parse import urlsplit
+
 from .constants import DOCUMENT_ONLY, ENGINE_VERSION, PROCEDURE, RESOURCES, SCHEMA
+from .constants import CONTRACT_KEYS as CONTRACT_KEYS_FOR_DOMAINS
+from .dominios import for_territory
 from .storage import inside, read_json
 
 RESOURCE_KEYS = {"fuentes", "plazos", "calendarios", "argumentos", "plantilla", "reglas", "casos"}
@@ -155,6 +159,12 @@ JURISDICTION_SIGNALS = {
     ),
 }
 ORGAN_FIELDS = ("emisor", "juzgado", "evidencia_competencia")
+# Anotación del lugar físico de una sede ("Juzgado Provincial Lomas de Zamora (asiento CABA)"). Indica
+# dónde atiende el órgano, no a qué jurisdicción pertenece, así que no cuenta como señal territorial.
+SEAT_ANNOTATION = re.compile(
+    r"\(?\b(?:con\s+)?(?:asiento|sede)\s+(?:en\s+)?(?:la\s+)?"
+    r"(?:caba|c\.a\.b\.a\.?|ciudad autonoma de buenos aires|ciudad de buenos aires)\)?"
+)
 
 
 def jurisdiction(fields):
@@ -165,6 +175,7 @@ def jurisdiction(fields):
     """
     text = " ".join(str(fields.get(key) or "") for key in ORGAN_FIELDS).lower()
     text = text.replace("á", "a").replace("ó", "o").replace("í", "i").replace("é", "e").replace("ú", "u")
+    text = SEAT_ANNOTATION.sub(" ", text)
     found = {territory for territory, signals in JURISDICTION_SIGNALS.items() if any(signal in text for signal in signals)}
     if len(found) == 1:
         return found.pop(), "Jurisdicción identificada por el órgano documentado."
@@ -215,3 +226,27 @@ def select(modules, fields):
         if not result.available:
             return result
     return result
+
+
+# Sitios municipales admitidos para citar normas locales: solo dominios estatales argentinos.
+MUNICIPAL_HOST = re.compile(r"^[a-z0-9.-]+\.(?:gob|gov)\.ar$")
+
+
+def case_domains(modules, fields):
+    """Dominios oficiales para las citas de un caso: los de su jurisdicción y, si el caso quedó habilitado
+    para un órgano municipal acreditado, los del sitio oficial que acreditó ese órgano (ordenanzas locales)."""
+    domains = list(for_territory(fields.get("territorio")))
+    if not (CONTRACT_KEYS_FOR_DOMAINS & fields.keys()):
+        return tuple(domains)
+    decision = select(modules, fields)
+    module = modules.get(decision.module, {})
+    if not decision.available or not decision.partido:
+        return tuple(domains)
+    for organ in module.get("_organos", {}).get("organos", []):
+        if organ.get("partido") != decision.partido or organ.get("estado") != ACCREDITED:
+            continue
+        for source in organ.get("fuentes", []):
+            host = urlsplit(source.get("url", "")).hostname or ""
+            if MUNICIPAL_HOST.match(host) and host not in domains:
+                domains.append(host)
+    return tuple(domains)

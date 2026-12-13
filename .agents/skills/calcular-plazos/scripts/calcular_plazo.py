@@ -162,25 +162,44 @@ DEFENSE_DAYS = 15
 LOCAL_SCOPES = {"provincial", "municipal"}
 
 
-def local_holidays(office):
-    """Aplicar únicamente las exclusiones documentadas para la sede administrativa elegida.
-
-    Cada registro indica su ámbito (asueto provincial o municipal), el organismo alcanzado y la fuente.
-    Los feriados generales provienen del calendario nacional y no se repiten aquí.
-    """
+def _local_records(office):
+    """Registros de la sede, validados: ámbito admitido y fuente https."""
     if not office or office == "general":
         return {}
     try:
         records = json.loads(LOCAL_CALENDAR.read_text(encoding="utf-8"))[office]
-        found = {}
-        for day, item in records.items():
+        for item in records.values():
             if item["ambito"] not in LOCAL_SCOPES or not item["fuente"].startswith("https://"):
                 raise ValueError("ámbito o fuente inválidos")
-            sources = " y ".join(filter(None, (item["fuente"], item.get("anexo"))))
-            found[date.fromisoformat(day)] = f"{item['motivo']}, asueto {item['ambito']} ({sources})"
-        return found
+        return records
     except (OSError, KeyError, ValueError, TypeError, AttributeError) as error:
         raise ValueError(f"No se pudo verificar el calendario local de {office}. Revisá la sede y sus fuentes.") from error
+
+
+def local_holidays(office):
+    """Aplicar únicamente las exclusiones documentadas y confirmadas para la sede administrativa elegida.
+
+    Cada registro indica su ámbito (asueto provincial o municipal), el organismo alcanzado y la fuente.
+    Un registro con `verificacion` es un aviso sin confirmar (por ejemplo, sin año ni acto administrativo):
+    no corre el plazo y se informa aparte con `unconfirmed_closures`. Los feriados generales provienen del
+    calendario nacional y no se repiten aquí.
+    """
+    found = {}
+    for day, item in _local_records(office).items():
+        if item.get("verificacion"):
+            continue
+        sources = " y ".join(filter(None, (item["fuente"], item.get("anexo"))))
+        found[date.fromisoformat(day)] = f"{item['motivo']}, asueto {item['ambito']} ({sources})"
+    return found
+
+
+def unconfirmed_closures(office):
+    """Avisos de cierre de la sede pendientes de confirmación: fecha -> motivo y verificación pendiente."""
+    return {
+        date.fromisoformat(day): f"{item['motivo']} ({item['fuente']}). {item['verificacion']}"
+        for day, item in _local_records(office).items()
+        if item.get("verificacion")
+    }
 
 
 class NonWorkingDays:
@@ -321,6 +340,9 @@ def main(arguments=None):
                 print("El vencimiento caía en un día inhábil y se corrió al siguiente día hábil.")
             for day, reason in skipped:
                 print(f"  Día inhábil no computado: {format_date(day)} — {reason}.")
+            for day, reason in sorted(unconfirmed_closures(options.sede).items()):
+                if options.desde < day <= deadline:
+                    print(f"Salvedad: aviso de cierre sin confirmar el {format_date(day)}, computado como hábil — {reason}")
             print("Verificar asuetos provinciales o municipales y agregarlos con --excluir si corresponde.")
     except (MissingHolidaysError, ValueError) as computation_error:
         print(f"calcular_plazo.py: no se pudo calcular: {computation_error}", file=sys.stderr)

@@ -28,7 +28,7 @@ FOREIGN = {
 ANNEX = re.compile(r"^\|.*\|\s*Fuente oficial\s*\|\s*$|ANEXO\s+—\s+Normativa", re.MULTILINE | re.IGNORECASE)
 
 
-def check_descargo(path):
+def check_descargo(path, domains=None):
     """Devuelve (problemas, avisos) de un descargo de la Ciudad."""
     text = path.read_text(encoding="utf-8")
     problems, notices = [], []
@@ -55,7 +55,7 @@ def check_descargo(path):
         problems.append("el descargo no lleva anexo ni tabla de fuentes: van en analisis.md")
     if PENDING_CITATION_PATTERN.search(text):
         problems.append("queda una cita marcada [VERIFICAR]")
-    problems += link_problems(text, path.parent / ANALYSIS, for_territory(CABA))
+    problems += link_problems(text, path.parent / ANALYSIS, domains or for_territory(CABA))
     pending = len(PENDING_DATA_PATTERN.findall(text))
     if pending:
         notices.append(f"{pending} [COMPLETAR] pendiente(s): informarlos al usuario")

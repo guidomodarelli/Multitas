@@ -27,3 +27,7 @@ STAGES = {"recibido", "pendiente-documentacion", "analisis", "redaccion", "revis
 # Claves exclusivas del bloque de seguimiento del contrato territorial. Un análisis nuevo incompleto
 # nunca cae en el control histórico bonaerense.
 CONTRACT_KEYS = frozenset({"territorio", "esquema", "alcance", "etapa", "autoridad", "procedimiento", "sede"})
+
+# Sección del petitorio y, si corresponde, sección obligatoria del fundamento subsidiario, por jurisdicción.
+# La plantilla bonaerense numera I–X con IX BIS; la de la Ciudad, I–V sin sección subsidiaria propia.
+PETITION_SECTIONS = {PBA: ("X", "IX BIS"), CABA: ("V", None)}

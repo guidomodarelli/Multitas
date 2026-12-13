@@ -14,9 +14,11 @@ from motor.dominios import for_territory
 from motor.presentacion import instructions
 from motor.storage import read_json, write_json
 from motor.strategy import strategy_errors
-from motor.territories import catalog, coverage, jurisdiction, select
+from motor.review import check_petitions, delivery_findings
+from motor.territories import case_domains, catalog, coverage, jurisdiction, select
 
 calcular_plazo = load_script(".agents/skills/calcular-plazos/scripts/calcular_plazo.py", "calcular_plazo_cobertura")
+estado_casos = load_script(".agents/scripts/estado_casos.py", "estado_casos_cobertura")
 verificar_escritos = load_script(".agents/scripts/verificar_escritos.py", "verificar_escritos_cobertura")
 
 PBA_FALTAS = dict(
@@ -280,21 +282,30 @@ class Calendarios(unittest.TestCase):
         return calcular_plazo.NonWorkingDays((), self.loader, office=office)
 
     def test_dos_sedes_misma_fecha_inicial_calendarios_distintos(self):
+        start = date(2026, 11, 16)
+        la_plata = calcular_plazo.compute_deadline(start, 3, "habiles", self.calendar("jait-la-plata"))[0]
+        azul = calcular_plazo.compute_deadline(start, 3, "habiles", self.calendar("jait-azul"))[0]
+        general = calcular_plazo.compute_deadline(start, 3, "habiles", self.calendar("general"))[0]
+        self.assertEqual((la_plata, azul, general), (date(2026, 11, 20), date(2026, 11, 19), date(2026, 11, 19)))
+
+    def test_aviso_de_cierre_sin_confirmar_no_corre_el_plazo_y_queda_como_salvedad(self):
         start = date(2026, 12, 14)
         azul = calcular_plazo.compute_deadline(start, 3, "habiles", self.calendar("jait-azul"))[0]
-        mar_del_plata = calcular_plazo.compute_deadline(start, 3, "habiles", self.calendar("jait-mar-del-plata"))[0]
-        general = calcular_plazo.compute_deadline(start, 3, "habiles", self.calendar("general"))[0]
-        self.assertEqual((azul, mar_del_plata, general), (date(2026, 12, 18), date(2026, 12, 17), date(2026, 12, 17)))
+        self.assertEqual(azul, date(2026, 12, 17))
+        self.assertNotIn(date(2026, 12, 16), self.calendar("jait-azul").extra_excluded)
+        pending = calcular_plazo.unconfirmed_closures("jait-azul")
+        self.assertIn(date(2026, 12, 16), pending)
+        self.assertIn("confirmar", pending[date(2026, 12, 16)])
 
     def test_mismo_calendario_en_ambos_tramos_y_exclusion_solo_de_la_sede(self):
-        calendar = self.calendar("jait-azul")
+        calendar = self.calendar("jait-la-plata")
         scenarios = calcular_plazo.compare_pba(date(2026, 11, 10), None, calendar)
         business = [row for row in scenarios if row[0] == "habiles"][0]
         second = calcular_plazo.compute_deadline(business[1], 15, "habiles", calendar)[0]
         self.assertEqual(second, business[2])
-        self.assertIn(date(2026, 12, 16), calendar.extra_excluded)
-        self.assertNotIn(date(2026, 12, 16), self.calendar("jait-la-plata").extra_excluded)
-        self.assertIn("asueto provincial", calendar.extra_excluded[date(2026, 12, 16)])
+        self.assertIn(date(2026, 11, 19), calendar.extra_excluded)
+        self.assertNotIn(date(2026, 11, 19), self.calendar("jait-azul").extra_excluded)
+        self.assertIn("asueto provincial", calendar.extra_excluded[date(2026, 11, 19)])
 
     def test_sede_sin_registro_o_con_fuente_invalida_no_se_supone(self):
         with self.assertRaises(ValueError):
@@ -403,7 +414,7 @@ Documental.
 
 ## V. PETITORIO
 
-Solicito el archivo.
+1. Solicito el archivo de las actuaciones.
 
 Saludo a Ud. atentamente.
 """
@@ -451,6 +462,56 @@ class Validadores(unittest.TestCase):
         self.assertNotIn("juristeca.jusbaires.gob.ar", for_territory(PBA))
         self.assertEqual(for_territory(""), for_territory(PBA))
         self.assertNotIn("normas.gba.gob.ar", for_territory("ar-x"))
+
+
+class HallazgosDeRevision(unittest.TestCase):
+    """Regresiones de la revisión del PR #40: entrega, plazos, fuentes y sedes en la Ciudad y la Provincia."""
+
+    def test_petitorio_de_la_ciudad_en_la_seccion_v_tambien_en_la_entrega(self):
+        pedidos = [{"tipo": "principal", "seccion": "III", "fundamento": "Ley 1217, art. 15"}]
+        text = BRIEF_CABA.format(acta="00-000-00000001-0", url=URL_1217)
+        self.assertEqual(list(check_petitions(text, {"pedidos": pedidos}, CABA)), [])
+        self.assertTrue(list(check_petitions(text, {"pedidos": pedidos}, PBA)))
+        with tempfile.TemporaryDirectory() as directory:
+            path = Validadores.write_case(self, Path(directory), dict(CABA_UACF, esquema=1, alcance="descargo"), BRIEF_CABA)
+            analysis = path.with_name("analisis.md")
+            analysis.write_text(analysis.read_text(encoding="utf-8") + "\n```revision\n" + __import__("json").dumps({"pedidos": pedidos}) + "\n```\n", encoding="utf-8")
+            petition = [item for item in delivery_findings(path) if item.section in ("V", "X", "IX BIS")]
+            self.assertEqual(petition, [])
+
+    def test_vencimiento_registrado_de_la_ciudad_se_conserva_en_dias_corridos(self):
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory) / "uacf-caba" / "ejemplo-ana" / "00-000-00000001-0"
+            folder.mkdir(parents=True)
+            front = dict(CABA_UACF, esquema=1, alcance="descargo", estado="en-preparacion", etapa="analisis",
+                         fecha_notificacion="2026-12-01", vencimiento_pago_voluntario="2027-01-10")
+            lines = "\n".join(f"{key}: {value}" for key, value in front.items())
+            (folder / "analisis.md").write_text(f"---\n{lines}\n---\n", encoding="utf-8")
+            [case] = estado_casos.collect_cases(False, Path(directory))
+            self.assertEqual(case["deadlines"], [(date(2027, 1, 10), "pago voluntario")])
+            self.assertNotIn("Alcance identificado.", case["issues"])
+            _, line, urgent = estado_casos.describe(case, date(2027, 1, 10), None)
+            self.assertIn("HOY", line)
+            _, line, urgent = estado_casos.describe(case, date(2027, 1, 2), None)
+            self.assertIn("quedan 8 días corridos", line)
+            self.assertFalse(urgent)
+
+    def test_sitio_del_municipio_acreditado_admitido_para_ordenanzas(self):
+        modules = catalog()
+        chaves = dict(PBA_FALTAS, municipio="Adolfo Gonzales Chaves", emisor="Municipalidad de Adolfo Gonzales Chaves, Provincia de Buenos Aires",
+                      juzgado="Juzgado de Faltas de Adolfo Gonzales Chaves")
+        self.assertTrue(select(modules, chaves).available)
+        self.assertIn("gonzaleschaves.gob.ar", case_domains(modules, chaves))
+        self.assertNotIn("gonzaleschaves.gob.ar", for_territory(PBA))
+        self.assertNotIn("gonzaleschaves.gob.ar", case_domains(modules, dict(chaves, municipio="Municipio inventado")))
+        self.assertEqual(case_domains(modules, CABA_UACF), for_territory(CABA))
+
+    def test_sede_provincial_con_asiento_en_la_ciudad_sigue_siendo_provincial(self):
+        lomas = dict(PBA_JAIT, sede="jait-lomas-de-zamora", juzgado="Juzgado Provincial Lomas de Zamora (asiento CABA)")
+        self.assertEqual(jurisdiction(lomas)[0], PBA)
+        self.assertTrue(select(catalog(), lomas).available)
+        caba = dict(CABA_UACF, juzgado="Unidad Administrativa de Control de Faltas (sede CABA)")
+        self.assertEqual(jurisdiction(caba)[0], CABA)
 
 
 class LoteMixtoYRetiro(unittest.TestCase):

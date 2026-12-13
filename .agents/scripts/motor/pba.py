@@ -80,7 +80,7 @@ def link_problems(text, analysis_path, domains=OFFICIAL_DOMAINS):
     return problems
 
 
-def check_descargo(path):
+def check_descargo(path, domains=OFFICIAL_DOMAINS):
     """Devuelve (problemas, avisos) de un descargo."""
     text = path.read_text(encoding="utf-8")
     problems, notices = [], []
@@ -145,7 +145,7 @@ def check_descargo(path):
 
     if PENDING_CITATION_PATTERN.search(text):
         problems.append("queda una cita marcada [VERIFICAR]: verificarla en la fuente oficial")
-    problems += link_problems(text, path.parent / ANALYSIS_FILE_NAME)
+    problems += link_problems(text, path.parent / ANALYSIS_FILE_NAME, domains)
     pending = len(PENDING_DATA_PATTERN.findall(text))
     if pending:
         notices.append(f"{pending} [COMPLETAR] pendiente(s) fuera del encabezado: informarlos al usuario")

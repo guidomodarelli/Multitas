@@ -24,7 +24,7 @@ from motor.constants import CONTRACT_KEYS, ANALYSIS, BRIEF as DESCARGO_FILE_NAME
 from motor.pba import check_descargo as check_pba
 from motor.review import Finding, delivery_findings, export_warnings
 from motor.storage import read_front_matter, workspace
-from motor.territories import catalog, select
+from motor.territories import case_domains, catalog, select
 
 
 
@@ -41,13 +41,14 @@ def formal_check(path):
     analysis = path.with_name(ANALYSIS)
     fields = read_front_matter(analysis) if analysis.is_file() else {}
     if CONTRACT_KEYS & fields.keys() or (PROJECT_ROOT / "instalacion.json").exists():
-        decision = select(catalog(), fields)
+        modules = catalog()
+        decision = select(modules, fields)
         if not decision.available:
             return [decision.reason], []
         validator = validators().get(decision.module)
         if not validator:
             return ["Falta el validador de escritos para el territorio elegido."], []
-        return validator(path)
+        return validator(path, case_domains(modules, fields))
     return check_pba(path)
 
 
