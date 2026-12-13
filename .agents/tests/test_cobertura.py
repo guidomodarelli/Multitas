@@ -255,6 +255,16 @@ class OrganosYProcedimientos(unittest.TestCase):
             for channel in organ.get("presentacion", {}).get("canales", []):
                 with self.subTest(organo=organ["id"]):
                     self.assertIsNone(other_use.search(channel), channel)
+        contact = re.compile(r"@|whatsapp", re.I)
+        filing = re.compile(r"descargo|por escrito|escritos|audiencia", re.I)
+        for organ in self.modules[PBA]["_organos"]["organos"]:
+            for channel in organ.get("presentacion", {}).get("canales", []):
+                if contact.search(channel):
+                    with self.subTest(organo=organ["id"], contacto=channel[:60]):
+                        self.assertRegex(channel, filing)
+        lezama = instructions(dict(PBA_FALTAS, municipio="Lezama", juzgado="Juzgado de Faltas de Lezama"), self.modules)
+        self.assertEqual(lezama["canales"], ["Presencial en Hipólito Yrigoyen 311, tel. (02242)-432694"])
+        self.assertIn("juzgadofaltaslezama@gmail.com", " ".join(lezama["contactos"]))
         result = instructions(dict(PBA_FALTAS, municipio="Vicente López", juzgado="Tribunal de Faltas de Vicente López"), self.modules)
         self.assertEqual(result["canales"], ["Presencial en el Tribunal de Faltas, Pelliza 1401, Vicente López"])
 

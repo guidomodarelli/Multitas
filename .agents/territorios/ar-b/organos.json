@@ -347,8 +347,7 @@
       "partido": "06063",
       "presentacion": {
         "canales": [
-          "Presencial: Mesa de Entrada del Juzgado de Faltas (Calle 17 671, según el listado provincial)",
-          "Correo: faltasbalcarce@hotmail.com (cuenta NO institucional, publicada en el sitio oficial)"
+          "Presencial: Mesa de Entrada del Juzgado de Faltas (Calle 17 671, según el listado provincial)"
         ],
         "horarios": "Atención presencial de 07:00 a 13:00 hs (sitio municipal). El listado provincial indica 7:00 a 14:45 hs: contradicción.",
         "requisitos": [
@@ -393,6 +392,9 @@
               "horarios"
             ]
           }
+        ],
+        "contactos": [
+          "Correo: faltasbalcarce@hotmail.com (cuenta NO institucional, publicada en el sitio oficial)"
         ]
       },
       "sedes": [
@@ -569,7 +571,6 @@
       "presentacion": {
         "canales": [
           "Presencial en la sede: Conesa Nº 461 (tel. 2342-541272)",
-          "Correo electrónico: juzgadodefaltas@bragado.gov.ar",
           "Descargo online en www.infraccionesba.gba.gob.ar (según el municipio, para infracciones cometidas sobre rutas o en cualquier ciudad de la provincia)"
         ],
         "requisitos": [
@@ -607,6 +608,9 @@
               "requisitos"
             ]
           }
+        ],
+        "contactos": [
+          "Correo electrónico: juzgadodefaltas@bragado.gov.ar"
         ]
       },
       "sedes": [
@@ -634,8 +638,7 @@
       "partido": "06119",
       "presentacion": {
         "canales": [
-          "Presencial: Saenz Peña 704 (listado provincial)",
-          "Correo: juzgadodefaltas@brandsen.gob.ar (listado provincial)"
+          "Presencial: Saenz Peña 704 (listado provincial)"
         ],
         "horarios": "8:00 a 13:00 hs (listado provincial)",
         "observaciones": "El sitio brandsen.gob.ar solo lista el teléfono del juzgado y la titular (Paula Ferrari en /area_gobierno); no hay página de trámite ni de descargo. Búsqueda dirigida al dominio sin resultados útiles.",
@@ -659,6 +662,9 @@
               "canales"
             ]
           }
+        ],
+        "contactos": [
+          "Correo: juzgadodefaltas@brandsen.gob.ar (listado provincial)"
         ]
       },
       "sedes": [
@@ -688,9 +694,9 @@
       "partido": "06126",
       "presentacion": {
         "canales": [
-          "Presencial en los Juzgados de Faltas para infracciones municipales: Juzgado N°1, Moreno 475, tel. 03489-407607, juzgado1@campana.gov.ar; Juzgado N°2, Jacob 664, tel. 03489-407546, juzgado2@campana.gov.ar",
+          "Presencial en los Juzgados de Faltas para infracciones municipales: Juzgado N°1, Moreno 475; Juzgado N°2, Jacob 664",
           "Turno previo opcional ('Podés sacar turno previamente para ser atendido'), turnero municipal 'Juzgado de faltas nro 1/2: Infracciones, descargos, secuestros, devolución de licencia, etc' en https://turnos.campana.gob.ar/",
-          "Fotomultas provinciales: descargo por la web InfraccionesBA (opción INGRESAR DESCARGO) o por correo postal a Jacob 662 CP (2804) Campana; consultas a juzgado2@campana.gov.ar"
+          "Fotomultas provinciales: descargo por la web InfraccionesBA (opción INGRESAR DESCARGO) o por correo postal a Jacob 662 CP (2804) Campana"
         ],
         "horarios": "Lunes a viernes de 8 a 13 hs (juzgados de faltas municipales)",
         "requisitos": [
@@ -728,6 +734,10 @@
               "canales"
             ]
           }
+        ],
+        "contactos": [
+          "Juzgado N°1: tel. 03489-407607, juzgado1@campana.gov.ar; Juzgado N°2: tel. 03489-407546, juzgado2@campana.gov.ar",
+          "Consultas de fotomultas provinciales: juzgado2@campana.gov.ar"
         ]
       },
       "sedes": [
@@ -1095,8 +1105,7 @@
       "partido": "06203",
       "presentacion": {
         "canales": [
-          "Presencial en la sede: Moreno 1455 (tel. (02926) 421422)",
-          "Correo electrónico: juzgadodefaltas@coronelsuarez.gob.ar (publicado como contacto del Juzgado)"
+          "Presencial en la sede: Moreno 1455 (tel. (02926) 421422)"
         ],
         "observaciones": "La página de trámites solo ofrece 'Consulta de Infracciones de Tránsito' (formulario de consulta, no de descargo). Un aviso de 2023 sobre vehículos secuestrados mencionaría 8 a 13 pero no se abrió esa página: no se carga.",
         "fuente": "https://www.coronelsuarez.gob.ar/telefono/",
@@ -1118,6 +1127,9 @@
               "canales"
             ]
           }
+        ],
+        "contactos": [
+          "Correo electrónico: juzgadodefaltas@coronelsuarez.gob.ar (publicado como contacto del Juzgado)"
         ]
       },
       "sedes": [
@@ -1145,8 +1157,7 @@
       "partido": "06210",
       "presentacion": {
         "canales": [
-          "Presencial: San Martin 81 (listado provincial)",
-          "Correo: juzgadochacabuco@gmail.com (cuenta NO institucional, publicada en el listado oficial provincial)"
+          "Presencial: San Martin 81 (listado provincial)"
         ],
         "horarios": "07:30 a 12:00 hs (listado provincial)",
         "observaciones": "El sitio municipal no publica procedimiento, horarios ni requisitos del descargo. El horario proviene solo del listado provincial. No se cargan como canal de presentación los medios que la fuente ofrece para otro uso: Consulta online de infracciones y de cédulas de notificación (solo consulta, no presentación de descargo)",
@@ -1170,6 +1181,9 @@
               "canales"
             ]
           }
+        ],
+        "contactos": [
+          "Correo: juzgadochacabuco@gmail.com (cuenta NO institucional, publicada en el listado oficial provincial)"
         ]
       },
       "sedes": [
@@ -1199,10 +1213,23 @@
       "partido": "06218",
       "presentacion": {
         "canales": [
-          "juzgadodefaltas@chascomus.gob.ar"
+          "Presencial en la sede del juzgado (Alvear Nº 368), según la Ley 13.927, art. 35, inc. g"
         ],
         "consulta": "2026-12-13",
-        "fuente": "https://www.chascomus.gob.ar/digital/nota/6843/canales-de-acceso-para-realizar-consultas-en-el-juzgado-de-faltas.html"
+        "fuente": "https://www.chascomus.gob.ar/digital/nota/6843/canales-de-acceso-para-realizar-consultas-en-el-juzgado-de-faltas.html",
+        "fuentes": [
+          {
+            "url": "https://normas.gba.gob.ar/documentos/62v1DFL6.html#:~:text=en%20el%20asiento%20del%20%C3%93rgano%20de%20Juzgamiento",
+            "consulta": "2026-12-13",
+            "texto": "en el asiento del Órgano de Juzgamiento o cuyo domicilio se transcribe en el acta y/o en el lugar y con las formas que establezca la reglamentación, presente el descargo que estime corresponder y ofrezca la prueba de su derecho, pudiendo ser asistido por un letrado",
+            "respalda": [
+              "canales"
+            ]
+          }
+        ],
+        "contactos": [
+          "juzgadodefaltas@chascomus.gob.ar"
+        ]
       },
       "sedes": [
         {
@@ -1350,8 +1377,7 @@
       "partido": "06245",
       "presentacion": {
         "canales": [
-          "Presencial en el Juzgado (el trámite lo realiza 'el infractor en forma personal'): La Merced y Presidente Perón N°503, 1° piso, oficinas 102 y 104",
-          "Correo electrónico: juzgadodefaltas@ensenada.gov.ar (tel. (221) 460-1400 int. 282)"
+          "Presencial en el Juzgado (el trámite lo realiza 'el infractor en forma personal'): La Merced y Presidente Perón N°503, 1° piso, oficinas 102 y 104"
         ],
         "horarios": "Contradictorio: 'Lunes a viernes de 8:00 a 15:00' (página de la Secretaría de Gobierno) vs 'De lunes a viernes de 8:30 a 13:00 horas' (guía de trámites)",
         "requisitos": [
@@ -1387,6 +1413,9 @@
               "adjuntos"
             ]
           }
+        ],
+        "contactos": [
+          "Correo electrónico: juzgadodefaltas@ensenada.gov.ar (tel. (221) 460-1400 int. 282)"
         ]
       },
       "sedes": [
@@ -1415,8 +1444,7 @@
       "presentacion": {
         "canales": [
           "Presencial: Secretaría Contravencional, Alberdi 526, Belén de Escobar (sitio municipal de datos)",
-          "Presencial: Churich y Dupuy, Garín (listado provincial)",
-          "Correo: contravesc@escobar.gob.ar"
+          "Presencial: Churich y Dupuy, Garín (listado provincial)"
         ],
         "horarios": "Listado provincial: 08:00 a 13:00 hs (Churich y Dupuy, Garín) y 8:00 a 14:00 hs (Secretaría contravencional). El sitio municipal no publica horario en las páginas que se pudieron leer.",
         "observaciones": "Contradicción: el listado provincial dice Alberdi 5269, el sitio municipal Alberdi 526. Las páginas de noticias de escobar.gob.ar sobre la Oficina Virtual (audiencias virtuales, descargo por Flora, horario 8 a 15) aparecen en WebSearch pero devolvieron 403/404 al abrirlas (sitio rediseñado, bloquea clientes automáticos); NO se pudieron leer y por eso no se cargan como dato. Conviene reintentar desde el navegador del usuario: https://www.escobar.gob.ar/tramites-faciles-y-rapidos-con-la-nueva-oficina-virtual-de-escobar/ . La Guía de trámites (escobar.gob.ar/tramites/guia/) no tiene trámite de descargo.",
@@ -1448,6 +1476,9 @@
               "horarios"
             ]
           }
+        ],
+        "contactos": [
+          "Correo: contravesc@escobar.gob.ar"
         ]
       },
       "sedes": [
@@ -1554,8 +1585,7 @@
       "partido": "06270",
       "presentacion": {
         "canales": [
-          "Solicitar audiencia con el Juez para realizar el descargo en el Juzgado de Faltas N° 2, Avellaneda 27 (Edificio Amigo Néstor), Ezeiza",
-          "Correo oficial del juzgado: tfaltas2@ezeiza.gob.ar; teléfonos (11)6196-9352 / (11)2309-4486"
+          "Solicitar audiencia con el Juez para realizar el descargo en el Juzgado de Faltas N° 2, Avellaneda 27 (Edificio Amigo Néstor), Ezeiza"
         ],
         "observaciones": "El menú 'FOTOMULTAS' de ezeiza.gob.ar apunta a consulta-web.infratrack.com.ar (host no oficial): descartado. La presentación ya cargada (solo el mail) se confirma y se completa con la audiencia.",
         "fuente": "https://www.ezeiza.gob.ar/juzgados.php",
@@ -1585,6 +1615,9 @@
               "canales"
             ]
           }
+        ],
+        "contactos": [
+          "Correo oficial del juzgado: tfaltas2@ezeiza.gob.ar; teléfonos (11)6196-9352 / (11)2309-4486"
         ]
       },
       "sedes": [
@@ -1612,8 +1645,7 @@
       "partido": "06274",
       "presentacion": {
         "canales": [
-          "Presencial en el Juzgado de Faltas N° 3: Lavalle 550, primer piso (tel. (011) 4287-1461)",
-          "Correo electrónico: juzgadodefaltas3@florenciovarela.gov.ar (publicado como contacto del Juzgado)"
+          "Presencial en el Juzgado de Faltas N° 3: Lavalle 550, primer piso (tel. (011) 4287-1461)"
         ],
         "horarios": "8:00 a 13:30 hs. (infraccionesba). El sitio municipal publica 'lunes a viernes de 8:30 a 15:30 hs.' en el bloque de contacto de Lavalle 550, sin nombrar al Juzgado",
         "observaciones": "Hay además Juzgados Nº 1 (Storni y Sgto. Cabral, Pte. Sarmiento) y Nº 2 (Av. Calchaquí y Sgto. Cabral, Martín Fierro), según la misma página municipal. Contradicción de horarios entre fuentes (8:00-13:30 vs 8:30-15:30). El sitio no explica el procedimiento de descargo.",
@@ -1637,6 +1669,9 @@
               "horarios"
             ]
           }
+        ],
+        "contactos": [
+          "Correo electrónico: juzgadodefaltas3@florenciovarela.gov.ar (publicado como contacto del Juzgado)"
         ]
       },
       "sedes": [
@@ -1678,8 +1713,7 @@
       "partido": "06280",
       "presentacion": {
         "canales": [
-          "Presencial: Calle 17 N° 1630, Miramar",
-          "Correo: juzgadodefaltas@mga.gov.ar"
+          "Presencial: Calle 17 N° 1630, Miramar"
         ],
         "observaciones": "El correo está en el host mga.gov.ar (oficial). El sitio no describe procedimiento de descargo; las páginas de estacionamiento medido solo dicen que pasadas las 72 horas se paga en el Juzgado de Faltas de Calle 17 N° 1630 (no es un descargo).",
         "fuente": "https://mga.gov.ar/areas-municipales/",
@@ -1693,6 +1727,9 @@
               "canales"
             ]
           }
+        ],
+        "contactos": [
+          "Correo: juzgadodefaltas@mga.gov.ar"
         ]
       },
       "sedes": [
@@ -1916,8 +1953,7 @@
       "partido": "06329",
       "presentacion": {
         "canales": [
-          "Presencial: Las Heras 403 (listado provincial)",
-          "Correo: faltaslasheras@gmail.com (cuenta NO institucional, publicada en el listado oficial provincial)"
+          "Presencial: Las Heras 403 (listado provincial)"
         ],
         "horarios": "08:00 a 14:00 hs (listado provincial)",
         "observaciones": "No se encontró sitio municipal oficial (.gob.ar/.gov.ar) de General Las Heras: generalheras.gob.ar, generallasheras.gob.ar y variantes no resuelven y WebSearch solo devolvió Las Heras de Mendoza (lasheras.gob.ar, que es OTRO municipio y NO se usó).",
@@ -1933,6 +1969,9 @@
               "horarios"
             ]
           }
+        ],
+        "contactos": [
+          "Correo: faltaslasheras@gmail.com (cuenta NO institucional, publicada en el listado oficial provincial)"
         ]
       },
       "sedes": [
@@ -2005,8 +2044,7 @@
       "partido": "06357",
       "presentacion": {
         "canales": [
-          "Descargo por escrito enviado por correo electrónico al juez competente (excepto secuestros de vehículos y clausuras, que se presentan personalmente en los Juzgados de Faltas)",
-          "Correos oficiales de los juzgados: juzgado1@mardelplata.gob.ar, juzgado2@mardelplata.gob.ar, juzgado3@mardelplata.gob.ar, juzgado4@mardelplata.gob.ar (competencia exclusiva en Defensa del Consumidor), juzgado5@mardelplata.gob.ar",
+          "Descargo por escrito enviado por correo electrónico al juez competente (excepto secuestros de vehículos y clausuras, que se presentan personalmente en los Juzgados de Faltas). Correos de los juzgados: juzgado1@mardelplata.gob.ar, juzgado2@mardelplata.gob.ar, juzgado3@mardelplata.gob.ar, juzgado4@mardelplata.gob.ar (competencia exclusiva en Defensa del Consumidor), juzgado5@mardelplata.gob.ar",
           "Presencial en audiencia: 'podrás presentarte a audiencia pasados los cinco días hábiles de confeccionada el Acta de Constatación' en el Juzgado Municipal de Faltas que corresponda (Garay 3136)",
           "Faltas graves: presentarse en el Juzgado de Faltas que corresponda (consulta en contravenciones.mardelplata.gob.ar)"
         ],
@@ -2120,8 +2158,7 @@
         "canales": [
           "Presencial en el Tribunal de Faltas (Belgrano 3747) con turno online (Tribunal N° 1) para fotomultas",
           "Descargo personalmente o por escrito enviado por correo postal si vive a más de 60 km, ante el Juez competente",
-          "Descargo web en InfraccionesBA y formulario de descargo general (descargable desde la página municipal)",
-          "Correo del juzgado publicado por la Provincia: fotomultasanmartin@gmail.com (cuenta NO institucional)"
+          "Descargo web en InfraccionesBA y formulario de descargo general (descargable desde la página municipal)"
         ],
         "horarios": "Listado provincial: 08:30 a 14:00 hs. Guía municipal (infracciones labradas por inspectores): Juzgado N° 1 días 1 al 10 de 8 a 14 hs; N° 2 días 1 al 20 de 8 a 14 hs; N° 3 días 21 al 31 de 11 a 17 hs",
         "requisitos": [
@@ -2215,6 +2252,9 @@
               "horarios"
             ]
           }
+        ],
+        "contactos": [
+          "Correo del juzgado publicado por la Provincia: fotomultasanmartin@gmail.com (cuenta NO institucional)"
         ]
       },
       "sedes": [
@@ -2287,8 +2327,7 @@
       "partido": "06392",
       "presentacion": {
         "canales": [
-          "Presencial: Moreno 443 (listado provincial)",
-          "Correo: juzgadodefaltasgralvillegas@gmail.com (cuenta NO institucional, publicada en el sitio municipal y en el listado provincial)"
+          "Presencial: Moreno 443 (listado provincial)"
         ],
         "horarios": "7:30 a 12:00 hs (listado provincial)",
         "observaciones": "El dominio oficial es villegas.gob.ar (no gralvillegas.gob.ar). El sitio no publica procedimiento de descargo; solo avisos de actualización de valores de multas.",
@@ -2312,6 +2351,9 @@
               "horarios"
             ]
           }
+        ],
+        "contactos": [
+          "Correo: juzgadodefaltasgralvillegas@gmail.com (cuenta NO institucional, publicada en el sitio municipal y en el listado provincial)"
         ]
       },
       "sedes": [
@@ -2360,7 +2402,7 @@
       "partido": "06406",
       "presentacion": {
         "canales": [
-          "Correo electrónico juzgadodefaltashy@gmail.com (cuenta no institucional, publicada en el sitio oficial, sección 'Multas e Infracciones'); presencial en Mariano Moreno y 9 de Julio"
+          "Presencial en Mariano Moreno y 9 de Julio"
         ],
         "horarios": "Lunes a viernes de 7:00 a 13:00 hs",
         "observaciones": "La página es de contacto: lista el correo y la dirección de 'Multas e Infracciones' pero no afirma expresamente que se presenten descargos por ese correo. Cuenta @gmail.com no institucional.",
@@ -2376,6 +2418,9 @@
               "horarios"
             ]
           }
+        ],
+        "contactos": [
+          "Correo electrónico juzgadodefaltashy@gmail.com (cuenta no institucional, publicada en el sitio oficial, sección 'Multas e Infracciones'); presencial en Mariano Moreno y 9 de Julio"
         ]
       },
       "sedes": [
@@ -2404,8 +2449,7 @@
       "presentacion": {
         "canales": [
           "Descargo web: en forms.hurlingham.gob.ar/fotomultas consultar por dominio o documento y presionar el botón 'Descargo' en la tarjeta de la infracción",
-          "Presencial en Av. Vergara 3666, Hurlingham",
-          "Correo del juzgado publicado por la Provincia: secre.contravencional.hurlingham@gmail.com (cuenta NO institucional)"
+          "Presencial en Av. Vergara 3666, Hurlingham"
         ],
         "horarios": "8:30 a 13:30 hs",
         "observaciones": "El portal es una SPA (Angular); leí con Chrome headless solo los 3 pasos y la consulta; el formulario de descargo en sí requiere buscar una infracción real y no pude verlo. Hay dos juzgados (N° 1 y N° 2) en la misma sede y con el mismo horario y correo.",
@@ -2429,6 +2473,9 @@
               "horarios"
             ]
           }
+        ],
+        "contactos": [
+          "Correo del juzgado publicado por la Provincia: secre.contravencional.hurlingham@gmail.com (cuenta NO institucional)"
         ]
       },
       "sedes": [
@@ -2464,8 +2511,7 @@
       "partido": "06410",
       "presentacion": {
         "canales": [
-          "Presencial en el Juzgado de Faltas asignado (según el municipio, hay que regularizar 'acudiendo al Juzgado de Faltas asignado'): N°1 Camacuá 236; N°2 Pasaje Villalonga 1036",
-          "Correo electrónico: juzgadodefaltas1@miituzaingo.gob.ar y fotomultas@miituzaingo.gob.ar (Nº 1); juzgadodefaltas2@miituzaingo.gob.ar (Nº 2) (publicados como contacto)"
+          "Presencial en el Juzgado de Faltas asignado (según el municipio, hay que regularizar 'acudiendo al Juzgado de Faltas asignado'): N°1 Camacuá 236; N°2 Pasaje Villalonga 1036"
         ],
         "horarios": "Juzgado Nº 1: lunes a viernes de 8 a 13.30 hs; Juzgado Nº 2: lunes a viernes de 8:30 a 13:30 hs",
         "observaciones": "El archivo solo lista la sede de Camacuá 236 (Juzgado Nº 1); el municipio informa además el Nº 2. Discrepancia de horario del Nº 1: 8 a 13.30 (municipio) vs 08:30 a 13:30 (infraccionesba). En la página municipal fotomultas@miituzaingo gob.ar aparece sin el punto antes de 'gob'; se normalizó con la versión de infraccionesba. No hay procedimiento de descargo publicado.",
@@ -2498,6 +2544,9 @@
               "horarios"
             ]
           }
+        ],
+        "contactos": [
+          "Correo electrónico: juzgadodefaltas1@miituzaingo.gob.ar y fotomultas@miituzaingo.gob.ar (Nº 1); juzgadodefaltas2@miituzaingo.gob.ar (Nº 2) (publicados como contacto)"
         ]
       },
       "sedes": [
@@ -2551,8 +2600,7 @@
       "partido": "06413",
       "presentacion": {
         "canales": [
-          "Presencial: Rivadavia 80, primer piso (listado provincial)",
-          "Correo: juzgadodefaltas2@junin.gob.ar"
+          "Presencial: Rivadavia 80, primer piso (listado provincial)"
         ],
         "horarios": "08:30 a 13:30 hs (listado provincial)",
         "requisitos": [
@@ -2579,6 +2627,9 @@
               "requisitos"
             ]
           }
+        ],
+        "contactos": [
+          "Correo: juzgadodefaltas2@junin.gob.ar"
         ]
       },
       "sedes": [
@@ -2746,8 +2797,7 @@
       "partido": "06441",
       "presentacion": {
         "canales": [
-          "Presencial en Calle 48 N° 786, La Plata (Juzgados de Faltas N° 4 y N° 5)",
-          "Correo del Juzgado N° 4 publicado por la Provincia: juzgadodefaltasnumero4@gmail.com (cuenta NO institucional)"
+          "Presencial en Calle 48 N° 786, La Plata (Juzgados de Faltas N° 4 y N° 5)"
         ],
         "horarios": "8:00 a 15:00 hs",
         "observaciones": "El código contravencional en concejodeliberante.laplata.gob.ar devolvió 404 al abrirlo, así que no uso el plazo de 48 hs que mostraba un resultado de búsqueda. turnos.laplata.gob.ar/faq dice 'Estamos preparando esta sección'. N° 5 no tiene email publicado. Nota: infraccionesba.gba.gob.ar/que-hago (provincial, general) indica para infracciones del sistema provincial: 'Puede descargar desde la web el formato de descargo que puede ser presentado en el juzgado presencialmente o por correo. 2) Puede realizar un descargo Web.'; no es específico de este juzgado y no se cargó en campos.",
@@ -2763,6 +2813,9 @@
               "horarios"
             ]
           }
+        ],
+        "contactos": [
+          "Correo del Juzgado N° 4 publicado por la Provincia: juzgadodefaltasnumero4@gmail.com (cuenta NO institucional)"
         ]
       },
       "sedes": [
@@ -2798,7 +2851,6 @@
       "partido": "06448",
       "presentacion": {
         "canales": [
-          "Correo electrónico: juezadefaltaslaprida@gmail.com (cuenta Gmail no institucional publicada en el sitio oficial)",
           "Presencial en la sede: Santamarina 1133 (tel. (02285) 420472 / 421963)"
         ],
         "observaciones": "La fuente es la estructura orgánica; no describe el procedimiento de descargo. El mail es @gmail.com (no institucional).",
@@ -2813,6 +2865,9 @@
               "canales"
             ]
           }
+        ],
+        "contactos": [
+          "Correo electrónico: juezadefaltaslaprida@gmail.com (cuenta Gmail no institucional publicada en el sitio oficial)"
         ]
       },
       "sedes": [
@@ -2840,8 +2895,7 @@
       "partido": "06455",
       "presentacion": {
         "canales": [
-          "Presencial: Av. Gral. Paz 588, Las Flores",
-          "Correo: juzgadodefaltas@lasflores.gob.ar"
+          "Presencial: Av. Gral. Paz 588, Las Flores"
         ],
         "horarios": "Lunes a Viernes de 7 a 14 hs",
         "observaciones": "CORRECCIÓN de presentacion_actual: 'Turnos tel. 440385 (publicación de 2020)' viene de una nota de mayo de 2020 (https://lasflores.gob.ar/dias-y-horarios-de-atencion-en-el-juzgado-de-faltas-municipal-y-omic/: 'atenderá con turnos previos a partir del 6 de mayo, de lunes a viernes de 10 a 12 hs ... comunicarse al 440385'), de época de pandemia y superada por la ficha vigente del área, que da horario 7 a 14 hs sin exigir turno. El teléfono 440385 coincide en ambas. No hay procedimiento de descargo publicado.",
@@ -2865,6 +2919,9 @@
               "canales"
             ]
           }
+        ],
+        "contactos": [
+          "Correo: juzgadodefaltas@lasflores.gob.ar"
         ]
       },
       "sedes": [
@@ -2916,7 +2973,7 @@
       "partido": "06466",
       "presentacion": {
         "canales": [
-          "Correo juzgadofaltaslezama@gmail.com (cuenta no institucional, publicada en el sitio oficial); presencial en Hipólito Yrigoyen 311, tel. (02242)-432694; mesa de entradas municipal mesaentrada@lezama.gov.ar (no es del juzgado)"
+          "Presencial en Hipólito Yrigoyen 311, tel. (02242)-432694"
         ],
         "horarios": "8:00 a 12:30 hs (sitio municipal); el listado provincial indica 08:00 a 13:00 hs",
         "observaciones": "CONTRADICCIÓN: domicilio (Hipólito Yrigoyen 311 en el sitio municipal vs Av. San Martín 309 en el listado provincial) y horario (8:00-12:30 vs 08:00-13:00). Prevalece el sitio municipal por ser la fuente propia. La página no dice expresamente que los descargos se reciban por mail.",
@@ -2940,6 +2997,9 @@
               "horarios"
             ]
           }
+        ],
+        "contactos": [
+          "Correo juzgadofaltaslezama@gmail.com (cuenta no institucional, publicada en el sitio oficial); presencial en Hipólito Yrigoyen 311, tel. (02242)-432694; mesa de entradas municipal mesaentrada@lezama.gov.ar (no es del juzgado)"
         ]
       },
       "sedes": [
@@ -3037,7 +3097,6 @@
       "partido": "06483",
       "presentacion": {
         "canales": [
-          "Correo electrónico: juzgadofaltas@lobos.gov.ar (publicado como contacto; la guía de licencias lo usa para consultar el estado de deuda)",
           "Presencial en oficinas administrativas: Balcarce 134 (tel. (+54 2227) 424 132)"
         ],
         "observaciones": "La carga previa presentaba el WhatsApp junto al mail como canal de presentación; la fuente solo lo acredita para consultas y libre deuda. Los datos son de consulta de deuda, no de descargo. No se cargan como canal de presentación los medios que la fuente ofrece para otro uso: WhatsApp 2227 612387, solo 'consultas y/o libre deudas' (no se lo presenta como canal de descargo)",
@@ -3060,6 +3119,9 @@
               "canales"
             ]
           }
+        ],
+        "contactos": [
+          "Correo electrónico: juzgadofaltas@lobos.gov.ar (publicado como contacto; la guía de licencias lo usa para consultar el estado de deuda)"
         ]
       },
       "sedes": [
@@ -3099,8 +3161,7 @@
       "partido": "06497",
       "presentacion": {
         "canales": [
-          "Presencial: San Martín 2050 (listado provincial; el sitio municipal no confirma el domicilio)",
-          "Trámite listado en el sitio municipal: 'Cobro de Multas (contravenciones) / Levantamiento de Causas (Juzgado de Faltas)' (no es un descargo)"
+          "Presencial: San Martín 2050 (listado provincial; el sitio municipal no confirma el domicilio)"
         ],
         "horarios": "7:15 a 13:00 hs (listado provincial)",
         "observaciones": "El organigrama (https://www.lujan.gob.ar/organigrama.php) solo nombra al titular del Juzgado de Faltas, sin contacto. El listado provincial no trae email ni teléfono para Luján. No hay procedimiento de descargo publicado.",
@@ -3124,6 +3185,9 @@
               "canales"
             ]
           }
+        ],
+        "contactos": [
+          "Trámite listado en el sitio municipal: 'Cobro de Multas (contravenciones) / Levantamiento de Causas (Juzgado de Faltas)' (no es un descargo)"
         ]
       },
       "sedes": [
@@ -3153,8 +3217,6 @@
       "partido": "06505",
       "presentacion": {
         "canales": [
-          "Correo electrónico juzgadodefaltas@magdalena.gob.ar",
-          "Oficina virtual (WhatsApp) 2221-41 7095",
           "Presencial: Goenaga 849, Magdalena"
         ],
         "observaciones": "Se confirma la presentación ya cargada. La página enumera 'Descargo por multas de tránsito' entre los trámites del Juzgado y da esas 'vías de contacto'; no detalla requisitos, horarios ni constancia, y dice 'No hay trámites asociados a esta área'. El sitio responde con curl en magdalena.gob.ar (sin www); WebFetch no resuelve ese host y www.magdalena.gob.ar no responde.",
@@ -3169,6 +3231,10 @@
               "canales"
             ]
           }
+        ],
+        "contactos": [
+          "Correo electrónico juzgadodefaltas@magdalena.gob.ar",
+          "Oficina virtual (WhatsApp) 2221-41 7095"
         ]
       },
       "sedes": [
@@ -3387,10 +3453,23 @@
       "partido": "06525",
       "presentacion": {
         "canales": [
-          "Mail faltas@marcospaz.gov.ar"
+          "Presencial en la sede del juzgado (Libertad 2232, Marcos Paz), según la Ley 13.927, art. 35, inc. g"
         ],
         "consulta": "2026-12-13",
-        "fuente": "https://www.marcospaz.gov.ar/municipio2/municipio-columna-1/%C3%A1reas-de-trabajo/item/116-justicia-de-faltas.html"
+        "fuente": "https://www.marcospaz.gov.ar/municipio2/municipio-columna-1/%C3%A1reas-de-trabajo/item/116-justicia-de-faltas.html",
+        "fuentes": [
+          {
+            "url": "https://normas.gba.gob.ar/documentos/62v1DFL6.html#:~:text=en%20el%20asiento%20del%20%C3%93rgano%20de%20Juzgamiento",
+            "consulta": "2026-12-13",
+            "texto": "en el asiento del Órgano de Juzgamiento o cuyo domicilio se transcribe en el acta y/o en el lugar y con las formas que establezca la reglamentación, presente el descargo que estime corresponder y ofrezca la prueba de su derecho, pudiendo ser asistido por un letrado",
+            "respalda": [
+              "canales"
+            ]
+          }
+        ],
+        "contactos": [
+          "Mail faltas@marcospaz.gov.ar"
+        ]
       },
       "sedes": [
         {
@@ -3531,9 +3610,7 @@
       "partido": "06560",
       "presentacion": {
         "canales": [
-          "Presencial en el Juzgado de Faltas, Asmitia 998, Moreno Centro ('Gestiones: Descargo de actas viales, audiencias y oficios de liberación')",
-          "Turno web 'JUZGADO DE FALTAS: Solicitar Turno' en https://turnos.moreno.gob.ar/ (sede indicada: Dr. E. Asconapé 51)",
-          "Correo jfaltasmoreno@gmail.com y WhatsApp 5491123077089 (listado provincial; cuenta no institucional)"
+          "Presencial en el Juzgado de Faltas, Asmitia 998, Moreno Centro ('Gestiones: Descargo de actas viales, audiencias y oficios de liberación')"
         ],
         "horarios": "Lunes a viernes de 08:00 a 14:00 hs",
         "observaciones": "CONTRADICCIÓN de domicilio entre tres fuentes oficiales: Asmitia 998 (moreno.gob.ar/transito.php), Dr. E. Asconapé 51 (turnero) y Asconape 234 (listado provincial). Confirmar con el juzgado antes de indicar sede. El Código de Faltas (Ordenanza 5640/16) está en moreno.gob.ar/docs pero no se leyó el procedimiento.",
@@ -3566,6 +3643,10 @@
               "horarios"
             ]
           }
+        ],
+        "contactos": [
+          "Turno web 'JUZGADO DE FALTAS: Solicitar Turno' en https://turnos.moreno.gob.ar/ (sede indicada: Dr. E. Asconapé 51)",
+          "Correo jfaltasmoreno@gmail.com y WhatsApp 5491123077089 (listado provincial; cuenta no institucional)"
         ]
       },
       "sedes": [
@@ -3595,8 +3676,7 @@
       "partido": "06568",
       "presentacion": {
         "canales": [
-          "Presencial en el Tribunal de Faltas, Martín Irigoyen 518, 1° piso, Castelar",
-          "Correo: justiciadefaltas@moron.gob.ar y fotomultas@moron.gob.ar (este último publicado por la Provincia); teléfonos 4489-4039 / 4041"
+          "Presencial en el Tribunal de Faltas, Martín Irigoyen 518, 1° piso, Castelar"
         ],
         "horarios": "08:30 a 13:30 hs",
         "observaciones": "apps.moron.gob.ar/Jdf_infracciones es solo consulta de infracciones. Nota: infraccionesba.gba.gob.ar/que-hago (provincial, general) indica para infracciones del sistema provincial: 'Puede descargar desde la web el formato de descargo que puede ser presentado en el juzgado presencialmente o por correo. 2) Puede realizar un descargo Web.'; no es específico de este juzgado y no se cargó en campos.",
@@ -3628,6 +3708,9 @@
               "canales"
             ]
           }
+        ],
+        "contactos": [
+          "Correo: justiciadefaltas@moron.gob.ar y fotomultas@moron.gob.ar (este último publicado por la Provincia); teléfonos 4489-4039 / 4041"
         ]
       },
       "sedes": [
@@ -3703,8 +3786,7 @@
       "presentacion": {
         "canales": [
           "Presencial: Juzgado de Faltas Nº 1, Av. 59 Nº 2432 entre 54 y 56, planta alta (comparte edificio con el Juzgado de Faltas Nº 2)",
-          "Actas de estacionamiento medido: pasados los 4 días hábiles de pago voluntario, presentarse en el Juzgado de Faltas",
-          "Atención al Vecino: línea 147 / (02262) 44 8000"
+          "Actas de estacionamiento medido: pasados los 4 días hábiles de pago voluntario, presentarse en el Juzgado de Faltas"
         ],
         "observaciones": "La nota de la nueva sede es del 14/04/2025. La página del SEM da 'Av. 59 2932 1° Piso - Centro de 8:00 a 15:00 hs' como dirección y horario del SEM (estacionamiento medido), no del juzgado, por lo que no se carga como horario del juzgado. Una nota de fotomulta (https://necochea.gov.ar/fotomulta-comenzaron-los-operativos-de-fiscalizacion-de-velocidades/) dice que el descargo de fotomultas se hace en un juzgado de Mar del Plata; la nota no tiene fecha confiable y puede estar desactualizada, no se carga. Hay dos juzgados (Nº 1 y Nº 2): el sitio no dice cuál recibe cada trámite.",
         "fuente": "https://necochea.gov.ar/el-juzgado-de-faltas-no-1-ya-funciona-en-su-nueva-oficina-de-av-59-entre-54-y-56/",
@@ -3726,6 +3808,9 @@
               "canales"
             ]
           }
+        ],
+        "contactos": [
+          "Atención al Vecino: línea 147 / (02262) 44 8000"
         ]
       },
       "sedes": [
@@ -3806,10 +3891,8 @@
       "presentacion": {
         "canales": [
           "Presencial en el Juzgado de Faltas: el sitio indica 'San Martín 2522' para presentar el descargo y 'Coronel Suárez 2843' como dirección de contacto",
-          "Correo electrónico: juzgadodefaltas@olavarria.gov.ar",
           "Carta/correo postal: San Martín 2522, CP 7400, Olavarría",
-          "Descargo web en infraccionesba.gba.gob.ar y luego avisar al Juzgado por mail con DNI, dominio y número de causa (plazo de respuesta: 10 días hábiles)",
-          "Correo de fotomultas publicado por la Provincia: fotomultas@olavarria.gov.ar; teléfono 2284 414428; 0800-222-0024 si la causa no tramita en este juzgado"
+          "Descargo web en infraccionesba.gba.gob.ar y luego avisar al Juzgado por mail con DNI, dominio y número de causa (plazo de respuesta: 10 días hábiles)"
         ],
         "horarios": "Gobierno Abierto: lunes a viernes de 7 a 13 hs. Listado provincial: 08:00 a 12:00 hs",
         "requisitos": [
@@ -3910,6 +3993,10 @@
               "canales"
             ]
           }
+        ],
+        "contactos": [
+          "Correo electrónico: juzgadodefaltas@olavarria.gov.ar",
+          "Correo de fotomultas publicado por la Provincia: fotomultas@olavarria.gov.ar; teléfono 2284 414428; 0800-222-0024 si la causa no tramita en este juzgado"
         ]
       },
       "sedes": [
@@ -4030,8 +4117,7 @@
       "partido": "06623",
       "presentacion": {
         "canales": [
-          "Presencial: Tucumán 275 (listado provincial)",
-          "Correo: fotomultas@pergamino.gob.ar (listado provincial)"
+          "Presencial: Tucumán 275 (listado provincial)"
         ],
         "horarios": "07:30 a 13:00 hs (listado provincial)",
         "observaciones": "El sitio pergamino.gob.ar ahora redirige (301) a pergamino.ar, host NO .gob.ar/.gov.ar, y las URLs /juzgado-de-faltas/ y /juzgado-de-faltas-1/ devuelven 404; por la regla de fuentes solo se usa el listado provincial. Un resultado de WebSearch citaba una ficha antigua con 'Tucumán 260' y otros teléfonos, que no se pudo abrir y no se usa (el listado dice Tucumán 275).",
@@ -4047,6 +4133,9 @@
               "horarios"
             ]
           }
+        ],
+        "contactos": [
+          "Correo: fotomultas@pergamino.gob.ar (listado provincial)"
         ]
       },
       "sedes": [
@@ -4076,7 +4165,7 @@
       "partido": "06630",
       "presentacion": {
         "canales": [
-          "Correo juzgadodefaltaspila@gmail.com (cuenta no institucional, publicada en el listado oficial provincial); presencial en Calle 9 270; tel. (02241) 15 40-9552"
+          "Presencial en Calle 9 270"
         ],
         "horarios": "08:00 a 13:00 hs (listado provincial)",
         "observaciones": "La búsqueda web devolvió https://pila.gob.ar/juzgado-de-faltas/ (con otra dirección, Máxima Planes de Casco 240, y horario 7 a 13) pero esa URL responde 404 hoy (también /contacto/), así que no se carga: posible contradicción de domicilio/horario no verificable. La fuente provincial solo publica contacto, no dice expresamente que reciba descargos.",
@@ -4092,6 +4181,9 @@
               "horarios"
             ]
           }
+        ],
+        "contactos": [
+          "Correo juzgadodefaltaspila@gmail.com (cuenta no institucional, publicada en el listado oficial provincial); presencial en Calle 9 270; tel. (02241) 15 40-9552"
         ]
       },
       "sedes": [
@@ -4595,7 +4687,7 @@
       "partido": "06714",
       "presentacion": {
         "canales": [
-          "Correo juzgadofaltassalto@gmail.com (cuenta no institucional, publicada en el listado oficial provincial); presencial en Bartolome Mitre 486; tel. 02474425232"
+          "Presencial en Bartolome Mitre 486"
         ],
         "horarios": "07:00 a 13:00 hs (listado provincial)",
         "observaciones": "salto.gob.ar y transito.salto.gob.ar (Dirección de Tránsito, tel. (02474) 422103) no publican el procedimiento de descargo del juzgado. La fuente provincial solo publica contacto, no dice expresamente que reciba descargos.",
@@ -4611,6 +4703,9 @@
               "horarios"
             ]
           }
+        ],
+        "contactos": [
+          "Correo juzgadofaltassalto@gmail.com (cuenta no institucional, publicada en el listado oficial provincial); presencial en Bartolome Mitre 486; tel. 02474425232"
         ]
       },
       "sedes": [
@@ -4652,9 +4747,7 @@
       "partido": "06728",
       "presentacion": {
         "canales": [
-          "Presencial en el Juzgado de Faltas, San Martín 888, San Andrés de Giles (el sitio municipal); el listado provincial dice San Martín y Alsina",
-          "Correo: juzgado_faltas@sanandresdegiles.gob.ar; teléfono (02325) 443281",
-          "Correo del Juzgado Municipal de Faltas en la página de autoridades: sagjuzgadodefaltas@gmail.com (cuenta NO institucional)"
+          "Presencial en el Juzgado de Faltas, San Martín 888, San Andrés de Giles (el sitio municipal); el listado provincial dice San Martín y Alsina"
         ],
         "horarios": "8:00 a 14:00 hs",
         "observaciones": "Contradicción de domicilio entre el sitio municipal (San Martín 888) y el listado provincial (San Martín y Alsina). El municipio solo publica datos de contacto. Nota: infraccionesba.gba.gob.ar/que-hago (provincial, general) indica para infracciones del sistema provincial: 'Puede descargar desde la web el formato de descargo que puede ser presentado en el juzgado presencialmente o por correo. 2) Puede realizar un descargo Web.'; no es específico de este juzgado y no se cargó en campos.",
@@ -4685,6 +4778,10 @@
               "horarios"
             ]
           }
+        ],
+        "contactos": [
+          "Correo: juzgado_faltas@sanandresdegiles.gob.ar; teléfono (02325) 443281",
+          "Correo del Juzgado Municipal de Faltas en la página de autoridades: sagjuzgadodefaltas@gmail.com (cuenta NO institucional)"
         ]
       },
       "sedes": [
@@ -4714,7 +4811,6 @@
       "partido": "06735",
       "presentacion": {
         "canales": [
-          "Correo electrónico: JUZGADODEFALTAS2ARECO@GMAIL.COM (cuenta Gmail no institucional, publicada por la Provincia)",
           "Presencial en la sede: Matheu 362"
         ],
         "horarios": "08:00 a 12:00 hs.",
@@ -4731,6 +4827,9 @@
               "horarios"
             ]
           }
+        ],
+        "contactos": [
+          "Correo electrónico: JUZGADODEFALTAS2ARECO@GMAIL.COM (cuenta Gmail no institucional, publicada por la Provincia)"
         ]
       },
       "sedes": [
@@ -4772,8 +4871,7 @@
       "partido": "06749",
       "presentacion": {
         "canales": [
-          "Presencial: Centro Municipal de Tránsito y Gestión, Colectora Reguera 1447 (al lado del Cuartel de Bomberos)",
-          "Correo: tfaltas@sanfernando.gov.ar"
+          "Presencial: Centro Municipal de Tránsito y Gestión, Colectora Reguera 1447 (al lado del Cuartel de Bomberos)"
         ],
         "horarios": "Lunes a viernes de 7:30 a 12:30 hs",
         "requisitos": [
@@ -4816,6 +4914,9 @@
               "requisitos"
             ]
           }
+        ],
+        "contactos": [
+          "Correo: tfaltas@sanfernando.gov.ar"
         ]
       },
       "sedes": [
@@ -4844,10 +4945,7 @@
       "presentacion": {
         "canales": [
           "Descargos de fotomultas: infracciones@sanisidro.gob.ar (Juzgado de Faltas Nro. 1)",
-          "Pago voluntario del 50%: infraccionespv@sanisidro.gob.ar (no es descargo)",
-          "Juzgado de Faltas Nro. 2: mesatribunal2@sanisidro.gob.ar, tel. 4512-3052",
-          "Presencial: 3 de Febrero 510, San Isidro",
-          "Infracciones provinciales: reclamos por el enlace 'Infracciones Provinciales: Para reclamos de infracciones provinciales Ingrese acá' de la página"
+          "Presencial: 3 de Febrero 510, San Isidro"
         ],
         "horarios": "Lunes a viernes de 8:30 a 13:30 hs",
         "observaciones": "El listado provincial (infraccionesba.gba.gob.ar/ubicacion-juzgado) indica 09:00 a 13:00 hs y solo el correo infraccionesPV@sanisidro.gob.ar (Pagos Voluntarios): contradicción de horario; prevalece el sitio municipal. La página no indica un canal específico para descargos de tránsito municipal no fotomulta; el correo de descargos es para fotomultas (códigos 147 y 105). La noticia de turnos online ya no existe (404).",
@@ -4863,6 +4961,11 @@
               "horarios"
             ]
           }
+        ],
+        "contactos": [
+          "Pago voluntario del 50%: infraccionespv@sanisidro.gob.ar (no es descargo)",
+          "Juzgado de Faltas Nro. 2: mesatribunal2@sanisidro.gob.ar, tel. 4512-3052",
+          "Infracciones provinciales: reclamos por el enlace 'Infracciones Provinciales: Para reclamos de infracciones provinciales Ingrese acá' de la página"
         ]
       },
       "sedes": [
@@ -4892,8 +4995,7 @@
       "partido": "06760",
       "presentacion": {
         "canales": [
-          "Presencial en el Juzgado de Faltas, Sarmiento 1513, 1° piso, San Miguel, 'sin turno previo'",
-          "Correo: juzgadodefaltas@msm.gov.ar; teléfono 6091-7100 int. 6142"
+          "Presencial en el Juzgado de Faltas, Sarmiento 1513, 1° piso, San Miguel, 'sin turno previo'"
         ],
         "horarios": "Lunes a viernes de 8 a 14 hs, sin turno previo (guía de trámites); otra página del municipio dice lunes a sábados de 8:00 a 14:00 hs",
         "observaciones": "IMPORTANTE: las fichas de msm.gov.ar describen actas por ordenanzas municipales (comercio, obras públicas y particulares, arbolado, nocturnidad, etc.), no tránsito; el listado provincial asigna a este juzgado ('Municipal de Faltas N° 4', Sarmiento 1513) el domicilio y horario 8:00 a 14:00. Aplicar los requisitos a tránsito sería inferencia. Contradicción de horario: lunes a sábados vs lunes a viernes. Otro mail con distinta capitalización en la ficha: JuzgadodeFaltas@msm.gov.ar. Los requisitos o adjuntos de esa página no se cargan porque la fuente no los vincula con el descargo de tránsito.",
@@ -4943,6 +5045,9 @@
               "constancia"
             ]
           }
+        ],
+        "contactos": [
+          "Correo: juzgadodefaltas@msm.gov.ar; teléfono 6091-7100 int. 6142"
         ]
       },
       "sedes": [
@@ -4972,7 +5077,6 @@
       "partido": "06763",
       "presentacion": {
         "canales": [
-          "Correo electrónico: juzgadofaltassannicolas@sannicolas.gob.ar (contacto de los trámites del Juzgado)",
           "Presencial en la sede: Av. Pte. Illia 1130 (tel. (+54) 336-4489100)"
         ],
         "horarios": "De lunes a viernes de 07:00 a 14:30 (sábados y domingos de 11:00 a 16:00 según el trámite de recuperación de vehículo)",
@@ -5007,6 +5111,9 @@
               "horarios"
             ]
           }
+        ],
+        "contactos": [
+          "Correo electrónico: juzgadofaltassannicolas@sannicolas.gob.ar (contacto de los trámites del Juzgado)"
         ]
       },
       "sedes": [
@@ -5183,8 +5290,7 @@
       "partido": "06805",
       "presentacion": {
         "canales": [
-          "Presencial en la Subsecretaría de Faltas, Av. Larralde 2257, Tigre",
-          "WhatsApp 11 2747-4852; correo subsecretariadefaltas@tigre.gob.ar (publicado en el listado provincial); teléfono 4512-4250"
+          "Presencial en la Subsecretaría de Faltas, Av. Larralde 2257, Tigre"
         ],
         "horarios": "De lunes a viernes de 8 a 14 hs",
         "observaciones": "La página tigre.gob.ar/tramites/faltas no dice 'descargo': describe 'atención y juzgamiento' de infracciones de tránsito y lista horarios, quiénes pueden presentarse y documentación en un bloque que sigue al curso de reeducación vial, por lo que la documentación podría aplicar a ese bloque. El WhatsApp aparece en el mismo bloque. Los requisitos o adjuntos de esa página no se cargan porque la fuente no los vincula con el descargo de tránsito.",
@@ -5226,6 +5332,9 @@
               "horarios"
             ]
           }
+        ],
+        "contactos": [
+          "WhatsApp 11 2747-4852; correo subsecretariadefaltas@tigre.gob.ar (publicado en el listado provincial); teléfono 4512-4250"
         ]
       },
       "sedes": [
@@ -5615,9 +5724,7 @@
       "partido": "06882",
       "presentacion": {
         "canales": [
-          "Presencial: Juzgados de Faltas Nº 1 y Nº 2, Bolívar 756 (sitio municipal) / Bolívar 750 (listado provincial)",
-          "Correo Juzgado de Faltas Nº 2: faltas2@zarate.gob.ar",
-          "Correo Juzgado de Faltas Nº 1: faltas@zarate.gob.ar"
+          "Presencial: Juzgados de Faltas Nº 1 y Nº 2, Bolívar 756 (sitio municipal) / Bolívar 750 (listado provincial)"
         ],
         "horarios": "7:00 a 14:00 hs (listado provincial)",
         "observaciones": "Contradicción de domicilio: Bolívar 756 (sitio municipal) vs Bolívar 750 (listado provincial). En /areas-de-gestion/ los nombres de los jueces aparecen antes del título de cada área (Ojeda N°1, Graciarena N°2), mientras el listado provincial pone a Florencia Robiano en Nº 2: posible desactualización de alguna de las dos fuentes. Sin procedimiento de descargo publicado; el 'descargo' del portal portal.zarate.gob.ar es por mala atención, no por infracciones.",
@@ -5649,6 +5756,10 @@
               "horarios"
             ]
           }
+        ],
+        "contactos": [
+          "Correo Juzgado de Faltas Nº 2: faltas2@zarate.gob.ar",
+          "Correo Juzgado de Faltas Nº 1: faltas@zarate.gob.ar"
         ]
       },
       "sedes": [

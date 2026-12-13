@@ -4,7 +4,7 @@ from .territories import catalog, select
 
 FIELDS = ("canales", "requisitos", "firma", "adjuntos", "formatos", "horarios", "constancia")
 # Avisos del órgano que la persona debe conocer antes de elegir la vía (por ejemplo, la pérdida de un descuento).
-NOTES = ("advertencia", "observaciones")
+NOTES = ("advertencia", "observaciones", "contactos")
 NOTICE = "El asistente no envía ni presenta el escrito. La presentación la hace la persona por el canal indicado."
 
 
