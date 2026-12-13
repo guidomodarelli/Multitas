@@ -65,7 +65,7 @@ def main():
     parser = argparse.ArgumentParser(description="Verificar rutas del clon o de los datos privados.")
     parser.add_argument("--datos", action="store_true")
     options = parser.parse_args()
-    if options.datos or (PROJECT_ROOT / "instalacion.json").is_file():
+    if options.datos:
         issues = validate_data(workspace())
         if issues:
             print(f"Hay {len(issues)} problemas en las rutas privadas. Revisá nombres y longitudes.")

@@ -59,7 +59,7 @@ def check_reopening(program, space, archive, record):
 if __name__ == "__main__":
     program = Path.cwd().resolve()
     profile = Path.home()
-    space = Workspace(profile / ".margen/datos")
+    space = Workspace(profile / ".multitas/datos")
     if not (program / ".agents/proyecto.json").is_file() or not (profile / "perfil-sintetico").is_file():
         raise RuntimeError("El ensayo necesita una copia ZIP y un perfil descartable.")
     record = profile / "prueba.json"

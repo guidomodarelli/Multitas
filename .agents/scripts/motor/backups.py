@@ -382,7 +382,7 @@ def revert(program):
             migration = settings.pop("historial_migrado", {})
             if migration.get("destino") == str(current.root):
                 transfer_history(current, prior, migration["anterior"])
-            if prior.root == program.resolve() and not (program / "instalacion.json").exists():
+            if prior.root == program.resolve():
                 config.unlink()
             else:
                 settings.pop("datos_anteriores")

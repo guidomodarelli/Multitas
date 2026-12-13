@@ -40,7 +40,7 @@ def formal_check(path):
     """Los escritos anteriores al contrato territorial conservan su control original."""
     analysis = path.with_name(ANALYSIS)
     fields = read_front_matter(analysis) if analysis.is_file() else {}
-    if CONTRACT_KEYS & fields.keys() or (PROJECT_ROOT / "instalacion.json").exists():
+    if CONTRACT_KEYS & fields.keys():
         modules = catalog()
         decision = select(modules, fields)
         if not decision.available:

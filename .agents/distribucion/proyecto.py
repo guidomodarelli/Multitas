@@ -16,7 +16,7 @@ from motor.constants import PROGRAM, ENGINE_VERSION
 from motor.storage import PROJECT_RECEIPT, digest, inside
 from motor.territories import catalog
 
-VERSION = "2.0.2"
+VERSION = "2.1.0"
 INVENTORY = HERE / "proyecto.json"
 # Los PDF de las guías para el cliente se versionan ya generados; su texto de origen es el .md vecino.
 BINARY_GUIDE_SUFFIX = ".pdf"
@@ -51,7 +51,7 @@ def build_project(destination, key, program=PROGRAM):
     if destination.is_relative_to(program.resolve()):
         raise ValueError("La entrega debe quedar fuera del repositorio.")
     files = dict(resources(program))
-    name = f"Margen-{VERSION}"
+    name = f"Multitas-{VERSION}"
     receipt = {
         "version": VERSION, "motor": ENGINE_VERSION,
         "modulos": {name: item["version"] for name, item in catalog(program / ".agents").items()},

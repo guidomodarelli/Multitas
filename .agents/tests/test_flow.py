@@ -8,16 +8,17 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from soporte import load_script, require_modules
+from soporte import PROJECT_ROOT, load_script, require_modules
 
 require_modules("pymupdf", "lxml", "docx", "cryptography", "markdown")
 
 from acta_sintetica import generate_fixture
 from expediente import CASE, create_case
+from motor.constants import PRIVATE
 from motor.storage import read_json, write_json
 from recorrido import exercise_chat_commands
 
-compiler = load_script(".agents/distribucion/compilar.py", "compilador_flujo")
+project = load_script(".agents/distribucion/proyecto.py", "proyecto_flujo")
 
 
 class IntegratedFlow(unittest.TestCase):
@@ -25,15 +26,15 @@ class IntegratedFlow(unittest.TestCase):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         root = Path(directory.name).resolve()
-        self.program = root / "versiones/1.6.1"
+        # Copia con los mismos recursos que el ZIP y datos privados fuera del programa.
+        self.program = root / "Multitas"
         self.data = root / "datos"
         (self.data / "juzgados").mkdir(parents=True)
-        for name, content in compiler.approved_files():
+        for name, content in project.resources(PROJECT_ROOT):
             path = self.program / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(content)
-        write_json(self.program / "instalacion.json", {"version": "1.6.1"})
-        write_json(root / "configuracion.json", {"datos": str(self.data)})
+        write_json(self.program / PRIVATE / "configuracion.json", {"datos": str(self.data)})
         self.interpreter = Path(sys.executable)
         if self.interpreter.parent.name == "runtime" and any(self.interpreter.parent.glob("python*._pth")):
             # La distribución embebida de Windows importa desde rutas relativas al intérprete.

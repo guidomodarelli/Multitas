@@ -35,7 +35,7 @@ def label(text, style, color):
 def maintenance(operation, stream=None, environment=None):
     stream = stream or sys.stderr
     color = color_supported(stream, os.environ if environment is None else environment)
-    print(label(f"Margen · {operation}", ACCENT, color), file=stream)
+    print(label(f"Multitas · {operation}", ACCENT, color), file=stream)
     print("[1/2] Verificar la contraseña privada", file=stream)
     password = getpass("Contraseña del respaldo: ")
     if operation != "restaurar" and getpass("Repetí la contraseña: ") != password:

@@ -29,17 +29,6 @@ jobs:
             !/.agents/materiales/
             !/.agents/archivo/
             /.claude/skills/
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-        with:
-          path: anterior
-          ref: 420bb01c06ac051279125975b56288cda74fcfc6
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /.agents/
-            !/.agents/materiales/
-            !/.agents/archivo/
-            /.claude/skills/
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.13'
@@ -53,7 +42,6 @@ jobs:
             export OPENSSL_STATIC=1
           fi
           python -m pip install -q cryptography==51.0.1
-          test ! -e anterior/juzgados && test ! -e anterior/.agents/materiales || exit 1
           python .agents/tests/entregas_zip.py
       - name: Preparar el proyecto en Windows
         if: runner.os == 'Windows'
@@ -62,16 +50,14 @@ jobs:
           $env:USERPROFILE = $env:ZIP_PROFILE
           $env:HOME = $env:ZIP_PROFILE
           foreach ($folder in 'Primer proyecto', 'Segunda copia') {
-            $version = if ($folder -eq 'Primer proyecto') { $env:ZIP_PREVIOUS } else { $env:ZIP_PROJECT }
-            Push-Location (Join-Path $env:RUNNER_TEMP "$folder/$version")
+            Push-Location (Join-Path $env:RUNNER_TEMP "$folder/$env:ZIP_PROJECT")
+            $policy = Get-ExecutionPolicy
+            cmd.exe /d /c .agents\scripts\preparar.cmd
+            if ($LASTEXITCODE -ne 0) { throw "Falló la preparación de $folder." }
+            if ((Get-ExecutionPolicy) -ne $policy) { throw 'Cambió la directiva de PowerShell.' }
             if ($folder -eq 'Primer proyecto') {
-              & .\.agents\scripts\preparar.ps1
               & .\.venv\Scripts\python.exe -B "$env:GITHUB_WORKSPACE/.agents/tests/ensayo_zip.py"
             } else {
-              $policy = Get-ExecutionPolicy
-              cmd.exe /d /c .agents\scripts\preparar.cmd
-              if ($LASTEXITCODE -ne 0) { throw 'Falló la preparación de la carpeta nueva.' }
-              if ((Get-ExecutionPolicy) -ne $policy) { throw 'Cambió la directiva de PowerShell.' }
               & .\.venv\Scripts\python.exe -I -B .agents/scripts/biblioteca_windows.py
               if ($LASTEXITCODE -ne 0) { throw 'No se pudo repetir la preparación de la biblioteca local.' }
               & .\.venv\Scripts\python.exe -B "$env:GITHUB_WORKSPACE/.agents/tests/ensayo_zip.py" --reabrir
@@ -89,9 +75,7 @@ jobs:
           export RUSTUP_HOME="$HOME/.rustup" CARGO_HOME="$HOME/.cargo"
           export HOME="$ZIP_PROFILE"
           for folder in "Primer proyecto" "Segunda copia"; do
-            version="$ZIP_PROJECT"
-            if [[ "$folder" = "Primer proyecto" ]]; then version="$ZIP_PREVIOUS"; fi
-            cd "$RUNNER_TEMP/$folder/$version"
+            cd "$RUNNER_TEMP/$folder/$ZIP_PROJECT"
             bash .agents/scripts/preparar.sh
             if [[ "$folder" = "Primer proyecto" ]]; then
               .venv/bin/python -B "$GITHUB_WORKSPACE/.agents/tests/ensayo_zip.py"

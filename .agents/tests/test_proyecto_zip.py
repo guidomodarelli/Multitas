@@ -109,7 +109,7 @@ class ProjectZipTest(unittest.TestCase):
         self.assertNotEqual(attempt.returncode, 0)
         self.assertIn(b"otra prepara", attempt.stderr.lower())
         self.assertFalse((self.program / ".venv").exists())
-        self.assertFalse((self.profile / ".margen").exists())
+        self.assertFalse((self.profile / ".multitas").exists())
 
     @unittest.skipUnless(sys.platform == "linux" and shutil.which("flock") and shutil.which("sha256sum"),
                          "Entorno mínimo de Linux con util-linux y coreutils")
@@ -129,7 +129,7 @@ class ProjectZipTest(unittest.TestCase):
 
     def test_diagnostic_waits_for_active_writer_and_does_not_remove_lock(self):
         self.prepare(self.program)
-        root = self.profile / ".margen"
+        root = self.profile / ".multitas"
         lock = root / "datos/.privado/escritura.lock"
         original = lock.stat()
         with exclusive(lock):
@@ -162,33 +162,25 @@ class ProjectZipTest(unittest.TestCase):
             process.kill()
         process.communicate()
 
-    def test_detects_previous_installation_without_importing_or_modifying_it(self):
-        base = self.profile / ("Library/Application Support" if sys.platform == "darwin" else ".local/share")
-        if os.name == "nt":
-            base = self.profile / "AppData/Local"
-        previous = base / "Margen/configuracion.json"
-        previous.parent.mkdir(parents=True)
-        previous.write_bytes(b"original")
-        environment = dict(os.environ, HOME=str(self.profile), USERPROFILE=str(self.profile), LOCALAPPDATA=str(base))
+    def test_diagnostic_reports_manual_delivery_without_exposing_the_profile(self):
+        environment = dict(os.environ, HOME=str(self.profile), USERPROFILE=str(self.profile))
         result = subprocess.check_output(
             [sys.executable, "-B", ".agents/scripts/comprobar.py"], cwd=self.program, env=environment, timeout=40,
         )
         info = json.loads(result)
-        self.assertTrue(info["instalacion_anterior"])
         self.assertIsNone(info["ultima_consulta"])
-        self.assertEqual(previous.read_bytes(), b"original")
+        self.assertNotIn("instalacion_anterior", info)
         self.assertNotIn(str(self.profile), result.decode())
-        self.assertFalse(any((self.profile / ".margen/datos/juzgados").iterdir()))
+        self.assertFalse(any((self.profile / ".multitas/datos/juzgados").iterdir()))
 
     def test_only_clean_project_without_application_or_development_files(self):
         files = {path.relative_to(self.program).as_posix() for path in self.program.rglob("*") if path.is_file()}
         self.assertTrue({"AGENTS.md", "CLAUDE.md", "EMPEZA-ACA.md"} <= files)
         for name in files:
             self.assertNotIn(name.split("/")[0], {".git", ".github", "runtime", ".privado", "juzgados", ".venv"})
-            self.assertFalse(name.endswith((".exe", ".dll", ".go", ".margen", ".docx", ".key", ".ps1")))
+            self.assertFalse(name.endswith((".exe", ".dll", ".go", ".docx", ".key", ".ps1")))
             self.assertFalse(name.endswith(".pdf") and not name.startswith("guias/"))
-            self.assertFalse(name.startswith((".agents/hooks/", ".agents/escritorio/", ".agents/tests/")))
-        self.assertNotIn(".agents/scripts/escritorio.py", files)
+            self.assertFalse(name.startswith((".agents/hooks/", ".agents/tests/")))
         second = project.build_project(self.root / "repeticion", self.key)
         self.assertEqual(digest(self.archive), digest(second))
 
@@ -233,7 +225,7 @@ class ProjectZipTest(unittest.TestCase):
 
     def test_reopen_from_fresh_copy_preserves_files_and_missing_storage_is_not_recreated(self):
         self.prepare(self.program)
-        data = self.profile / ".margen/datos"
+        data = self.profile / ".multitas/datos"
         original = data / "juzgados/prueba.pdf"
         original.write_bytes(b"original")
         other = self.extract("Otra copia")
@@ -248,7 +240,7 @@ class ProjectZipTest(unittest.TestCase):
         from motor.storage import Workspace
 
         self.prepare(self.program)
-        data = self.profile / ".margen/datos"
+        data = self.profile / ".multitas/datos"
         (data / "juzgados/original.pdf").write_bytes(b"ensayo")
         archive = self.root / "respaldo"
         destination = self.root / "recuperado"
@@ -277,11 +269,11 @@ class ProjectZipTest(unittest.TestCase):
     def test_tampering_stops_before_data_creation(self):
         (self.program / "AGENTS.md").write_text("alterado", encoding="utf-8")
         self.prepare(self.program, False)
-        self.assertFalse((self.profile / ".margen").exists())
+        self.assertFalse((self.profile / ".multitas").exists())
         other = self.extract("otra")
         (other / ".agents/firma.ed25519").write_bytes(bytes(64))
         self.prepare(other, False)
-        self.assertFalse((self.profile / ".margen").exists())
+        self.assertFalse((self.profile / ".multitas").exists())
 
 
 if __name__ == "__main__":

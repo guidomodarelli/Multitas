@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from soporte import PROJECT_ROOT
+from soporte import PROJECT_ROOT, load_script
 
 
 @unittest.skipUnless(shutil.which("git"), "El producto distribuido funciona sin Git.")
@@ -50,3 +50,30 @@ class VersioningTest(unittest.TestCase):
             )
             paths = result.stdout.decode("utf-8").removesuffix("\0").split("\0")
             self.assertCountEqual(paths, ignored)
+
+
+class AuthorizedOriginTest(unittest.TestCase):
+    """El versionado publica solo en el repositorio `Multitas`."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.versioning = load_script(".agents/scripts/versionar_cambios.py", "versionar_cambios")
+
+    def test_accepts_the_repository_over_ssh_and_https(self):
+        for url in (
+            "git@github.com:guidomodarelli/Multitas.git",
+            "ssh://git@github.com/guidomodarelli/Multitas.git",
+            "https://github.com/guidomodarelli/Multitas",
+        ):
+            with self.subTest(url=url):
+                self.assertTrue(self.versioning.is_authorized_origin([url]))
+
+    def test_rejects_previous_name_foreign_or_multiple_origins(self):
+        for urls in (
+            ["https://github.com/guidomodarelli/Redaccion-de-actas.git"],
+            ["git@github.com:otra-cuenta/Multitas.git"],
+            ["git@github.com:guidomodarelli/Multitas.git", "https://github.com/guidomodarelli/Multitas"],
+            [],
+        ):
+            with self.subTest(urls=urls):
+                self.assertFalse(self.versioning.is_authorized_origin(urls))
