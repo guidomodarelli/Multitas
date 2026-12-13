@@ -2,6 +2,8 @@
 # original y el repositorio es privado. Los PDF generados a partir de un .md no se versionan: se regeneran.
 *.pdf
 !juzgados/**/*.pdf
+# Guías PDF para el cliente: se entregan dentro del ZIP, con su huella en proyecto.json.
+!.agents/distribucion/guias/*.pdf
 juzgados/**/descargo.pdf
 juzgados/**/analisis.pdf
 .venv/

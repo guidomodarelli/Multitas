@@ -5,7 +5,7 @@
   },
   ".agents/novedades.md": {
     "origen": ".agents/distribucion/cliente/novedades.md",
-    "sha256": "fd2e8a09452ec88ecb7ae6e768699ee68c884affd37ff4e74cc68419a1077411"
+    "sha256": "43a9b439533ba00491ae4bbbc42c59ac60e43099ad5ac470582f7d3e0acc0d46"
   },
   ".agents/requisitos.txt": {
     "origen": ".agents/distribucion/requisitos.txt",
@@ -269,7 +269,7 @@
   },
   "AGENTS.md": {
     "origen": ".agents/distribucion/cliente/inicio.md",
-    "sha256": "379a96494821f43d5dd68259f20018fce296c016c44fb0168bd579b29cf0bb74"
+    "sha256": "fb47dff03ee62e3a10864337beada919e63ab8f71a87088ba93ce022c3f01ff2"
   },
   "CLAUDE.md": {
     "origen": ".agents/distribucion/cliente/claude.md",
@@ -277,6 +277,18 @@
   },
   "EMPEZA-ACA.md": {
     "origen": ".agents/distribucion/cliente/EMPEZA-ACA.md",
-    "sha256": "2c799084faba590d401878b2efd39b142e4fbf357eb32178c1da22618133d608"
+    "sha256": "5183e04774f89d643f6656159fde213ed03c8338d62c3487d5337f9766419dac"
+  },
+  "guias/guia-de-fotomultas.pdf": {
+    "origen": ".agents/distribucion/guias/guia-de-fotomultas.pdf",
+    "sha256": "19c036811ff4ac59d4d068ff25d1146d5f1ac67cd14ff2e9f2ab04cb3d9ccbc3"
+  },
+  "guias/que-hago-con-una-multa.pdf": {
+    "origen": ".agents/distribucion/guias/que-hago-con-una-multa.pdf",
+    "sha256": "4de9afba35ab75e6952297154147bf00f84c694c9ec57c7d3ca524d1a6989582"
+  },
+  "guias/que-revisar-en-tu-acta.pdf": {
+    "origen": ".agents/distribucion/guias/que-revisar-en-tu-acta.pdf",
+    "sha256": "8050f50e04adc8bd1febc0827d1daef7b34351b904ba7764171dfc53909a9217"
   }
 }

@@ -50,11 +50,33 @@ class ProjectZipTest(unittest.TestCase):
         self.assertTrue({"AGENTS.md", "CLAUDE.md", "EMPEZA-ACA.md"} <= files)
         for name in files:
             self.assertNotIn(name.split("/")[0], {".git", ".github", "runtime", ".privado", "juzgados", ".venv"})
-            self.assertFalse(name.endswith((".pdf", ".exe", ".dll", ".go", ".margen", ".docx", ".key")))
+            self.assertFalse(name.endswith((".exe", ".dll", ".go", ".margen", ".docx", ".key")))
+            self.assertFalse(name.endswith(".pdf") and not name.startswith("guias/"))
             self.assertFalse(name.startswith((".agents/hooks/", ".agents/escritorio/", ".agents/tests/")))
         self.assertNotIn(".agents/scripts/escritorio.py", files)
         second = project.build_project(self.root / "repeticion", self.key)
         self.assertEqual(digest(self.archive), digest(second))
+
+    def test_customer_guides_ship_as_readable_pdfs_with_verification_date(self):
+        import pymupdf
+
+        guides = {
+            "guias/que-hago-con-una-multa.pdf": "Me llegó una multa en la Provincia de Buenos Aires: qué hago",
+            "guias/que-revisar-en-tu-acta.pdf": "Qué revisar en tu acta",
+            "guias/guia-de-fotomultas.pdf": "Guía de fotomultas",
+        }
+        shipped = {path.relative_to(self.program).as_posix() for path in (self.program / "guias").iterdir()}
+        self.assertEqual(set(guides), shipped)
+        for name, title in guides.items():
+            with pymupdf.open(self.program / name) as document:
+                text = "\n".join(page.get_text() for page in document)
+                self.assertGreater(document.page_count, 1)
+                self.assertIn(title, document[0].get_text())
+                self.assertIn("12/12/2026", text)
+                self.assertIn("no es asesoramiento legal", text.replace("\n", " ").lower())
+                self.assertTrue(any(page.get_links() for page in document))
+                self.assertNotRegex(text, r"\d{2,3}-\d{3}-\d{6,}-\d")
+        self.assertIn("guias/", (self.program / "EMPEZA-ACA.md").read_text(encoding="utf-8"))
 
     def test_reopen_from_fresh_copy_preserves_files_and_missing_storage_is_not_recreated(self):
         self.prepare(self.program)

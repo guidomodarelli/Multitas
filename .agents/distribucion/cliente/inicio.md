@@ -15,3 +15,7 @@ Leer las reglas de `.agents/rules/`. Trabajar exclusivamente mediante el chat y 
 5. Aplicar `generar-pdf` para los formatos solicitados, respetando la aprobación y la regla de borradores. Registrar novedades posteriores con `analizar-resolucion`. Nunca presentar escritos automáticamente. El producto requiere revisión de la persona que va a presentar.
 
 Al pedir el cierre de jornada, seguir la guía de datos y dejar que la persona ingrese la contraseña en su equipo. No leerla ni pedirla por chat. El cierre conserva las últimas siete jornadas con cambios, cuatro semanas anteriores y comprueba la restauración en el primer cierre de cada mes. Ver `.agents/docs/datos.md`.
+
+## Guías para el cliente
+
+La carpeta `guias/` trae tres PDF de información: `que-hago-con-una-multa.pdf`, `que-revisar-en-tu-acta.pdf` y `guia-de-fotomultas.pdf`. Si la persona pregunta por plazos, por qué revisar en un acta o por una fotomulta, ofrecé la guía que corresponda y explicala en el chat, sin mandarla a leer el archivo. Las guías no reemplazan la verificación normativa del caso: cada cita y cada plazo del caso se vuelve a comprobar con `verificar-normativa` y `calcular-plazos`. No las presentes como asesoramiento legal ni como promesa de resultado.
