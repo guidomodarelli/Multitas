@@ -22,7 +22,7 @@
   ".agents/scripts/motor/documents.py": "e04a07b306b87d505c93320d3b81952452bd936d358d353362c1d43361b8c90b",
   ".agents/scripts/motor/dominios.py": "6b4526f6a4e65d8014bb508a72da951b6ee0ec0a25ee24edb9eb6e6849d7c323",
   ".agents/scripts/motor/events.py": "ba9f0f710288b4c8764367a750ee0c5c7a8c663713c3650513decb555fec701b",
-  ".agents/scripts/motor/exports.py": "ca892b1798165e9ddc27cdc83d016551aa5dc4f00737e40bd0743cdfb484aeb1",
+  ".agents/scripts/motor/exports.py": "81a79099414ee527b20315d1c09f990d71abc08a18fdb7c5720f4a55d82ba15d",
   ".agents/scripts/motor/extractions.py": "c2ac51015c671809c6984edff273e688ad62ebe2ca1b57982adb877ff412b0e6",
   ".agents/scripts/motor/local_http.py": "155be77350d4ace4639e45db01739fea7e2cacec33ea6847c6135df6725781df",
   ".agents/scripts/motor/locking.py": "350622ea50a38064eb6deeb9c7c5ef96c46363cee3e1ada96824c58edeb7ac64",

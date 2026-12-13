@@ -358,10 +358,30 @@ class Ciudad(unittest.TestCase):
         self.assertIn("Fuera de alcance", result.reason)
         self.assertFalse(instructions(judicial, self.modules)["disponible"])
 
+    def offered_combinations(self):
+        """Todas las combinaciones que el catálogo habilita para redactar, derivadas de los registros."""
+        combinations = []
+        for scope in self.modules[CABA]["alcances"]:
+            if scope.get("estado", self.modules[CABA]["estado"]) == "validado":
+                combinations += [dict(CABA_UACF, tipo_infraccion=charge) for charge in scope["conductas"]]
+        registry = {item["id"]: item for item in self.modules[PBA]["_partidos"]["partidos"]}
+        charges = {scope["autoridad"]: scope["conductas"] for scope in self.modules[PBA]["alcances"]}
+        for organ in self.modules[PBA]["_organos"]["organos"]:
+            if organ["estado"] != "acreditado":
+                continue
+            if organ["autoridad"] == "jait":
+                base = dict(PBA_JAIT, sede=organ["id"], juzgado=organ["nombre"])
+            else:
+                name = registry[organ["partido"]]["nombre"]
+                if municipios.resolve(self.modules[PBA]["_partidos"], name).kind == municipios.AMBIGUOUS:
+                    continue
+                base = dict(PBA_FALTAS, municipio=name, juzgado=f"Juzgado de Faltas de {name}")
+            combinations += [dict(base, tipo_infraccion=charge) for charge in charges[organ["autoridad"]]]
+        return combinations
+
     def test_combinaciones_ofrecidas_suficiente_e_impedimento_critico(self):
-        offered = [dict(CABA_UACF, tipo_infraccion=charge) for charge in ("estacionamiento", "semaforo")]
-        offered += [dict(PBA_FALTAS, tipo_infraccion=charge) for charge in ("velocidad", "semaforo", "estacionamiento")]
-        offered += [dict(PBA_JAIT, tipo_infraccion=charge) for charge in ("velocidad", "semaforo")]
+        offered = self.offered_combinations()
+        self.assertGreater(len(offered), 700)
         impediments = {
             "otra jurisdicción": lambda fields: dict(fields, territorio=PBA if fields["territorio"] == CABA else CABA),
             "dato contradictorio": lambda fields: dict(fields, conflicto_competencia="acta y aviso difieren"),
@@ -369,8 +389,8 @@ class Ciudad(unittest.TestCase):
             "falta el órgano": lambda fields: dict(fields, juzgado=""),
         }
         for fields in offered:
-            with self.subTest(territorio=fields["territorio"], autoridad=fields["autoridad"], conducta=fields["tipo_infraccion"]):
-                self.assertTrue(select(self.modules, fields).available)
+            with self.subTest(territorio=fields["territorio"], organo=fields.get("municipio") or fields.get("sede"), conducta=fields["tipo_infraccion"]):
+                self.assertTrue(select(self.modules, fields).available, select(self.modules, fields).reason)
                 for name, change in impediments.items():
                     self.assertFalse(select(self.modules, change(fields)).available, name)
         speed = select(self.modules, dict(CABA_UACF, tipo_infraccion="velocidad"))
@@ -598,6 +618,51 @@ class EntregaDeLaCiudad(unittest.TestCase):
             path = write_full_caba_case(Path(directory))
             self.assertEqual(verificar_escritos.formal_check(path), ([], []))
             self.assertEqual([str(item) for item in delivery_findings(path)], [])
+
+    def test_escrito_completo_de_la_ciudad_se_exporta_sin_borrador(self):
+        from motor.exports import closing_blocks, export, pdf_engine
+        from lxml import html
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = write_full_caba_case(Path(directory))
+            for format_name in ("pdf", "docx"):
+                result = export(path.parent, format_name)
+                self.assertEqual(result["pendientes"], [])
+                self.assertEqual(result["archivo"], f"descargo.{format_name}")
+            root = html.fragment_fromstring(pdf_engine().render_html(path.read_text(encoding="utf-8")), create_parent="main")
+            self.assertEqual(closing_blocks(root), ["Saludo a Ud. atentamente."])
+
+    def test_cierre_partido_entre_paginas_se_sigue_rechazando(self):
+        import pymupdf
+        from lxml import html
+        from motor.exports import validate
+
+        root = html.fragment_fromstring(
+            "<ol><li>Pido el archivo.</li></ol><p>A la espera de una resolución favorable a lo solicitado.</p>"
+            "<p>Saludo a Ud. Atentamente</p>", create_parent="main")
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "partido.pdf"
+            with pymupdf.open() as document:
+                document.new_page().insert_text((72, 72), "1. Pido el archivo. A la espera de una resolución favorable a lo solicitado.")
+                document.new_page().insert_text((72, 72), "Saludo a Ud. Atentamente")
+                document.save(output)
+            with self.assertRaisesRegex(ValueError, "cierre quedó dividido"):
+                validate(output, root)
+
+    def test_analisis_sin_saludo_no_exige_cierre_en_la_ultima_pagina(self):
+        import pymupdf
+        from lxml import html
+        from motor.exports import validate
+
+        root = html.fragment_fromstring(
+            "<ul><li>Nota interna.</li></ul><p>Fuente uno verificada.</p><p>Fuente dos verificada.</p>", create_parent="main")
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "analisis.pdf"
+            with pymupdf.open() as document:
+                document.new_page().insert_text((72, 72), "Nota interna. Fuente uno verificada.")
+                document.new_page().insert_text((72, 72), "Fuente dos verificada.")
+                document.save(output)
+            self.assertEqual(validate(output, root), 0)
 
     def test_sin_domicilio_legal_la_entrega_lo_exige(self):
         with tempfile.TemporaryDirectory() as directory:
