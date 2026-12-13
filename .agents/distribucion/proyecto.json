@@ -5,7 +5,7 @@
   },
   ".agents/novedades.md": {
     "origen": ".agents/distribucion/cliente/novedades.md",
-    "sha256": "853d153a9d2cfa9fa576225940650417fb12462e9e6cea740697d150a62554b1"
+    "sha256": "50de42d1afe91dce3d0613a53f1ca6dc4aa8cf8ff37912740f7f94fe048f4871"
   },
   ".agents/requisitos.txt": {
     "origen": ".agents/distribucion/requisitos.txt",
@@ -17,7 +17,7 @@
   },
   ".agents/rules/entorno.md": {
     "origen": ".agents/distribucion/cliente/entorno.md",
-    "sha256": "8fb9d7a65efb20e15ac52b48be138daeb8ff16b08796da32c16672956acb8a9c"
+    "sha256": "462c344531672c047e9323f32d85a5c14ce0602a2243ae7ae12cf8cc0a23aead"
   },
   ".agents/rules/formato-salida.md": {
     "origen": ".agents/rules/formato-salida.md",
@@ -38,6 +38,10 @@
   ".agents/scripts/asistente.py": {
     "origen": ".agents/scripts/asistente.py",
     "sha256": "2d64317f3795f6d08b84b4e163f269c1413b791b05e218b40fa614dd8dc8a5cc"
+  },
+  ".agents/scripts/biblioteca_windows.py": {
+    "origen": ".agents/distribucion/cliente/biblioteca_windows.py",
+    "sha256": "80a6cf735878cb2b290256d0295d7e5ef2e438c8e6b4bebdac006ec602d80e54"
   },
   ".agents/scripts/comprobar.py": {
     "origen": ".agents/distribucion/cliente/comprobar.py",
@@ -131,9 +135,9 @@
     "origen": ".agents/scripts/motor/word.py",
     "sha256": "bfea9c85b01445b8ba626489b04add5c7b5f8ee2457f8dbef418fab5d1eec747"
   },
-  ".agents/scripts/preparar.ps1": {
-    "origen": ".agents/distribucion/cliente/preparar.ps1",
-    "sha256": "5cb935ea0228e946aec09022646aa5d8c76df310dae6f149043d525e5e1d2f02"
+  ".agents/scripts/preparar.cmd": {
+    "origen": ".agents/distribucion/cliente/preparar.cmd",
+    "sha256": "917fc74b4d780ce97f7935e46e5c49c89f0eae4c3f8896cb01bb07c1da777003"
   },
   ".agents/scripts/preparar.sh": {
     "origen": ".agents/distribucion/cliente/preparar.sh",

@@ -1,5 +1,11 @@
 # Verificación del ZIP · 13/12/2026
 
+## Entrega 2.0.2
+
+La transición vigente usa como origen el commit `420bb01` (2.0.1) y como candidata la 2.0.2. La prueba histórica de 2.0.1 se reproduce desde [el flujo anterior](https://github.com/guidomodarelli/Redaccion-de-actas/blob/420bb01c06ac051279125975b56288cda74fcfc6/.github/workflows/proyecto-zip.yml). La prueba en la VM de escritorio se realiza separada del flujo de Windows Server, siguiendo el [piloto](piloto.md).
+
+## Referencia de la entrega 2.0.1
+
 Usar perfiles temporales, sin expedientes reales. Las aprobaciones del ensayo son sintéticas. No se distribuyen claves, respaldos ni historial. La referencia anterior es el ZIP con tres guías del commit `a7e53b6` (2.0.0). La candidata 2.0.1 se prepara en otra carpeta. Las dos conservan la cobertura `ar-b` 1.0.0.
 
 ## Ensayo reproducible

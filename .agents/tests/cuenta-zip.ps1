@@ -27,7 +27,13 @@ try {
         if (Test-Path $original) { throw 'El perfil no esta vacio.' }
         Expand-Archive -LiteralPath "$PSScriptRoot\entrega.zip" -DestinationPath $project
         $root = Get-ChildItem -Directory -Path $project
-        & (Join-Path $root.FullName '.agents\scripts\preparar.ps1')
+        Push-Location -LiteralPath $root.FullName
+        try {
+            cmd.exe /d /c .agents\scripts\preparar.cmd
+            if ($LASTEXITCODE -ne 0) { throw 'Fallo la preparacion del perfil privado.' }
+        } finally {
+            Pop-Location
+        }
         [IO.File]::WriteAllText($original, $Account)
     } else {
         if ([IO.File]::ReadAllText($original) -ne $Account) { throw 'Falta el documento propio.' }

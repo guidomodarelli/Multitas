@@ -1,3 +1,7 @@
+# Margen 2.0.2
+
+Windows x64 prepara el entorno con las herramientas del sistema, sin cambiar la política de PowerShell. Se mantiene la cobertura bonaerense.
+
 # Margen 2.0.1
 
 El diagnóstico identifica posibles copias anteriores y espera si se están guardando datos. Se revisa el espacio antes de descargar las herramientas. La cobertura bonaerense se mantiene.

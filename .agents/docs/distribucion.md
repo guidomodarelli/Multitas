@@ -1,6 +1,6 @@
-# Entrega del proyecto por ZIP · versión 2.0.1
+# Entrega del proyecto por ZIP · versión 2.0.2
 
-El único producto que se entrega es `Margen-2.0.1.zip`. Contiene una carpeta que se abre en Claude Code o Codex. El cliente escribe «Prepará todo lo necesario para empezar» y el agente prepara el entorno y comprueba el lector. Las instrucciones y los documentos se trabajan en el chat. La cuenta de IA y su consumo son independientes. Nunca enviar el clon del repositorio, una carpeta de trabajo, los expedientes ni las claves.
+El único producto que se entrega es `Margen-2.0.2.zip`. Contiene una carpeta que se abre en Claude Code o Codex. El cliente escribe «Prepará todo lo necesario para empezar» y el agente prepara el entorno y comprueba el lector. Las instrucciones y los documentos se trabajan en el chat. La cuenta de IA y su consumo son independientes. Nunca enviar el clon del repositorio, una carpeta de trabajo, los expedientes ni las claves.
 
 ## Preparar una entrega privada
 
@@ -25,7 +25,13 @@ El ZIP incluye tres guías en PDF, en `guias/`: «Me llegó una multa en la Prov
 
 Para actualizar una guía: verificar de nuevo cada cita en la fuente oficial (regla `verificacion-normativa.md`), cambiar la fecha de verificación del texto, regenerar el PDF con `.agents/skills/generar-pdf/scripts/md_to_pdf.py`, revisar las páginas con `previsualizar_pdf.py` y actualizar la huella en `proyecto.json`. Las guías no llevan datos de expedientes.
 
-## Controles de la entrega 2.0.1
+## Windows 11 x64
+
+El agente ejecuta `cmd.exe /d /c .agents\scripts\preparar.cmd` en la raíz. No se incluye un archivo de PowerShell para la preparación. Se consulta el espacio y se comprueban los atributos con Windows PowerShell, sin alterar sus directivas. Se requieren las herramientas de sistema curl.exe, certutil.exe, findstr.exe y tar.exe. Se verifica la huella de uv antes de extraerlo y se instalan las dependencias fijadas en el entorno privado.
+
+En un equipo sin Visual C++ instalado, la biblioteca de PyMuPDF puede no encontrar el runtime del entorno virtual. El control de Windows verifica la huella de `msvcp140.dll` de msvc-runtime 14.51.36231 y publica una copia junto al lector dentro de `.venv`. Si hay una biblioteca diferente se detiene sin reemplazarla. No se escribe en System32, no se requieren permisos de administración ni se distribuyen DLL en el ZIP.
+
+## Controles de la entrega 2.0.2
 
 - El ZIP identifica sistemas objetivo, Python, motor y módulos. La entrega es manual, por lo que se informa que no hay consulta remota de versiones. El diagnóstico detecta la configuración estándar de 1.x sin importar ni mostrar rutas de cliente.
 - Antes de descargar uv se comprueba una reserva mínima de 128 MiB por ubicación local para el archivo y su extracción. No es una estimación de todo el espacio requerido por Python y las dependencias. Destinar espacio adicional para la compilación en Intel. Ante un corte o espacio insuficiente, resolver la causa y repetir el pedido en la carpeta nueva.

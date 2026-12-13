@@ -24,6 +24,21 @@ project = load_script(".agents/distribucion/proyecto.py", "proyecto_zip")
 preflight = load_script(".agents/distribucion/verificar_zip.py", "control_zip")
 
 
+class WindowsPdfTest(unittest.TestCase):
+    def test_rejects_untrusted_library_without_touching_the_reader(self):
+        library = load_script(".agents/distribucion/cliente/biblioteca_windows.py", "biblioteca_windows")
+        with tempfile.TemporaryDirectory() as folder:
+            environment = Path(folder).resolve()
+            reader = environment / "Lib/site-packages/pymupdf"
+            reader.mkdir(parents=True)
+            source = environment / library.LIBRARY
+            destination = reader / library.LIBRARY
+            source.write_bytes(b"descarga alterada")
+            with self.assertRaisesRegex(ValueError, "verificada"):
+                library.prepare(environment)
+            self.assertFalse(destination.exists())
+
+
 class ProjectZipTest(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
@@ -83,7 +98,7 @@ class ProjectZipTest(unittest.TestCase):
 
     def test_second_preparation_cannot_start_download_or_create_environment(self):
         if os.name == "nt":
-            command = ["pwsh", "-NoProfile", "-NonInteractive", "-File", ".agents/scripts/preparar.ps1"]
+            command = ["cmd.exe", "/d", "/c", r".agents\scripts\preparar.cmd"]
         else:
             command = ["bash", ".agents/scripts/preparar.sh"]
         with exclusive(self.program / ".preparacion.lock"):
@@ -170,7 +185,7 @@ class ProjectZipTest(unittest.TestCase):
         self.assertTrue({"AGENTS.md", "CLAUDE.md", "EMPEZA-ACA.md"} <= files)
         for name in files:
             self.assertNotIn(name.split("/")[0], {".git", ".github", "runtime", ".privado", "juzgados", ".venv"})
-            self.assertFalse(name.endswith((".exe", ".dll", ".go", ".margen", ".docx", ".key")))
+            self.assertFalse(name.endswith((".exe", ".dll", ".go", ".margen", ".docx", ".key", ".ps1")))
             self.assertFalse(name.endswith(".pdf") and not name.startswith("guias/"))
             self.assertFalse(name.startswith((".agents/hooks/", ".agents/escritorio/", ".agents/tests/")))
         self.assertNotIn(".agents/scripts/escritorio.py", files)
