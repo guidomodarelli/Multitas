@@ -16,7 +16,7 @@ from motor.constants import PROGRAM, ENGINE_VERSION
 from motor.storage import PROJECT_RECEIPT, digest, inside
 from motor.territories import catalog
 
-VERSION = "2.0.1"
+VERSION = "2.0.2"
 INVENTORY = HERE / "proyecto.json"
 # Los PDF de las guías para el cliente se versionan ya generados; su texto de origen es el .md vecino.
 BINARY_GUIDE_SUFFIX = ".pdf"
@@ -42,7 +42,8 @@ def resources(program):
             raise ValueError(f"Revisar la huella de {entry['origen']} antes de preparar el ZIP.")
         if FORBIDDEN.search(text):
             raise ValueError(f"Posible información privada en {name}.")
-        yield name, content
+        # cmd.exe espera CRLF. El inventario firmado debe cubrir los bytes entregados.
+        yield name, content.replace(b"\n", b"\r\n") if name.endswith(".cmd") else content
 
 
 def build_project(destination, key, program=PROGRAM):
