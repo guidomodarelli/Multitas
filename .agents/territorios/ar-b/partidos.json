@@ -1,0 +1,2364 @@
+{
+  "ambiguedades": [
+    {
+      "nombre": "Canning",
+      "partidos": [
+        "06260",
+        "06270"
+      ]
+    },
+    {
+      "nombre": "Del Viso",
+      "partidos": [
+        "06412",
+        "06638"
+      ]
+    },
+    {
+      "nombre": "Espartillar",
+      "partidos": [
+        "06007",
+        "06700"
+      ]
+    },
+    {
+      "nombre": "Gerli",
+      "partidos": [
+        "06035",
+        "06434"
+      ]
+    },
+    {
+      "nombre": "Loma Verde",
+      "partidos": [
+        "06252",
+        "06343"
+      ]
+    },
+    {
+      "nombre": "Malvinas Argentinas",
+      "partidos": [
+        "06028",
+        "06515"
+      ]
+    },
+    {
+      "nombre": "Manuel B. Gonnet",
+      "partidos": [
+        "06441",
+        "06588"
+      ]
+    },
+    {
+      "nombre": "Mechita",
+      "partidos": [
+        "06021",
+        "06112"
+      ]
+    },
+    {
+      "nombre": "San Bernardo",
+      "partidos": [
+        "06420",
+        "06609"
+      ]
+    },
+    {
+      "nombre": "San Francisco Solano",
+      "partidos": [
+        "06028",
+        "06658"
+      ]
+    },
+    {
+      "nombre": "San José",
+      "partidos": [
+        "06028",
+        "06203"
+      ]
+    },
+    {
+      "nombre": "Tortuguitas",
+      "partidos": [
+        "06412",
+        "06515",
+        "06638"
+      ]
+    },
+    {
+      "nombre": "Villa Adelina",
+      "partidos": [
+        "06756",
+        "06861"
+      ]
+    },
+    {
+      "nombre": "Villa Manuel Pomar",
+      "partidos": [
+        "06175",
+        "06686"
+      ]
+    }
+  ],
+  "consulta": "2026-12-13",
+  "criterio": "El partido se reconoce por nombre o variante. Una localidad solo lo vincula como dato territorial y nunca acredita la autoridad de juzgamiento.",
+  "esquema": 1,
+  "fuentes": [
+    {
+      "organismo": "Gobierno de la Provincia de Buenos Aires",
+      "titulo": "Municipios",
+      "url": "https://www.gba.gob.ar/municipios/"
+    },
+    {
+      "organismo": "Datos Argentina, API Georef",
+      "titulo": "Departamentos de la provincia 06",
+      "url": "https://apis.datos.gob.ar/georef/api/departamentos?provincia=06&max=200&campos=id,nombre"
+    },
+    {
+      "organismo": "Datos Argentina, API Georef",
+      "titulo": "Localidades de la provincia 06",
+      "url": "https://apis.datos.gob.ar/georef/api/localidades?provincia=06&max=5000&campos=id,nombre,departamento.id"
+    }
+  ],
+  "partidos": [
+    {
+      "id": "06007",
+      "localidades": [
+        "Carhué",
+        "Colonia San Miguel Arcángel",
+        "Delfín Huergo",
+        "Espartillar",
+        "Esteban Agustín Gascón",
+        "La Pala",
+        "Maza",
+        "Rivera",
+        "Villa Margarita"
+      ],
+      "nombre": "Adolfo Alsina",
+      "nombre_directorio": "Adolfo Alsina",
+      "sitio_oficial": "http://www.adolfoalsina.gov.ar",
+      "slug": "adolfo-alsina",
+      "variantes": []
+    },
+    {
+      "id": "06014",
+      "localidades": [
+        "Adolfo Gonzales Chaves",
+        "De La Garma",
+        "Juan E. Barra",
+        "Vásquez"
+      ],
+      "nombre": "Adolfo Gonzales Chaves",
+      "nombre_directorio": "Adolfo Gonzales Chaves",
+      "sitio_oficial": "http://www.gonzaleschaves.gob.ar",
+      "slug": "adolfo-gonzales-chaves",
+      "variantes": []
+    },
+    {
+      "id": "06021",
+      "localidades": [
+        "Alberti",
+        "Coronel Seguí",
+        "Mechita",
+        "Pla",
+        "Villa Grisolía",
+        "Villa María",
+        "Villa Ortiz"
+      ],
+      "nombre": "Alberti",
+      "nombre_directorio": "Alberti",
+      "sitio_oficial": "http://alberti.gov.ar/",
+      "slug": "alberti",
+      "variantes": []
+    },
+    {
+      "id": "06028",
+      "localidades": [
+        "Adrogué",
+        "Almirante Brown",
+        "Burzaco",
+        "Claypole",
+        "Don Orione",
+        "Glew",
+        "José Mármol",
+        "Longchamps",
+        "Malvinas Argentinas",
+        "Ministro Rivadavia",
+        "Rafael Calzada",
+        "San Francisco Solano",
+        "San José"
+      ],
+      "nombre": "Almirante Brown",
+      "nombre_directorio": "Almirante Brown",
+      "sitio_oficial": "http://www.almirantebrown.gov.ar",
+      "slug": "almirante-brown",
+      "variantes": []
+    },
+    {
+      "id": "06035",
+      "localidades": [
+        "Área Reserva Cinturón Ecológico",
+        "Avellaneda",
+        "Crucesita",
+        "Dock Sud",
+        "Gerli",
+        "Piñeyro",
+        "Sarandí",
+        "Villa Domínico",
+        "Wilde"
+      ],
+      "nombre": "Avellaneda",
+      "nombre_directorio": "Avellaneda",
+      "sitio_oficial": "http://www.mda.gob.ar",
+      "slug": "avellaneda",
+      "variantes": []
+    },
+    {
+      "id": "06042",
+      "localidades": [
+        "Ayacucho",
+        "La Constancia",
+        "Solanet",
+        "Udaquiola"
+      ],
+      "nombre": "Ayacucho",
+      "nombre_directorio": "Ayacucho",
+      "sitio_oficial": "http://www.ayacucho.gob.ar",
+      "slug": "ayacucho",
+      "variantes": []
+    },
+    {
+      "id": "06049",
+      "localidades": [
+        "16 de Julio",
+        "Ariel",
+        "Azul",
+        "Cacharí",
+        "Chillar"
+      ],
+      "nombre": "Azul",
+      "nombre_directorio": "Azul",
+      "sitio_oficial": "http://www.azuldigital.gob.ar/",
+      "slug": "azul",
+      "variantes": []
+    },
+    {
+      "id": "06056",
+      "localidades": [
+        "Bahía Blanca",
+        "Cabildo",
+        "General Daniel Cerri",
+        "Grünbein",
+        "Ingeniero White",
+        "Villa Bordeau",
+        "Villa Espora"
+      ],
+      "nombre": "Bahía Blanca",
+      "nombre_directorio": "Bahia Blanca",
+      "sitio_oficial": "https://www.bahia.gob.ar/",
+      "slug": "bahia-blanca",
+      "variantes": [
+        "Bahia Blanca"
+      ]
+    },
+    {
+      "id": "06063",
+      "localidades": [
+        "Balcarce",
+        "Los Pinos",
+        "Napaleofú",
+        "Ramos Otero",
+        "San Agustín",
+        "Villa Laguna La Brava"
+      ],
+      "nombre": "Balcarce",
+      "nombre_directorio": "Balcarce",
+      "sitio_oficial": "http://www.balcarce.gob.ar",
+      "slug": "balcarce",
+      "variantes": []
+    },
+    {
+      "id": "06070",
+      "localidades": [
+        "Baradero",
+        "Irineo Portela",
+        "Santa Coloma",
+        "Villa Alsina"
+      ],
+      "nombre": "Baradero",
+      "nombre_directorio": "Baradero",
+      "sitio_oficial": "http://www.baradero.gob.ar",
+      "slug": "baradero",
+      "variantes": []
+    },
+    {
+      "id": "06077",
+      "localidades": [
+        "Arrecifes",
+        "Todd",
+        "Viña"
+      ],
+      "nombre": "Arrecifes",
+      "nombre_directorio": "Arrecifes",
+      "sitio_oficial": "http://arrecifes.gob.ar/",
+      "slug": "arrecifes",
+      "variantes": []
+    },
+    {
+      "id": "06084",
+      "localidades": [
+        "Barker",
+        "Benito Juárez",
+        "López",
+        "Tedín Uriburu",
+        "Villa Cacique"
+      ],
+      "nombre": "Benito Juárez",
+      "nombre_directorio": "Benito Juarez",
+      "sitio_oficial": "http://www.benitojuarez.gov.ar",
+      "slug": "benito-juarez",
+      "variantes": [
+        "Benito Juarez"
+      ]
+    },
+    {
+      "id": "06091",
+      "localidades": [
+        "Berazategui",
+        "Berazategui Oeste",
+        "Carlos Tomás Sourigues",
+        "El Pato",
+        "Guillermo Enrique Hudson",
+        "Juan María Gutiérrez",
+        "Pereyra",
+        "Plátanos",
+        "Ranelagh",
+        "Villa España"
+      ],
+      "nombre": "Berazategui",
+      "nombre_directorio": "Berazategui",
+      "sitio_oficial": "https://berazategui.gob.ar",
+      "slug": "berazategui",
+      "variantes": []
+    },
+    {
+      "id": "06098",
+      "localidades": [
+        "Barrio Banco Provincia",
+        "Barrio El Carmen Este",
+        "Barrio Universitario",
+        "Berisso",
+        "Los Talas",
+        "Villa Argüello",
+        "Villa Dolores",
+        "Villa Independencia",
+        "Villa Nueva",
+        "Villa Porteña",
+        "Villa Progreso",
+        "Villa San Carlos",
+        "Villa Zula"
+      ],
+      "nombre": "Berisso",
+      "nombre_directorio": "Berisso",
+      "sitio_oficial": "http://www.berisso.gov.ar",
+      "slug": "berisso",
+      "variantes": []
+    },
+    {
+      "id": "06105",
+      "localidades": [
+        "Hale",
+        "Juan F. Ibarra",
+        "Paula",
+        "Pirovano",
+        "San Carlos de Bolívar",
+        "Urdampilleta",
+        "Villa Lynch Pueyrredón"
+      ],
+      "nombre": "Bolívar",
+      "nombre_directorio": "Bolivar",
+      "sitio_oficial": "http://www.bolivar.gob.ar",
+      "slug": "bolivar",
+      "variantes": [
+        "Bolivar"
+      ]
+    },
+    {
+      "id": "06112",
+      "localidades": [
+        "Bragado",
+        "Comodoro Py",
+        "General O'Brien",
+        "Irala",
+        "Juan F. Salaberry",
+        "La Limpia",
+        "Mechita",
+        "Olascoaga",
+        "Warnes"
+      ],
+      "nombre": "Bragado",
+      "nombre_directorio": "Bragado",
+      "sitio_oficial": "http://www.bragado.gov.ar",
+      "slug": "bragado",
+      "variantes": []
+    },
+    {
+      "id": "06119",
+      "localidades": [
+        "Altamirano",
+        "Barrio Las Golondrinas",
+        "Barrio Los Bosquecitos",
+        "Barrio Parque Las Acacias",
+        "Coronel Brandsen",
+        "Gómez",
+        "Jeppener",
+        "Oliden",
+        "Samborombón"
+      ],
+      "nombre": "Brandsen",
+      "nombre_directorio": "Brandsen",
+      "sitio_oficial": "http://www.brandsen.gob.ar/",
+      "slug": "brandsen",
+      "variantes": [
+        "Coronel Brandsen"
+      ]
+    },
+    {
+      "id": "06126",
+      "localidades": [
+        "Barrio Los Pioneros (Barrio Tavella)",
+        "Los Cardales"
+      ],
+      "nombre": "Campana",
+      "nombre_directorio": "Campana",
+      "sitio_oficial": "http://www.campana.gov.ar",
+      "slug": "campana",
+      "variantes": []
+    },
+    {
+      "id": "06134",
+      "localidades": [
+        "Alejandro Petión",
+        "Barrio El Taladro",
+        "Cañuelas",
+        "Gobernador Udaondo",
+        "Santa Rosa",
+        "Uribelarrea",
+        "Vicente Casares"
+      ],
+      "nombre": "Cañuelas",
+      "nombre_directorio": "Cañuelas",
+      "sitio_oficial": "http://www.canuelas.gov.ar",
+      "slug": "canuelas",
+      "variantes": []
+    },
+    {
+      "id": "06140",
+      "localidades": [
+        "Capitán Sarmiento",
+        "La Luisa"
+      ],
+      "nombre": "Capitán Sarmiento",
+      "nombre_directorio": "Capitán Sarmiento",
+      "sitio_oficial": "http://www.capitansarmiento.gob.ar",
+      "slug": "capitan-sarmiento",
+      "variantes": []
+    },
+    {
+      "id": "06147",
+      "localidades": [
+        "Bellocq",
+        "Cadret",
+        "Carlos Casares",
+        "Colonia Mauricio",
+        "Hortensia",
+        "La Sofía",
+        "Mauricio Hirsch",
+        "Moctezuma",
+        "Ordoqui",
+        "Smith"
+      ],
+      "nombre": "Carlos Casares",
+      "nombre_directorio": "Carlos Casares",
+      "sitio_oficial": "http://www.casares.gob.ar/",
+      "slug": "carlos-casares",
+      "variantes": []
+    },
+    {
+      "id": "06154",
+      "localidades": [
+        "Carlos Tejedor",
+        "Colonia Seré",
+        "Curarú",
+        "Timote",
+        "Tres Algarrobos"
+      ],
+      "nombre": "Carlos Tejedor",
+      "nombre_directorio": "Carlos Tejedor",
+      "sitio_oficial": "http://www.carlostejedor.gob.ar",
+      "slug": "carlos-tejedor",
+      "variantes": []
+    },
+    {
+      "id": "06161",
+      "localidades": [
+        "Carmen de Areco",
+        "Pueblo Gouin",
+        "Tres Sargentos"
+      ],
+      "nombre": "Carmen de Areco",
+      "nombre_directorio": "Carmen de Areco",
+      "sitio_oficial": "https://www.carmendeareco.gob.ar/",
+      "slug": "carmen-de-areco",
+      "variantes": []
+    },
+    {
+      "id": "06168",
+      "localidades": [
+        "Castelli",
+        "Centro Guerrero",
+        "Cerro de la Gloria"
+      ],
+      "nombre": "Castelli",
+      "nombre_directorio": "Castelli",
+      "sitio_oficial": "http://www.municipalidaddecolon.com/index.php",
+      "slug": "castelli",
+      "variantes": []
+    },
+    {
+      "id": "06175",
+      "localidades": [
+        "Colón",
+        "Pearson",
+        "Sarasa",
+        "Villa Manuel Pomar"
+      ],
+      "nombre": "Colón",
+      "nombre_directorio": "Colón",
+      "sitio_oficial": "http://www.municipalidaddecolon.com/index.php",
+      "slug": "colon",
+      "variantes": []
+    },
+    {
+      "id": "06182",
+      "localidades": [
+        "Bajo Hondo",
+        "Balneario Pehuen Co",
+        "Punta Alta",
+        "Villa del Mar",
+        "Villa General Arias"
+      ],
+      "nombre": "Coronel de Marina Leonardo Rosales",
+      "nombre_directorio": "Coronel Rosales",
+      "sitio_oficial": "http://www.rosalesmunicipio.gob.ar",
+      "slug": "coronel-de-marina-leonardo-rosales",
+      "variantes": [
+        "Coronel Rosales"
+      ]
+    },
+    {
+      "id": "06189",
+      "localidades": [
+        "Aparicio",
+        "Coronel Dorrego",
+        "El Perdido",
+        "Faro",
+        "Irene",
+        "Marisol",
+        "Oriente",
+        "San Román"
+      ],
+      "nombre": "Coronel Dorrego",
+      "nombre_directorio": "Coronel Dorrego",
+      "sitio_oficial": "http://dorrego.gob.ar/mcd",
+      "slug": "coronel-dorrego",
+      "variantes": []
+    },
+    {
+      "id": "06196",
+      "localidades": [
+        "Coronel Pringles",
+        "El Divisorio",
+        "El Pensamiento",
+        "Indio Rico",
+        "Lartigau"
+      ],
+      "nombre": "Coronel Pringles",
+      "nombre_directorio": "Coronel Pringles",
+      "sitio_oficial": "http://www.coronelpringles.gov.ar",
+      "slug": "coronel-pringles",
+      "variantes": []
+    },
+    {
+      "id": "06203",
+      "localidades": [
+        "Cascada",
+        "Coronel Suárez",
+        "Curamalal",
+        "D'Orbigny",
+        "Huanguelén",
+        "Pasman",
+        "San José",
+        "Santa María",
+        "Santa Trinidad",
+        "Villa La Arcadia"
+      ],
+      "nombre": "Coronel Suárez",
+      "nombre_directorio": "Coronel Suárez",
+      "sitio_oficial": "http://www.coronelsuarez.gob.ar",
+      "slug": "coronel-suarez",
+      "variantes": []
+    },
+    {
+      "id": "06210",
+      "localidades": [
+        "Castilla",
+        "Chacabuco",
+        "Los Angeles",
+        "O'Higgins",
+        "Rawson"
+      ],
+      "nombre": "Chacabuco",
+      "nombre_directorio": "Chacabuco",
+      "sitio_oficial": "http://chacabuco.gob.ar/",
+      "slug": "chacabuco",
+      "variantes": []
+    },
+    {
+      "id": "06218",
+      "localidades": [
+        "Barrio San Cayetano",
+        "Chascomús",
+        "Villa Parque Girado"
+      ],
+      "nombre": "Chascomús",
+      "nombre_directorio": "Chascomús",
+      "sitio_oficial": "http://www.chascomus.gob.ar",
+      "slug": "chascomus",
+      "variantes": []
+    },
+    {
+      "id": "06224",
+      "localidades": [
+        "Chivilcoy",
+        "Emilio Ayarza",
+        "Gorostiaga",
+        "La Rica",
+        "Moquehuá",
+        "Ramón Biaus",
+        "San Sebastián"
+      ],
+      "nombre": "Chivilcoy",
+      "nombre_directorio": "Chivilcoy",
+      "sitio_oficial": "http://www.chivilcoy.gov.ar",
+      "slug": "chivilcoy",
+      "variantes": []
+    },
+    {
+      "id": "06231",
+      "localidades": [
+        "Andant",
+        "Arboledas",
+        "Daireaux",
+        "La Larga",
+        "Salazar"
+      ],
+      "nombre": "Daireaux",
+      "nombre_directorio": "Daireaux",
+      "sitio_oficial": "http://www.daireaux.gob.ar",
+      "slug": "daireaux",
+      "variantes": []
+    },
+    {
+      "id": "06238",
+      "localidades": [
+        "Dolores",
+        "Sevigne"
+      ],
+      "nombre": "Dolores",
+      "nombre_directorio": "Dolores",
+      "sitio_oficial": "http://www.dolores.gob.ar",
+      "slug": "dolores",
+      "variantes": []
+    },
+    {
+      "id": "06245",
+      "localidades": [
+        "Dique N° 1",
+        "Ensenada",
+        "Isla Santiago",
+        "Punta Lara",
+        "Villa Catela"
+      ],
+      "nombre": "Ensenada",
+      "nombre_directorio": "Ensenada",
+      "sitio_oficial": "http://www.ensenada.gov.ar",
+      "slug": "ensenada",
+      "variantes": []
+    },
+    {
+      "id": "06252",
+      "localidades": [
+        "Belén de Escobar",
+        "El Cazador",
+        "Escobar",
+        "Garín",
+        "Ingeniero Maschwitz",
+        "Loma Verde",
+        "Maquinista F. Savio Este",
+        "Matheu"
+      ],
+      "nombre": "Escobar",
+      "nombre_directorio": "Escobar",
+      "sitio_oficial": "https://www.escobar.gob.ar/",
+      "slug": "escobar",
+      "variantes": []
+    },
+    {
+      "id": "06260",
+      "localidades": [
+        "Canning",
+        "El Jagüel",
+        "Esteban Echeverría",
+        "Luis Guillón",
+        "Monte Grande",
+        "9 de Abril"
+      ],
+      "nombre": "Esteban Echeverría",
+      "nombre_directorio": "Esteban Echeverría",
+      "sitio_oficial": "https://www.estebanecheverria.gob.ar/",
+      "slug": "esteban-echeverria",
+      "variantes": []
+    },
+    {
+      "id": "06266",
+      "localidades": [
+        "Arroyo de la Cruz",
+        "El Remanso",
+        "Parada Orlando",
+        "Parada Robles",
+        "Parada Robles - Pavón",
+        "Pavón"
+      ],
+      "nombre": "Exaltación de la Cruz",
+      "nombre_directorio": "Exaltación de la Cruz",
+      "sitio_oficial": "http://www.exaltaciondelacruz.gov.ar",
+      "slug": "exaltacion-de-la-cruz",
+      "variantes": []
+    },
+    {
+      "id": "06270",
+      "localidades": [
+        "Aeropuerto Internacional Ezeiza",
+        "Canning",
+        "Carlos Spegazzini",
+        "Ezeiza",
+        "José María Ezeiza",
+        "La Unión",
+        "Tristán Suárez"
+      ],
+      "nombre": "Ezeiza",
+      "nombre_directorio": "Ezeiza",
+      "sitio_oficial": "https://www.ezeiza.gob.ar/",
+      "slug": "ezeiza",
+      "variantes": []
+    },
+    {
+      "id": "06274",
+      "localidades": [
+        "Bosques",
+        "El Tropezón",
+        "Estanislao Severo Zeballos",
+        "Florencio Varela",
+        "Gobernador Julio A. Costa",
+        "Ingeniero Juan Allan",
+        "La Capilla",
+        "San Juan Bautista",
+        "Villa Brown",
+        "Villa San Luis",
+        "Villa Santa Rosa",
+        "Villa Vatteone"
+      ],
+      "nombre": "Florencio Varela",
+      "nombre_directorio": "Florencio Varela",
+      "sitio_oficial": "http://www.florenciovarela.gov.ar",
+      "slug": "florencio-varela",
+      "variantes": []
+    },
+    {
+      "id": "06277",
+      "localidades": [
+        "Blaquier",
+        "Florentino Ameghino",
+        "Porvenir"
+      ],
+      "nombre": "Florentino Ameghino",
+      "nombre_directorio": "Florentino Ameghino",
+      "sitio_oficial": "http://www.ameghino.gob.ar/",
+      "slug": "florentino-ameghino",
+      "variantes": []
+    },
+    {
+      "id": "06280",
+      "localidades": [
+        "Comandante Nicanor Otamendi",
+        "Mar del Sur",
+        "Mechongué",
+        "Miramar"
+      ],
+      "nombre": "General Alvarado",
+      "nombre_directorio": "General Alvarado",
+      "sitio_oficial": "http://www.mga.gov.ar",
+      "slug": "general-alvarado",
+      "variantes": []
+    },
+    {
+      "id": "06287",
+      "localidades": [
+        "General Alvear"
+      ],
+      "nombre": "General Alvear",
+      "nombre_directorio": "General Alvear",
+      "sitio_oficial": "http://www.munialvear.gov.ar",
+      "slug": "general-alvear",
+      "variantes": []
+    },
+    {
+      "id": "06294",
+      "localidades": [
+        "Arribeños",
+        "Ascensión",
+        "Estación Arenales",
+        "Ferré",
+        "General Arenales",
+        "La Angelita",
+        "La Trinidad"
+      ],
+      "nombre": "General Arenales",
+      "nombre_directorio": "General Arenales",
+      "sitio_oficial": "http://www.generalarenales.gob.ar",
+      "slug": "general-arenales",
+      "variantes": []
+    },
+    {
+      "id": "06301",
+      "localidades": [
+        "General Belgrano",
+        "Gorchs"
+      ],
+      "nombre": "General Belgrano",
+      "nombre_directorio": "General Belgrano",
+      "sitio_oficial": "http://www.generalbelgrano.gob.ar/",
+      "slug": "general-belgrano",
+      "variantes": []
+    },
+    {
+      "id": "06308",
+      "localidades": [
+        "General Guido",
+        "Labardén"
+      ],
+      "nombre": "General Guido",
+      "nombre_directorio": "General Guido",
+      "sitio_oficial": "http://www.generalguido.gob.ar",
+      "slug": "general-guido",
+      "variantes": []
+    },
+    {
+      "id": "06315",
+      "localidades": [
+        "Barrio Kennedy",
+        "General Juan Madariaga"
+      ],
+      "nombre": "General Juan Madariaga",
+      "nombre_directorio": "General Madariaga",
+      "sitio_oficial": "https://www.madariaga.gob.ar/",
+      "slug": "general-juan-madariaga",
+      "variantes": [
+        "General Madariaga"
+      ]
+    },
+    {
+      "id": "06322",
+      "localidades": [
+        "General La Madrid",
+        "La Colina",
+        "Las Martinetas",
+        "Líbano",
+        "Pontaut"
+      ],
+      "nombre": "General La Madrid",
+      "nombre_directorio": "General La Madrid",
+      "sitio_oficial": "http://www.lamadrid.gob.ar/",
+      "slug": "general-la-madrid",
+      "variantes": [
+        "General Lamadrid",
+        "Lamadrid"
+      ]
+    },
+    {
+      "id": "06329",
+      "localidades": [
+        "General Hornos",
+        "General Las Heras",
+        "La Choza",
+        "Plomer"
+      ],
+      "nombre": "General Las Heras",
+      "nombre_directorio": "General Las Heras",
+      "sitio_oficial": "http://gobiernodelasheras.com/",
+      "slug": "general-las-heras",
+      "variantes": []
+    },
+    {
+      "id": "06336",
+      "localidades": [
+        "General Lavalle"
+      ],
+      "nombre": "General Lavalle",
+      "nombre_directorio": "General Lavalle",
+      "sitio_oficial": "https://www.generallavalle.gob.ar/",
+      "slug": "general-lavalle",
+      "variantes": []
+    },
+    {
+      "id": "06343",
+      "localidades": [
+        "Barrio Río Salado",
+        "Loma Verde",
+        "Ranchos",
+        "Villanueva"
+      ],
+      "nombre": "General Paz",
+      "nombre_directorio": "General Paz",
+      "sitio_oficial": "http://generalpaz.gob.ar/",
+      "slug": "general-paz",
+      "variantes": []
+    },
+    {
+      "id": "06351",
+      "localidades": [
+        "Colonia San Ricardo",
+        "General Pinto",
+        "Germania",
+        "Villa Francia",
+        "Villa Roth"
+      ],
+      "nombre": "General Pinto",
+      "nombre_directorio": "General Pinto",
+      "sitio_oficial": "http://www.mardelplata.gov.ar",
+      "slug": "general-pinto",
+      "variantes": []
+    },
+    {
+      "id": "06357",
+      "localidades": [
+        "Barrio Colinas Verdes",
+        "Barrio El Casal",
+        "Barrio El Coyunco",
+        "Barrio La Gloria",
+        "Barrio Santa Paula",
+        "Batán",
+        "Camet",
+        "Chapadmalal",
+        "El Marquesado",
+        "Estación Camet",
+        "Estación Chapadmalal",
+        "Mar del Plata",
+        "Punta Mogotes",
+        "Sierra de los Padres"
+      ],
+      "nombre": "General Pueyrredón",
+      "nombre_directorio": "General Pueyrredon",
+      "sitio_oficial": "http://www.mardelplata.gov.ar",
+      "slug": "general-pueyrredon",
+      "variantes": [
+        "General Pueyrredon",
+        "Gral. Pueyrredón"
+      ]
+    },
+    {
+      "id": "06364",
+      "localidades": [
+        "Barrio Morabo",
+        "Barrio Ruta 24 Kilómetro 10",
+        "Country Club Bosque Real",
+        "General Rodríguez"
+      ],
+      "nombre": "General Rodríguez",
+      "nombre_directorio": "General Rodríguez",
+      "sitio_oficial": "http://www.generalrodriguez.gov.ar",
+      "slug": "general-rodriguez",
+      "variantes": []
+    },
+    {
+      "id": "06371",
+      "localidades": [
+        "Barrio Parque General San Martín",
+        "Billinghurst",
+        "Ciudad del Libertador General San Martín",
+        "Ciudad Jardín El Libertador",
+        "General San Martín",
+        "Va.María Irene de los Remedios Escalada",
+        "Va.Marqués Alejandro María de Aguado",
+        "Villa Ayacucho",
+        "Villa Ballester",
+        "Villa Bernardo Monteagudo",
+        "Villa Chacabuco",
+        "Villa Coronel José M. Zapiola",
+        "Villa General Antonio J. de Sucre",
+        "Villa General Eugenio Necochea",
+        "Villa General José Tomás Guido",
+        "Villa General Juan G. Las Heras",
+        "Villa Godoy Cruz",
+        "Villa Granaderos de San Martín",
+        "Villa Gregoria Matorras",
+        "Villa José León Suárez",
+        "Villa Juan Martín de Pueyrredón",
+        "Villa Libertad",
+        "Villa Lynch",
+        "Villa Maipú",
+        "Villa Parque Presidente Figueroa Alcorta",
+        "Villa Parque San Lorenzo",
+        "Villa San Andrés",
+        "Villa Yapeyú"
+      ],
+      "nombre": "General San Martín",
+      "nombre_directorio": "General San Martín",
+      "sitio_oficial": "http://www.sanmartin.gov.ar/",
+      "slug": "general-san-martin",
+      "variantes": []
+    },
+    {
+      "id": "06385",
+      "localidades": [
+        "Baigorrita",
+        "La Delfina",
+        "Los Toldos",
+        "San Emilio",
+        "Zavalía"
+      ],
+      "nombre": "General Viamonte",
+      "nombre_directorio": "General Viamonte",
+      "sitio_oficial": "http://www.generalviamonte.gob.ar",
+      "slug": "general-viamonte",
+      "variantes": []
+    },
+    {
+      "id": "06392",
+      "localidades": [
+        "Banderaló",
+        "Cañada Seca",
+        "Coronel Charlone",
+        "Emilio V. Bunge",
+        "General Villegas",
+        "Massey",
+        "Pichincha",
+        "Piedritas",
+        "Santa Eleodora",
+        "Santa Regina",
+        "Villa Saboya",
+        "Villa Sauze"
+      ],
+      "nombre": "General Villegas",
+      "nombre_directorio": "General Villegas",
+      "sitio_oficial": "http://www.villegas.gov.ar/",
+      "slug": "general-villegas",
+      "variantes": []
+    },
+    {
+      "id": "06399",
+      "localidades": [
+        "Arroyo Venado",
+        "Casbas",
+        "Garré",
+        "Guaminí",
+        "Laguna Alsina"
+      ],
+      "nombre": "Guaminí",
+      "nombre_directorio": "Guaminí",
+      "sitio_oficial": "http://www.guamini.gob.ar/",
+      "slug": "guamini",
+      "variantes": []
+    },
+    {
+      "id": "06406",
+      "localidades": [
+        "Henderson",
+        "Herrera Vegas"
+      ],
+      "nombre": "Hipólito Yrigoyen",
+      "nombre_directorio": "Hipólito Yrigoyen",
+      "sitio_oficial": "https://www.hipolitoyrigoyen.gob.ar/",
+      "slug": "hipolito-yrigoyen",
+      "variantes": []
+    },
+    {
+      "id": "06408",
+      "localidades": [
+        "Hurlingham",
+        "Villa Santos Tesei",
+        "William C. Morris"
+      ],
+      "nombre": "Hurlingham",
+      "nombre_directorio": "Hurlingham",
+      "sitio_oficial": "http://hurlingham.gob.ar",
+      "slug": "hurlingham",
+      "variantes": []
+    },
+    {
+      "id": "06410",
+      "localidades": [
+        "Ituzaingó",
+        "Ituzaingó Centro",
+        "Ituzaingó Sur",
+        "Villa Gobernador Udadondo"
+      ],
+      "nombre": "Ituzaingó",
+      "nombre_directorio": "Ituzaingó",
+      "sitio_oficial": "http://www.miituzaingo.gov.ar/",
+      "slug": "ituzaingo",
+      "variantes": []
+    },
+    {
+      "id": "06412",
+      "localidades": [
+        "Del Viso",
+        "José C. Paz",
+        "Tortuguitas"
+      ],
+      "nombre": "José C. Paz",
+      "nombre_directorio": "José C. Paz",
+      "sitio_oficial": "http://www.josecpaz.gob.ar",
+      "slug": "jose-c-paz",
+      "variantes": []
+    },
+    {
+      "id": "06413",
+      "localidades": [
+        "Agustín Roca",
+        "Agustina",
+        "Balneario Laguna de Gómez",
+        "Fortín Tiburcio",
+        "Junín",
+        "Laplacette",
+        "Saforcada"
+      ],
+      "nombre": "Junín",
+      "nombre_directorio": "Junín",
+      "sitio_oficial": "http://www.junin.gov.ar",
+      "slug": "junin",
+      "variantes": []
+    },
+    {
+      "id": "06420",
+      "localidades": [
+        "Aguas Verdes",
+        "Las Toninas",
+        "Lucila del Mar",
+        "Mar de Ajó",
+        "Mar de Ajó Norte",
+        "Mar de Ajó - San Bernardo",
+        "Mar del Tuyú",
+        "San Bernardo",
+        "San Clemente del Tuyú",
+        "Santa Teresita",
+        "Santa Teresita - Mar del Tuyú"
+      ],
+      "nombre": "La Costa",
+      "nombre_directorio": "La Costa",
+      "sitio_oficial": "http://www.lacosta.gov.ar",
+      "slug": "la-costa",
+      "variantes": []
+    },
+    {
+      "id": "06427",
+      "localidades": [
+        "20 de Junio",
+        "Aldo Bonzi",
+        "Ciudad Evita",
+        "González Catán",
+        "Gregorio de Laferrere",
+        "Isidro Casanova",
+        "La Matanza",
+        "La Tablada",
+        "Lomas del Mirador",
+        "Rafael Castillo",
+        "Ramos Mejía",
+        "San Justo",
+        "Tapiales",
+        "Villa Eduardo Madero",
+        "Villa Luzuriaga",
+        "Virrey del Pino"
+      ],
+      "nombre": "La Matanza",
+      "nombre_directorio": "La Matanza",
+      "sitio_oficial": "https://www.lamatanza.gov.ar/",
+      "slug": "la-matanza",
+      "variantes": [
+        "Matanza"
+      ]
+    },
+    {
+      "id": "06434",
+      "localidades": [
+        "Gerli",
+        "Lanús",
+        "Lanús Este",
+        "Lanús Oeste",
+        "Monte Chingolo",
+        "Remedios de Escalada de San Martín",
+        "Valentín Alsina"
+      ],
+      "nombre": "Lanús",
+      "nombre_directorio": "Lanús",
+      "sitio_oficial": "http://www.lanus.gob.ar/",
+      "slug": "lanus",
+      "variantes": []
+    },
+    {
+      "id": "06441",
+      "localidades": [
+        "Abasto",
+        "Ángel Etcheverry",
+        "Arana",
+        "Arturo Seguí",
+        "Barrio El Carmen Oeste",
+        "Barrio Gambier",
+        "Barrio Las Malvinas",
+        "Barrio Las Quintas",
+        "City Bell",
+        "El Retiro",
+        "Joaquín Gorina",
+        "José Hernández",
+        "José Melchor Romero",
+        "La Cumbre",
+        "La Plata",
+        "Lisandro Olmos",
+        "Los Hornos",
+        "Manuel B. Gonnet",
+        "Ringuelet",
+        "Rufino de Elizalde",
+        "Tolosa",
+        "Transradio",
+        "Villa Elisa",
+        "Villa Elvira",
+        "Villa Garibaldi",
+        "Villa Montoro",
+        "Villa Parque Sicardi"
+      ],
+      "nombre": "La Plata",
+      "nombre_directorio": "La Plata",
+      "sitio_oficial": "https://www.laplata.gob.ar/#/",
+      "slug": "la-plata",
+      "variantes": []
+    },
+    {
+      "id": "06448",
+      "localidades": [
+        "Laprida",
+        "Pueblo Nuevo",
+        "Pueblo San Jorge"
+      ],
+      "nombre": "Laprida",
+      "nombre_directorio": "Laprida",
+      "sitio_oficial": "http://www.laprida.gov.ar",
+      "slug": "laprida",
+      "variantes": []
+    },
+    {
+      "id": "06455",
+      "localidades": [
+        "Coronel Boerr",
+        "El Trigo",
+        "Las Flores",
+        "Pardo"
+      ],
+      "nombre": "Las Flores",
+      "nombre_directorio": "Las Flores",
+      "sitio_oficial": "https://lasflores.gob.ar/",
+      "slug": "las-flores",
+      "variantes": []
+    },
+    {
+      "id": "06462",
+      "localidades": [
+        "Alberdi Viejo",
+        "El Dorado",
+        "Fortín Acha",
+        "Juan Bautista Alberdi",
+        "Leandro N. Alem",
+        "Vedia"
+      ],
+      "nombre": "Leandro N. Alem",
+      "nombre_directorio": "Leandro N. Alem",
+      "sitio_oficial": "https://municipioalem.gob.ar//",
+      "slug": "leandro-alem",
+      "variantes": [
+        "Leandro Alem"
+      ]
+    },
+    {
+      "id": "06466",
+      "localidades": [
+        "Manuel J. Cobo"
+      ],
+      "nombre": "Lezama",
+      "nombre_directorio": "Lezama",
+      "sitio_oficial": "http://www.lezama.gov.ar",
+      "slug": "lezama",
+      "variantes": []
+    },
+    {
+      "id": "06469",
+      "localidades": [
+        "Arenaza",
+        "Bayauca",
+        "Bermúdez",
+        "Carlos Salas",
+        "Coronel Martínez de Hoz",
+        "El Triunfo",
+        "Las Toscas",
+        "Lincoln",
+        "Pasteur",
+        "Roberts",
+        "Triunvirato"
+      ],
+      "nombre": "Lincoln",
+      "nombre_directorio": "Lincoln",
+      "sitio_oficial": "https://www.lincoln.gob.ar/",
+      "slug": "lincoln",
+      "variantes": []
+    },
+    {
+      "id": "06476",
+      "localidades": [
+        "Arenas Verdes",
+        "Licenciado Matienzo",
+        "Lobería",
+        "Pieres",
+        "San Manuel",
+        "Tamangueyú"
+      ],
+      "nombre": "Lobería",
+      "nombre_directorio": "Lobería",
+      "sitio_oficial": "http://www.loberia.gov.ar",
+      "slug": "loberia",
+      "variantes": []
+    },
+    {
+      "id": "06483",
+      "localidades": [
+        "Antonio Carboni",
+        "Elvira",
+        "Laguna de Lobos",
+        "Lobos",
+        "Salvador María"
+      ],
+      "nombre": "Lobos",
+      "nombre_directorio": "Lobos",
+      "sitio_oficial": "http://www.lobos.gov.ar",
+      "slug": "lobos",
+      "variantes": []
+    },
+    {
+      "id": "06490",
+      "localidades": [
+        "Banfield",
+        "Llavallol",
+        "Lomas de Zamora",
+        "Temperley",
+        "Turdera",
+        "Villa Centenario",
+        "Villa Fiorito"
+      ],
+      "nombre": "Lomas de Zamora",
+      "nombre_directorio": "Lomas de Zamora",
+      "sitio_oficial": "http://www.lomasdezamora.gov.ar",
+      "slug": "lomas-de-zamora",
+      "variantes": []
+    },
+    {
+      "id": "06497",
+      "localidades": [
+        "Barrio Las Casuarinas",
+        "Carlos Keen",
+        "Cortines",
+        "Country Club Las Praderas",
+        "Lezica y Torrezuri",
+        "Luján",
+        "Olivera",
+        "Open Door",
+        "Torres",
+        "Villa Flandria Norte",
+        "Villa Flandria Sur"
+      ],
+      "nombre": "Luján",
+      "nombre_directorio": "Luján",
+      "sitio_oficial": "http://www.lujan.gob.ar",
+      "slug": "lujan",
+      "variantes": []
+    },
+    {
+      "id": "06505",
+      "localidades": [
+        "Atalaya",
+        "General Mansilla",
+        "Los Naranjos",
+        "Magdalena",
+        "Roberto J. Payró",
+        "Vieytes"
+      ],
+      "nombre": "Magdalena",
+      "nombre_directorio": "Magdalena",
+      "sitio_oficial": "http://www.magdalena.gob.ar/",
+      "slug": "magdalena",
+      "variantes": []
+    },
+    {
+      "id": "06511",
+      "localidades": [
+        "Las Armas",
+        "Maipú",
+        "Santo Domingo"
+      ],
+      "nombre": "Maipú",
+      "nombre_directorio": "Maipú",
+      "sitio_oficial": "https://maipu.gob.ar/",
+      "slug": "maipu",
+      "variantes": []
+    },
+    {
+      "id": "06515",
+      "localidades": [
+        "Área de Promoción El Triángulo",
+        "Grand Bourg",
+        "Ingeniero Adolfo Sourdeaux",
+        "Ingeniero Pablo Nogués",
+        "Los Polvorines",
+        "Malvinas Argentinas",
+        "Tortuguitas",
+        "Villa de Mayo"
+      ],
+      "nombre": "Malvinas Argentinas",
+      "nombre_directorio": "Malvinas Argentinas",
+      "sitio_oficial": "http://www.malvinasargentinas.gob.ar/web/",
+      "slug": "malvinas-argentinas",
+      "variantes": []
+    },
+    {
+      "id": "06518",
+      "localidades": [
+        "Atlántida",
+        "Camet Norte",
+        "Coronel Vidal",
+        "Frente Mar",
+        "General Pirán",
+        "La Armonía",
+        "La Baliza",
+        "La Caleta",
+        "Mar Chiquita",
+        "Mar de Cobo",
+        "Playa Dorada",
+        "Santa Clara del Mar",
+        "Santa Elena",
+        "Vivoratá"
+      ],
+      "nombre": "Mar Chiquita",
+      "nombre_directorio": "Mar Chiquita",
+      "sitio_oficial": "http://www.marchiquita.gov.ar",
+      "slug": "mar-chiquita",
+      "variantes": []
+    },
+    {
+      "id": "06525",
+      "localidades": [
+        "Barrio Lisandro de la Torre y Santa Marta",
+        "Marcos Paz"
+      ],
+      "nombre": "Marcos Paz",
+      "nombre_directorio": "Marcos Paz",
+      "sitio_oficial": "http://www.marcospaz.gov.ar",
+      "slug": "marcos-paz",
+      "variantes": []
+    },
+    {
+      "id": "06532",
+      "localidades": [
+        "Gowland",
+        "Jorge Born",
+        "Mercedes"
+      ],
+      "nombre": "Mercedes",
+      "nombre_directorio": "Mercedes",
+      "sitio_oficial": "http://www.mercedes.gob.ar",
+      "slug": "mercedes",
+      "variantes": []
+    },
+    {
+      "id": "06539",
+      "localidades": [
+        "Libertad",
+        "Mariano Acosta",
+        "Merlo",
+        "Pontevedra",
+        "San Antonio de Padua"
+      ],
+      "nombre": "Merlo",
+      "nombre_directorio": "Merlo",
+      "sitio_oficial": "http://www.merlo.gob.ar",
+      "slug": "merlo",
+      "variantes": []
+    },
+    {
+      "id": "06547",
+      "localidades": [
+        "Abbott",
+        "San Miguel del Monte",
+        "Zenón Videla Dorna"
+      ],
+      "nombre": "Monte",
+      "nombre_directorio": "Monte",
+      "sitio_oficial": "http://monte.gob.ar/",
+      "slug": "monte",
+      "variantes": []
+    },
+    {
+      "id": "06553",
+      "localidades": [
+        "Balneario Sauce Grande",
+        "Monte Hermoso"
+      ],
+      "nombre": "Monte Hermoso",
+      "nombre_directorio": "Monte Hermoso",
+      "sitio_oficial": "http://www.montehermoso.gov.ar",
+      "slug": "monte-hermoso",
+      "variantes": []
+    },
+    {
+      "id": "06560",
+      "localidades": [
+        "Cuartel V",
+        "Francisco Álvarez",
+        "La Reja",
+        "Moreno",
+        "Paso del Rey",
+        "Trujui"
+      ],
+      "nombre": "Moreno",
+      "nombre_directorio": "Moreno",
+      "sitio_oficial": "http://www.moreno.gob.ar",
+      "slug": "moreno",
+      "variantes": []
+    },
+    {
+      "id": "06568",
+      "localidades": [
+        "Castelar",
+        "El Palomar",
+        "Haedo",
+        "Morón",
+        "Villa Sarmiento"
+      ],
+      "nombre": "Morón",
+      "nombre_directorio": "Morón",
+      "sitio_oficial": "http://www.moron.gob.ar",
+      "slug": "moron",
+      "variantes": []
+    },
+    {
+      "id": "06574",
+      "localidades": [
+        "José Juan Almeyra",
+        "Las Marianas",
+        "Navarro",
+        "Villa Moll"
+      ],
+      "nombre": "Navarro",
+      "nombre_directorio": "Navarro",
+      "sitio_oficial": "http://navarro.gob.ar/",
+      "slug": "navarro",
+      "variantes": []
+    },
+    {
+      "id": "06581",
+      "localidades": [
+        "Claraz",
+        "Costa Bonita",
+        "Juan N. Fernández",
+        "Necochea",
+        "Necochea - Quequén",
+        "Nicanor Olivera",
+        "Quequén",
+        "Ramón Santamarina"
+      ],
+      "nombre": "Necochea",
+      "nombre_directorio": "Necochea",
+      "sitio_oficial": "http://necochea.gob.ar/",
+      "slug": "necochea",
+      "variantes": []
+    },
+    {
+      "id": "06588",
+      "localidades": [
+        "12 de Octubre",
+        "Alfredo Demarchi",
+        "Carlos María Naón",
+        "Dudignac",
+        "La Aurora",
+        "Manuel B. Gonnet",
+        "Marcelino Ugarte",
+        "Morea",
+        "Norumbega",
+        "9 de Julio",
+        "Patricios",
+        "Villa Fournier"
+      ],
+      "nombre": "9 de Julio",
+      "nombre_directorio": "Nueve de Julio",
+      "sitio_oficial": "https://www.9dejulio.gov.ar/",
+      "slug": "nueve-de-julio",
+      "variantes": [
+        "Nueve de Julio"
+      ]
+    },
+    {
+      "id": "06595",
+      "localidades": [
+        "Colonia Hinojo",
+        "Colonia San Miguel",
+        "Espigas",
+        "Hinojo",
+        "Olavarría",
+        "Recalde",
+        "Santa Luisa",
+        "Sierra Chica",
+        "Sierras Bayas",
+        "Villa Alfredo Fortabat",
+        "Villa Arrieta",
+        "Villa La Serranía"
+      ],
+      "nombre": "Olavarría",
+      "nombre_directorio": "Olavarria",
+      "sitio_oficial": "http://www.olavarria.gov.ar",
+      "slug": "olavarria",
+      "variantes": [
+        "Olavarria"
+      ]
+    },
+    {
+      "id": "06602",
+      "localidades": [
+        "Bahía San Blas",
+        "Cardenal Cagliero",
+        "Carmen de Patagones",
+        "José B. Casas",
+        "Juan A. Pradere",
+        "Stroeder",
+        "Villalonga"
+      ],
+      "nombre": "Patagones",
+      "nombre_directorio": "Patagones",
+      "sitio_oficial": "http://patagones.gob.ar/es",
+      "slug": "patagones",
+      "variantes": []
+    },
+    {
+      "id": "06609",
+      "localidades": [
+        "Capitán Castro",
+        "Francisco Madero",
+        "Juan José Paso",
+        "Magdala",
+        "Mones Cazón",
+        "Nueva Plata",
+        "Pehuajó",
+        "San Bernardo",
+        "San Esteban"
+      ],
+      "nombre": "Pehuajó",
+      "nombre_directorio": "Pehuajó",
+      "sitio_oficial": "http://pehuajo.gob.ar",
+      "slug": "pehuajo",
+      "variantes": []
+    },
+    {
+      "id": "06616",
+      "localidades": [
+        "Bocayuva",
+        "De Bary",
+        "Pellegrini"
+      ],
+      "nombre": "Pellegrini",
+      "nombre_directorio": "Pellegrini",
+      "sitio_oficial": "http://www.pellegrini.gov.ar",
+      "slug": "pellegrini",
+      "variantes": []
+    },
+    {
+      "id": "06623",
+      "localidades": [
+        "Acevedo",
+        "Fontezuela",
+        "Guerrico",
+        "Juan A. de la Peña",
+        "Juan Anchorena",
+        "La Violeta",
+        "Manuel Ocampo",
+        "Mariano Benítez",
+        "Mariano H. Alfonzo",
+        "Pergamino",
+        "Pinzón",
+        "Rancagua",
+        "Villa Angélica",
+        "Villa San José"
+      ],
+      "nombre": "Pergamino",
+      "nombre_directorio": "Pergamino",
+      "sitio_oficial": "http://www.pergamino.gob.ar",
+      "slug": "pergamino",
+      "variantes": []
+    },
+    {
+      "id": "06630",
+      "localidades": [
+        "Casalins",
+        "Pila"
+      ],
+      "nombre": "Pila",
+      "nombre_directorio": "Pila",
+      "sitio_oficial": "http://www.pila.gob.ar",
+      "slug": "pila",
+      "variantes": []
+    },
+    {
+      "id": "06638",
+      "localidades": [
+        "Del Viso",
+        "Fátima",
+        "La Lonja",
+        "Los Cachorros",
+        "Manzanares",
+        "Manzone",
+        "Maquinista F. Savio Oeste",
+        "Pilar",
+        "Presidente Derqui",
+        "Roberto de Vicenzo",
+        "Santa Teresa",
+        "Tortuguitas",
+        "Villa Astolfi",
+        "Villa Rosa",
+        "Zelaya"
+      ],
+      "nombre": "Pilar",
+      "nombre_directorio": "Pilar",
+      "sitio_oficial": "http://www.pilar.gov.ar",
+      "slug": "pilar",
+      "variantes": []
+    },
+    {
+      "id": "06644",
+      "localidades": [
+        "Cariló",
+        "Ostende",
+        "Pinamar",
+        "Valeria del Mar"
+      ],
+      "nombre": "Pinamar",
+      "nombre_directorio": "Pinamar",
+      "sitio_oficial": "https://pinamar.gob.ar/",
+      "slug": "pinamar",
+      "variantes": []
+    },
+    {
+      "id": "06648",
+      "localidades": [
+        "Barrio América Unida",
+        "Guernica",
+        "Presidente Perón"
+      ],
+      "nombre": "Presidente Perón",
+      "nombre_directorio": "Presidente Perón",
+      "sitio_oficial": "http://www.presidenteperon.gov.ar",
+      "slug": "presidente-peron",
+      "variantes": []
+    },
+    {
+      "id": "06651",
+      "localidades": [
+        "17 de Agosto",
+        "Azopardo",
+        "Bordenave",
+        "Darregueira",
+        "Estela",
+        "Felipe Solá",
+        "López Lecube",
+        "Puán",
+        "San Germán",
+        "Villa Castelar",
+        "Villa Iris"
+      ],
+      "nombre": "Puán",
+      "nombre_directorio": "Puan",
+      "sitio_oficial": "http://puan.gob.ar/",
+      "slug": "puan",
+      "variantes": [
+        "Puan"
+      ]
+    },
+    {
+      "id": "06655",
+      "localidades": [
+        "Alvarez Jonte",
+        "Pipinas",
+        "Punta Indio",
+        "Verónica"
+      ],
+      "nombre": "Punta Indio",
+      "nombre_directorio": "Punta Indio",
+      "sitio_oficial": "http://puntaindio.gob.ar",
+      "slug": "punta-indio",
+      "variantes": []
+    },
+    {
+      "id": "06658",
+      "localidades": [
+        "Bernal",
+        "Bernal Oeste",
+        "Don Bosco",
+        "Ezpeleta",
+        "Ezpeleta Oeste",
+        "Quilmes",
+        "Quilmes Oeste",
+        "San Francisco Solano",
+        "Villa La Florida"
+      ],
+      "nombre": "Quilmes",
+      "nombre_directorio": "Quilmes",
+      "sitio_oficial": "http://www.quilmes.gov.ar",
+      "slug": "quilmes",
+      "variantes": []
+    },
+    {
+      "id": "06665",
+      "localidades": [
+        "El Paraíso",
+        "Las Bahamas",
+        "Pérez Millán",
+        "Ramallo",
+        "Villa General Savio",
+        "Villa Ramallo"
+      ],
+      "nombre": "Ramallo",
+      "nombre_directorio": "Ramallo",
+      "sitio_oficial": "http://www.ramallo.gob.ar",
+      "slug": "ramallo",
+      "variantes": []
+    },
+    {
+      "id": "06672",
+      "localidades": [
+        "Rauch"
+      ],
+      "nombre": "Rauch",
+      "nombre_directorio": "Rauch",
+      "sitio_oficial": "http://www.rauch.mun.gba.gov.ar/web/",
+      "slug": "rauch",
+      "variantes": []
+    },
+    {
+      "id": "06679",
+      "localidades": [
+        "América",
+        "Fortín Olavarría",
+        "González Moreno",
+        "Mira Pampa",
+        "Roosevelt",
+        "San Mauricio",
+        "Sansinena",
+        "Sundblad"
+      ],
+      "nombre": "Rivadavia",
+      "nombre_directorio": "Rivadavia",
+      "sitio_oficial": "http://www.munirivadavia.gov.ar",
+      "slug": "rivadavia",
+      "variantes": []
+    },
+    {
+      "id": "06686",
+      "localidades": [
+        "Barrio Las Margaritas",
+        "La Beba",
+        "Las Carabelas",
+        "Los Indios",
+        "Rafael Obligado",
+        "Roberto Cano",
+        "Rojas",
+        "Sol de Mayo",
+        "Villa Manuel Pomar",
+        "Villa Parque Cecir"
+      ],
+      "nombre": "Rojas",
+      "nombre_directorio": "Rojas",
+      "sitio_oficial": "http://www.rojas.gov.ar",
+      "slug": "rojas",
+      "variantes": []
+    },
+    {
+      "id": "06693",
+      "localidades": [
+        "Carlos Beguerie",
+        "Roque Pérez"
+      ],
+      "nombre": "Roque Pérez",
+      "nombre_directorio": "Roque Pérez",
+      "sitio_oficial": "https://roqueperez.gob.ar/",
+      "slug": "roque-perez",
+      "variantes": []
+    },
+    {
+      "id": "06700",
+      "localidades": [
+        "Arroyo Corto",
+        "Colonia San Martín",
+        "Dufaur",
+        "Espartillar",
+        "Goyena",
+        "Pigüé",
+        "Saavedra"
+      ],
+      "nombre": "Saavedra",
+      "nombre_directorio": "Saavedra",
+      "sitio_oficial": "http://www.saavedra.gov.ar",
+      "slug": "saavedra",
+      "variantes": []
+    },
+    {
+      "id": "06707",
+      "localidades": [
+        "Álvarez de Toledo",
+        "Cazón",
+        "Del Carril",
+        "Polvaredas"
+      ],
+      "nombre": "Saladillo",
+      "nombre_directorio": "Saladillo",
+      "sitio_oficial": "http://www.saladillo.gob.ar",
+      "slug": "saladillo",
+      "variantes": []
+    },
+    {
+      "id": "06714",
+      "localidades": [
+        "Arroyo Dulce",
+        "Berdier",
+        "Gahan",
+        "Inés Indart",
+        "La Invencible",
+        "Salto"
+      ],
+      "nombre": "Salto",
+      "nombre_directorio": "Salto",
+      "sitio_oficial": "http://www.salto.gob.ar",
+      "slug": "salto",
+      "variantes": []
+    },
+    {
+      "id": "06721",
+      "localidades": [
+        "Quenumá",
+        "Salliqueló"
+      ],
+      "nombre": "Salliqueló",
+      "nombre_directorio": "Salliquelo",
+      "sitio_oficial": "http://www.salliquelo.gob.ar",
+      "slug": "salliquelo",
+      "variantes": [
+        "Salliquelo"
+      ]
+    },
+    {
+      "id": "06728",
+      "localidades": [
+        "Azcuénaga",
+        "Cucullú",
+        "Franklin",
+        "San Andrés de Giles",
+        "Solís",
+        "Villa Espil",
+        "Villa Ruiz"
+      ],
+      "nombre": "San Andrés de Giles",
+      "nombre_directorio": "San Andrés de Giles",
+      "sitio_oficial": "https://www.sanandresdegiles.gob.ar/",
+      "slug": "san-andres-de-giles",
+      "variantes": []
+    },
+    {
+      "id": "06735",
+      "localidades": [
+        "Duggan",
+        "San Antonio de Areco",
+        "Villa Lía"
+      ],
+      "nombre": "San Antonio de Areco",
+      "nombre_directorio": "San Antonio de Areco",
+      "sitio_oficial": "http://www.areco.gob.ar/",
+      "slug": "san-antonio-de-areco",
+      "variantes": []
+    },
+    {
+      "id": "06742",
+      "localidades": [
+        "Balneario San Cayetano",
+        "Ochandío",
+        "San Cayetano"
+      ],
+      "nombre": "San Cayetano",
+      "nombre_directorio": "San Cayetano",
+      "sitio_oficial": "http://www.sancayetano.gov.ar/",
+      "slug": "san-cayetano",
+      "variantes": []
+    },
+    {
+      "id": "06749",
+      "localidades": [
+        "San Fernando",
+        "Victoria",
+        "Virreyes"
+      ],
+      "nombre": "San Fernando",
+      "nombre_directorio": "San Fernando",
+      "sitio_oficial": "http://www.sanfernando.gov.ar",
+      "slug": "san-fernando",
+      "variantes": []
+    },
+    {
+      "id": "06756",
+      "localidades": [
+        "Acasusso",
+        "Béccar",
+        "Boulogne Sur Mer",
+        "Martínez",
+        "San Isidro",
+        "Villa Adelina"
+      ],
+      "nombre": "San Isidro",
+      "nombre_directorio": "San Isidro",
+      "sitio_oficial": "http://sanisidro.gob.ar",
+      "slug": "san-isidro",
+      "variantes": []
+    },
+    {
+      "id": "06760",
+      "localidades": [
+        "Bella Vista",
+        "Campo de Mayo",
+        "Muñiz",
+        "San Miguel"
+      ],
+      "nombre": "San Miguel",
+      "nombre_directorio": "San Miguel",
+      "sitio_oficial": "http://www.msm.gov.ar",
+      "slug": "san-miguel",
+      "variantes": []
+    },
+    {
+      "id": "06763",
+      "localidades": [
+        "Campos Salles",
+        "Conesa",
+        "Erezcano",
+        "General Rojo",
+        "La Emilia",
+        "San Nicolás de los Arroyos",
+        "Villa Campi",
+        "Villa Canto",
+        "Villa Esperanza",
+        "Villa Riccio"
+      ],
+      "nombre": "San Nicolás",
+      "nombre_directorio": "San Nicolás",
+      "sitio_oficial": "http://www.sannicolas.gov.ar",
+      "slug": "san-nicolas",
+      "variantes": []
+    },
+    {
+      "id": "06770",
+      "localidades": [
+        "Gobernador Castro",
+        "Obligado",
+        "Pueblo Doyle",
+        "Río Tala",
+        "San Pedro",
+        "Santa Lucía"
+      ],
+      "nombre": "San Pedro",
+      "nombre_directorio": "San Pedro",
+      "sitio_oficial": "http://www.sanpedro.gov.ar",
+      "slug": "san-pedro",
+      "variantes": []
+    },
+    {
+      "id": "06778",
+      "localidades": [
+        "Alejandro Korn",
+        "Domselaar",
+        "San Vicente"
+      ],
+      "nombre": "San Vicente",
+      "nombre_directorio": "San Vicente",
+      "sitio_oficial": "http://www.sanvicente.gob.ar/",
+      "slug": "san-vicente",
+      "variantes": []
+    },
+    {
+      "id": "06784",
+      "localidades": [
+        "General Rivas",
+        "Suipacha"
+      ],
+      "nombre": "Suipacha",
+      "nombre_directorio": "Suipacha",
+      "sitio_oficial": "http://www.suipacha.gob.ar/",
+      "slug": "suipacha",
+      "variantes": []
+    },
+    {
+      "id": "06791",
+      "localidades": [
+        "De la Canal",
+        "Gardey",
+        "María Ignacia",
+        "Tandil"
+      ],
+      "nombre": "Tandil",
+      "nombre_directorio": "Tandil",
+      "sitio_oficial": "http://www.tandil.gov.ar",
+      "slug": "tandil",
+      "variantes": []
+    },
+    {
+      "id": "06798",
+      "localidades": [
+        "Crotto",
+        "Tapalqué",
+        "Velloso"
+      ],
+      "nombre": "Tapalqué",
+      "nombre_directorio": "Tapalqué",
+      "sitio_oficial": "http://www.municipiodetapalque.gob.ar",
+      "slug": "tapalque",
+      "variantes": []
+    },
+    {
+      "id": "06805",
+      "localidades": [
+        "Benavídez",
+        "Dique Luján",
+        "Don Torcuato Este",
+        "Don Torcuato Oeste",
+        "El Talar",
+        "General Pacheco",
+        "Ricardo Rojas",
+        "Rincón de Milberg",
+        "Tigre",
+        "Troncos del Talar"
+      ],
+      "nombre": "Tigre",
+      "nombre_directorio": "Tigre",
+      "sitio_oficial": "http://www.tigre.gov.ar",
+      "slug": "tigre",
+      "variantes": []
+    },
+    {
+      "id": "06812",
+      "localidades": [
+        "General Conesa"
+      ],
+      "nombre": "Tordillo",
+      "nombre_directorio": "Tordillo",
+      "sitio_oficial": "https://tordillomunicipio.com/",
+      "slug": "tordillo",
+      "variantes": []
+    },
+    {
+      "id": "06819",
+      "localidades": [
+        "Chasicó",
+        "La Gruta",
+        "Tornquist",
+        "Tres Picos",
+        "Villa Ventana"
+      ],
+      "nombre": "Tornquist",
+      "nombre_directorio": "Tornquist",
+      "sitio_oficial": "http://tornquist.gob.ar",
+      "slug": "tornquist",
+      "variantes": []
+    },
+    {
+      "id": "06826",
+      "localidades": [
+        "30 de Agosto",
+        "Berutti",
+        "Girodias",
+        "La Carreta",
+        "Trenque Lauquen",
+        "Trongé"
+      ],
+      "nombre": "Trenque Lauquen",
+      "nombre_directorio": "Trenque Lauquen",
+      "sitio_oficial": "http://www.trenquelauquen.gov.ar",
+      "slug": "trenque-lauquen",
+      "variantes": []
+    },
+    {
+      "id": "06833",
+      "localidades": [
+        "Balneario Orense",
+        "Claromecó",
+        "Copetonas",
+        "Dunamar",
+        "Lin Calel",
+        "Micaela Cascallares",
+        "Orense",
+        "Reta",
+        "San Francisco de Bellocq",
+        "San Mayol",
+        "Tres Arroyos",
+        "Villa Rodríguez"
+      ],
+      "nombre": "Tres Arroyos",
+      "nombre_directorio": "Tres Arroyos",
+      "sitio_oficial": "http://www.tresarroyos.gov.ar",
+      "slug": "tres-arroyos",
+      "variantes": []
+    },
+    {
+      "id": "06840",
+      "localidades": [
+        "11 de Septiembre",
+        "Caseros",
+        "Churruca",
+        "Ciudad Jardín Lomas del Palomar",
+        "Ciudadela",
+        "El Libertador",
+        "José Ingenieros",
+        "Loma Hermosa",
+        "Martín Coronado",
+        "Pablo Podestá",
+        "Remedios de Escalada",
+        "Sáenz Peña",
+        "Santos Lugares",
+        "Tres de Febrero",
+        "Villa Bosch",
+        "Villa Raffo"
+      ],
+      "nombre": "Tres de Febrero",
+      "nombre_directorio": "Tres de Febrero",
+      "sitio_oficial": "http://www.tresdefebrero.gov.ar",
+      "slug": "tres-de-febrero",
+      "variantes": [
+        "3 de Febrero"
+      ]
+    },
+    {
+      "id": "06847",
+      "localidades": [
+        "Ingeniero Thompson",
+        "Tres Lomas"
+      ],
+      "nombre": "Tres Lomas",
+      "nombre_directorio": "Tres Lomas",
+      "sitio_oficial": "http://www.treslomas.gob.ar",
+      "slug": "tres-lomas",
+      "variantes": []
+    },
+    {
+      "id": "06854",
+      "localidades": [
+        "Agustín Mosconi",
+        "Del Valle",
+        "Ernestina",
+        "Gobernador Ugarte",
+        "Lucas Monteverde",
+        "Norberto de la Riestra",
+        "Pedernales",
+        "San Enrique",
+        "Valdés",
+        "25 de Mayo"
+      ],
+      "nombre": "25 de Mayo",
+      "nombre_directorio": "Veinticinco de Mayo",
+      "sitio_oficial": "http://www.25demayo.gob.ar",
+      "slug": "veinticinco-de-mayo",
+      "variantes": [
+        "Veinticinco de Mayo"
+      ]
+    },
+    {
+      "id": "06861",
+      "localidades": [
+        "Carapachay",
+        "Florida",
+        "Florida Oeste",
+        "La Lucila",
+        "Munro",
+        "Olivos",
+        "Vicente López",
+        "Villa Adelina",
+        "Villa Martelli"
+      ],
+      "nombre": "Vicente López",
+      "nombre_directorio": "Vicente López",
+      "sitio_oficial": "https://www.vicentelopez.gov.ar/",
+      "slug": "vicente-lopez",
+      "variantes": []
+    },
+    {
+      "id": "06868",
+      "localidades": [
+        "Mar Azul",
+        "Mar de las Pampas",
+        "Villa Gesell"
+      ],
+      "nombre": "Villa Gesell",
+      "nombre_directorio": "Villa Gesell",
+      "sitio_oficial": "http://www.gesell.gob.ar",
+      "slug": "villa-gesell",
+      "variantes": []
+    },
+    {
+      "id": "06875",
+      "localidades": [
+        "Argerich",
+        "Hilario Ascasubi",
+        "Juan Cousté",
+        "Mayor Buratovich",
+        "Médanos",
+        "Pedro Luro",
+        "Teniente Origone"
+      ],
+      "nombre": "Villarino",
+      "nombre_directorio": "Villarino",
+      "sitio_oficial": "http://www.villarino.gob.ar",
+      "slug": "villarino",
+      "variantes": []
+    },
+    {
+      "id": "06882",
+      "localidades": [
+        "Barrio Saavedra",
+        "Escalada",
+        "Lima",
+        "Zárate"
+      ],
+      "nombre": "Zárate",
+      "nombre_directorio": "Zárate",
+      "sitio_oficial": "http://www.zarate.gob.ar",
+      "slug": "zarate",
+      "variantes": []
+    }
+  ]
+}

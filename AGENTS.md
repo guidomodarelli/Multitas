@@ -28,7 +28,7 @@ juzgados/<juzgado>/<persona>/<acta>/<archivo>
 
 | Nivel | Patrón (regex) | Ejemplo |
 |---|---|---|
-| `<juzgado>` | `^(faltas\|jait)(-[0-9]+)?-[a-z0-9]+(-[a-z0-9]+)*$` | `faltas-3-avellaneda` |
+| `<juzgado>` | `^(faltas\|jait\|uacf\|pcyf)(-[0-9]+)?-[a-z0-9]+(-[a-z0-9]+)*$` | `faltas-3-avellaneda`, `uacf-caba` |
 | `<persona>` | `^[a-z]+(-[a-z]+)+$` | `anriquez-hernan` |
 | `<acta>` | `^[0-9]+(-[0-9]+)+$` | `123-123-000489024-3` |
 | Entregables `.md` | `^[a-z0-9]+(-[a-z0-9]+)*\.md$` | `descargo.md`, `analisis.md`, `recurso-apelacion.md` |

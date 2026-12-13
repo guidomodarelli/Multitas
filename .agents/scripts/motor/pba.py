@@ -3,7 +3,8 @@
 import re
 from urllib.parse import unquote, urlsplit
 
-from .constants import ANALYSIS as ANALYSIS_FILE_NAME
+from .constants import ANALYSIS as ANALYSIS_FILE_NAME, PBA
+from .dominios import BY_TERRITORY
 
 FIRST_SECTION_PATTERN = re.compile(r"^##\s+I\.", re.MULTILINE)
 SECTION_PATTERN = re.compile(r"^##\s+([IVX]+)\.", re.MULTILINE)
@@ -30,18 +31,7 @@ PENDING_CITATION_PATTERN = re.compile(r"\[VERIFICAR", re.IGNORECASE)
 PENDING_DATA_PATTERN = re.compile(r"\[COMPLETAR", re.IGNORECASE)
 MARKDOWN_LINK_URL_PATTERN = re.compile(r"\]\((https?://[^)\s]+)\)")
 BARE_URL_PATTERN = re.compile(r"https?://[^\s|)<>\]]+")
-OFFICIAL_DOMAINS = (
-    "servicios.infoleg.gob.ar",
-    "www.infoleg.gob.ar",
-    "infoleg.gob.ar",
-    "www.argentina.gob.ar",
-    "argentina.gob.ar",
-    "normas.gba.gob.ar",
-    "www.inti.gob.ar",
-    "inti.gob.ar",
-    "sj.csjn.gov.ar",
-    "juba.scba.gov.ar",
-)
+OFFICIAL_DOMAINS = BY_TERRITORY[PBA]
 TEXT_FRAGMENT_MARKER = "#:~:text="
 # Un encabezado (con su sufijo o la referencia que trae, p. ej. "ARTÍCULO 28 (refiere a los artículos 51 y 52 de la
 # Ley Nacional Nº 24.449)") entra en este largo; un pasaje citado completo no.
@@ -55,13 +45,13 @@ def base_url(url):
     return url.split("#", 1)[0]
 
 
-def link_problems(text, analysis_path):
+def link_problems(text, analysis_path, domains=OFFICIAL_DOMAINS):
     """Problemas de los links del descargo y de su registro en la tabla de fuentes del análisis."""
     problems = []
     descargo_urls = MARKDOWN_LINK_URL_PATTERN.findall(text)
     for url in descargo_urls:
         host = urlsplit(url).hostname or ""
-        if host not in OFFICIAL_DOMAINS:
+        if host not in domains:
             problems.append(f"link a un dominio no oficial: {url}")
         if TEXT_FRAGMENT_MARKER in url:
             raw_fragment = url.split(TEXT_FRAGMENT_MARKER, 1)[1]
@@ -90,7 +80,7 @@ def link_problems(text, analysis_path):
     return problems
 
 
-def check_descargo(path):
+def check_descargo(path, domains=OFFICIAL_DOMAINS):
     """Devuelve (problemas, avisos) de un descargo."""
     text = path.read_text(encoding="utf-8")
     problems, notices = [], []
@@ -155,7 +145,7 @@ def check_descargo(path):
 
     if PENDING_CITATION_PATTERN.search(text):
         problems.append("queda una cita marcada [VERIFICAR]: verificarla en la fuente oficial")
-    problems += link_problems(text, path.parent / ANALYSIS_FILE_NAME)
+    problems += link_problems(text, path.parent / ANALYSIS_FILE_NAME, domains)
     pending = len(PENDING_DATA_PATTERN.findall(text))
     if pending:
         notices.append(f"{pending} [COMPLETAR] pendiente(s) fuera del encabezado: informarlos al usuario")

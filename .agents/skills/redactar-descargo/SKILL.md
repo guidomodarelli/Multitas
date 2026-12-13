@@ -1,11 +1,11 @@
 ---
 name: redactar-descargo
-description: Redacta o corrige el escrito de descargo (descargo.md, en la carpeta del acta) contra un acta de infracción de tránsito de la Provincia de Buenos Aires, a partir del análisis del acta, con la estructura obligatoria, argumentos según el tipo de infracción (velocidad o semáforo), citas verificadas e hipervínculos a fuentes oficiales en el cuerpo, sin anexo de enlaces. Usar siempre que el usuario pida redactar, armar, completar, corregir o mejorar un descargo, o agregar o quitar argumentos de un escrito.
+description: Redacta o corrige el escrito de descargo (descargo.md, en la carpeta del acta) contra un acta de infracción de tránsito de la Provincia de Buenos Aires o de la Ciudad Autónoma de Buenos Aires (con los recursos de su módulo), a partir del análisis del acta, con la estructura obligatoria, argumentos según el tipo de infracción (velocidad o semáforo), citas verificadas e hipervínculos a fuentes oficiales en el cuerpo, sin anexo de enlaces. Usar siempre que el usuario pida redactar, armar, completar, corregir o mejorar un descargo, o agregar o quitar argumentos de un escrito.
 ---
 
 # Redactar descargo
 
-Antes de aplicar criterios locales, resolver la competencia de **cada** acta según `.agents/rules/alcance.md`. Los criterios bonaerenses de esta guía requieren cobertura de `ar-b`.
+Antes de aplicar criterios locales, resolver la competencia de **cada** acta según `.agents/rules/alcance.md`. Los criterios bonaerenses de esta guía requieren cobertura de `ar-b`. Para la Ciudad Autónoma de Buenos Aires (`ar-c`), reemplazar esas guías por `territorios/ar-c/reglas.md`, `plantilla-descargo.md`, `argumentos.md` y `fuentes.md`: destinatario Controlador Administrativo de Faltas, domicilio legal en la Ciudad y dirección electrónica (Ley 1217, art. 16), estructura I a V. Nunca mezclar fórmulas, normas o calendarios de las dos jurisdicciones.
 
 Los archivos de esta skill están en `.agents/skills/redactar-descargo/`. Antes de empezar, leer y aplicar:
 - `.agents/rules/redaccion-escrito.md`: encabezado, estructura I–X, calidad y links;

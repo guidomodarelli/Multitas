@@ -159,18 +159,47 @@ PAYMENT_DAYS = 30
 DEFENSE_DAYS = 15
 
 
-def local_holidays(office):
-    """Aplicar únicamente las exclusiones documentadas para la sede administrativa elegida."""
+LOCAL_SCOPES = {"provincial", "municipal"}
+
+
+def _local_records(office):
+    """Registros de la sede, validados: ámbito admitido y fuente https."""
     if not office or office == "general":
         return {}
     try:
         records = json.loads(LOCAL_CALENDAR.read_text(encoding="utf-8"))[office]
-        return {
-            date.fromisoformat(day): f"{item['motivo']} ({item['fuente']} y {item['anexo']})"
-            for day, item in records.items()
-        }
+        for item in records.values():
+            if item["ambito"] not in LOCAL_SCOPES or not item["fuente"].startswith("https://"):
+                raise ValueError("ámbito o fuente inválidos")
+        return records
     except (OSError, KeyError, ValueError, TypeError, AttributeError) as error:
         raise ValueError(f"No se pudo verificar el calendario local de {office}. Revisá la sede y sus fuentes.") from error
+
+
+def local_holidays(office):
+    """Aplicar únicamente las exclusiones documentadas y confirmadas para la sede administrativa elegida.
+
+    Cada registro indica su ámbito (asueto provincial o municipal), el organismo alcanzado y la fuente.
+    Un registro con `verificacion` es un aviso sin confirmar (por ejemplo, sin año ni acto administrativo):
+    no corre el plazo y se informa aparte con `unconfirmed_closures`. Los feriados generales provienen del
+    calendario nacional y no se repiten aquí.
+    """
+    found = {}
+    for day, item in _local_records(office).items():
+        if item.get("verificacion"):
+            continue
+        sources = " y ".join(filter(None, (item["fuente"], item.get("anexo"))))
+        found[date.fromisoformat(day)] = f"{item['motivo']}, asueto {item['ambito']} ({sources})"
+    return found
+
+
+def unconfirmed_closures(office):
+    """Avisos de cierre de la sede pendientes de confirmación: fecha -> motivo y verificación pendiente."""
+    return {
+        date.fromisoformat(day): f"{item['motivo']} ({item['fuente']}). {item['verificacion']}"
+        for day, item in _local_records(office).items()
+        if item.get("verificacion")
+    }
 
 
 class NonWorkingDays:
@@ -234,6 +263,22 @@ def compare_pba(received, coupon, calendar):
     return scenarios
 
 
+CITY_VOLUNTARY_DAYS = 40
+CITY_LIMITS = (
+    "El plazo de 5 días para consentir o pedir el pase a la Justicia (Ley 1217, arts. 24 y 25) no se calcula: "
+    "falta acreditar el calendario de días inhábiles de la Ciudad.",
+    "No está acreditado si un plazo de días corridos que termina en día inhábil pasa al día hábil siguiente.",
+)
+
+
+def city_control(notified):
+    """Fecha de control de la Ciudad: 40 días corridos desde la notificación (Ley 1217, art. 13; Ley 451, art. 18).
+
+    No usa el calendario bonaerense ni los asuetos de sus sedes. Devuelve la fecha y las limitaciones.
+    """
+    return notified + timedelta(days=CITY_VOLUNTARY_DAYS), CITY_LIMITS
+
+
 def print_comparison(received, coupon, calendar):
     scenarios = compare_pba(received, coupon, calendar)
     print("Hipótesis de control. Vencimientos sin confirmar.")
@@ -254,6 +299,7 @@ def main(arguments=None):
     parser.add_argument("--dias", type=int, help="Cantidad de días del plazo.")
     parser.add_argument("--tipo", choices=(BUSINESS_DAYS, CALENDAR_DAYS), help="Días hábiles o corridos.")
     parser.add_argument("--sede", help="Identificador del juzgado con asueto registrado o general.")
+    parser.add_argument("--territorio", choices=("ar-b", "ar-c"), default="ar-b", help="Módulo territorial del expediente.")
     parser.add_argument("--comparar-pba", action="store_true", help="Comparar escenarios de pago y descargo.")
     parser.add_argument("--cupon", type=parse_date, help="Fecha impresa del cupón, solo para comparar.")
     parser.add_argument("--excluir", default="", help="Asuetos o días inhábiles locales, separados por coma (DD/MM/AAAA).")
@@ -264,6 +310,15 @@ def main(arguments=None):
     if options.comparar_pba and (not options.desde or not options.sede or options.actualizar is not None
                                  or options.dias is not None or options.tipo):
         parser.error("--comparar-pba requiere --desde y --sede, sin --actualizar, --dias ni --tipo")
+    if options.territorio == "ar-c":
+        if not options.desde or options.sede or options.excluir or options.comparar_pba or options.dias or options.tipo:
+            parser.error("--territorio ar-c solo admite --desde con la fecha de notificación")
+        control, limits = city_control(options.desde)
+        print("Ciudad Autónoma de Buenos Aires. Fecha de control, sin confirmar como vencimiento.")
+        print(f"Pago voluntario con 50 % o pedido de audiencia ante la UACF: 40 días corridos, hasta el {format_date(control)}.")
+        for limit in limits:
+            print(f"Limitación: {limit}")
+        return 0
     warnings = []
     try:
         if options.actualizar:
@@ -285,6 +340,9 @@ def main(arguments=None):
                 print("El vencimiento caía en un día inhábil y se corrió al siguiente día hábil.")
             for day, reason in skipped:
                 print(f"  Día inhábil no computado: {format_date(day)} — {reason}.")
+            for day, reason in sorted(unconfirmed_closures(options.sede).items()):
+                if options.desde < day <= deadline:
+                    print(f"Salvedad: aviso de cierre sin confirmar el {format_date(day)}, computado como hábil — {reason}")
             print("Verificar asuetos provinciales o municipales y agregarlos con --excluir si corresponde.")
     except (MissingHolidaysError, ValueError) as computation_error:
         print(f"calcular_plazo.py: no se pudo calcular: {computation_error}", file=sys.stderr)

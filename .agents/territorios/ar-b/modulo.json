@@ -1,26 +1,76 @@
 {
+  "alcances": [
+    {
+      "autoridad": "jait",
+      "conductas": [
+        "velocidad",
+        "semaforo",
+        "estacionamiento",
+        "alcoholemia",
+        "vtv",
+        "celular",
+        "cinturon",
+        "documentacion",
+        "otra"
+      ],
+      "procedimiento": "descargo",
+      "estado": "validado"
+    },
+    {
+      "autoridad": "faltas",
+      "conductas": [
+        "velocidad",
+        "semaforo",
+        "estacionamiento",
+        "alcoholemia",
+        "vtv",
+        "celular",
+        "cinturon",
+        "documentacion",
+        "otra"
+      ],
+      "procedimiento": "descargo",
+      "requiere_partido": true,
+      "estado": "validado"
+    }
+  ],
   "esquema": 1,
-  "motor": 1,
+  "estado": "validado",
   "id": "ar-b",
-  "version": "1.0.0",
+  "motor": 1,
   "nombre": "Provincia de Buenos Aires",
   "pais": "AR",
-  "estado": "compatible",
   "recursos": {
-    "fuentes": "skills/verificar-normativa/references/fuentes-oficiales.md",
-    "plazos": "skills/calcular-plazos/scripts/calcular_plazo.py",
-    "calendarios": "skills/calcular-plazos/references/feriados-2026.json",
     "argumentos": "skills/redactar-descargo/references/argumentos.md",
+    "calendarios": "skills/calcular-plazos/references/feriados-2026.json",
+    "casos": "territorios/ar-b/casos.json",
+    "fuentes": "skills/verificar-normativa/references/fuentes-oficiales.md",
+    "organos": "territorios/ar-b/organos.json",
+    "partidos": "territorios/ar-b/partidos.json",
     "plantilla": "skills/redactar-descargo/assets/plantilla-descargo.md",
-    "reglas": "rules/redaccion-escrito.md",
-    "casos": "territorios/ar-b/casos.json"
+    "plazos": "skills/calcular-plazos/scripts/calcular_plazo.py",
+    "reglas": "rules/redaccion-escrito.md"
   },
-  "alcances": [
-    {"autoridad": "jait", "procedimiento": "descargo", "conductas": ["velocidad", "semaforo", "estacionamiento", "alcoholemia", "vtv", "celular", "cinturon", "documentacion", "otra"]},
-    {"autoridad": "faltas", "procedimiento": "descargo", "conductas": ["velocidad", "semaforo", "estacionamiento", "alcoholemia", "vtv", "celular", "cinturon", "documentacion", "otra"]}
-  ],
   "referencias": [
-    {"ambito": "nacional", "criterio": "Verificar aplicabilidad, adhesión y texto temporal antes de citar."},
-    {"ambito": "local", "criterio": "Contrastar la autoridad y el procedimiento documentados. Resolver expresamente cualquier conflicto."}
-  ]
+    {
+      "ambito": "nacional",
+      "criterio": "Verificar aplicabilidad, adhesión y texto temporal antes de citar."
+    },
+    {
+      "ambito": "local",
+      "criterio": "Contrastar la autoridad y el procedimiento documentados. Resolver expresamente cualquier conflicto."
+    }
+  ],
+  "version": "1.1.0",
+  "revision": {
+    "responsable": "Agente, con revisión documental aprobada por el titular (issue #39)",
+    "consulta": "2026-12-13",
+    "proxima": "2027-03-13",
+    "vigilar": [
+      "Directorio provincial de municipios y API Georef (registro_partidos.py --verificar)",
+      "InfraccionesBA, ubicación de juzgados",
+      "Resoluciones de competencia territorial de los JAIT",
+      "Asuetos por sede"
+    ]
+  }
 }

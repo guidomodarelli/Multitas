@@ -192,6 +192,24 @@ class ProjectZipTest(unittest.TestCase):
         second = project.build_project(self.root / "repeticion", self.key)
         self.assertEqual(digest(self.archive), digest(second))
 
+    def test_territorial_modules_work_after_extraction_without_the_repository(self):
+        """Los dos módulos, sus registros y el rechazo de un municipio inventado viajan en el ZIP."""
+        script = (
+            "import json, sys; sys.path.insert(0, '.agents/scripts');"
+            "from motor.territories import catalog, coverage;"
+            "modules = catalog();"
+            "print(json.dumps({'modulos': {key: value['version'] for key, value in modules.items()},"
+            "'partidos': len(modules['ar-b']['_partidos']['partidos']),"
+            "'inventado': coverage(modules, 'ar-b', 'faltas', 'velocidad', 'Municipio inventado').available,"
+            "'caba': coverage(modules, 'ar-c', 'uacf', 'estacionamiento', '', 'audiencia', 'uacf-caba').available}))"
+        )
+        result = subprocess.run(
+            [sys.executable, "-I", "-c", script], cwd=self.program, capture_output=True, text=True, check=True
+        )
+        data = json.loads(result.stdout)
+        self.assertEqual(data, {"modulos": {"ar-b": "1.1.0", "ar-c": "0.1.0"}, "partidos": 135, "inventado": False, "caba": True})
+        self.assertTrue((self.program / ".agents/docs/cobertura.md").is_file())
+
     def test_customer_guides_ship_as_readable_pdfs_with_verification_date(self):
         import pymupdf
 

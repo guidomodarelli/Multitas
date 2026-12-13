@@ -3,7 +3,40 @@
     "2026-11-19": {
       "motivo": "La Plata, aniversario fundacional. Administración pública, Res. 516/2026 art. 1",
       "fuente": "https://normas.gba.gob.ar/documentos/7KDNZ4cz.pdf",
-      "anexo": "https://normas.gba.gob.ar/anexos/descargar/o6mgmP17.pdf"
+      "anexo": "https://normas.gba.gob.ar/anexos/descargar/o6mgmP17.pdf",
+      "ambito": "provincial",
+      "organismo": "Administración pública provincial con asiento en el partido de La Plata",
+      "alcance": "Sede La Plata del JAIT. No se extiende a otras sedes ni a la Justicia de Faltas municipal."
+    }
+  },
+  "jait-azul": {
+    "2026-12-16": {
+      "motivo": "Azul, aniversario fundacional: el Juzgado provincial de Azul permanecerá cerrado",
+      "fuente": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado",
+      "ambito": "provincial",
+      "organismo": "JAIT sede Azul",
+      "alcance": "Solo la sede Azul del JAIT.",
+      "verificacion": "Aviso oficial de cierre de la sede, leído el 2026-12-13. No indica el año ni cita el acto administrativo: confirmar antes de presentar en el límite."
+    }
+  },
+  "jait-mar-del-plata": {
+    "2026-12-18": {
+      "motivo": "Sin actividad en el Juzgado Provincial de Mar del Plata por asueto del personal",
+      "fuente": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado",
+      "ambito": "provincial",
+      "organismo": "JAIT sede Mar del Plata",
+      "alcance": "Solo la sede Mar del Plata del JAIT. No alcanza a la Justicia de Faltas de General Pueyrredón.",
+      "verificacion": "Aviso oficial de cierre de la sede, leído el 2026-12-13. No indica el año ni cita el acto administrativo: confirmar antes de presentar en el límite."
+    }
+  },
+  "jait-lomas-de-zamora": {
+    "2026-12-18": {
+      "motivo": "Sin actividad en el Juzgado Provincial de Lomas de Zamora (asiento CABA) por cierre de la Casa de la Provincia",
+      "fuente": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado",
+      "ambito": "provincial",
+      "organismo": "JAIT sede Lomas de Zamora (asiento CABA)",
+      "alcance": "Solo esa sede del JAIT.",
+      "verificacion": "Aviso oficial de cierre de la sede, leído el 2026-12-13. No indica el año ni cita el acto administrativo: confirmar antes de presentar en el límite."
     }
   }
 }

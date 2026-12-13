@@ -26,7 +26,7 @@ import sys
 from datetime import date, timedelta
 
 from motor.constants import ACTIVE as ACTIVE_STATE, ANALYSIS as ANALYSIS_FILE_NAME, PROGRAM as PROJECT_ROOT
-from motor.constants import BRIEF, CLOSED, PBA, STAGES, STATES
+from motor.constants import BRIEF, CABA, CLOSED, CONTRACT_KEYS, STAGES, STATES
 from motor.territories import catalog, select
 from motor.storage import inside, read_front_matter, workspace
 
@@ -36,6 +36,9 @@ DEADLINES_SCRIPT = PROJECT_ROOT / ".agents" / "skills" / "calcular-plazos" / "sc
 NO_DATA_STATE = "sin-datos"
 NO_ANALYSIS_STATE = "sin-seguimiento"
 DEADLINE_FIELDS = (("vencimiento_pago_voluntario", "pago voluntario"), ("vencimiento_descargo", "descargo"))
+# Jurisdicciones cuyos plazos registrados se cuentan en días corridos (Ley 1217, art. 13, en la Ciudad).
+CALENDAR_DAYS_TERRITORIES = frozenset({CABA})
+UNVERIFIED_LOCAL_COMPUTATION = "plazo posterior a la resolución sin cómputo local acreditado: controlarlo con la notificación"
 # Con esta cantidad de días hábiles o menos, el vencimiento se marca como urgente.
 URGENT_BUSINESS_DAYS = 5
 DATE_FORMAT = "%d/%m/%Y"
@@ -117,9 +120,16 @@ def collect_cases(include_all, cases_directory=None, *, selected=None):
         if state in {"pendiente-resolucion", "presentado", "en-recurso"}:
             deadline_fields = (("vencimiento_recurso", "recurso"),)
         notification = data.get("fecha_notificacion" if state == ACTIVE_STATE else "fecha_notificacion_resolucion")
-        if "territorio" in data or "esquema" in data:
+        calendar_days = False
+        if CONTRACT_KEYS & data.keys():
             decision = select(catalog(), data)
-            if not decision.available or decision.module != PBA:
+            if decision.module in CALENDAR_DAYS_TERRITORIES:
+                # Solo el plazo inicial (pago voluntario o pedido de audiencia) está acreditado en días
+                # corridos. El cómputo local de los plazos posteriores a la resolución no lo está.
+                calendar_days = deadline_fields == DEADLINE_FIELDS
+                if not calendar_days and deadline_fields:
+                    issues.append(UNVERIFIED_LOCAL_COMPUTATION)
+            if not decision.available:
                 issues.append(decision.reason)
                 deadline_fields = ()
             if not parse_iso_date(notification):
@@ -137,7 +147,7 @@ def collect_cases(include_all, cases_directory=None, *, selected=None):
             "state": state, "stage": stage, "scope": data.get("alcance"),
             "deadlines": sorted(deadlines), "notification": notification,
             "notes": data.get("observaciones"), "coupon": data.get("fecha_cupon"),
-            "issues": issues, "fields": data,
+            "issues": issues, "fields": data, "calendar_days": calendar_days,
         })
     return cases
 
@@ -170,6 +180,13 @@ def describe(case, today, business_days_between, threshold=URGENT_BUSINESS_DAYS,
             messages.append(f"HOY · {label} vence el {formatted}")
             urgent = True
         else:
+            if case.get("calendar_days"):
+                remaining = (deadline - today).days
+                close = remaining <= threshold
+                urgent |= close
+                marker = "URGENTE · " if close else ""
+                messages.append(f"{marker}{label} vence el {formatted} (quedan {remaining} días corridos)")
+                continue
             try:
                 remaining = business_days_between(today, deadline) if business_days_between else None
             except missing_calendar:

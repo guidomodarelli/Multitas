@@ -124,7 +124,7 @@ class TestRelease(unittest.TestCase):
         alternate = self.root / "externo.margen"
         compiler.build(alternate, "1.8.0", PLATFORM, self.key, self.runtime, source)
         data = unpack(alternate, self.destination, self.public)
-        self.assertEqual(data["modulos"], {"ar-b": "1.0.0"})
+        self.assertEqual(data["modulos"], {"ar-b": "1.1.0", "ar-c": "0.1.0"})
         self.assertFalse((self.destination / "juzgados").exists())
         self.assertFalse((self.destination / ".git").exists())
         self.assertFalse(

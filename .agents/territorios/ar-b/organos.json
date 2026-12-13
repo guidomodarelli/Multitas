@@ -1,0 +1,3634 @@
+{
+  "consulta": "2026-12-13",
+  "criterio": "Un órgano habilita la redacción solo con estado acreditado: una fuente oficial publica su existencia y su sede. Con estado parcial, pendiente o suspendido solo se hace análisis documental. La competencia del expediente surge del acta y de la notificación, nunca de la localidad.",
+  "esquema": 1,
+  "fuentes": [
+    {
+      "titulo": "InfraccionesBA, ubicación de juzgados provinciales y municipales",
+      "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+    },
+    {
+      "titulo": "Seguridad Vial PBA, preguntas frecuentes sobre el descargo",
+      "url": "https://www.gba.gob.ar/seguridadvial/preguntas_frecuentes_0"
+    },
+    {
+      "titulo": "DL 8751/77, art. 19",
+      "url": "https://normas.gba.gob.ar/documentos/0JBl0U8b.html"
+    }
+  ],
+  "organos": [
+    {
+      "autoridad": "faltas",
+      "estado": "pendiente",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Adolfo Alsina",
+          "texto": "Nos vas a traer el Libre deuda de infracciones de tránsito. Lo tramitás en el Juzgado de Faltas.",
+          "url": "https://www.adolfoalsina.gov.ar/renovacion-de-licencia-de-conducir/"
+        }
+      ],
+      "id": "faltas-adolfo-alsina",
+      "motivo": "Falta acreditar en una fuente oficial la creación y la sede del Juzgado de Faltas. Donde no se creó, juzga el Intendente (DL 8751/77, art. 19). Búsqueda del 2026-12-13: El sitio oficial menciona al 'Juzgado de Faltas Municipal' (secuestro de motos; libre deuda de infracciones) pero no publica su domicilio.",
+      "nombre": "Justicia de Faltas de Adolfo Alsina",
+      "partido": "06007",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Adolfo Gonzales Chaves",
+          "texto": "JUEZA DE FALTAS MUNICIPAL Municipalidad (Bartolomé Mitre Nº 201) Tel. 48-4444 jfaltaschaves@gmail.com",
+          "url": "https://gonzaleschaves.gob.ar/gobierno/"
+        }
+      ],
+      "id": "faltas-adolfo-gonzales-chaves",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Adolfo Gonzales Chaves",
+      "partido": "06014",
+      "presentacion": {
+        "canales": [
+          "jfaltaschaves@gmail.com"
+        ],
+        "consulta": "2026-12-13",
+        "fuente": "https://gonzaleschaves.gob.ar/gobierno/"
+      },
+      "sedes": [
+        {
+          "domicilio": "Municipalidad, Bartolomé Mitre Nº 201",
+          "nombre": "Jueza de Faltas Municipal"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "pendiente",
+      "fuentes": [],
+      "id": "faltas-alberti",
+      "motivo": "Falta acreditar en una fuente oficial la creación y la sede del Juzgado de Faltas. Donde no se creó, juzga el Intendente (DL 8751/77, art. 19). Búsqueda del 2026-12-13: El sitio oficial actual (alberti.gov.ar, contacto y gobierno) no menciona el Juzgado de Faltas; la página 'publicaciones-de-ley' devuelve 404.",
+      "nombre": "Justicia de Faltas de Alberti",
+      "partido": "06021",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Almirante Brown",
+          "texto": "Tribunal de Faltas. Órgano jurisdiccional municipal encargado de juzgar las infracciones... Modalidad Presencial. La Municipalidad de Almirante Brown se encuentra en Adrogué... CONTACTO Rosales 1312, ",
+          "url": "https://www.brown.gob.ar/tramites/tribunal-de-faltas/"
+        }
+      ],
+      "id": "faltas-almirante-brown",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Almirante Brown",
+      "partido": "06028",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Municipalidad de Almirante Brown, Rosales 1312, Adrogué",
+          "nombre": "Tribunal de Faltas"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Avellaneda",
+          "texto": "Sitio oficial municipal",
+          "url": "https://www.mda.gob.ar"
+        }
+      ],
+      "id": "faltas-avellaneda",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Avellaneda",
+      "partido": "06035",
+      "presentacion": {
+        "canales": [
+          "Audiencia de descargo presencial y oral: esperar la citación o pedirla en ventanilla, por teléfono o por el correo del juzgado"
+        ],
+        "consulta": "2026-12-13",
+        "fuente": "https://www.mda.gob.ar"
+      },
+      "sedes": [
+        {
+          "domicilio": "Brandsen 2270",
+          "nombre": "Juzgados de Faltas N° 2, 3 y 4 (tránsito)"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Ayacucho",
+          "texto": "Juzgado de Faltas ... Oficina / Ubicación: Av. Solanet 534 Teléfono: 02296 451554 email: tfaltas@ayacucho.mun.gba.gov.ar",
+          "url": "https://www.ayacucho.gob.ar/?q=juzgado-faltas"
+        }
+      ],
+      "id": "faltas-ayacucho",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Ayacucho",
+      "partido": "06042",
+      "presentacion": {
+        "canales": [
+          "tfaltas@ayacucho.mun.gba.gov.ar"
+        ],
+        "consulta": "2026-12-13",
+        "fuente": "https://www.ayacucho.gob.ar/?q=juzgado-faltas"
+      },
+      "sedes": [
+        {
+          "domicilio": "Av. Solanet 534",
+          "nombre": "Juzgado de Faltas"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "pendiente",
+      "fuentes": [],
+      "id": "faltas-azul",
+      "motivo": "Falta acreditar en una fuente oficial la creación y la sede del Juzgado de Faltas. Donde no se creó, juzga el Intendente (DL 8751/77, art. 19). Búsqueda del 2026-12-13: azuldigital.gob.ar redirige a azul.gob.ar; ni el sitio, ni su sitemap, ni la búsqueda interna ('juzgado de faltas') devuelven una página de faltas o juzgados.",
+      "nombre": "Justicia de Faltas de Azul",
+      "partido": "06049",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "parcial",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-bahia-blanca",
+      "motivo": "El domicilio del Tribunal de Faltas difiere entre el sitio municipal (Brown 1112) y InfraccionesBA (Estomba 458). Pedir la constancia de radicación.",
+      "nombre": "Justicia de Faltas de Bahía Blanca",
+      "partido": "06056",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Estomba 458",
+          "email": "",
+          "horario": "08:00 a 15:00",
+          "nombre": "BAHIA BLANCA"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-balcarce",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Balcarce",
+      "partido": "06063",
+      "presentacion": {
+        "canales": [
+          "Descargo por la web o con turno pedido al correo que publica el listado oficial"
+        ],
+        "consulta": "2026-12-13",
+        "fuente": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+      },
+      "sedes": [
+        {
+          "domicilio": "Calle 17 671",
+          "email": "",
+          "horario": "7:00 a 14:45",
+          "nombre": "BALCARCE - Tribunal de Faltas"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-baradero",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Baradero",
+      "partido": "06070",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Araoz - 1er piso 993",
+          "email": "",
+          "horario": "8:00 a 14:00",
+          "nombre": "Juzgado de Faltas Municipales de Baradero"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "pendiente",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Arrecifes",
+          "texto": "El Juzgado de Faltas de la Municipalidad de Arrecifes te recuerda la documentación y condiciones obligatorias",
+          "url": "https://arrecifes.gob.ar/category/transito/"
+        }
+      ],
+      "id": "faltas-arrecifes",
+      "motivo": "Falta acreditar en una fuente oficial la creación y la sede del Juzgado de Faltas. Donde no se creó, juzga el Intendente (DL 8751/77, art. 19). Búsqueda del 2026-12-13: El sitio oficial menciona al Juzgado de Faltas de la Municipalidad en noticias de tránsito, sin publicar domicilio.",
+      "nombre": "Justicia de Faltas de Arrecifes",
+      "partido": "06077",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "pendiente",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Benito Juárez",
+          "texto": "El Juzgado de Faltas de Benito Juárez es el organismo que se ocupa de juzgar y aplicar las sanciones por las faltas... (02292) 45-1400 Int. 142",
+          "url": "https://jfaltas.benitojuarez.gov.ar/"
+        }
+      ],
+      "id": "faltas-benito-juarez",
+      "motivo": "Falta acreditar en una fuente oficial la creación y la sede del Juzgado de Faltas. Donde no se creó, juzga el Intendente (DL 8751/77, art. 19). Búsqueda del 2026-12-13: Existe sitio propio del Juzgado de Faltas (jfaltas.benitojuarez.gov.ar) con teléfono (02292) 45-1400 int. 142, pero no publica domicilio.",
+      "nombre": "Justicia de Faltas de Benito Juárez",
+      "partido": "06084",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "parcial",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-berazategui",
+      "motivo": "El listado oficial nombra una secretaría o dirección, no un Juzgado de Faltas. Confirmar el órgano con la notificación.",
+      "nombre": "Justicia de Faltas de Berazategui",
+      "partido": "06091",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Calle 148 1328",
+          "email": "fotomultaberazategui@gmail.com",
+          "horario": "8:00 a 14:00",
+          "nombre": "BERAZATEGUI (157) - Dirección de Faltas"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "pendiente",
+      "fuentes": [],
+      "id": "faltas-berisso",
+      "motivo": "Falta acreditar en una fuente oficial la creación y la sede del Juzgado de Faltas. Donde no se creó, juzga el Intendente (DL 8751/77, art. 19). Búsqueda del 2026-12-13: Sitio berisso.gov.ar / berisso.gob.ar no resuelve (DNS) desde la máquina de consulta; no se pudo leer una página oficial.",
+      "nombre": "Justicia de Faltas de Berisso",
+      "partido": "06098",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-bolivar",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Bolívar",
+      "partido": "06105",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "IGNACIO RIVAS 85",
+          "email": "",
+          "horario": "08:00 a 14:00",
+          "nombre": "BOLIVAR"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Bragado",
+          "texto": "Juzgado de Faltas Conesa Nº 461 2342-541272 juzgadodefaltas@bragado.gov.ar El Juzgado Municipal de Faltas es un órgano que se encarga de juzgar todas las faltas...",
+          "url": "https://www.bragado.gov.ar/juzgado-de-faltas/"
+        }
+      ],
+      "id": "faltas-bragado",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Bragado",
+      "partido": "06112",
+      "presentacion": {
+        "canales": [
+          "juzgadodefaltas@bragado.gov.ar; descargos online en www.infraccionesba.gba.gob.ar (infracciones en rutas)"
+        ],
+        "consulta": "2026-12-13",
+        "fuente": "https://www.bragado.gov.ar/juzgado-de-faltas/"
+      },
+      "sedes": [
+        {
+          "domicilio": "Conesa Nº 461",
+          "nombre": "Juzgado de Faltas (Nº 1 y Nº 2)"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-brandsen",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Brandsen",
+      "partido": "06119",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Saenz Peña 704",
+          "email": "juzgadodefaltas@brandsen.gob.ar",
+          "horario": "8:00 a 13:00",
+          "nombre": "BRANDSEN - Juzgado de Faltas Municipal"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-campana",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Campana",
+      "partido": "06126",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Jacob 664",
+          "email": "",
+          "horario": "08:00 a 13:00",
+          "nombre": "CAMPANA"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-canuelas",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Cañuelas",
+      "partido": "06134",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Mitre 1060",
+          "email": "juzgadodefaltas1@canuelas.gob.ar",
+          "horario": "8:00 a 14:00",
+          "nombre": "CAÑUELAS"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "pendiente",
+      "fuentes": [],
+      "id": "faltas-capitan-sarmiento",
+      "motivo": "Falta acreditar en una fuente oficial la creación y la sede del Juzgado de Faltas. Donde no se creó, juzga el Intendente (DL 8751/77, art. 19). Búsqueda del 2026-12-13: El sitio oficial no publica página de faltas en las páginas leídas; sin dato de Juzgado de Faltas.",
+      "nombre": "Justicia de Faltas de Capitán Sarmiento",
+      "partido": "06140",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "pendiente",
+      "fuentes": [],
+      "id": "faltas-carlos-casares",
+      "motivo": "Falta acreditar en una fuente oficial la creación y la sede del Juzgado de Faltas. Donde no se creó, juzga el Intendente (DL 8751/77, art. 19). Búsqueda del 2026-12-13: El sitio oficial lista 'JUZGADO DE FALTAS (02395) 45-3350' en teléfonos útiles, sin domicilio.",
+      "nombre": "Justicia de Faltas de Carlos Casares",
+      "partido": "06147",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "pendiente",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Carlos Tejedor",
+          "texto": "NICOLAS Adriana Juez de Faltas",
+          "url": "https://carlostejedor.gob.ar/gabinete/"
+        }
+      ],
+      "id": "faltas-carlos-tejedor",
+      "motivo": "Falta acreditar en una fuente oficial la creación y la sede del Juzgado de Faltas. Donde no se creó, juzga el Intendente (DL 8751/77, art. 19). Búsqueda del 2026-12-13: El gabinete oficial lista un 'Juez de Faltas', sin domicilio del Juzgado.",
+      "nombre": "Justicia de Faltas de Carlos Tejedor",
+      "partido": "06154",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-carmen-de-areco",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Carmen de Areco",
+      "partido": "06161",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Belgrano 716",
+          "email": "",
+          "horario": "8:00 a 14:00",
+          "nombre": "Juzgado Municipal de Faltas y Contrav. - Carmen de Areco"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-castelli",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Castelli",
+      "partido": "06168",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "25 de Mayo 205",
+          "email": "juzgadodefaltascastelli@yahoo.com.ar",
+          "horario": "07:00 a 13:00",
+          "nombre": "CASTELLI"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-colon",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Colón",
+      "partido": "06175",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "17 entre 51 y 52 null",
+          "email": "",
+          "horario": "8:00 a 14:00",
+          "nombre": "Juzgado de Faltas de la Municipalidad de Colón"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "pendiente",
+      "fuentes": [],
+      "id": "faltas-coronel-de-marina-leonardo-rosales",
+      "motivo": "Falta acreditar en una fuente oficial la creación y la sede del Juzgado de Faltas. Donde no se creó, juzga el Intendente (DL 8751/77, art. 19). Búsqueda del 2026-12-13: El sitio rosalesmunicipio.gob.ar no resuelve (DNS) desde la máquina de consulta.",
+      "nombre": "Justicia de Faltas de Coronel de Marina Leonardo Rosales",
+      "partido": "06182",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "pendiente",
+      "fuentes": [],
+      "id": "faltas-coronel-dorrego",
+      "motivo": "Falta acreditar en una fuente oficial la creación y la sede del Juzgado de Faltas. Donde no se creó, juzga el Intendente (DL 8751/77, art. 19). Búsqueda del 2026-12-13: El sitio oficial (dorrego.gob.ar) no publica página de Juzgado de Faltas en las páginas leídas ni en la búsqueda.",
+      "nombre": "Justicia de Faltas de Coronel Dorrego",
+      "partido": "06189",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-coronel-pringles",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Coronel Pringles",
+      "partido": "06196",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Rivadavia 811",
+          "email": "",
+          "horario": "7:00 a 13:00",
+          "nombre": "Juzgado Municipal Cnel. Pringles"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Coronel Suárez",
+          "texto": "Juzgado de Faltas y Vigiladores Nocturnos Moreno 1455 (02926) 421422",
+          "url": "https://www.coronelsuarez.gob.ar/telefono/"
+        }
+      ],
+      "id": "faltas-coronel-suarez",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Coronel Suárez",
+      "partido": "06203",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Moreno 1455",
+          "nombre": "Juzgado de Faltas y Vigiladores Nocturnos"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-chacabuco",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Chacabuco",
+      "partido": "06210",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "San Martin 81",
+          "email": "juzgadochacabuco@gmail.com",
+          "horario": "07:30 a 12:00",
+          "nombre": "CHACABUCO"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "parcial",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Chascomús",
+          "texto": "La atención presencial se realiza por orden de llegada en las oficinas ubicadas en Alvear Nº 368, de lunes a viernes de 8 a 12 hs. Para descargos vía mail: juzgadodefaltas@chascomus.gob.ar",
+          "url": "https://www.chascomus.gob.ar/digital/nota/6843/canales-de-acceso-para-realizar-consultas-en-el-juzgado-de-faltas.html"
+        }
+      ],
+      "id": "faltas-chascomus",
+      "motivo": "Dos notas oficiales dan números distintos (Alvear 368 y 364). Confirmar la sede con la notificación.",
+      "nombre": "Justicia de Faltas de Chascomús",
+      "partido": "06218",
+      "presentacion": {
+        "canales": [
+          "juzgadodefaltas@chascomus.gob.ar"
+        ],
+        "consulta": "2026-12-13",
+        "fuente": "https://www.chascomus.gob.ar/digital/nota/6843/canales-de-acceso-para-realizar-consultas-en-el-juzgado-de-faltas.html"
+      },
+      "sedes": [
+        {
+          "domicilio": "Alvear Nº 368",
+          "nombre": "Juzgado de Faltas Municipal"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Chivilcoy",
+          "texto": "Juzgados de Faltas Av. Soárez 279 (02346) 429021 (Juzgado Nº 1) / 436303 (Juzgado Nº 2)",
+          "url": "https://chivilcoy.gov.ar/secretaria-de-gobierno/"
+        }
+      ],
+      "id": "faltas-chivilcoy",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Chivilcoy",
+      "partido": "06224",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Av. Soárez 279",
+          "nombre": "Juzgados de Faltas (Nº 1 y Nº 2)"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "pendiente",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Daireaux",
+          "texto": "Juzgado municipal de faltas: ...",
+          "url": "https://daireaux.gob.ar/gestion/organigrama/"
+        }
+      ],
+      "id": "faltas-daireaux",
+      "motivo": "Falta acreditar en una fuente oficial la creación y la sede del Juzgado de Faltas. Donde no se creó, juzga el Intendente (DL 8751/77, art. 19). Búsqueda del 2026-12-13: El organigrama oficial lista 'Juzgado municipal de faltas' sin domicilio propio (el pie solo trae la dirección de la Municipalidad, Calle Levalle Nº 150).",
+      "nombre": "Justicia de Faltas de Daireaux",
+      "partido": "06231",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-dolores",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Dolores",
+      "partido": "06238",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "BS. AS 545",
+          "email": "",
+          "horario": "08:00 a 13:00",
+          "nombre": "MUN. DOLORES"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Ensenada",
+          "texto": "JUZGADO DE FALTAS ... Secretaria del Juzgado de Faltas Municipal La Merced y Presidente Perón N°503 – 1° piso, oficina 102 y 104 (221) 460-1400 int. 282 juzgadodefaltas@ensenada.gov.ar",
+          "url": "https://www.ensenada.gov.ar/secretaria-de-gobierno/"
+        }
+      ],
+      "id": "faltas-ensenada",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Ensenada",
+      "partido": "06245",
+      "presentacion": {
+        "canales": [
+          "juzgadodefaltas@ensenada.gov.ar"
+        ],
+        "consulta": "2026-12-13",
+        "fuente": "https://www.ensenada.gov.ar/secretaria-de-gobierno/"
+      },
+      "sedes": [
+        {
+          "domicilio": "La Merced y Presidente Perón Nº 503, 1º piso, oficinas 102 y 104",
+          "nombre": "Juzgado de Faltas Municipal"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-escobar",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Escobar",
+      "partido": "06252",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Churich y Dupuy - Garin null",
+          "email": "contravesc@escobar.gob.ar",
+          "horario": "08:00 a 13:00",
+          "nombre": "ESCOBAR"
+        },
+        {
+          "domicilio": "Alberdi 5269",
+          "email": "",
+          "horario": "8:00 a 14:00",
+          "nombre": "Secretaria contravencional Escobar"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "pendiente",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Esteban Echeverría",
+          "texto": "Tribunal de Faltas 469/471/474",
+          "url": "https://www.estebanecheverria.gob.ar/secretaria-de-hacienda/"
+        }
+      ],
+      "id": "faltas-esteban-echeverria",
+      "motivo": "Falta acreditar en una fuente oficial la creación y la sede del Juzgado de Faltas. Donde no se creó, juzga el Intendente (DL 8751/77, art. 19). Búsqueda del 2026-12-13: El sitio oficial lista el 'Tribunal de Faltas' (internos 469/471/474) sin domicilio propio (Palacio Municipal: Sofía T. de Santamarina 455 es de la Municipalidad).",
+      "nombre": "Justicia de Faltas de Esteban Echeverría",
+      "partido": "06260",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-exaltacion-de-la-cruz",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Exaltación de la Cruz",
+      "partido": "06266",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Irigoyen 787",
+          "email": "",
+          "horario": "8:00 a 14:00",
+          "nombre": "EXALT. DE LA CRUZ(170) - Juzgado Nro. 1"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Ezeiza",
+          "texto": "El Juzgado de Faltas Nº 2 de Ezeiza fue creado por la ordenanza n. 4027/cd/2018 Se encuentra ubicado en Avellaneda 27 (Edificio Amigo Néstor)",
+          "url": "https://www.ezeiza.gob.ar/juzgados.php"
+        }
+      ],
+      "id": "faltas-ezeiza",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Ezeiza",
+      "partido": "06270",
+      "presentacion": {
+        "canales": [
+          "tfaltas2@ezeiza.gob.ar"
+        ],
+        "consulta": "2026-12-13",
+        "fuente": "https://www.ezeiza.gob.ar/juzgados.php"
+      },
+      "sedes": [
+        {
+          "domicilio": "Avellaneda 27 (Edificio Amigo Néstor)",
+          "nombre": "Juzgado de Faltas (Nº 2)"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-florencio-varela",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Florencio Varela",
+      "partido": "06274",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Lavalle 550",
+          "email": "juzgadodefaltas3@florenciovarela.gov.ar",
+          "horario": "8:00 a 13:30",
+          "nombre": "FLORENCIO VARELA - Juzgado de Faltas N° 3"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "pendiente",
+      "fuentes": [],
+      "id": "faltas-florentino-ameghino",
+      "motivo": "Falta acreditar en una fuente oficial la creación y la sede del Juzgado de Faltas. Donde no se creó, juzga el Intendente (DL 8751/77, art. 19). Búsqueda del 2026-12-13: Sin página ni dato de Juzgado de Faltas en el sitio oficial (contacto: 9 de Julio Nº 668 es la Municipalidad).",
+      "nombre": "Justicia de Faltas de Florentino Ameghino",
+      "partido": "06277",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de General Alvarado",
+          "texto": "Jueza de Faltas : ... Tel: 2291423689 Dirección: Calle 17 N° 1630 juzgadodefaltas@mga.gov.ar",
+          "url": "https://mga.gov.ar/areas-municipales/"
+        }
+      ],
+      "id": "faltas-general-alvarado",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de General Alvarado",
+      "partido": "06280",
+      "presentacion": {
+        "canales": [
+          "juzgadodefaltas@mga.gov.ar"
+        ],
+        "consulta": "2026-12-13",
+        "fuente": "https://mga.gov.ar/areas-municipales/"
+      },
+      "sedes": [
+        {
+          "domicilio": "Calle 17 Nº 1630",
+          "nombre": "Juzgado de Faltas (Jueza de Faltas)"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "pendiente",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de General Alvear",
+          "texto": "JUZGADO DE FALTAS (2344) 480001 (2345) 424325",
+          "url": "https://munialvear.gov.ar/telefonos-utiles/"
+        }
+      ],
+      "id": "faltas-general-alvear",
+      "motivo": "Falta acreditar en una fuente oficial la creación y la sede del Juzgado de Faltas. Donde no se creó, juzga el Intendente (DL 8751/77, art. 19). Búsqueda del 2026-12-13: El sitio oficial tiene sección 'Justicia de Faltas' (sentencias) y teléfono (2344) 480001, sin domicilio vigente.",
+      "nombre": "Justicia de Faltas de General Alvear",
+      "partido": "06287",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "pendiente",
+      "fuentes": [],
+      "id": "faltas-general-arenales",
+      "motivo": "Falta acreditar en una fuente oficial la creación y la sede del Juzgado de Faltas. Donde no se creó, juzga el Intendente (DL 8751/77, art. 19). Búsqueda del 2026-12-13: El sitio oficial no publica dato de Juzgado de Faltas en las páginas leídas.",
+      "nombre": "Justicia de Faltas de General Arenales",
+      "partido": "06294",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-general-belgrano",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de General Belgrano",
+      "partido": "06301",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "16 834",
+          "email": "",
+          "horario": "8:00 a 14:00",
+          "nombre": "Juzgado de Faltas Municipal de General Belgrano"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-general-guido",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de General Guido",
+      "partido": "06308",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Anselmo Cepeda 224",
+          "email": "",
+          "horario": "7:00 a 13:00",
+          "nombre": "Municipal de Faltas GENERAL GUIDO (145)"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de General Juan Madariaga",
+          "texto": "Juzgado de Faltas Centro Cívico - Hipólito Yrigoyen y Belgrano (02267) 55-0442",
+          "url": "https://www.madariaga.gob.ar/contacto/direcciones_telefonos"
+        }
+      ],
+      "id": "faltas-general-juan-madariaga",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de General Juan Madariaga",
+      "partido": "06315",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Centro Cívico, Hipólito Yrigoyen y Belgrano",
+          "nombre": "Juzgado de Faltas"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "pendiente",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de General La Madrid",
+          "texto": "Juzgado de Faltas - Página en Construcción",
+          "url": "https://www.lamadrid.gob.ar/juzgado-de-faltas/"
+        }
+      ],
+      "id": "faltas-general-la-madrid",
+      "motivo": "Falta acreditar en una fuente oficial la creación y la sede del Juzgado de Faltas. Donde no se creó, juzga el Intendente (DL 8751/77, art. 19). Búsqueda del 2026-12-13: Existe una página 'Juzgado de Faltas' marcada 'Página en Construcción'; el domicilio del pie (San Martín 565) es el de la Municipalidad.",
+      "nombre": "Justicia de Faltas de General La Madrid",
+      "partido": "06322",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-general-las-heras",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de General Las Heras",
+      "partido": "06329",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Las Heras 403",
+          "email": "faltaslasheras@gmail.com",
+          "horario": "08:00 a 14:00",
+          "nombre": "GRAL. LAS HERAS"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "pendiente",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de General Lavalle",
+          "texto": "Juzgado de Faltas Municipal: Teléfono: 02252-491091 interno 314 Horario de atención 7:00 a 13:00 horas.",
+          "url": "https://www.generallavalle.gob.ar/nota/informacion-importante-como-y-donde-hacer-reclamos-por-multas-2024-07-18-13-06-32"
+        }
+      ],
+      "id": "faltas-general-lavalle",
+      "motivo": "Falta acreditar en una fuente oficial la creación y la sede del Juzgado de Faltas. Donde no se creó, juzga el Intendente (DL 8751/77, art. 19). Búsqueda del 2026-12-13: El sitio oficial publica teléfono e email del Juzgado de Faltas Municipal (02252 491091 int. 314), compartiendo la central de la Municipalidad (Mitre 861), sin domicilio propio explícito. Las multas en rutas provinciales las tramita el Juzgado Provincial de Faltas de Dolores.",
+      "nombre": "Justicia de Faltas de General Lavalle",
+      "partido": "06336",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "pendiente",
+      "fuentes": [],
+      "id": "faltas-general-paz",
+      "motivo": "Falta acreditar en una fuente oficial la creación y la sede del Juzgado de Faltas. Donde no se creó, juzga el Intendente (DL 8751/77, art. 19). Búsqueda del 2026-12-13: generalpaz.gob.ar corresponde a Estación General Paz (Córdoba) y responde 403/otra localidad; no se encontró sitio oficial del partido de General Paz (Ranchos).",
+      "nombre": "Justicia de Faltas de General Paz",
+      "partido": "06343",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "pendiente",
+      "fuentes": [],
+      "id": "faltas-general-pinto",
+      "motivo": "Falta acreditar en una fuente oficial la creación y la sede del Juzgado de Faltas. Donde no se creó, juzga el Intendente (DL 8751/77, art. 19). Búsqueda del 2026-12-13: El sitio indicado (mardelplata.gov.ar) corresponde a Mar del Plata, no a General Pinto; no se encontró sitio oficial del partido.",
+      "nombre": "Justicia de Faltas de General Pinto",
+      "partido": "06351",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-general-pueyrredon",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de General Pueyrredón",
+      "partido": "06357",
+      "presentacion": {
+        "canales": [
+          "Descargo por escrito enviado por correo electrónico al juez del juzgado que figura en el acta. Secuestros y clausuras: en persona"
+        ],
+        "consulta": "2026-12-13",
+        "fuente": "https://appsb.mardelplata.gob.ar/Consultas/nGuiaTramites/Frontend/TramiteDetalle.aspx?id=315"
+      },
+      "sedes": [
+        {
+          "domicilio": "Garay 3136",
+          "email": "",
+          "horario": "8:30 a 13:30",
+          "nombre": "MAR DEL PLATA - MUNIC NRO 1"
+        },
+        {
+          "domicilio": "Garay 3136",
+          "email": "",
+          "horario": "8:15 a 13:30",
+          "nombre": "MAR DEL PLATA - Tribunal Municipal de Faltas N°2"
+        },
+        {
+          "domicilio": "Garay 3136",
+          "email": "juzgado3@mardelplata.gov.ar",
+          "horario": "8:15 a 13:30",
+          "nombre": "MAR DEL PLATA - Tribunal Municipal de Faltas N°3"
+        },
+        {
+          "domicilio": "Garay 3136",
+          "email": "",
+          "horario": "8:15 a 13:30",
+          "nombre": "MAR DEL PLATA - Tribunal Municipal de Faltas N°5"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "pendiente",
+      "fuentes": [],
+      "id": "faltas-general-rodriguez",
+      "motivo": "Falta acreditar en una fuente oficial la creación y la sede del Juzgado de Faltas. Donde no se creó, juzga el Intendente (DL 8751/77, art. 19). Búsqueda del 2026-12-13: El sitio oficial no publica dato de Juzgado de Faltas en las páginas leídas (contacto: 2 de Abril 756 es la Municipalidad).",
+      "nombre": "Justicia de Faltas de General Rodríguez",
+      "partido": "06364",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-general-san-martin",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de General San Martín",
+      "partido": "06371",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Belgrano 3747",
+          "email": "fotomultasanmartin@gmail.com",
+          "horario": "08:30 a 14:00",
+          "nombre": "SAN MARTIN"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de General Viamonte",
+          "texto": "Juzgado de Faltas ... Teléfono: 02358443697 Calle: 6 de Agosto 448 Horario de atención: Lunes a Viernes de 7 a 13 hs.",
+          "url": "https://www.generalviamonte.gob.ar/juzgadodefaltas"
+        }
+      ],
+      "id": "faltas-general-viamonte",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de General Viamonte",
+      "partido": "06385",
+      "presentacion": {
+        "canales": [
+          "juzgadodefaltas@generalviamonte.gob.ar; WhatsApp 2358410242"
+        ],
+        "consulta": "2026-12-13",
+        "fuente": "https://www.generalviamonte.gob.ar/juzgadodefaltas"
+      },
+      "sedes": [
+        {
+          "domicilio": "6 de Agosto 448",
+          "nombre": "Juzgado de Faltas Municipal"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-general-villegas",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de General Villegas",
+      "partido": "06392",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Moreno 443",
+          "email": "juzgadodefaltasgralvillegas@gmail.com",
+          "horario": "7:30 a 12:00",
+          "nombre": "GENERAL VILLEGAS"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "pendiente",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Guaminí",
+          "texto": "Oficina de Empleo Juzgado de Faltas Dpto. Reg. Dom. Tierras y Viv.",
+          "url": "https://guamini.gob.ar/municipalidad/organigrama/"
+        }
+      ],
+      "id": "faltas-guamini",
+      "motivo": "Falta acreditar en una fuente oficial la creación y la sede del Juzgado de Faltas. Donde no se creó, juzga el Intendente (DL 8751/77, art. 19). Búsqueda del 2026-12-13: El organigrama y las autoridades oficiales listan 'Juzgado de Faltas'/'Juez de Faltas', sin domicilio propio (Municipalidad: Plaza Alsina S/N).",
+      "nombre": "Justicia de Faltas de Guaminí",
+      "partido": "06399",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Hipólito Yrigoyen",
+          "texto": "Multas e Infracciones Correo juzgadodefaltashy@gmail.com Horario Lunes a Viernes de 7:00 a 13:00 hs Dirección Mariano Moreno y 9 de Julio",
+          "url": "https://www.hipolitoyrigoyen.gob.ar/?q=contacto"
+        }
+      ],
+      "id": "faltas-hipolito-yrigoyen",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Hipólito Yrigoyen",
+      "partido": "06406",
+      "presentacion": {
+        "canales": [
+          "juzgadodefaltashy@gmail.com"
+        ],
+        "consulta": "2026-12-13",
+        "fuente": "https://www.hipolitoyrigoyen.gob.ar/?q=contacto"
+      },
+      "sedes": [
+        {
+          "domicilio": "Mariano Moreno y 9 de Julio",
+          "nombre": "Juzgado de Faltas Municipal (Multas e Infracciones)"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-hurlingham",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Hurlingham",
+      "partido": "06408",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Avenida Vergara 3666",
+          "email": "secre.contravencional.hurlingham@gmail.com",
+          "horario": "8:30 a 13:30",
+          "nombre": "HURLINGHAM - Juzgado de Faltas N°1"
+        },
+        {
+          "domicilio": "Avenida Vergara 3666",
+          "email": "secre.contravencional.hurlingham@gmail.com",
+          "horario": "8:30 a 13:30",
+          "nombre": "HURLINGHAM - Juzgado de Faltas N°2"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-ituzaingo",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Ituzaingó",
+      "partido": "06410",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Camacuá 236",
+          "email": "fotomultas@miituzaingo.gob.ar",
+          "horario": "08:30 a 13:30",
+          "nombre": "ITUZAINGO"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "parcial",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de José C. Paz",
+          "texto": "en la sede del Juzgado de Faltas N ° 4, ubicado en Juan Pablo II 5060 (ex Melvin Jones)",
+          "url": "https://josecpaz.gob.ar/1-jornada-de-capacitacion-a-nuevos-inspectores-de-transito/"
+        }
+      ],
+      "id": "faltas-jose-c-paz",
+      "motivo": "La única fuente oficial es una nota de 2016 y puede estar desactualizada. Confirmar la sede con la notificación.",
+      "nombre": "Justicia de Faltas de José C. Paz",
+      "partido": "06412",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Juan Pablo II 5060 (ex Melvin Jones)",
+          "nombre": "Juzgado de Faltas Nº 4 (existen varios juzgados)"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-junin",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Junín",
+      "partido": "06413",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Rivadavia 80",
+          "email": "juzgadodefaltas2@junin.gob.ar",
+          "horario": "08:30 a 13:30",
+          "nombre": "JUNIN"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "parcial",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de La Costa",
+          "texto": "emitido por Juzgado de Faltas, Av 32 n° 365, Santa Teresita",
+          "url": "https://lacosta.gob.ar/habilitacionescomerciales/"
+        }
+      ],
+      "id": "faltas-la-costa",
+      "motivo": "El domicilio surge de una página de habilitaciones comerciales, no del juzgado. Confirmar la sede con la notificación.",
+      "nombre": "Justicia de Faltas de La Costa",
+      "partido": "06420",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Av. 32 n° 365, Santa Teresita",
+          "nombre": "Juzgado de Faltas"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-la-matanza",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de La Matanza",
+      "partido": "06427",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Av. Mariano Santamaria 3470",
+          "email": "",
+          "horario": "08:00 a 13:30",
+          "nombre": "LA MATANZA"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "parcial",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Lanús",
+          "texto": "El TRIBUNAL DE FALTAS se encuentra en Gobernador Felipe Llavallol 333 Lanús Oeste Teléfono 011 4357-5146",
+          "url": "https://tramitesweb.lanus.gob.ar/tramites/181/ampliacion-licencia-de-conducir"
+        }
+      ],
+      "id": "faltas-lanus",
+      "motivo": "El sitio municipal menciona un Tribunal de Faltas, pero no publica su sede ni su procedimiento.",
+      "nombre": "Justicia de Faltas de Lanús",
+      "partido": "06434",
+      "presentacion": {
+        "canales": [
+          "Libre deuda: Box Mesa General de Entradas del CAV, Av. H. Yrigoyen 3863 (tramitesweb.lanus.gob.ar/tramites/179)"
+        ],
+        "consulta": "2026-12-13",
+        "fuente": "https://tramitesweb.lanus.gob.ar/tramites/181/ampliacion-licencia-de-conducir"
+      },
+      "sedes": [
+        {
+          "domicilio": "Gobernador Felipe Llavallol 333, Lanús Oeste",
+          "nombre": "Tribunal de Faltas"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-la-plata",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de La Plata",
+      "partido": "06441",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Calle 48 786",
+          "email": "juzgadodefaltasnumero4@gmail.com",
+          "horario": "8:00 a 15:00",
+          "nombre": "LA PLATA - Juzgado de Faltas N° 4"
+        },
+        {
+          "domicilio": "Calle 48 786",
+          "email": "",
+          "horario": "8:00 a 15:00",
+          "nombre": "LA PLATA - Juzgado de Faltas N° 5"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Laprida",
+          "texto": "JUEZA DE FALTAS ... Dirección: Santamarina 1133 - (7414) Laprida Tel: (02285) 420472 / 421963",
+          "url": "https://laprida.gov.ar/contenido/estructura_organica"
+        }
+      ],
+      "id": "faltas-laprida",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Laprida",
+      "partido": "06448",
+      "presentacion": {
+        "canales": [
+          "Email juezadefaltaslaprida@gmail.com"
+        ],
+        "consulta": "2026-12-13",
+        "fuente": "https://laprida.gov.ar/contenido/estructura_organica"
+      },
+      "sedes": [
+        {
+          "domicilio": "Santamarina 1133, Laprida",
+          "nombre": "Jueza de Faltas (Juzgado de Faltas) en la estructura orgánica"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Las Flores",
+          "texto": "a presentarse ante el Juzgado de Faltas Municipal, sito en Av. General Paz Nº 588 (edicto en el sitio oficial)",
+          "url": "https://lasflores.gob.ar/llms.txt"
+        }
+      ],
+      "id": "faltas-las-flores",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Las Flores",
+      "partido": "06455",
+      "presentacion": {
+        "canales": [
+          "Turnos tel. 440385 (publicación de 2020)"
+        ],
+        "consulta": "2026-12-13",
+        "fuente": "https://lasflores.gob.ar/llms.txt"
+      },
+      "sedes": [
+        {
+          "domicilio": "Av. General Paz Nº 588, Las Flores",
+          "nombre": "Juzgado de Faltas Municipal"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "parcial",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Leandro N. Alem",
+          "texto": "nuevo lugar donde ya funciona el Juzgado de Faltas Municipal, ubicado en Av. Solari y Rivadavia",
+          "url": "https://municipioalem.gob.ar/?q=content/se-oficializo-el-cambio-edificio-del-juzgado-faltas-municipal"
+        }
+      ],
+      "id": "faltas-leandro-alem",
+      "motivo": "La única fuente oficial es una noticia de 2021. Confirmar la sede con la notificación.",
+      "nombre": "Justicia de Faltas de Leandro N. Alem",
+      "partido": "06462",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Av. Solari y Rivadavia, Leandro N. Alem",
+          "nombre": "Juzgado de Faltas Municipal"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-lezama",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Lezama",
+      "partido": "06466",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Av. San Martín (Colectora asc. de RP 2) 309",
+          "email": "juzgadofaltaslezama@gmail.com",
+          "horario": "08:00 a 13:00",
+          "nombre": "LEZAMA"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "pendiente",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Lincoln",
+          "texto": "",
+          "url": "https://www.lincoln.gob.ar/"
+        }
+      ],
+      "id": "faltas-lincoln",
+      "motivo": "Falta acreditar en una fuente oficial la creación y la sede del Juzgado de Faltas. Donde no se creó, juzga el Intendente (DL 8751/77, art. 19). Búsqueda del 2026-12-13: Sitio accesible; no se halló página de Juzgado de Faltas con domicilio. Las noticias oficiales lo mencionan sin sede (Municipalidad: Massey 1130)",
+      "nombre": "Justicia de Faltas de Lincoln",
+      "partido": "06469",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Lobería",
+          "texto": "presenten ante el Juzgado de Faltas de la Municipalidad de Lobería, sito en calle Italia N° 35 de la ciudad de Lobería",
+          "url": "https://www.loberia.gov.ar/?q=content%2Fcitaciones-del-juzgado-faltas"
+        }
+      ],
+      "id": "faltas-loberia",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Lobería",
+      "partido": "06476",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Calle Italia N° 35, Lobería",
+          "nombre": "Juzgado de Faltas de la Municipalidad de Lobería"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Lobos",
+          "texto": "JUZGADO DE FALTAS Oficinas administrativas Balcarce 134 (7240) Lobos, Pcia. Bs. As. Tel.: (+54 2227) 424 132",
+          "url": "https://www.lobos.gob.ar/telefonosUtil"
+        }
+      ],
+      "id": "faltas-lobos",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Lobos",
+      "partido": "06483",
+      "presentacion": {
+        "canales": [
+          "juzgadofaltas@lobos.gov.ar; WhatsApp 2227 612387 (consultas y libre deudas)"
+        ],
+        "consulta": "2026-12-13",
+        "fuente": "https://www.lobos.gob.ar/telefonosUtil"
+      },
+      "sedes": [
+        {
+          "domicilio": "Balcarce 134, Lobos",
+          "nombre": "Juzgado de Faltas"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "pendiente",
+      "fuentes": [],
+      "id": "faltas-lomas-de-zamora",
+      "motivo": "Falta acreditar en una fuente oficial la creación y la sede del Juzgado de Faltas. Donde no se creó, juzga el Intendente (DL 8751/77, art. 19). Búsqueda del 2026-12-13: Guía de trámites enlazada desde lomasdezamora.gov.ar (subdominio eregulations.org, no del dominio municipal); tel 2073-6937 / 2073-4395",
+      "nombre": "Justicia de Faltas de Lomas de Zamora",
+      "partido": "06490",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-lujan",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Luján",
+      "partido": "06497",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "San Martín 2050",
+          "email": "",
+          "horario": "7:15 a 13:00",
+          "nombre": "juzgado Municipal de Luján"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Magdalena",
+          "texto": "Juzgado de Faltas ... Domiclio: Goenaga 849 – Magdalena. Descargo por multas de tránsito.",
+          "url": "https://magdalena.gob.ar/guia-de-tramites-y-servicios/juzgado-de-faltas/"
+        }
+      ],
+      "id": "faltas-magdalena",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Magdalena",
+      "partido": "06505",
+      "presentacion": {
+        "canales": [
+          "Correo juzgadodefaltas@magdalena.gob.ar; WhatsApp 2221-417095; tel (02221) 45 3670"
+        ],
+        "consulta": "2026-12-13",
+        "fuente": "https://magdalena.gob.ar/guia-de-tramites-y-servicios/juzgado-de-faltas/"
+      },
+      "sedes": [
+        {
+          "domicilio": "Goenaga 849, Magdalena",
+          "nombre": "Juzgado de Faltas"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "pendiente",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Maipú",
+          "texto": "",
+          "url": "https://maipu.gob.ar/"
+        }
+      ],
+      "id": "faltas-maipu",
+      "motivo": "Falta acreditar en una fuente oficial la creación y la sede del Juzgado de Faltas. Donde no se creó, juzga el Intendente (DL 8751/77, art. 19). Búsqueda del 2026-12-13: El sitio listado (maipu.gob.ar) corresponde a Maipú de Mendoza, no al partido bonaerense. El sitio del partido (maipu-gba.gob.ar) cargó pero sin páginas de faltas legibles (guía de trámites/contacto sin datos); sin Juzgado de Faltas ni domicilio acreditados",
+      "nombre": "Justicia de Faltas de Maipú",
+      "partido": "06511",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-malvinas-argentinas",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Malvinas Argentinas",
+      "partido": "06515",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Centro Cívico Los Polvorines ¿ Remedios de Escalada 3345",
+          "email": "fotomultas@malvinasargentinas.gob.ar",
+          "horario": "8:00 a 13:30",
+          "nombre": "MALVINAS ARGENTINAS (Municipal)"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-mar-chiquita",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Mar Chiquita",
+      "partido": "06518",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Santa Clara del Mar - Av. Acapulco 628",
+          "email": "",
+          "horario": "7:30 a 12:30",
+          "nombre": "MAR CHIQUITA - Juzgado de Faltas"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "parcial",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Marcos Paz",
+          "texto": "Subsecretaria de Justicia de Faltas ... Dirección: Libertad 2232 Teléfono: 0220 4773768 Lunes a Viernes de 8 a 14 hs.",
+          "url": "https://www.marcospaz.gov.ar/municipio2/municipio-columna-1/%C3%A1reas-de-trabajo/item/116-justicia-de-faltas.html"
+        }
+      ],
+      "id": "faltas-marcos-paz",
+      "motivo": "El sitio municipal nombra una Subsecretaría de Justicia de Faltas, no un Juzgado. Confirmar el órgano con la notificación.",
+      "nombre": "Justicia de Faltas de Marcos Paz",
+      "partido": "06525",
+      "presentacion": {
+        "canales": [
+          "Mail faltas@marcospaz.gov.ar"
+        ],
+        "consulta": "2026-12-13",
+        "fuente": "https://www.marcospaz.gov.ar/municipio2/municipio-columna-1/%C3%A1reas-de-trabajo/item/116-justicia-de-faltas.html"
+      },
+      "sedes": [
+        {
+          "domicilio": "Libertad 2232, Marcos Paz",
+          "nombre": "Subsecretaría de Justicia de Faltas"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "pendiente",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Mercedes",
+          "texto": "JUZGADO DE FALTAS N° 1 ... JUZGADO DE FALTAS N° 2 (organigrama)",
+          "url": "https://nw.mercedes.gob.ar/info/organigrama"
+        }
+      ],
+      "id": "faltas-mercedes",
+      "motivo": "Falta acreditar en una fuente oficial la creación y la sede del Juzgado de Faltas. Donde no se creó, juzga el Intendente (DL 8751/77, art. 19). Búsqueda del 2026-12-13: Existencia acreditada; domicilio no legible (páginas SPA, certificado autofirmado). Sede probable Av./Calle 29 Nº 575 (sin verificar en la página del juzgado)",
+      "nombre": "Justicia de Faltas de Mercedes",
+      "partido": "06532",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "parcial",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-merlo",
+      "motivo": "El listado oficial nombra una secretaría o dirección, no un Juzgado de Faltas. Confirmar el órgano con la notificación.",
+      "nombre": "Justicia de Faltas de Merlo",
+      "partido": "06539",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Bartolome Mitre 150",
+          "email": "",
+          "horario": "8:00 a 14:00",
+          "nombre": "MERLO - Secretaria Contravencional"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-monte",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Monte",
+      "partido": "06547",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Rojas 671",
+          "email": "",
+          "horario": "8:00 a 14:00",
+          "nombre": "Juzgado de Faltas SAN MIGUEL DEL MONTE (146)"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "parcial",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Monte Hermoso",
+          "texto": "oficinas de Faltas de Tránsito ... ubicadas en calle Patagonia 378 ... El Juzgado de Faltas de Tránsito por su parte",
+          "url": "https://saucegrande.montehermoso.gov.ar/index.php/2020/02/12/nuevas-oficinas-de-atencion-para-gestionar-licencias-de-conducir-y-por-infracciones-de-transito/"
+        }
+      ],
+      "id": "faltas-monte-hermoso",
+      "motivo": "La única fuente oficial es un aviso de 2020. Confirmar la sede con la notificación.",
+      "nombre": "Justicia de Faltas de Monte Hermoso",
+      "partido": "06553",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Calle Patagonia 378, Monte Hermoso",
+          "nombre": "Juzgado de Faltas de Tránsito"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-moreno",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Moreno",
+      "partido": "06560",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Asconape 234",
+          "email": "jfaltasmoreno@gmail.com",
+          "horario": "08:00 a 14:00",
+          "nombre": "MORENO"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-moron",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Morón",
+      "partido": "06568",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Cnel. Martín Irigoyen 518",
+          "email": "fotomultas@moron.gob.ar",
+          "horario": "08:30 a 13:30",
+          "nombre": "MORON - Juzgado de Faltas Nº 3"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-navarro",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Navarro",
+      "partido": "06574",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "107 80",
+          "email": "",
+          "horario": "8:00 a 14:00",
+          "nombre": "Juzgado Municipal de Faltas Navarro"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Necochea",
+          "texto": "el Juzgado de Faltas Nº 1 comenzó a atender ... en su nueva oficina ubicada en el edificio de Avenida 59 Nº 2432, entre 54 y 56 (14/04/2025)",
+          "url": "https://necochea.gov.ar/el-juzgado-de-faltas-no-1-ya-funciona-en-su-nueva-oficina-de-av-59-entre-54-y-56/"
+        }
+      ],
+      "id": "faltas-necochea",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Necochea",
+      "partido": "06581",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Av. 59 Nº 2432 (Nº 1) y Av. 59 Nº 2448 (Nº 2), entre 54 y 56, Necochea",
+          "nombre": "Juzgado de Faltas Nº 1 y Nº 2"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-nueve-de-julio",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de 9 de Julio",
+      "partido": "06588",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Irigoyen 632",
+          "email": "",
+          "horario": "8:00 a 14:00",
+          "nombre": "Juzgado Municipal de 9 DE JULIO"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-olavarria",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Olavarría",
+      "partido": "06595",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Coronel Suárez 2843",
+          "email": "fotomultas@olavarria.gov.ar",
+          "horario": "08:00 a 12:00",
+          "nombre": "OLAVARRIA"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-patagones",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Patagones",
+      "partido": "06602",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "BARBIEI 165",
+          "email": "",
+          "horario": "8:00 a 14:00",
+          "nombre": "CARMEN DE PATAGONES - Juzgado de Faltas"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "pendiente",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Pehuajó",
+          "texto": "JUZGADO DE FALTAS: 47-4583",
+          "url": "https://www.pehuajo.gba.gob.ar/telefonos.html"
+        }
+      ],
+      "id": "faltas-pehuajo",
+      "motivo": "Falta acreditar en una fuente oficial la creación y la sede del Juzgado de Faltas. Donde no se creó, juzga el Intendente (DL 8751/77, art. 19). Búsqueda del 2026-12-13: Existencia acreditada (teléfono); sin domicilio publicado",
+      "nombre": "Justicia de Faltas de Pehuajó",
+      "partido": "06609",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "pendiente",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Pellegrini",
+          "texto": "",
+          "url": "https://pellegrini.gov.ar/"
+        }
+      ],
+      "id": "faltas-pellegrini",
+      "motivo": "Falta acreditar en una fuente oficial la creación y la sede del Juzgado de Faltas. Donde no se creó, juzga el Intendente (DL 8751/77, art. 19). Búsqueda del 2026-12-13: Sin publicación de Juzgado de Faltas en el sitio oficial leído (municipio: Alsina 250)",
+      "nombre": "Justicia de Faltas de Pellegrini",
+      "partido": "06616",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-pergamino",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Pergamino",
+      "partido": "06623",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Tucumán 275",
+          "email": "fotomultas@pergamino.gob.ar",
+          "horario": "07:30 a 13:00",
+          "nombre": "PERGAMINO"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-pila",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Pila",
+      "partido": "06630",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Calle 9 270",
+          "email": "juzgadodefaltaspila@gmail.com",
+          "horario": "08:00 a 13:00",
+          "nombre": "PILA"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Pilar",
+          "texto": "Sitio oficial municipal",
+          "url": "https://www.pilar.gov.ar/wp-content/uploads/2022/03/Ubicacion-Dependencias-Municipales.pdf"
+        }
+      ],
+      "id": "faltas-pilar",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Pilar",
+      "partido": "06638",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Tucumán 501, Pilar",
+          "nombre": "Tribunal de Faltas"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Pinamar",
+          "texto": "Juzgado de Faltas Municipal, sitio en Avenida Shaw N° 87 y Constitución, Oficina N° 14. Piso 1º de la localidad de Pinamar",
+          "url": "https://pinamar.gob.ar/retiro-de-vehiculos/"
+        }
+      ],
+      "id": "faltas-pinamar",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Pinamar",
+      "partido": "06644",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Avenida Shaw N° 87 y Constitución, Oficina N° 14, Piso 1º, Pinamar",
+          "nombre": "Juzgado de Faltas Municipal"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-presidente-peron",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Presidente Perón",
+      "partido": "06648",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "C. LARRALDE 241",
+          "email": "",
+          "horario": "8:00 a 14:00",
+          "nombre": "Juzgado de Faltas N°1 de Presidente Perón"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "pendiente",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Puán",
+          "texto": "",
+          "url": "https://www.puan.gob.ar/"
+        }
+      ],
+      "id": "faltas-puan",
+      "motivo": "Falta acreditar en una fuente oficial la creación y la sede del Juzgado de Faltas. Donde no se creó, juzga el Intendente (DL 8751/77, art. 19). Búsqueda del 2026-12-13: Sin página de Juzgado de Faltas en el sitio oficial leído (municipio: Ortuzar 51)",
+      "nombre": "Justicia de Faltas de Puán",
+      "partido": "06651",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Punta Indio",
+          "texto": "La evaluación psicológica ... se realiza en el edificio del juzgado de faltas, calle 30 Nro 1432",
+          "url": "https://puntaindio.gov.ar/pages/licencias/paciente.php"
+        }
+      ],
+      "id": "faltas-punta-indio",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Punta Indio",
+      "partido": "06655",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Calle 30 Nro 1432, Verónica, Punta Indio",
+          "nombre": "Juzgado de Faltas"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Quilmes",
+          "texto": "Sitio oficial municipal",
+          "url": "https://www.quilmes.gov.ar"
+        }
+      ],
+      "id": "faltas-quilmes",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Quilmes",
+      "partido": "06658",
+      "presentacion": {
+        "adjuntos": [
+          "Prueba pertinente",
+          "DNI original y copia",
+          "Documentación del vehículo original y copia"
+        ],
+        "canales": [
+          "Descargo escrito en la Mesa de Entradas del juzgado, presencial y personal"
+        ],
+        "consulta": "2026-12-13",
+        "firma": "Del presunto infractor; terceros o empresas con poder certificado",
+        "fuente": "https://www.quilmes.gov.ar"
+      },
+      "sedes": [
+        {
+          "domicilio": "Av. Calchaquí 3049, PB",
+          "nombre": "Juzgados de Faltas (tránsito)"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "pendiente",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Ramallo",
+          "texto": "",
+          "url": "https://www.ramallo.gob.ar"
+        }
+      ],
+      "id": "faltas-ramallo",
+      "motivo": "Falta acreditar en una fuente oficial la creación y la sede del Juzgado de Faltas. Donde no se creó, juzga el Intendente (DL 8751/77, art. 19). Búsqueda del 2026-12-13: Sin página de Juzgado de Faltas leída; sede municipal San Martín y Belgrano; no acreditado",
+      "nombre": "Justicia de Faltas de Ramallo",
+      "partido": "06665",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "pendiente",
+      "fuentes": [],
+      "id": "faltas-rauch",
+      "motivo": "Falta acreditar en una fuente oficial la creación y la sede del Juzgado de Faltas. Donde no se creó, juzga el Intendente (DL 8751/77, art. 19). Búsqueda del 2026-12-13: Domicilio tomado de la lista de teléfonos útiles",
+      "nombre": "Justicia de Faltas de Rauch",
+      "partido": "06672",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "pendiente",
+      "fuentes": [],
+      "id": "faltas-rivadavia",
+      "motivo": "Falta acreditar en una fuente oficial la creación y la sede del Juzgado de Faltas. Donde no se creó, juzga el Intendente (DL 8751/77, art. 19). Búsqueda del 2026-12-13: Sitio con consultas por ?q=; no se halló publicación de Juzgado de Faltas ni domicilio",
+      "nombre": "Justicia de Faltas de Rivadavia",
+      "partido": "06679",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-rojas",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Rojas",
+      "partido": "06686",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Av. 3 de Febrero 265",
+          "email": "",
+          "horario": "07:30 a 13:00",
+          "nombre": "ROJAS"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "pendiente",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Roque Pérez",
+          "texto": "Juzgado de Faltas: 2227404325",
+          "url": "https://roqueperez.gob.ar/contacto"
+        }
+      ],
+      "id": "faltas-roque-perez",
+      "motivo": "Falta acreditar en una fuente oficial la creación y la sede del Juzgado de Faltas. Donde no se creó, juzga el Intendente (DL 8751/77, art. 19). Búsqueda del 2026-12-13: Existencia acreditada (teléfono); sin domicilio (la sede municipal es Bartolomé Mitre 1310, no atribuida al juzgado)",
+      "nombre": "Justicia de Faltas de Roque Pérez",
+      "partido": "06693",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "pendiente",
+      "fuentes": [],
+      "id": "faltas-saavedra",
+      "motivo": "Falta acreditar en una fuente oficial la creación y la sede del Juzgado de Faltas. Donde no se creó, juzga el Intendente (DL 8751/77, art. 19). Búsqueda del 2026-12-13: Sitio institucional con respuesta mínima; sin datos. HCD (hcd.saavedra.gov.ar) menciona ordenanza de creación del Juzgado Municipal de Faltas, sin domicilio leído",
+      "nombre": "Justicia de Faltas de Saavedra",
+      "partido": "06700",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-saladillo",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Saladillo",
+      "partido": "06707",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Moreno y Almafuerte null",
+          "email": "",
+          "horario": "8:00 a 14:00",
+          "nombre": "juzgado de Faltas Municipal de Saladillo"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-salto",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Salto",
+      "partido": "06714",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Bartolome Mitre 486",
+          "email": "juzgadofaltassalto@gmail.com",
+          "horario": "07:00 a 13:00",
+          "nombre": "SALTO"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "pendiente",
+      "fuentes": [],
+      "id": "faltas-salliquelo",
+      "motivo": "Falta acreditar en una fuente oficial la creación y la sede del Juzgado de Faltas. Donde no se creó, juzga el Intendente (DL 8751/77, art. 19). Búsqueda del 2026-12-13: Existencia acreditada; domicilio no publicado en la página leída",
+      "nombre": "Justicia de Faltas de Salliqueló",
+      "partido": "06721",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-san-andres-de-giles",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de San Andrés de Giles",
+      "partido": "06728",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "San Martin y Alsina null",
+          "email": "",
+          "horario": "8:00 a 14:00",
+          "nombre": "Juzgado Municipal de Faltas de San Andres de Giles"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-san-antonio-de-areco",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de San Antonio de Areco",
+      "partido": "06735",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Matheu 362",
+          "email": "JUZGADODEFALTAS2ARECO@GMAIL.COM",
+          "horario": "08:00 a 12:00",
+          "nombre": "SAN ANTONIO DE ARECO"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "pendiente",
+      "fuentes": [],
+      "id": "faltas-san-cayetano",
+      "motivo": "Falta acreditar en una fuente oficial la creación y la sede del Juzgado de Faltas. Donde no se creó, juzga el Intendente (DL 8751/77, art. 19). Búsqueda del 2026-12-13: Sitio sin contenido accesible por curl (respuesta vacía); no verificado",
+      "nombre": "Justicia de Faltas de San Cayetano",
+      "partido": "06742",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de San Fernando",
+          "texto": "es competencia de la Justicia Municipal de Faltas juzgar ... UBICACIÓN: Centro Municipal de Tránsito y Gestión > Colectora Reguera 1447",
+          "url": "https://www.sanfernando.gob.ar/municipio/secretarias/secretaria-de-gobierno/juzgado-de-faltas"
+        }
+      ],
+      "id": "faltas-san-fernando",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de San Fernando",
+      "partido": "06749",
+      "presentacion": {
+        "canales": [
+          "Turnos online; mail tfaltas@sanfernando.gov.ar"
+        ],
+        "consulta": "2026-12-13",
+        "fuente": "https://www.sanfernando.gob.ar/municipio/secretarias/secretaria-de-gobierno/juzgado-de-faltas"
+      },
+      "sedes": [
+        {
+          "domicilio": "Centro Municipal de Tránsito y Gestión, Colectora Reguera 1447, San Fernando",
+          "nombre": "Juzgado de Faltas (Secretaría de Gobierno)"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-san-isidro",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de San Isidro",
+      "partido": "06756",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "3 de Febrero 510",
+          "email": "infraccionesPV@sanisidro.gob.ar",
+          "horario": "09:00 a 13:00",
+          "nombre": "JUZGADO MUNICIPAL DE SAN ISIDRO"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-san-miguel",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de San Miguel",
+      "partido": "06760",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "SARMIENTO (primer piso 1513",
+          "email": "",
+          "horario": "8:00 a 14:00",
+          "nombre": "SAN MIGUEL (153) - Municipal de Faltas Nº 4"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-san-nicolas",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de San Nicolás",
+      "partido": "06763",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Av. Illia 1130",
+          "email": "juzgadofaltassannicolas@sannicolas.gob.ar",
+          "horario": "07:00 a 14:30",
+          "nombre": "SAN NICOLAS"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-san-pedro",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de San Pedro",
+      "partido": "06770",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Mitre 1995",
+          "email": "",
+          "horario": "8:00 a 14:00",
+          "nombre": "juzgado de Faltas de San Pedro"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-san-vicente",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de San Vicente",
+      "partido": "06778",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Castelli 70",
+          "email": "",
+          "horario": "8:00 a 14:00",
+          "nombre": "Juzgado de faltas numero 1 de San Vicente"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "pendiente",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Suipacha",
+          "texto": "Dirección Juzgado de Faltas (nómina de autoridades)",
+          "url": "https://suipacha.gob.ar/nomina-de-autoridades/"
+        }
+      ],
+      "id": "faltas-suipacha",
+      "motivo": "Falta acreditar en una fuente oficial la creación y la sede del Juzgado de Faltas. Donde no se creó, juzga el Intendente (DL 8751/77, art. 19). Búsqueda del 2026-12-13: Existencia acreditada; sin domicilio publicado",
+      "nombre": "Justicia de Faltas de Suipacha",
+      "partido": "06784",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "parcial",
+      "fuentes": [],
+      "id": "faltas-tandil",
+      "motivo": "El sitio municipal registra los Juzgados de Faltas N° 1 y 2, pero no su sede.",
+      "nombre": "Justicia de Faltas de Tandil",
+      "partido": "06791",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "pendiente",
+      "fuentes": [],
+      "id": "faltas-tapalque",
+      "motivo": "Falta acreditar en una fuente oficial la creación y la sede del Juzgado de Faltas. Donde no se creó, juzga el Intendente (DL 8751/77, art. 19). Búsqueda del 2026-12-13: Existencia y contacto acreditados; sin domicilio publicado",
+      "nombre": "Justicia de Faltas de Tapalqué",
+      "partido": "06798",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-tigre",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Tigre",
+      "partido": "06805",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Av. CRISÓLOGO LARRALADE (ESQUINA PUEYRREDON) 2257",
+          "email": "subsecretariadefaltas@tigre.gob.ar",
+          "horario": "08:00 a 14:00",
+          "nombre": "TIGRE"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "pendiente",
+      "fuentes": [],
+      "id": "faltas-tordillo",
+      "motivo": "Falta acreditar en una fuente oficial la creación y la sede del Juzgado de Faltas. Donde no se creó, juzga el Intendente (DL 8751/77, art. 19). Búsqueda del 2026-12-13: Sitio sin contenido accesible por curl; no verificado",
+      "nombre": "Justicia de Faltas de Tordillo",
+      "partido": "06812",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "pendiente",
+      "fuentes": [],
+      "id": "faltas-tornquist",
+      "motivo": "Falta acreditar en una fuente oficial la creación y la sede del Juzgado de Faltas. Donde no se creó, juzga el Intendente (DL 8751/77, art. 19). Búsqueda del 2026-12-13: Existencia mencionada; sin domicilio publicado (municipio: Sarmiento 53)",
+      "nombre": "Justicia de Faltas de Tornquist",
+      "partido": "06819",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "pendiente",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Trenque Lauquen",
+          "texto": "Juzgado de Faltas 1 ... Juzgado de Faltas 2 (autoridades); noticia 12/04/2021: Los Juzgados de Faltas nº1 y nº2",
+          "url": "https://www.trenquelauquen.gov.ar/autoridades/"
+        }
+      ],
+      "id": "faltas-trenque-lauquen",
+      "motivo": "Falta acreditar en una fuente oficial la creación y la sede del Juzgado de Faltas. Donde no se creó, juzga el Intendente (DL 8751/77, art. 19). Búsqueda del 2026-12-13: Existencia acreditada; el sitio solo muestra Villegas 555 en el pie del sitio municipal, sin atribuirlo expresamente al juzgado",
+      "nombre": "Justicia de Faltas de Trenque Lauquen",
+      "partido": "06826",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-tres-arroyos",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Tres Arroyos",
+      "partido": "06833",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Sadi Carnot 446",
+          "email": "",
+          "horario": "8:00 a 14:00",
+          "nombre": "Juzgado de Faltas de la Municipalidad de Tres Arroyos"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-tres-de-febrero",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Tres de Febrero",
+      "partido": "06840",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Localidad Santos Lugares. Lisandro de la Torre 2034",
+          "email": "",
+          "horario": "8:00 a 14:00",
+          "nombre": "TRES DE FEBRERO (117) - Juzgado de Faltas"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "pendiente",
+      "fuentes": [],
+      "id": "faltas-tres-lomas",
+      "motivo": "Falta acreditar en una fuente oficial la creación y la sede del Juzgado de Faltas. Donde no se creó, juzga el Intendente (DL 8751/77, art. 19). Búsqueda del 2026-12-13: Sin publicación de Juzgado de Faltas con domicilio en el sitio oficial (municipio: Rivadavia 149)",
+      "nombre": "Justicia de Faltas de Tres Lomas",
+      "partido": "06847",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-veinticinco-de-mayo",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de 25 de Mayo",
+      "partido": "06854",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "calle 27 ( esq calle 10) null",
+          "email": "",
+          "horario": "8:00 a 14:00",
+          "nombre": "juzgado Municipal de Faltas de 25 de Mayo"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Vicente López",
+          "texto": "Lugar: Tribunal de faltas – Pelliza 1401, Vicente López. Horario Lunes a Viernes de 08:00 a 16:00 h",
+          "url": "https://www.vicentelopez.gov.ar/tramite/consulta-de-infracciones-de-transito/"
+        }
+      ],
+      "id": "faltas-vicente-lopez",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Vicente López",
+      "partido": "06861",
+      "presentacion": {
+        "canales": [
+          "mail tribunal.faltas@vicentelopez.gov.ar; tel 147 o 4711-2800"
+        ],
+        "consulta": "2026-12-13",
+        "fuente": "https://www.vicentelopez.gov.ar/tramite/consulta-de-infracciones-de-transito/"
+      },
+      "sedes": [
+        {
+          "domicilio": "Pelliza 1401, Vicente López",
+          "nombre": "Tribunal de Faltas"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-villa-gesell",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Villa Gesell",
+      "partido": "06868",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "Acceso Sut y Circunvalación null",
+          "email": "",
+          "horario": "8:00 a 14:00",
+          "nombre": "Juzgado Municipal de Faltas de Villa Gesell"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "pendiente",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Municipalidad de Villarino",
+          "texto": "Subdirección de Faltas en listado de funcionarios; municipio Moreno 41, Médanos",
+          "url": "https://www.villarino.gob.ar/ddjj-funcionarios/"
+        }
+      ],
+      "id": "faltas-villarino",
+      "motivo": "Falta acreditar en una fuente oficial la creación y la sede del Juzgado de Faltas. Donde no se creó, juzga el Intendente (DL 8751/77, art. 19). Búsqueda del 2026-12-13: No se halló Juzgado de Faltas ni domicilio propio",
+      "nombre": "Justicia de Faltas de Villarino",
+      "partido": "06875",
+      "presentacion": {},
+      "sedes": [],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "faltas",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Municipales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        }
+      ],
+      "id": "faltas-zarate",
+      "motivo": "",
+      "nombre": "Justicia de Faltas de Zárate",
+      "partido": "06882",
+      "presentacion": {},
+      "sedes": [
+        {
+          "domicilio": "BOLIVAR 750",
+          "email": "",
+          "horario": "7:00 a 14:00",
+          "nombre": "ZARATE - Municipal de Faltas Nº 2"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "jait",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Provinciales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        },
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ley 13.927",
+          "texto": "ARTÍCULO 29.- CREACIÓN",
+          "url": "https://normas.gba.gob.ar/documentos/62v1DFL6.html"
+        }
+      ],
+      "id": "jait-azul",
+      "motivo": "",
+      "nombre": "Juzgado Administrativo de Infracciones de Tránsito Provincial (Azul)",
+      "partidos_asignados": [],
+      "partidos_fuente": "",
+      "presentacion": {
+        "canales": [
+          "Presencial en la sede",
+          "Por correo postal si se vive a más de 60 km",
+          "Descargo web en InfraccionesBA, con acceso de usuario"
+        ],
+        "consulta": "2026-12-13",
+        "formatos": "Sin forma ni contenido exigidos. Debe incluir prueba y datos de contacto. Se recomienda indicar causa, titular, DNI y dominio.",
+        "fuente": "https://www.gba.gob.ar/seguridadvial/preguntas_frecuentes_0",
+        "horarios": "8:00 a 14:00"
+      },
+      "sedes": [
+        {
+          "domicilio": "España 581, Azul",
+          "email": "juzgadoazul@transporte.gba.gob.ar",
+          "horario": "8:00 a 14:00",
+          "nombre": "Juzgado Administrativo de Infracciones de Tránsito Provincial (Azul)"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "jait",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Provinciales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        },
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ley 13.927",
+          "texto": "ARTÍCULO 29.- CREACIÓN",
+          "url": "https://normas.gba.gob.ar/documentos/62v1DFL6.html"
+        }
+      ],
+      "id": "jait-bahia-blanca",
+      "motivo": "",
+      "nombre": "Juzgado Provincial Bahía Blanca",
+      "partidos_asignados": [
+        "06056",
+        "06189",
+        "06196",
+        "06182",
+        "06203",
+        "06014",
+        "06553",
+        "06602",
+        "06651",
+        "06700",
+        "06819",
+        "06833",
+        "06875",
+        "06616"
+      ],
+      "partidos_fuente": "Resolución 245/2022 (Normas GBA), relevada el 2026-12-13",
+      "presentacion": {
+        "canales": [
+          "Presencial en la sede",
+          "Por correo postal si se vive a más de 60 km",
+          "Descargo web en InfraccionesBA, con acceso de usuario"
+        ],
+        "consulta": "2026-12-13",
+        "formatos": "Sin forma ni contenido exigidos. Debe incluir prueba y datos de contacto. Se recomienda indicar causa, titular, DNI y dominio.",
+        "fuente": "https://www.gba.gob.ar/seguridadvial/preguntas_frecuentes_0",
+        "horarios": "08:00 a 14:00"
+      },
+      "sedes": [
+        {
+          "domicilio": "O'Higgins 247, Bahía Blanca",
+          "email": "juzgadofaltasprovincialbb@transporte.gba.gob.ar",
+          "horario": "08:00 a 14:00",
+          "nombre": "Juzgado Provincial Bahía Blanca"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "jait",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Provinciales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        },
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ley 13.927",
+          "texto": "ARTÍCULO 29.- CREACIÓN",
+          "url": "https://normas.gba.gob.ar/documentos/62v1DFL6.html"
+        }
+      ],
+      "id": "jait-dolores",
+      "motivo": "",
+      "nombre": "Juzgado Provincial Dolores",
+      "partidos_asignados": [
+        "06168",
+        "06218",
+        "06420",
+        "06238",
+        "06301",
+        "06308",
+        "06336",
+        "06315",
+        "06511",
+        "06630",
+        "06644",
+        "06812",
+        "06868"
+      ],
+      "partidos_fuente": "https://normas.gba.gob.ar/documentos/7zd1PkHM.html",
+      "presentacion": {
+        "canales": [
+          "Presencial en la sede",
+          "Por correo postal si se vive a más de 60 km",
+          "Descargo web en InfraccionesBA, con acceso de usuario"
+        ],
+        "consulta": "2026-12-13",
+        "formatos": "Sin forma ni contenido exigidos. Debe incluir prueba y datos de contacto. Se recomienda indicar causa, titular, DNI y dominio.",
+        "fuente": "https://www.gba.gob.ar/seguridadvial/preguntas_frecuentes_0",
+        "horarios": "08:00 a 14:00"
+      },
+      "sedes": [
+        {
+          "domicilio": "Castelli 265, Dolores",
+          "email": "juzgadodolores@transporte.gba.gob.ar",
+          "horario": "08:00 a 14:00",
+          "nombre": "Juzgado Provincial Dolores"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "jait",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Provinciales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        },
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ley 13.927",
+          "texto": "ARTÍCULO 29.- CREACIÓN",
+          "url": "https://normas.gba.gob.ar/documentos/62v1DFL6.html"
+        }
+      ],
+      "id": "jait-chivilcoy",
+      "motivo": "",
+      "nombre": "Juzgado Provincial Junín (asiento Chivilcoy)",
+      "partidos_asignados": [],
+      "partidos_fuente": "",
+      "presentacion": {
+        "canales": [
+          "Presencial en la sede",
+          "Por correo postal si se vive a más de 60 km",
+          "Descargo web en InfraccionesBA, con acceso de usuario"
+        ],
+        "consulta": "2026-12-13",
+        "formatos": "Sin forma ni contenido exigidos. Debe incluir prueba y datos de contacto. Se recomienda indicar causa, titular, DNI y dominio.",
+        "fuente": "https://www.gba.gob.ar/seguridadvial/preguntas_frecuentes_0",
+        "horarios": "08:30 a 14:30"
+      },
+      "sedes": [
+        {
+          "domicilio": "Av. Avellaneda 23, Chivilcoy",
+          "email": "juzgadochivilcoy@transporte.gba.gob.ar",
+          "horario": "08:30 a 14:30",
+          "nombre": "Juzgado Provincial Junín (asiento Chivilcoy)"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "jait",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Provinciales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        },
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ley 13.927",
+          "texto": "ARTÍCULO 29.- CREACIÓN",
+          "url": "https://normas.gba.gob.ar/documentos/62v1DFL6.html"
+        }
+      ],
+      "id": "jait-la-plata",
+      "motivo": "",
+      "nombre": "Juzgado Provincial La Plata",
+      "partidos_asignados": [
+        "06028",
+        "06035",
+        "06091",
+        "06098",
+        "06134",
+        "06119",
+        "06245",
+        "06260",
+        "06270",
+        "06274",
+        "06343",
+        "06441",
+        "06434",
+        "06483",
+        "06490",
+        "06505",
+        "06547",
+        "06648",
+        "06655",
+        "06658",
+        "06693",
+        "06707",
+        "06778"
+      ],
+      "partidos_fuente": "https://normas.gba.gob.ar/documentos/JooEnjsK.html",
+      "presentacion": {
+        "canales": [
+          "Presencial en la sede",
+          "Por correo postal si se vive a más de 60 km",
+          "Descargo web en InfraccionesBA, con acceso de usuario"
+        ],
+        "consulta": "2026-12-13",
+        "formatos": "Sin forma ni contenido exigidos. Debe incluir prueba y datos de contacto. Se recomienda indicar causa, titular, DNI y dominio.",
+        "fuente": "https://www.gba.gob.ar/seguridadvial/preguntas_frecuentes_0",
+        "horarios": "08:00 a 14:00"
+      },
+      "sedes": [
+        {
+          "domicilio": "Av. 7 entre 42 y 43 n° 540, La Plata",
+          "email": "juzgadolaplata@transporte.gba.gob.ar",
+          "horario": "08:00 a 14:00",
+          "nombre": "Juzgado Provincial La Plata"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "jait",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Provinciales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        },
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ley 13.927",
+          "texto": "ARTÍCULO 29.- CREACIÓN",
+          "url": "https://normas.gba.gob.ar/documentos/62v1DFL6.html"
+        }
+      ],
+      "id": "jait-lomas-de-zamora",
+      "motivo": "",
+      "nombre": "Juzgado Provincial Lomas de Zamora (asiento CABA)",
+      "partidos_asignados": [],
+      "partidos_fuente": "",
+      "presentacion": {
+        "canales": [
+          "Presencial en la sede",
+          "Por correo postal si se vive a más de 60 km",
+          "Descargo web en InfraccionesBA, con acceso de usuario"
+        ],
+        "consulta": "2026-12-13",
+        "formatos": "Sin forma ni contenido exigidos. Debe incluir prueba y datos de contacto. Se recomienda indicar causa, titular, DNI y dominio.",
+        "fuente": "https://www.gba.gob.ar/seguridadvial/preguntas_frecuentes_0",
+        "horarios": "08:30 a 14:30"
+      },
+      "sedes": [
+        {
+          "domicilio": "Av. Callao 237, CABA",
+          "email": "juzgadolomas@transporte.gba.gob.ar",
+          "horario": "08:30 a 14:30",
+          "nombre": "Juzgado Provincial Lomas de Zamora (asiento CABA)"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "jait",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Provinciales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        },
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ley 13.927",
+          "texto": "ARTÍCULO 29.- CREACIÓN",
+          "url": "https://normas.gba.gob.ar/documentos/62v1DFL6.html"
+        }
+      ],
+      "id": "jait-mar-del-plata",
+      "motivo": "",
+      "nombre": "Juzgado Provincial Mar del Plata",
+      "partidos_asignados": [
+        "06042",
+        "06063",
+        "06280",
+        "06357",
+        "06518"
+      ],
+      "partidos_fuente": "https://normas.gba.gob.ar/documentos/7zd1PkHM.html",
+      "presentacion": {
+        "canales": [
+          "Presencial en la sede",
+          "Por correo postal si se vive a más de 60 km",
+          "Descargo web en InfraccionesBA, con acceso de usuario"
+        ],
+        "consulta": "2026-12-13",
+        "formatos": "Sin forma ni contenido exigidos. Debe incluir prueba y datos de contacto. Se recomienda indicar causa, titular, DNI y dominio.",
+        "fuente": "https://www.gba.gob.ar/seguridadvial/preguntas_frecuentes_0",
+        "horarios": "08:00 a 14:00"
+      },
+      "sedes": [
+        {
+          "domicilio": "Av. Independencia 2846, primer piso, Mar del Plata",
+          "email": "juzgadomdp3@transporte.gba.gob.ar",
+          "horario": "08:00 a 14:00",
+          "nombre": "Juzgado Provincial Mar del Plata"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "jait",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Provinciales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        },
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ley 13.927",
+          "texto": "ARTÍCULO 29.- CREACIÓN",
+          "url": "https://normas.gba.gob.ar/documentos/62v1DFL6.html"
+        }
+      ],
+      "id": "jait-general-pacheco",
+      "motivo": "",
+      "nombre": "Juzgado Provincial San Isidro (asiento General Pacheco)",
+      "partidos_asignados": [
+        "06070",
+        "06126",
+        "06252",
+        "06266",
+        "06329",
+        "06364",
+        "06371",
+        "06412",
+        "06497",
+        "06515",
+        "06525",
+        "06638",
+        "06749",
+        "06756",
+        "06760",
+        "06805",
+        "06840",
+        "06861",
+        "06882"
+      ],
+      "partidos_fuente": "https://normas.gba.gob.ar/documentos/7zd1PkHM.html",
+      "presentacion": {
+        "canales": [
+          "Presencial en la sede",
+          "Por correo postal si se vive a más de 60 km",
+          "Descargo web en InfraccionesBA, con acceso de usuario"
+        ],
+        "consulta": "2026-12-13",
+        "formatos": "Sin forma ni contenido exigidos. Debe incluir prueba y datos de contacto. Se recomienda indicar causa, titular, DNI y dominio.",
+        "fuente": "https://www.gba.gob.ar/seguridadvial/preguntas_frecuentes_0",
+        "horarios": "08:30 a 14:30"
+      },
+      "sedes": [
+        {
+          "domicilio": "Av. Boulogne Sur Mer 1275, General Pacheco",
+          "email": "juzgadosanisidro@transporte.gba.gob.ar",
+          "horario": "08:30 a 14:30",
+          "nombre": "Juzgado Provincial San Isidro (asiento General Pacheco)"
+        }
+      ],
+      "suspendidas": {}
+    },
+    {
+      "autoridad": "jait",
+      "estado": "acreditado",
+      "fuentes": [
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ministerio de Transporte PBA, InfraccionesBA",
+          "texto": "Ubicación de Juzgados Provinciales",
+          "url": "https://infraccionesba.gba.gob.ar/ubicacion-juzgado"
+        },
+        {
+          "consulta": "2026-12-13",
+          "organismo": "Ley 13.927",
+          "texto": "ARTÍCULO 29.- CREACIÓN",
+          "url": "https://normas.gba.gob.ar/documentos/62v1DFL6.html"
+        }
+      ],
+      "id": "jait-merlo",
+      "motivo": "",
+      "nombre": "Juzgado Provincial de Merlo (asiento en Moreno)",
+      "partidos_asignados": [],
+      "partidos_fuente": "",
+      "presentacion": {
+        "canales": [
+          "Presencial en la sede",
+          "Por correo postal si se vive a más de 60 km",
+          "Descargo web en InfraccionesBA, con acceso de usuario"
+        ],
+        "consulta": "2026-12-13",
+        "formatos": "Sin forma ni contenido exigidos. Debe incluir prueba y datos de contacto. Se recomienda indicar causa, titular, DNI y dominio.",
+        "fuente": "https://www.gba.gob.ar/seguridadvial/preguntas_frecuentes_0",
+        "horarios": "8:00 a 14:00"
+      },
+      "sedes": [
+        {
+          "domicilio": "Av. Victorica 1128, Moreno",
+          "email": "juzgadomerlo@transporte.gba.gob.ar",
+          "horario": "8:00 a 14:00",
+          "nombre": "Juzgado Provincial de Merlo (asiento en Moreno)"
+        }
+      ],
+      "suspendidas": {}
+    }
+  ],
+  "proxima_revision": "2027-03-13",
+  "responsable": "Agente, con revisión documental aprobada por el titular (issue #39)"
+}
