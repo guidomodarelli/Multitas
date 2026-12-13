@@ -10,8 +10,9 @@ import sys
 
 
 ROOT = Path(__file__).resolve().parents[2]
+AUTHORIZED_REPOSITORY = "guidomodarelli/Multitas"
 AUTHORIZED_URLS = {
-    f"{prefix}guidomodarelli/Redaccion-de-actas{suffix}"
+    f"{prefix}{AUTHORIZED_REPOSITORY}{suffix}"
     for prefix in ("git@github.com:", "ssh://git@github.com/", "https://github.com/")
     for suffix in ("", ".git")
 }
@@ -55,10 +56,22 @@ def validate():
             raise RuntimeError(f"Falló {' '.join(args)}.\n{detail[-3000:]}")
 
 
+def is_authorized_origin(urls):
+    """Indica si `origin` apunta a una sola URL del repositorio autorizado.
+
+    Args:
+        urls: URLs que devuelve `git remote get-url --all origin`, de fetch o de push.
+
+    Returns:
+        `True` solo si hay exactamente una URL y es del repositorio autorizado.
+    """
+    return len(urls) == 1 and urls[0] in AUTHORIZED_URLS
+
+
 def publish():
     for flags in ((), ("--push",)):
         urls = value("remote", "get-url", *flags, "--all", "origin").splitlines()
-        if len(urls) != 1 or urls[0] not in AUTHORIZED_URLS:
+        if not is_authorized_origin(urls):
             raise RuntimeError("Push pendiente: origin no corresponde al repositorio autorizado.")
 
     git("fetch", "--no-tags", "origin", "refs/heads/master:refs/remotes/origin/master")

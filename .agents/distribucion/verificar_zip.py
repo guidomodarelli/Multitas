@@ -43,7 +43,7 @@ def verify_zip(path, expected_hash, public_key, engine, modules):
             if package.read(prefix + PUBLIC) != base64.b64encode(public_key):
                 raise ValueError("La clave incluida no es la del canal verificado.")
             info = json.loads(raw)
-            if prefix != f"Margen-{info['version']}/" or info["motor"] != engine or info["modulos"] != modules:
+            if prefix != f"Multitas-{info['version']}/" or info["motor"] != engine or info["modulos"] != modules:
                 raise ValueError("Versión, motor o módulos incompatibles.")
             if set(package.namelist()) != {prefix + name for name in METADATA.union(info["archivos"])}:
                 raise ValueError("Hay archivos adicionales o faltantes.")

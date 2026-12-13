@@ -1,6 +1,6 @@
-# Entrega del proyecto por ZIP · versión 2.0.2
+# Entrega del proyecto por ZIP · versión 2.1.0
 
-El único producto que se entrega es `Margen-2.0.2.zip`. Contiene una carpeta que se abre en Claude Code o Codex. El cliente escribe «Prepará todo lo necesario para empezar» y el agente prepara el entorno y comprueba el lector. Las instrucciones y los documentos se trabajan en el chat. La cuenta de IA y su consumo son independientes. Nunca enviar el clon del repositorio, una carpeta de trabajo, los expedientes ni las claves.
+El único producto que se entrega es `Multitas-2.1.0.zip`. Contiene una carpeta que se abre en Claude Code o Codex. El cliente escribe «Prepará todo lo necesario para empezar» y el agente prepara el entorno y comprueba el lector. Las instrucciones y los documentos se trabajan en el chat. La cuenta de IA y su consumo son independientes. Nunca enviar el clon del repositorio, una carpeta de trabajo, los expedientes ni las claves.
 
 ## Preparar una entrega privada
 
@@ -15,9 +15,9 @@ El único producto que se entrega es `Margen-2.0.2.zip`. Contiene una carpeta qu
 
 Descomprimir la versión nueva por separado. No sobrescribir una copia anterior con adjuntos o correcciones. Pedir la preparación en el nuevo chat. Se conservan la configuración por usuario y los datos fuera de la carpeta. Conservar la versión anterior para reabrirla si la preparación falla. Evitar editar un mismo expediente desde dos sesiones. Conservar todos los originales y detenerse si la ubicación configurada no está disponible. Nunca reponer una carpeta de datos ausente con una vacía.
 
-Las copias anteriores con instalador y las de desarrollo son independientes. Para trasladar expedientes usar [copias y recuperación](datos.md) con autorización, sin mover ni sobrescribir los originales. Antes de retirar una carpeta comprobar los adjuntos en su raíz y cualquier edición del usuario. La retirada de una versión no incluye los datos, las copias cifradas ni los intérpretes compartidos.
+Las copias de desarrollo son independientes de las entregas. Para trasladar expedientes usar [copias y recuperación](datos.md) con autorización, sin mover ni sobrescribir los originales. Antes de retirar una carpeta comprobar los adjuntos en su raíz y cualquier edición del usuario. La retirada de una versión no incluye los datos, las copias cifradas ni los intérpretes compartidos.
 
-Las pruebas del instalador 1.x se conservan como antecedentes de compatibilidad. Los controles nuevos usan `.github/workflows/proyecto-zip.yml` y no generan instaladores ni publican artefactos.
+Los controles de la entrega usan `.github/workflows/proyecto-zip.yml` y no generan instaladores ni publican artefactos.
 
 ## Guías para el cliente
 
@@ -31,11 +31,11 @@ El agente ejecuta `cmd.exe /d /c .agents\scripts\preparar.cmd` en la raíz. No s
 
 En un equipo sin Visual C++ instalado, la biblioteca de PyMuPDF puede no encontrar el runtime del entorno virtual. El control de Windows verifica la huella de `msvcp140.dll` de msvc-runtime 14.51.36231 y publica una copia junto al lector dentro de `.venv`. Si hay una biblioteca diferente se detiene sin reemplazarla. No se escribe en System32, no se requieren permisos de administración ni se distribuyen DLL en el ZIP.
 
-## Controles de la entrega 2.0.2
+## Controles de la entrega 2.1.0
 
-- El ZIP identifica sistemas objetivo, Python, motor y módulos. La entrega es manual, por lo que se informa que no hay consulta remota de versiones. El diagnóstico detecta la configuración estándar de 1.x sin importar ni mostrar rutas de cliente.
+- El ZIP identifica sistemas objetivo, Python, motor y módulos. La entrega es manual, por lo que se informa que no hay consulta remota de versiones. El diagnóstico no muestra rutas de cliente.
 - Antes de descargar uv se comprueba una reserva mínima de 128 MiB por ubicación local para el archivo y su extracción. No es una estimación de todo el espacio requerido por Python y las dependencias. Destinar espacio adicional para la compilación en Intel. Ante un corte o espacio insuficiente, resolver la causa y repetir el pedido en la carpeta nueva.
 - Un bloqueo local por carpeta impide dos preparaciones simultáneas antes de crear el entorno. La comprobación final espera hasta diez segundos por cada bloqueo de preparación y escritura. Si continúa ocupado, reintentar al terminar la otra operación. Los bloqueos los libera el sistema operativo. No borrar los archivos de bloqueo.
 - Ante una falla de arranque, conservar la copia anterior y abrirla sin reemplazar el espacio privado. Confirmar con el diagnóstico y el listado de casos que se lee el expediente. Esta vuelta atrás es manual. El control no sustituye una revisión de cambios en la cobertura normativa antes de volver a usar una versión anterior.
 
-Consultar el [ensayo de transición entre versiones](ensayo-zip.md).
+Consultar el [ensayo de la entrega](ensayo-zip.md).

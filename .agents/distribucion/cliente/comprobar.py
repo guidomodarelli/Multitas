@@ -1,7 +1,6 @@
 """Diagnóstico local para los agentes. No imprime rutas ni modifica expedientes."""
 import base64
 import json
-import os
 from pathlib import Path
 import sys
 import tempfile
@@ -22,17 +21,6 @@ WAIT_SECONDS = 10
 
 class DeliveryError(ValueError):
     """Mensaje de validación que no revela rutas ni datos del equipo."""
-
-
-def previous_copy():
-    """Detectar solo la instalación 1.x estándar del usuario, sin recorrer sus documentos."""
-    if sys.platform == "win32":
-        base = Path(os.environ["LOCALAPPDATA"])
-    elif sys.platform == "darwin":
-        base = Path.home() / "Library/Application Support"
-    else:
-        base = Path.home() / ".local/share"
-    return (base / "Margen/configuracion.json").is_file()
 
 
 def verify_project():
@@ -116,7 +104,7 @@ def main():
         return 1
     print(json.dumps({
         "version": info["version"], "motor": info["motor"], "modulos": info["modulos"],
-        "sistemas": info["sistemas"], "python": info["python"], "instalacion_anterior": previous_copy(),
+        "sistemas": info["sistemas"], "python": info["python"],
         "ultima_consulta": None, "actualizaciones": "sin consulta remota, entrega manual",
         "actas": 1, "paginas": 1,
     }))

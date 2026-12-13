@@ -30,7 +30,7 @@ exit /b %result%
 :prepare
 set "started=1"
 if not defined TEMP exit /b 1
-set "candidate=%TEMP%\margen-%RANDOM%-%RANDOM%-%RANDOM%"
+set "candidate=%TEMP%\multitas-%RANDOM%-%RANDOM%-%RANDOM%"
 mkdir "%candidate%" || exit /b 1
 set "temporary=%candidate%"
 set "archive=%temporary%\uv.zip"

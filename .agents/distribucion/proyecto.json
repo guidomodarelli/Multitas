@@ -5,11 +5,11 @@
   },
   ".agents/docs/datos.md": {
     "origen": ".agents/docs/datos.md",
-    "sha256": "28122158ef51d3aa826157b5e68e2659223493cb217d550604b1c14521430542"
+    "sha256": "f3596865627a214f336740c0f34914b8bf5d5c1f0832deaf599b608e33f44626"
   },
   ".agents/novedades.md": {
     "origen": ".agents/distribucion/cliente/novedades.md",
-    "sha256": "50de42d1afe91dce3d0613a53f1ca6dc4aa8cf8ff37912740f7f94fe048f4871"
+    "sha256": "8586ec381a2172a263f1c5ef1aa5784144b5029f668ca6bcd804275ab1314e77"
   },
   ".agents/requisitos.txt": {
     "origen": ".agents/distribucion/requisitos.txt",
@@ -21,7 +21,7 @@
   },
   ".agents/rules/entorno.md": {
     "origen": ".agents/distribucion/cliente/entorno.md",
-    "sha256": "462c344531672c047e9323f32d85a5c14ce0602a2243ae7ae12cf8cc0a23aead"
+    "sha256": "b43313945eba0a306fa82b850eaedcfbb023762158f40da6bfad53d69af63e4f"
   },
   ".agents/rules/formato-salida.md": {
     "origen": ".agents/rules/formato-salida.md",
@@ -49,7 +49,7 @@
   },
   ".agents/scripts/comprobar.py": {
     "origen": ".agents/distribucion/cliente/comprobar.py",
-    "sha256": "5e6e54e554075f39dcbcaa158e0d4d3085e184c8be366c4f1fc2a3885120ff40"
+    "sha256": "21e280b6fbcc0769bc6c2e7f23e3d1aedd1cfb1a0b7e9c1abf7cbd2d58080471"
   },
   ".agents/scripts/estado_casos.py": {
     "origen": ".agents/scripts/estado_casos.py",
@@ -61,7 +61,7 @@
   },
   ".agents/scripts/motor/backups.py": {
     "origen": ".agents/scripts/motor/backups.py",
-    "sha256": "0a4a35dffdcaf088ff025623c2b883678ecb47e6778b20409113e07e1b37876e"
+    "sha256": "d50618ffa096d17433ce1f0a2e291fcd8810b806502ff2e3bb1c70f7cdb9f151"
   },
   ".agents/scripts/motor/batches.py": {
     "origen": ".agents/scripts/motor/batches.py",
@@ -141,7 +141,7 @@
   },
   ".agents/scripts/motor/storage.py": {
     "origen": ".agents/scripts/motor/storage.py",
-    "sha256": "cc02f2966ab36d32c4f95c930452c418ed88fa6ed8fafe3f20c6f004c1849286"
+    "sha256": "7dfdc08d423b56dc9743377883b841eb504254c6a8d869fba1963fc0f9411b64"
   },
   ".agents/scripts/motor/strategy.py": {
     "origen": ".agents/scripts/motor/strategy.py",
@@ -149,7 +149,7 @@
   },
   ".agents/scripts/motor/terminal.py": {
     "origen": ".agents/scripts/motor/terminal.py",
-    "sha256": "a22553dce1f92e70fe203eb343dc593269ce36452450f067607a444b4bf34d76"
+    "sha256": "edf43c6768db03eb91e3b5740585d184ebe12f537cddecd4619b6d1924338485"
   },
   ".agents/scripts/motor/territories.py": {
     "origen": ".agents/scripts/motor/territories.py",
@@ -161,7 +161,7 @@
   },
   ".agents/scripts/preparar.cmd": {
     "origen": ".agents/distribucion/cliente/preparar.cmd",
-    "sha256": "917fc74b4d780ce97f7935e46e5c49c89f0eae4c3f8896cb01bb07c1da777003"
+    "sha256": "54562bb839445f43d31a83f948661fd67596fc064b32808a99483cd910b67853"
   },
   ".agents/scripts/preparar.sh": {
     "origen": ".agents/distribucion/cliente/preparar.sh",
@@ -169,11 +169,11 @@
   },
   ".agents/scripts/verificar_escritos.py": {
     "origen": ".agents/scripts/verificar_escritos.py",
-    "sha256": "3c4bcc8c0209f73a48aca49609a93f12d5816c466e459ade8bd9970c773d2fd9"
+    "sha256": "7bea3b1c10fe43fc46290a536ea08d32ae3de62026532e0a6a39280be136f6e0"
   },
   ".agents/scripts/verificar_rutas.py": {
     "origen": ".agents/scripts/verificar_rutas.py",
-    "sha256": "d352e0662e67cea7d4e3a2248a59dd053a84659b8f624b02b1344a4ebb07c488"
+    "sha256": "87eef4e72ff3a96240106a3f35b7839d56c1c202b68bb2f46bdc26dd39b6d9f3"
   },
   ".agents/skills/analizar-acta/SKILL.md": {
     "origen": ".agents/skills/analizar-acta/SKILL.md",
@@ -341,7 +341,7 @@
   },
   "AGENTS.md": {
     "origen": ".agents/distribucion/cliente/inicio.md",
-    "sha256": "fb47dff03ee62e3a10864337beada919e63ab8f71a87088ba93ce022c3f01ff2"
+    "sha256": "da8e7d61a7ebf575e20394747e0e9a246b60ee989847760f1154b4cdefbbd340"
   },
   "CLAUDE.md": {
     "origen": ".agents/distribucion/cliente/claude.md",

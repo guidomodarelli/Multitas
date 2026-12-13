@@ -2,13 +2,13 @@
 
 ## Encargo para el próximo modelo
 
-Implementá primero la [#9 · CABA](https://github.com/guidomodarelli/Redaccion-de-actas/issues/9) y después la [#10 · Provincia de Buenos Aires](https://github.com/guidomodarelli/Redaccion-de-actas/issues/10), incluida su [subissue #37 · cobertura municipal](https://github.com/guidomodarelli/Redaccion-de-actas/issues/37). Entregá código, datos verificados, documentación, pruebas reproducibles, PR y evidencia en GitHub. Continuá con el trabajo independiente si una combinación requiere revisión externa.
+Implementá primero la [#9 · CABA](https://github.com/guidomodarelli/Multitas/issues/9) y después la [#10 · Provincia de Buenos Aires](https://github.com/guidomodarelli/Multitas/issues/10), incluida su [subissue #37 · cobertura municipal](https://github.com/guidomodarelli/Multitas/issues/37). Entregá código, datos verificados, documentación, pruebas reproducibles, PR y evidencia en GitHub. Continuá con el trabajo independiente si una combinación requiere revisión externa.
 
-Las tres issues están abiertas. Pertenecen a la [épica territorial #15](https://github.com/guidomodarelli/Redaccion-de-actas/issues/15), dentro de la [hoja de ruta #16](https://github.com/guidomodarelli/Redaccion-de-actas/issues/16). El alcance de este encargo termina en CABA y PBA. La [#14](https://github.com/guidomodarelli/Redaccion-de-actas/issues/14) quedó cerrada. La tienda y la entrega comercial de #8 están a cargo del titular.
+Las tres issues están abiertas. Pertenecen a la [épica territorial #15](https://github.com/guidomodarelli/Multitas/issues/15), dentro de la [hoja de ruta #16](https://github.com/guidomodarelli/Multitas/issues/16). El alcance de este encargo termina en CABA y PBA. La [#14](https://github.com/guidomodarelli/Multitas/issues/14) quedó cerrada. La tienda y la entrega comercial de #8 están a cargo del titular.
 
 ## Punto de partida · 13/12/2026
 
-- Base revisada en `master`: [f9a6fab](https://github.com/guidomodarelli/Redaccion-de-actas/commit/f9a6fab4d7763c58a62a20b71321d98649dab79b), [PR #36](https://github.com/guidomodarelli/Redaccion-de-actas/pull/36). El usuario llama al producto **Multita**. El ZIP y el código aún usan **Margen 2.0.2**. No cambies la marca como parte de estas issues.
+- Base revisada en `master`: [f9a6fab](https://github.com/guidomodarelli/Multitas/commit/f9a6fab4d7763c58a62a20b71321d98649dab79b), [PR #36](https://github.com/guidomodarelli/Multitas/pull/36). El producto se llama **Multitas** (ZIP 2.1.0, sin compatibilidad con la marca anterior Margen).
 - El cliente descomprime el ZIP, abre la carpeta en Claude Code o Codex y escribe «Prepará todo lo necesario para empezar». Todo el trabajo se pide por chat. Conservá este recorrido, la separación entre proyecto y datos, las correcciones, las aprobaciones y la exportación a pedido.
 - Solo existe [ar-b](.agents/territorios/ar-b/modulo.json), versión 1.0.0, estado `compatible`. Mantiene el flujo bonaerense de juzgados administrativos provinciales y municipales. La validación integral por partido sigue pendiente. CABA carece de módulo habilitado.
 - **Privacidad.** Al revisar, el repositorio era público y contenía expedientes en `juzgados/`. Trabajá con copias aisladas y documentos sintéticos. Nunca adjuntes originales, datos personales, historiales, claves ni rutas personales a commits, issues, PR, registros de CI o al ZIP. No modifiques expedientes existentes ni hagas migraciones en bloque.
@@ -24,7 +24,7 @@ git status -sb
 gh issue view 9 --comments
 gh issue view 10 --comments
 gh issue view 37 --comments
-gh api repos/guidomodarelli/Redaccion-de-actas/issues/10/sub_issues
+gh api repos/guidomodarelli/Multitas/issues/10/sub_issues
 python -m unittest discover -s .agents/tests -p test_territories.py -v
 python -c "import sys; sys.path.insert(0,'.agents/scripts'); from motor.territories import catalog,coverage; print(coverage(catalog(),'ar-b','faltas','velocidad','Municipio inventado'))"
 ```
@@ -62,7 +62,7 @@ python -c "import sys; sys.path.insert(0,'.agents/scripts'); from motor.territor
 
 - Empezá por [test_territories.py](.agents/tests/test_territories.py), [test_calcular_plazo.py](.agents/tests/test_calcular_plazo.py), [test_delivery.py](.agents/tests/test_delivery.py), [test_flow.py](.agents/tests/test_flow.py) y [test_proyecto_zip.py](.agents/tests/test_proyecto_zip.py). Actualizá las pruebas afectadas y ejecutá la suite completa.
 - Si cambiás las skills, sincronizá sus entradas de Claude Code. Si cambiás recursos distribuidos, revisá sus orígenes y actualizá las huellas correspondientes en [proyecto.json](.agents/distribucion/proyecto.json) y, cuando corresponda, [archivos.json](.agents/distribucion/archivos.json). Comprobá la inclusión efectiva de los módulos en el ZIP y su funcionamiento tras descomprimir. Seguí el [manual de distribución](.agents/docs/distribucion.md). No empaquetes este traspaso.
-- Conservá el flujo de Windows 11 con PowerShell en su configuración predeterminada y los ensayos en Mac Intel y Apple Silicon. La VM de Windows debe conservarse. Usá una copia para ensayos según la [guía local](.agents/docs/windows-desde-linux.md). Referencias de la base anterior: [ZIP y transición](https://github.com/guidomodarelli/Redaccion-de-actas/actions/runs/49071406376) y [regresión nativa](https://github.com/guidomodarelli/Redaccion-de-actas/actions/runs/49071431040). Ejecutá Actions únicamente sin cargos.
+- Conservá el flujo de Windows 11 con PowerShell en su configuración predeterminada y los ensayos en Mac Intel y Apple Silicon. La VM de Windows debe conservarse. Usá una copia para ensayos según la [guía local](.agents/docs/windows-desde-linux.md). Referencias de la base anterior: [ZIP y transición](https://github.com/guidomodarelli/Multitas/actions/runs/49071406376) y [regresión nativa](https://github.com/guidomodarelli/Multitas/actions/runs/49071431040). Ejecutá Actions únicamente sin cargos.
 - Hacé commits y PR en español según el proyecto, vinculados en Development a las issues correspondientes, sin cierre automático prematuro. Mantené actualizada cada casilla y cada fila con versión, entorno, pasos, resultado y enlace permanente. Revisá los comentarios de los PR y corregí los hallazgos. Antes de cerrar, volvé a consultar GitHub y revisá también los requisitos en prosa y los descendientes.
 
 ```bash

@@ -21,7 +21,7 @@ try {
     $env:PATH = "$env:SystemRoot\system32;$env:SystemRoot;$PSHOME"
     New-Item -ItemType Directory -Force -Path $env:TEMP | Out-Null
     $project = Join-Path $env:USERPROFILE 'Proyecto'
-    $marker = '.margen\datos\juzgados\prueba.txt'
+    $marker = '.multitas\datos\juzgados\prueba.txt'
     $original = Join-Path $env:USERPROFILE $marker
     if ($Action -eq 'preparar') {
         if (Test-Path $original) { throw 'El perfil no esta vacio.' }
