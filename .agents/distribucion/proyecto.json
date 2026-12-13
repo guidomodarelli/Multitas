@@ -1,7 +1,7 @@
 {
   ".agents/docs/cobertura.md": {
     "origen": ".agents/docs/cobertura.md",
-    "sha256": "55e10d90970d4adc76a1fcb58eaaa6dc4a1dbbd393ed8ec13eeaa9a3e8ef20e5"
+    "sha256": "65963714253e981212510bbe503302fb1e8d4a6277f93d53902c2afeab39a22a"
   },
   ".agents/docs/datos.md": {
     "origen": ".agents/docs/datos.md",
@@ -269,7 +269,7 @@
   },
   ".agents/territorios/ar-b/organos.json": {
     "origen": ".agents/territorios/ar-b/organos.json",
-    "sha256": "0e2e07be39dfe77d21480b9b3a2c0e5e89970b0c1806360cdcafcee7adab01bb"
+    "sha256": "a17ac0336b03194207ede38bfe31dee5b785b1e4a388ac03b2492a241d18f787"
   },
   ".agents/territorios/ar-b/partidos.json": {
     "origen": ".agents/territorios/ar-b/partidos.json",
