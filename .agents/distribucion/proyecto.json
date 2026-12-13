@@ -5,7 +5,7 @@
   },
   ".agents/novedades.md": {
     "origen": ".agents/distribucion/cliente/novedades.md",
-    "sha256": "43a9b439533ba00491ae4bbbc42c59ac60e43099ad5ac470582f7d3e0acc0d46"
+    "sha256": "853d153a9d2cfa9fa576225940650417fb12462e9e6cea740697d150a62554b1"
   },
   ".agents/requisitos.txt": {
     "origen": ".agents/distribucion/requisitos.txt",
@@ -17,7 +17,7 @@
   },
   ".agents/rules/entorno.md": {
     "origen": ".agents/distribucion/cliente/entorno.md",
-    "sha256": "d3bff4ebdbd1d9d89b5e6263329210ce2597e14cfdb757288f8d3651d66942ac"
+    "sha256": "8fb9d7a65efb20e15ac52b48be138daeb8ff16b08796da32c16672956acb8a9c"
   },
   ".agents/rules/formato-salida.md": {
     "origen": ".agents/rules/formato-salida.md",
@@ -41,7 +41,7 @@
   },
   ".agents/scripts/comprobar.py": {
     "origen": ".agents/distribucion/cliente/comprobar.py",
-    "sha256": "a66aa29f67fef667a2e1d4c33f986ecbd9a06d974baf69ccf7698e36e27318de"
+    "sha256": "5e6e54e554075f39dcbcaa158e0d4d3085e184c8be366c4f1fc2a3885120ff40"
   },
   ".agents/scripts/estado_casos.py": {
     "origen": ".agents/scripts/estado_casos.py",
@@ -81,7 +81,7 @@
   },
   ".agents/scripts/motor/locking.py": {
     "origen": ".agents/scripts/motor/locking.py",
-    "sha256": "67a8ac219f381e21faf3504ec7033c80e3900336ef7385695fd66b604ed7fbcd"
+    "sha256": "350622ea50a38064eb6deeb9c7c5ef96c46363cee3e1ada96824c58edeb7ac64"
   },
   ".agents/scripts/motor/originals.py": {
     "origen": ".agents/scripts/motor/originals.py",
@@ -133,11 +133,11 @@
   },
   ".agents/scripts/preparar.ps1": {
     "origen": ".agents/distribucion/cliente/preparar.ps1",
-    "sha256": "5e00a2a79c1893053e26820b7247e65e780de1dab009721d6ca764c36015d3a6"
+    "sha256": "5cb935ea0228e946aec09022646aa5d8c76df310dae6f149043d525e5e1d2f02"
   },
   ".agents/scripts/preparar.sh": {
     "origen": ".agents/distribucion/cliente/preparar.sh",
-    "sha256": "cdbb92120a62e18240db3f3bec7b6f49633ba903707b921a735baa418684e8a2"
+    "sha256": "e09b0e2e119ad3b40c9bccaf556e3f1b0e9fb477676e8c2acdc38e21de6c2aa3"
   },
   ".agents/scripts/verificar_escritos.py": {
     "origen": ".agents/scripts/verificar_escritos.py",

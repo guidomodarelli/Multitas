@@ -16,7 +16,7 @@ from motor.constants import PROGRAM, ENGINE_VERSION
 from motor.storage import PROJECT_RECEIPT, digest, inside
 from motor.territories import catalog
 
-VERSION = "2.0.0"
+VERSION = "2.0.1"
 INVENTORY = HERE / "proyecto.json"
 # Los PDF de las guías para el cliente se versionan ya generados; su texto de origen es el .md vecino.
 BINARY_GUIDE_SUFFIX = ".pdf"
@@ -54,6 +54,8 @@ def build_project(destination, key, program=PROGRAM):
     receipt = {
         "version": VERSION, "motor": ENGINE_VERSION,
         "modulos": {name: item["version"] for name, item in catalog(program / ".agents").items()},
+        "sistemas": ["windows-x64", "macos-arm64", "macos-x64", "linux-x64"],
+        "python": "3.13.18",
         "archivos": {path: hashlib.sha256(data).hexdigest() for path, data in files.items()},
     }
     raw = json.dumps(receipt, sort_keys=True, ensure_ascii=False).encode()

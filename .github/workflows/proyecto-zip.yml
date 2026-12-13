@@ -2,7 +2,7 @@ name: Proyecto ZIP para Claude Code y Codex
 on:
   workflow_dispatch:
   push:
-    branches: [feature/proyecto-zip]
+    branches: [feature/controles-entrega-zip]
 
 permissions:
   contents: read
@@ -29,6 +29,17 @@ jobs:
             !/.agents/materiales/
             !/.agents/archivo/
             /.claude/skills/
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          path: anterior
+          ref: a7e53b6ba5a7de77187c4de6bbee8f4ea3cd54ca
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.agents/
+            !/.agents/materiales/
+            !/.agents/archivo/
+            /.claude/skills/
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.13'
@@ -42,22 +53,8 @@ jobs:
             export OPENSSL_STATIC=1
           fi
           python -m pip install -q cryptography==51.0.1
-          python - <<'PY'
-          import os, pathlib, sys, zipfile
-          sys.path.insert(0, ".agents/distribucion")
-          from proyecto import build_project, Ed25519PrivateKey
-          root = pathlib.Path(os.environ["RUNNER_TEMP"])
-          profile = root / "perfil-zip"
-          profile.mkdir()
-          (profile / "perfil-sintetico").touch()
-          archive = build_project(root, Ed25519PrivateKey.generate())
-          with zipfile.ZipFile(archive) as package:
-              for folder in ("Primer proyecto", "Segunda copia"):
-                  package.extractall(root / folder)
-          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as settings:
-              print("ZIP_PROFILE=" + str(profile), file=settings)
-              print("ZIP_PROJECT=" + archive.stem, file=settings)
-          PY
+          test ! -e anterior/juzgados && test ! -e anterior/.agents/materiales || exit 1
+          python .agents/tests/entregas_zip.py
       - name: Preparar el proyecto en Windows
         if: runner.os == 'Windows'
         shell: pwsh
@@ -65,7 +62,8 @@ jobs:
           $env:USERPROFILE = $env:ZIP_PROFILE
           $env:HOME = $env:ZIP_PROFILE
           foreach ($folder in 'Primer proyecto', 'Segunda copia') {
-            Push-Location (Join-Path $env:RUNNER_TEMP "$folder/$env:ZIP_PROJECT")
+            $version = if ($folder -eq 'Primer proyecto') { $env:ZIP_PREVIOUS } else { $env:ZIP_PROJECT }
+            Push-Location (Join-Path $env:RUNNER_TEMP "$folder/$version")
             & .\.agents\scripts\preparar.ps1
             if ($folder -eq 'Primer proyecto') {
               & .\.venv\Scripts\python.exe -B "$env:GITHUB_WORKSPACE/.agents/tests/ensayo_zip.py"
@@ -85,7 +83,9 @@ jobs:
           export RUSTUP_HOME="$HOME/.rustup" CARGO_HOME="$HOME/.cargo"
           export HOME="$ZIP_PROFILE"
           for folder in "Primer proyecto" "Segunda copia"; do
-            cd "$RUNNER_TEMP/$folder/$ZIP_PROJECT"
+            version="$ZIP_PROJECT"
+            if [[ "$folder" = "Primer proyecto" ]]; then version="$ZIP_PREVIOUS"; fi
+            cd "$RUNNER_TEMP/$folder/$version"
             bash .agents/scripts/preparar.sh
             if [[ "$folder" = "Primer proyecto" ]]; then
               .venv/bin/python -B "$GITHUB_WORKSPACE/.agents/tests/ensayo_zip.py"
@@ -93,3 +93,12 @@ jobs:
               .venv/bin/python -B "$GITHUB_WORKSPACE/.agents/tests/ensayo_zip.py" --reabrir
             fi
           done
+
+      - name: Verificar dos cuentas locales de Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./.agents/tests/perfiles-windows.ps1
+      - name: Verificar dos identidades sin privilegios en macOS
+        if: matrix.sistema == 'macos-15'
+        shell: bash
+        run: bash .agents/tests/perfiles-macos.sh
