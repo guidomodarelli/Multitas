@@ -1,6 +1,7 @@
 """Cobertura territorial de CABA (#9) y de los 135 partidos bonaerenses (#10 y #37), con datos sintéticos."""
 
 import copy
+import json
 import shutil
 import tempfile
 import unittest
@@ -206,6 +207,67 @@ class OrganosYProcedimientos(unittest.TestCase):
         blocked = instructions(dict(PBA_FALTAS, municipio="Municipio inventado"), self.modules)
         self.assertFalse(blocked["disponible"])
 
+    def test_cada_organo_acreditado_tiene_canal_con_fuente_oficial(self):
+        from urllib.parse import urlparse
+
+        def official(url):
+            return (urlparse(url).hostname or "").endswith((".gob.ar", ".gov.ar"))
+
+        for territory in (PBA, CABA):
+            for organ in self.modules[territory]["_organos"]["organos"]:
+                if organ["estado"] != "acreditado":
+                    continue
+                with self.subTest(organo=organ["id"]):
+                    channel = organ.get("presentacion", {})
+                    self.assertTrue(channel.get("canales"), "sin canal acreditado")
+                    self.assertTrue(official(channel["fuente"]), channel["fuente"])
+                    for source in channel.get("fuentes", []):
+                        self.assertTrue(official(source["url"]), source["url"])
+                        self.assertTrue(source["texto"].strip())
+
+    def test_sin_canal_acreditado_queda_en_analisis_documental(self):
+        decision = select(self.modules, dict(PBA_FALTAS, municipio="Baradero", juzgado="Juzgado de Faltas de Baradero"))
+        self.assertFalse(decision.available)
+        self.assertIn("Sin canal de presentación acreditado", decision.reason)
+
+    def test_instrucciones_incluyen_la_base_legal_comun_y_lo_publicado_por_el_juzgado(self):
+        result = instructions(dict(PBA_FALTAS, municipio="San Pedro", juzgado="Juzgado de Faltas de San Pedro"), self.modules)
+        self.assertTrue(result["disponible"])
+        self.assertIn("Mitre 1995", result["canales"][0])
+        self.assertIn("Ley 13.927, art. 35, inc. g", result["base_legal"]["norma"])
+        self.assertIn("constancia", result["sin_acreditar"])
+
+    def test_datos_de_otro_tramite_no_se_muestran_como_requisitos_del_descargo(self):
+        # Las fichas de San Miguel son de actas por ordenanzas, no de tránsito: su plazo de 5 días no aplica.
+        for municipio in ("San Miguel", "Tigre", "San Nicolás"):
+            with self.subTest(municipio=municipio):
+                result = instructions(dict(PBA_FALTAS, municipio=municipio, juzgado=f"Juzgado de Faltas de {municipio}"), self.modules)
+                self.assertTrue(result["disponible"])
+                self.assertIn("adjuntos", result["sin_acreditar"])
+                self.assertNotIn("5 días", json.dumps(result, ensure_ascii=False))
+
+    def test_canales_son_solo_medios_para_presentar_el_descargo(self):
+        import re
+
+        other_use = re.compile(r"no dice (que|expresamente)|no para descargos|solo consulta|consultas de multas|libre deuda|"
+                               r"si necesitás ayuda|delegaciones|acreditar documentación|host NO oficial", re.I)
+        for organ in self.modules[PBA]["_organos"]["organos"]:
+            for channel in organ.get("presentacion", {}).get("canales", []):
+                with self.subTest(organo=organ["id"]):
+                    self.assertIsNone(other_use.search(channel), channel)
+        contact = re.compile(r"@|whatsapp", re.I)
+        filing = re.compile(r"descargo|por escrito|escritos|audiencia", re.I)
+        for organ in self.modules[PBA]["_organos"]["organos"]:
+            for channel in organ.get("presentacion", {}).get("canales", []):
+                if contact.search(channel):
+                    with self.subTest(organo=organ["id"], contacto=channel[:60]):
+                        self.assertRegex(channel, filing)
+        lezama = instructions(dict(PBA_FALTAS, municipio="Lezama", juzgado="Juzgado de Faltas de Lezama"), self.modules)
+        self.assertEqual(lezama["canales"], ["Presencial en Hipólito Yrigoyen 311, tel. (02242)-432694"])
+        self.assertIn("juzgadofaltaslezama@gmail.com", " ".join(lezama["contactos"]))
+        result = instructions(dict(PBA_FALTAS, municipio="Vicente López", juzgado="Tribunal de Faltas de Vicente López"), self.modules)
+        self.assertEqual(result["canales"], ["Presencial en el Tribunal de Faltas, Pelliza 1401, Vicente López"])
+
     def test_registro_de_equipo_favorable_y_desfavorable(self):
         review = {
             "defensas": [
@@ -396,6 +458,51 @@ class Ciudad(unittest.TestCase):
         speed = select(self.modules, dict(CABA_UACF, tipo_infraccion="velocidad"))
         self.assertFalse(speed.available)
         self.assertIn("cinemómetros", speed.reason)
+
+    def test_combinaciones_ofrecidas_con_fecha_limite_y_fuente_indisponible(self):
+        """Cada combinación ofrecida: un plazo vencido o sin confirmar se alerta y una fuente caída la suspende sola."""
+        offered = self.offered_combinations()
+        today = date(2026, 12, 13)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for index, fields in enumerate(offered):
+                common = dict(fields, esquema=1, alcance="descargo", estado="en-preparacion", etapa="analisis",
+                              fecha_notificacion="2026-10-01")
+                cases = {
+                    "vencido": dict(common, vencimiento_descargo="2026-11-02"),
+                    "sin-confirmar": dict(common, observaciones="plazo sin confirmar: falta la citacion posterior"),
+                }
+                for name, front in cases.items():
+                    folder = root / f"c{index}-{name}" / "ejemplo-ana" / f"00-000-{index:08d}-0"
+                    folder.mkdir(parents=True)
+                    lines = "\n".join(f"{key}: {value}" for key, value in front.items())
+                    (folder / "analisis.md").write_text(f"---\n{lines}\n---\n", encoding="utf-8")
+            results = {case["relative"].split("/")[0]: case for case in estado_casos.collect_cases(True, root)}
+        self.assertEqual(len(results), 2 * len(offered))
+        for index, fields in enumerate(offered):
+            label = dict(territorio=fields["territorio"], organo=fields.get("municipio") or fields.get("sede"), conducta=fields["tipo_infraccion"])
+            with self.subTest(impedimento="fecha límite", **label):
+                expired = results[f"c{index}-vencido"]
+                self.assertEqual(expired["issues"], [])
+                _, line, urgent = estado_casos.describe(expired, today, None)
+                self.assertIn("VENCIDO · descargo venció el 02/11/2026", line)
+                self.assertTrue(urgent)
+                _, line, urgent = estado_casos.describe(results[f"c{index}-sin-confirmar"], today, None)
+                self.assertIn("SIN FECHA", line)
+                self.assertTrue(urgent)
+            with self.subTest(impedimento="fuente indisponible", **label):
+                decision = select(self.modules, fields)
+                registry = self.modules[fields["territorio"]]["_organos"]
+                down = ordenanzas.Check(decision.organo, fields["tipo_infraccion"], ordenanzas.UNREACHABLE, "Fuente oficial sin respuesta.")
+                ordenanzas.apply_suspensions(registry, [down])
+                try:
+                    suspended = select(self.modules, fields)
+                    self.assertFalse(suspended.available)
+                    self.assertEqual(suspended.status, "suspendido")
+                finally:
+                    restored = ordenanzas.Check(decision.organo, fields["tipo_infraccion"], ordenanzas.VERIFIED, "Texto cotejado.")
+                    ordenanzas.apply_suspensions(registry, [restored])
+                self.assertTrue(select(self.modules, fields).available)
 
     def test_casos_de_referencia_de_ambos_modulos(self):
         for module, base in ((PBA, PBA_FALTAS), (CABA, CABA_UACF)):
@@ -731,3 +838,24 @@ class LoteMixtoYRetiro(unittest.TestCase):
             case = Validadores().write_case(root / "juzgados", dict(CABA_UACF, tipo_infraccion="semaforo"), BRIEF_CABA)
             self.assertTrue(case.is_file() and (case.parent / "analisis.md").is_file())
             self.assertIn("semaforo", case.with_name("analisis.md").read_text(encoding="utf-8"))
+
+
+class MatrizDeCobertura(unittest.TestCase):
+    """#10: matriz publicada al día y prioridad de ampliación sin datos de demanda inventados."""
+
+    def setUp(self):
+        self.matrix = load_script(".agents/scripts/matriz_cobertura.py", "matriz_cobertura_prueba")
+        self.modules = catalog()
+
+    def test_prioridad_cubre_cada_organo_sin_habilitar_una_sola_vez(self):
+        rows, _ = self.matrix.province_rows(self.modules[PBA])
+        pending = sorted(row["partido"] for row in rows if not row["estado"].startswith("validada"))
+        tiers = self.matrix.expansion_priority(rows)
+        listed = sorted(row["partido"] for group in tiers.values() for row in group)
+        self.assertEqual(listed, pending)
+        self.assertEqual(len(listed), len(set(listed)))
+        self.assertIn("No hay datos de demanda registrados", self.matrix.render(self.modules))
+
+    def test_matriz_publicada_coincide_con_la_generada(self):
+        published = (PROJECT_ROOT / ".agents/docs/cobertura.md").read_text(encoding="utf-8")
+        self.assertEqual(published, self.matrix.render(self.modules))

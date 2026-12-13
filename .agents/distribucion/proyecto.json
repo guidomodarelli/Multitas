@@ -1,7 +1,7 @@
 {
   ".agents/docs/cobertura.md": {
     "origen": ".agents/docs/cobertura.md",
-    "sha256": "65963714253e981212510bbe503302fb1e8d4a6277f93d53902c2afeab39a22a"
+    "sha256": "2bebb6c5d0c084e17bf33646d126d6170f0e63333473fc42b1880416cfe5e6e0"
   },
   ".agents/docs/datos.md": {
     "origen": ".agents/docs/datos.md",
@@ -17,7 +17,7 @@
   },
   ".agents/rules/alcance.md": {
     "origen": ".agents/rules/alcance.md",
-    "sha256": "0053ed860b5f0a317ca84e6e3be89789e0447f1ba36f1ddbdef2ae414e1c6b97"
+    "sha256": "f40c9c3c216049efe4a6c5ac2a4c667545a9e0bd4eddb92dcbbc0dbbd87a3de5"
   },
   ".agents/rules/entorno.md": {
     "origen": ".agents/distribucion/cliente/entorno.md",
@@ -105,7 +105,7 @@
   },
   ".agents/scripts/motor/ordenanzas.py": {
     "origen": ".agents/scripts/motor/ordenanzas.py",
-    "sha256": "7a10e9f8eafc983a9d6de050d5ed2819567e6ab1c966725341fee4140ebf5dbc"
+    "sha256": "941fd779b47a20b413f3fab5a8b13aa4866fb753acf0c8b2b35f0f0a59eb35f7"
   },
   ".agents/scripts/motor/originals.py": {
     "origen": ".agents/scripts/motor/originals.py",
@@ -121,7 +121,7 @@
   },
   ".agents/scripts/motor/presentacion.py": {
     "origen": ".agents/scripts/motor/presentacion.py",
-    "sha256": "aed9fffb7ea2cabcabc63b1179d0c0273be367312932a5993b2217d2d8e70f14"
+    "sha256": "87dc19741f7375390965dc61aa203ff666d998dd3a144b13d1e1c01d2e7a903a"
   },
   ".agents/scripts/motor/queries.py": {
     "origen": ".agents/scripts/motor/queries.py",
@@ -269,7 +269,7 @@
   },
   ".agents/territorios/ar-b/organos.json": {
     "origen": ".agents/territorios/ar-b/organos.json",
-    "sha256": "a17ac0336b03194207ede38bfe31dee5b785b1e4a388ac03b2492a241d18f787"
+    "sha256": "9bee5ef6da89de6a2d36f3da215b4805935ec4b51606a55f6f909e93cd418570"
   },
   ".agents/territorios/ar-b/partidos.json": {
     "origen": ".agents/territorios/ar-b/partidos.json",

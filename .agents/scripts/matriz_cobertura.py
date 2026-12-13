@@ -20,6 +20,12 @@ from motor.territories import catalog
 
 STATE = {"acreditado": "validada", "parcial": "en-prueba", "pendiente": "pendiente", "suspendido": "suspendida"}
 YES, NO = "sí", "no"
+# Nivel de evidencia para priorizar la ampliación mientras no haya datos de demanda registrados.
+EVIDENCE_TIERS = (
+    ("en-prueba", "Hay fuente oficial, pero dudosa o incompleta: falta resolver una contradicción o la sede."),
+    ("pendiente con fuente", "El sitio oficial del municipio responde, pero no acredita la creación o la sede del juzgado."),
+    ("pendiente sin fuente", "No se halló una fuente oficial o el sitio no respondió."),
+)
 
 
 def scope_state(module, authority, charge):
@@ -27,6 +33,15 @@ def scope_state(module, authority, charge):
         if scope["autoridad"] == authority and charge in scope["conductas"]:
             return scope.get("estado", module["estado"]), scope.get("motivo", "")
     return "pendiente", "Sin alcance en el catálogo."
+
+
+def presentation_summary(organ):
+    """Canales acreditados del órgano y qué otros datos de presentación publica su fuente oficial."""
+    channel = organ.get("presentacion", {})
+    if not channel.get("canales"):
+        return "sin canal acreditado"
+    extra = [label for key, label in (("horarios", "horario"), ("requisitos", "requisitos"), ("adjuntos", "adjuntos"), ("constancia", "constancia")) if channel.get(key)]
+    return f"{len(channel['canales'])} canal(es)" + (f"; {', '.join(extra)}" if extra else "; solo canal")
 
 
 def province_rows(module):
@@ -50,13 +65,29 @@ def province_rows(module):
                 "estado": state if not suspended else f"{state}; suspendidas: {', '.join(sorted(suspended))}",
                 "redaccion": drafting,
                 "plazos": "feriados nacionales; sin asuetos municipales registrados" if drafting == YES else NO,
-                "presentacion": YES if organ.get("presentacion", {}).get("fuente") else "consultar notificación",
+                "presentacion": presentation_summary(organ),
                 "jait": provincial.get(partido["id"], "no publicado"),
                 "fuente": (organ.get("fuentes") or [{}])[0].get("url", "") or organ.get("motivo", ""),
                 "conductas": len(charges),
             }
         )
     return rows, charges
+
+
+def expansion_priority(rows):
+    """Órganos sin habilitar, ordenados por evidencia disponible. No hay datos de demanda que permitan otro orden."""
+    tiers = {name: [] for name, _ in EVIDENCE_TIERS}
+    for row in rows:
+        state = row["estado"].split(";")[0]
+        if state == "validada":
+            continue
+        if state == "en-prueba":
+            tiers["en-prueba"].append(row)
+        elif row["fuente"].startswith("http"):
+            tiers["pendiente con fuente"].append(row)
+        else:
+            tiers["pendiente sin fuente"].append(row)
+    return tiers
 
 
 def render(modules):
@@ -128,6 +159,22 @@ def render(modules):
             f"| {row['partido']} | {row['organo']} | {row['estado']} | {row['redaccion']} | {row['plazos']} | "
             f"{row['presentacion']} | {row['jait']} | {row['fuente']} |"
         )
+    tiers = expansion_priority(rows)
+    lines += [
+        "",
+        "### Prioridad de ampliación",
+        "",
+        "No hay datos de demanda registrados: el proyecto no guarda estadísticas de actas por partido y no se "
+        "supone ninguna. Mientras falten, se amplía primero donde hay más evidencia oficial. Cuando haya datos, "
+        "se ordena por cantidad de actas recibidas por partido en los últimos 90 días y, a igualdad, por este "
+        "nivel de evidencia. Ningún orden habilita un órgano: cada uno se valida con su fuente.",
+        "",
+        "| Prioridad | Nivel de evidencia | Criterio | Partidos |",
+        "|---|---|---|---|",
+    ]
+    for position, (name, criterion) in enumerate(EVIDENCE_TIERS, start=1):
+        names = ", ".join(row["partido"].rsplit(" (", 1)[0] for row in tiers[name]) or "ninguno"
+        lines.append(f"| {position} | {name} ({len(tiers[name])}) | {criterion} | {names} |")
     lines += [
         "",
         "## Exclusiones explícitas",
@@ -136,6 +183,7 @@ def render(modules):
         "- Provincia: los partidos con órgano pendiente o en prueba solo admiten análisis documental hasta acreditar su Justicia de Faltas en una fuente oficial (DL 8751/77, art. 19).",
         "- Provincia: no hay ordenanzas municipales registradas como verificadas. Las defensas que dependan de una norma local se citan solo después del cotejo de `motor/ordenanzas.py`.",
         "- Provincia: los vencimientos municipales no incluyen asuetos locales, que no están registrados. Informarlos como salvedad.",
+        "- Provincia: en cada juzgado solo se documentan los datos de presentación que publica una fuente oficial. Basta un canal acreditado para habilitar la redacción (decisión del titular del 13/12/2026). Donde la única fuente es la sede oficial, el canal es la presentación en esa sede (Ley 13.927, art. 35, inc. g). Requisitos, adjuntos y constancia se muestran solo donde se publican.",
         "",
     ]
     return "\n".join(lines)

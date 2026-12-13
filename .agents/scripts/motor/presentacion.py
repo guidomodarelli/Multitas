@@ -2,9 +2,9 @@
 
 from .territories import catalog, select
 
-FIELDS = ("canales", "firma", "adjuntos", "formatos", "horarios", "constancia")
+FIELDS = ("canales", "requisitos", "firma", "adjuntos", "formatos", "horarios", "constancia")
 # Avisos del órgano que la persona debe conocer antes de elegir la vía (por ejemplo, la pérdida de un descuento).
-NOTES = ("advertencia",)
+NOTES = ("advertencia", "observaciones", "contactos")
 NOTICE = "El asistente no envía ni presenta el escrito. La presentación la hace la persona por el canal indicado."
 
 
@@ -25,6 +25,12 @@ def instructions(fields, modules=None):
         }
     result = {key: channel[key] for key in (*FIELDS, *NOTES) if channel.get(key)}
     result.update(disponible=True, organo=organ["nombre"], fuente=channel["fuente"], consulta=channel.get("consulta", ""), aviso=NOTICE)
+    if channel.get("fuentes"):
+        result["fuentes"] = [source["url"] for source in channel["fuentes"]]
+    # Regla común del territorio (por ejemplo, Ley 13.927, art. 35, inc. g): se muestra con su norma, aparte de lo del órgano.
+    base = modules[decision.module].get("_organos", {}).get("presentacion_base")
+    if base:
+        result["base_legal"] = {key: base[key] for key in ("texto", "norma", "url")}
     pending = [key for key in FIELDS if not channel.get(key)]
     if pending:
         result["sin_acreditar"] = pending
