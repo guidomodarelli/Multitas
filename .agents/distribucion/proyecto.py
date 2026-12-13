@@ -18,18 +18,29 @@ from motor.territories import catalog
 
 VERSION = "2.0.0"
 INVENTORY = HERE / "proyecto.json"
+# Los PDF de las guías para el cliente se versionan ya generados; su texto de origen es el .md vecino.
+BINARY_GUIDE_SUFFIX = ".pdf"
 FORBIDDEN = re.compile(r"(?i)BEGIN .*PRIVATE KEY|gh[pousr]_[a-z0-9]{25,}|sk-[a-z0-9_]{30,}|/home/[^/]+/|github\.com/guidomodarelli")
 
 
 def resources(program):
-    """El inventario fija orígenes y destinos. No recorrer la carpeta de trabajo ni seguir enlaces."""
+    """El inventario fija orígenes y destinos. No recorrer la carpeta de trabajo ni seguir enlaces.
+
+    Los PDF de las guías se entregan tal cual (binarios, sin normalizar saltos de línea). Su control de
+    información privada se hace sobre el .md de origen, que debe existir al lado con el mismo nombre.
+    """
     selected = json.loads(INVENTORY.read_text(encoding="utf-8"))
     for name, entry in selected.items():
         source = inside(program, entry["origen"])
-        content = source.read_bytes().replace(b"\r\n", b"\n")
+        if source.suffix == BINARY_GUIDE_SUFFIX:
+            content = source.read_bytes()
+            text = inside(program, entry["origen"][:-len(BINARY_GUIDE_SUFFIX)] + ".md").read_text(encoding="utf-8")
+        else:
+            content = source.read_bytes().replace(b"\r\n", b"\n")
+            text = content.decode("utf-8")
         if hashlib.sha256(content).hexdigest() != entry["sha256"]:
             raise ValueError(f"Revisar la huella de {entry['origen']} antes de preparar el ZIP.")
-        if FORBIDDEN.search(content.decode("utf-8")):
+        if FORBIDDEN.search(text):
             raise ValueError(f"Posible información privada en {name}.")
         yield name, content
 
