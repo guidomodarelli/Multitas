@@ -4,7 +4,12 @@ from .territories import catalog, select
 
 FIELDS = ("canales", "requisitos", "firma", "adjuntos", "formatos", "horarios", "constancia")
 # Avisos del órgano que la persona debe conocer antes de elegir la vía (por ejemplo, la pérdida de un descuento).
-NOTES = ("advertencia", "observaciones", "contactos")
+NOTES = ("advertencia", "observaciones")
+# Datos oficiales que la fuente publica como contacto o para otro trámite: se muestran como opción, nunca se descartan.
+UNCONFIRMED_WARNING = (
+    "La fuente oficial publica estos datos como contacto o para otro trámite y no confirma que sirvan para presentar "
+    "el descargo. Se pueden usar, pero conviene confirmarlos con el juzgado y pedir constancia de recepción."
+)
 NOTICE = "El asistente no envía ni presenta el escrito. La presentación la hace la persona por el canal indicado."
 
 
@@ -31,6 +36,8 @@ def instructions(fields, modules=None):
     base = modules[decision.module].get("_organos", {}).get("presentacion_base")
     if base:
         result["base_legal"] = {key: base[key] for key in ("texto", "norma", "url")}
+    if channel.get("sin_confirmar"):
+        result["sin_confirmar"] = dict(channel["sin_confirmar"], advertencia=UNCONFIRMED_WARNING)
     pending = [key for key in FIELDS if not channel.get(key)]
     if pending:
         result["sin_acreditar"] = pending

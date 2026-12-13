@@ -17,7 +17,7 @@
   },
   ".agents/rules/alcance.md": {
     "origen": ".agents/rules/alcance.md",
-    "sha256": "f40c9c3c216049efe4a6c5ac2a4c667545a9e0bd4eddb92dcbbc0dbbd87a3de5"
+    "sha256": "5d14077dcc47a9e589d50a4db0242ff29e4ccb5f86df755b2ae9fed1c6fb7033"
   },
   ".agents/rules/entorno.md": {
     "origen": ".agents/distribucion/cliente/entorno.md",
@@ -121,7 +121,7 @@
   },
   ".agents/scripts/motor/presentacion.py": {
     "origen": ".agents/scripts/motor/presentacion.py",
-    "sha256": "87dc19741f7375390965dc61aa203ff666d998dd3a144b13d1e1c01d2e7a903a"
+    "sha256": "b219e28297d00ddf524e7ff067599617ba194ed9caf179859e8f977310d25d4a"
   },
   ".agents/scripts/motor/queries.py": {
     "origen": ".agents/scripts/motor/queries.py",
@@ -269,7 +269,7 @@
   },
   ".agents/territorios/ar-b/organos.json": {
     "origen": ".agents/territorios/ar-b/organos.json",
-    "sha256": "9bee5ef6da89de6a2d36f3da215b4805935ec4b51606a55f6f909e93cd418570"
+    "sha256": "7b35f8c5393aecd5921e4d6e53a16656c5012d4d861b691b568bfe9cd943adfd"
   },
   ".agents/territorios/ar-b/partidos.json": {
     "origen": ".agents/territorios/ar-b/partidos.json",
