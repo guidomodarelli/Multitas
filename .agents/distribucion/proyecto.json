@@ -53,7 +53,7 @@
   },
   ".agents/scripts/estado_casos.py": {
     "origen": ".agents/scripts/estado_casos.py",
-    "sha256": "c63d41b354b8a3038587c1e64c5184dc445b418a5695fafb5d854962983396b3"
+    "sha256": "9fada59607034d1164558bc95910db52dbac2354d40fccf9b45e6e523c8c21e1"
   },
   ".agents/scripts/motor/__init__.py": {
     "origen": ".agents/scripts/motor/__init__.py",
@@ -69,11 +69,11 @@
   },
   ".agents/scripts/motor/caba.py": {
     "origen": ".agents/scripts/motor/caba.py",
-    "sha256": "8a9387ce09ed4b35fcaefd745e427c81aa55625c6722a31e32dddf315420ad36"
+    "sha256": "7a0bfc3c01d71cca8cff7426dd581ef056c16b4f366c923147686e4a41d50602"
   },
   ".agents/scripts/motor/constants/__init__.py": {
     "origen": ".agents/scripts/motor/constants/__init__.py",
-    "sha256": "b2f5b111679ae264d028f895dbde19faf20dcb99fdc1f26cd3c9e4d3d7480fd0"
+    "sha256": "73c468801e97522bd3be50e5ef09bc9799a31973531015956a60eaba92a9b1d6"
   },
   ".agents/scripts/motor/documents.py": {
     "origen": ".agents/scripts/motor/documents.py",
@@ -137,7 +137,7 @@
   },
   ".agents/scripts/motor/review.py": {
     "origen": ".agents/scripts/motor/review.py",
-    "sha256": "6fa34dee4da7574babd6a69ab97ec63267680e2d818480893f983d53f89e1a4a"
+    "sha256": "183e12c518831aef71866716c85eb082ed6555f2a7ae164441581ed6713e5a97"
   },
   ".agents/scripts/motor/storage.py": {
     "origen": ".agents/scripts/motor/storage.py",

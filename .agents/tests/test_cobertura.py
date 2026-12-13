@@ -514,6 +514,113 @@ class HallazgosDeRevision(unittest.TestCase):
         self.assertEqual(jurisdiction(caba)[0], CABA)
 
 
+FULL_CABA = """**SR./SRA. CONTROLADOR/A ADMINISTRATIVO/A DE FALTAS**
+
+**UNIDAD ADMINISTRATIVA DE CONTROL DE FALTAS – CIUDAD AUTÓNOMA DE BUENOS AIRES**
+
+**S/D**
+
+Por la presente, yo, Ana Ejemplo, DNI {dni}, en el acta de infracción número {acta}, constituyo domicilio legal en Calle Ficticia 456, CABA y dirección electrónica en ana@example.com, me presento y digo:
+
+## I. OBJETO
+
+Formulo descargo ante la Unidad Administrativa de Control de Faltas.
+
+## II. HECHOS
+
+El acta atribuye al dominio ZZ000ZZ un estacionamiento prohibido el 03/11/2026.
+
+## III. FUNDAMENTOS
+
+Según el [artículo 15 de la Ley 1217]({url}), corresponde el archivo.
+
+## IV. PRUEBA
+
+Documental.
+
+## V. PETITORIO
+
+1. Solicito el archivo de las actuaciones.
+
+Saludo a Ud. atentamente.
+"""
+
+
+def write_full_caba_case(root, dni="00.000.000"):
+    """Expediente sintético de la Ciudad completo, con cotejo y segunda lectura, listo para la entrega."""
+    import json
+    from motor.storage import digest
+
+    acta = "00-000-00000001-0"
+    folder = root / "juzgados" / "uacf-caba" / "ejemplo-ana" / acta
+    folder.mkdir(parents=True)
+    notice = folder / "notificacion.pdf"
+    notice.write_bytes(b"%PDF-1.4 sintetico")
+    path = folder / "descargo.md"
+    path.write_text(FULL_CABA.format(acta=acta, url=URL_1217, dni=dni), encoding="utf-8")
+    fields = dict(CABA_UACF, esquema=1, alcance="descargo", estado="en-preparacion", etapa="revision", acta=acta,
+                  titular="Ana Ejemplo", dominio="ZZ000ZZ", fecha_hecho="2026-11-03")
+    identity = {key: fields[key] for key in ("acta", "titular", "dominio", "juzgado", "fecha_hecho")}
+    review = {
+        "huella": digest(path), "documentos": {notice.name: digest(notice)}, "cotejo": identity,
+        "pedidos": [{"tipo": "principal", "seccion": "III", "defensa": "requisitos", "fundamento": "Ley 1217, art. 15"}],
+        "fuentes": [dict(norma="Ley 1217", articulo="15", cuerpo="principal", version="texto consolidado",
+                         consulta="2026-12-13", url=URL_1217, texto="Disponer el archivo administrativo", criterio="Archivo")],
+        "defensas": [dict(id="requisitos", cargo="estacionamiento", hecho="acta sin funcionario", pagina=1, prueba="acta",
+                          objecion="la foto alcanza", solidez="alta", decision="incluir", motivo="requisito legal",
+                          seccion="III", fuente=URL_1217)],
+        "observaciones": [], "conclusion": "Escrito apto para la audiencia",
+    }
+    lines = "\n".join(f"{key}: {value}" for key, value in fields.items())
+    (folder / "analisis.md").write_text(
+        f"---\n{lines}\n---\n## Fuentes normativas verificadas\n\n| Norma | Artículos | Fuente oficial |\n|---|---|---|\n"
+        f"| Ley 1217 | 15 | {URL_1217} |\n\n```revision\n{json.dumps(review, ensure_ascii=False)}\n```\n",
+        encoding="utf-8",
+    )
+    return path
+
+
+class EntregaDeLaCiudad(unittest.TestCase):
+    """Ronda 1 de la revisión del PR #40: recorrido completo de entrega de un escrito de la Ciudad."""
+
+    def test_escrito_completo_de_la_ciudad_pasa_la_entrega(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = write_full_caba_case(Path(directory))
+            self.assertEqual(verificar_escritos.formal_check(path), ([], []))
+            self.assertEqual([str(item) for item in delivery_findings(path)], [])
+
+    def test_sin_domicilio_legal_la_entrega_lo_exige(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = write_full_caba_case(Path(directory))
+            text = path.read_text(encoding="utf-8").replace("constituyo domicilio legal en", "con domicilio en")
+            path.write_text(text, encoding="utf-8")
+            self.assertIn("Verificar el domicilio legal.", [item.reason for item in delivery_findings(path)])
+
+    def test_identificadores_con_digitos_de_normas_provinciales_no_son_citas(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = write_full_caba_case(Path(directory), dni="30139270")
+            self.assertEqual(verificar_escritos.formal_check(path), ([], []))
+            path.write_text(path.read_text(encoding="utf-8").replace("Documental.", "Documental. Ley 13.927 y Decreto-Ley 8751/77."), encoding="utf-8")
+            problems = " ".join(verificar_escritos.formal_check(path)[0])
+            self.assertIn("Ley 13.927", problems)
+            self.assertIn("Decreto-Ley 8751/77", problems)
+
+    def test_plazo_de_recurso_de_la_ciudad_no_se_cuenta_en_dias_corridos(self):
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory) / "uacf-caba" / "ejemplo-ana" / "00-000-00000001-0"
+            folder.mkdir(parents=True)
+            front = dict(CABA_UACF, esquema=1, alcance="descargo", estado="en-recurso", etapa="analisis",
+                         fecha_notificacion_resolucion="2026-12-11", vencimiento_recurso="2026-12-18")
+            lines = "\n".join(f"{key}: {value}" for key, value in front.items())
+            (folder / "analisis.md").write_text(f"---\n{lines}\n---\n", encoding="utf-8")
+            [case] = estado_casos.collect_cases(False, Path(directory))
+            self.assertFalse(case["calendar_days"])
+            self.assertIn(estado_casos.UNVERIFIED_LOCAL_COMPUTATION, case["issues"])
+            _, line, urgent = estado_casos.describe(case, date(2026, 12, 11), None)
+            self.assertTrue(urgent)
+            self.assertIn("sin cómputo local acreditado", line)
+
+
 class LoteMixtoYRetiro(unittest.TestCase):
     """#9 y #37: lote CABA/PBA en ambos órdenes y retiro de una combinación sin perder expedientes."""
 

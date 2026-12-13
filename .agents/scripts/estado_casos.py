@@ -38,6 +38,7 @@ NO_ANALYSIS_STATE = "sin-seguimiento"
 DEADLINE_FIELDS = (("vencimiento_pago_voluntario", "pago voluntario"), ("vencimiento_descargo", "descargo"))
 # Jurisdicciones cuyos plazos registrados se cuentan en días corridos (Ley 1217, art. 13, en la Ciudad).
 CALENDAR_DAYS_TERRITORIES = frozenset({CABA})
+UNVERIFIED_LOCAL_COMPUTATION = "plazo posterior a la resolución sin cómputo local acreditado: controlarlo con la notificación"
 # Con esta cantidad de días hábiles o menos, el vencimiento se marca como urgente.
 URGENT_BUSINESS_DAYS = 5
 DATE_FORMAT = "%d/%m/%Y"
@@ -122,7 +123,12 @@ def collect_cases(include_all, cases_directory=None, *, selected=None):
         calendar_days = False
         if CONTRACT_KEYS & data.keys():
             decision = select(catalog(), data)
-            calendar_days = decision.module in CALENDAR_DAYS_TERRITORIES
+            if decision.module in CALENDAR_DAYS_TERRITORIES:
+                # Solo el plazo inicial (pago voluntario o pedido de audiencia) está acreditado en días
+                # corridos. El cómputo local de los plazos posteriores a la resolución no lo está.
+                calendar_days = deadline_fields == DEADLINE_FIELDS
+                if not calendar_days and deadline_fields:
+                    issues.append(UNVERIFIED_LOCAL_COMPUTATION)
             if not decision.available:
                 issues.append(decision.reason)
                 deadline_fields = ()

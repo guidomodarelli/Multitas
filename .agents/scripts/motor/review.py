@@ -5,7 +5,7 @@ import re
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
 
-from .constants import ANALYSIS, BRIEF, CASES, CONTROL_FILE, PBA, PETITION_SECTIONS, SCHEMA
+from .constants import ANALYSIS, BRIEF, CASES, CONTROL_FILE, HEADER_DOMICILE, PBA, PETITION_SECTIONS, SCHEMA
 from .strategy import citation_errors, strategy_errors
 from .territories import case_domains, catalog
 from .storage import digest, inside, read_front_matter, read_json, write_json
@@ -100,8 +100,9 @@ def compare_identity(path, text, fields, review):
     )
     if not identities or expected_id and any(value.replace(".", "") != expected_id for value in identities):
         yield Finding("Revisar el documento de identidad.", "encabezado", BRIEF)
-    if "domicilio real" not in normalized(header):
-        yield Finding("Verificar el domicilio real.", "encabezado", BRIEF)
+    domicile = HEADER_DOMICILE.get(fields.get("territorio") or PBA, HEADER_DOMICILE[PBA])
+    if domicile not in normalized(header):
+        yield Finding(f"Verificar el {domicile}.", "encabezado", BRIEF)
     court_folder = path.parent.parent.parent.name
     if court_folder.startswith(("faltas-", "jait-")) and not court_folder.startswith(
         str(fields.get("autoridad")) + "-"

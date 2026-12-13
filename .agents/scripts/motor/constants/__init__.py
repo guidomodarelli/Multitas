@@ -31,3 +31,6 @@ CONTRACT_KEYS = frozenset({"territorio", "esquema", "alcance", "etapa", "autorid
 # Sección del petitorio y, si corresponde, sección obligatoria del fundamento subsidiario, por jurisdicción.
 # La plantilla bonaerense numera I–X con IX BIS; la de la Ciudad, I–V sin sección subsidiaria propia.
 PETITION_SECTIONS = {PBA: ("X", "IX BIS"), CABA: ("V", None)}
+# Domicilio que debe constar en el encabezado de cada jurisdicción: la Provincia exige el real; la Ciudad,
+# el legal constituido en su ejido (Ley 1217, art. 16).
+HEADER_DOMICILE = {PBA: "domicilio real", CABA: "domicilio legal"}

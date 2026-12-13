@@ -21,9 +21,10 @@ CLOSING = "Saludo a Ud. atentamente."
 FOREIGN = {
     "destinatario bonaerense": re.compile(r"JUEZ ADMINISTRATIVO DE INFRACCIONES", re.IGNORECASE),
     "jurisdicción bonaerense": re.compile(r"PROVINCIA DE BUENOS AIRES\s*–\s*JURISDICCI", re.IGNORECASE),
-    "Ley 13.927": re.compile(r"13\.?927"),
-    "Decreto 532/09": re.compile(r"\b532/0?9\b"),
-    "Decreto-Ley 8751/77": re.compile(r"\b8\.?751\b"),
+    # Solo como cita normativa: el mismo número dentro de un DNI, un acta o un dominio no es una referencia.
+    "Ley 13.927": re.compile(r"\bley\s+(?:provincial\s+)?(?:n[°º.]*\s*)?13\.?927\b", re.IGNORECASE),
+    "Decreto 532/09": re.compile(r"\bdecreto\s+(?:reglamentario\s+)?(?:n[°º.]*\s*)?532/0?9\b", re.IGNORECASE),
+    "Decreto-Ley 8751/77": re.compile(r"\b(?:decreto[\s-]*ley|d\.?\s?l\.?)\s+(?:n[°º.]*\s*)?8\.?751\b", re.IGNORECASE),
 }
 ANNEX = re.compile(r"^\|.*\|\s*Fuente oficial\s*\|\s*$|ANEXO\s+—\s+Normativa", re.MULTILINE | re.IGNORECASE)
 
