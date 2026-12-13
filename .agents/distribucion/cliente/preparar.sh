@@ -3,6 +3,14 @@
 set -euo pipefail
 umask 077
 cd "$(dirname "$0")/../.."
+# Mantener el descriptor abierto en Bash. El cierre del proceso libera el bloqueo.
+lock=.preparacion.lock
+if [ -L "$lock" ]; then echo "El bloqueo de preparación no puede ser un enlace." >&2; exit 1; fi
+exec 9>>"$lock"
+perl -MFcntl=:flock -e '
+  open my $lock, ">&=9" or die "No se pudo abrir el bloqueo de preparación.\n";
+  flock($lock, LOCK_EX | LOCK_NB) or die "Ya hay otra preparación en esta carpeta. Reintentá al terminar.\n";
+'
 version=0.13.12
 case "$(uname -s)-$(uname -m)" in
   Darwin-arm64)

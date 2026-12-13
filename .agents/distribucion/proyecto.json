@@ -17,7 +17,7 @@
   },
   ".agents/rules/entorno.md": {
     "origen": ".agents/distribucion/cliente/entorno.md",
-    "sha256": "e82d4c7e4d35efd6c1a587d1d74d378c3e4474cfc13ccf5519a80c4f90fd0fb1"
+    "sha256": "8fb9d7a65efb20e15ac52b48be138daeb8ff16b08796da32c16672956acb8a9c"
   },
   ".agents/rules/formato-salida.md": {
     "origen": ".agents/rules/formato-salida.md",
@@ -133,11 +133,11 @@
   },
   ".agents/scripts/preparar.ps1": {
     "origen": ".agents/distribucion/cliente/preparar.ps1",
-    "sha256": "395cf47003e267c60039d57e43a00ae70d16d5686294673a169108a33cbc1438"
+    "sha256": "5cb935ea0228e946aec09022646aa5d8c76df310dae6f149043d525e5e1d2f02"
   },
   ".agents/scripts/preparar.sh": {
     "origen": ".agents/distribucion/cliente/preparar.sh",
-    "sha256": "6bfeb7efd0ed829b45eb22cf3c1efad77ca112d3423043b0aad7e0b7440846d1"
+    "sha256": "0d9a1621bc0181a20fd3a67e8b347a7d879bfb5cfb009c165d8204e7450ea93c"
   },
   ".agents/scripts/verificar_escritos.py": {
     "origen": ".agents/scripts/verificar_escritos.py",

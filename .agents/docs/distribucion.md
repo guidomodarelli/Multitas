@@ -29,7 +29,7 @@ Para actualizar una guía: verificar de nuevo cada cita en la fuente oficial (re
 
 - El ZIP identifica sistemas objetivo, Python, motor y módulos. La entrega es manual, por lo que se informa que no hay consulta remota de versiones. El diagnóstico detecta la configuración estándar de 1.x sin importar ni mostrar rutas de cliente.
 - Antes de descargar uv se comprueba una reserva mínima de 128 MiB por ubicación local para el archivo y su extracción. No es una estimación de todo el espacio requerido por Python y las dependencias. Destinar espacio adicional para la compilación en Intel. Ante un corte o espacio insuficiente, resolver la causa y repetir el pedido en la carpeta nueva.
-- La comprobación final espera hasta diez segundos por cada bloqueo de preparación y escritura. Si continúa ocupado, reintentar al terminar la otra operación. Los bloqueos los libera el sistema operativo. No borrar los archivos de bloqueo.
+- Un bloqueo local por carpeta impide dos preparaciones simultáneas antes de crear el entorno. La comprobación final espera hasta diez segundos por cada bloqueo de preparación y escritura. Si continúa ocupado, reintentar al terminar la otra operación. Los bloqueos los libera el sistema operativo. No borrar los archivos de bloqueo.
 - Ante una falla de arranque, conservar la copia anterior y abrirla sin reemplazar el espacio privado. Confirmar con el diagnóstico y el listado de casos que se lee el expediente. Esta vuelta atrás es manual. El control no sustituye una revisión de cambios en la cobertura normativa antes de volver a usar una versión anterior.
 
 Consultar el [ensayo de transición entre versiones](ensayo-zip.md).

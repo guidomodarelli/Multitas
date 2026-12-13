@@ -80,6 +80,21 @@ class ProjectZipTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             verify(modified, digest(modified))
 
+    def test_second_preparation_cannot_start_download_or_create_environment(self):
+        if os.name == "nt":
+            command = ["pwsh", "-NoProfile", "-NonInteractive", "-File", ".agents/scripts/preparar.ps1"]
+        else:
+            command = ["bash", ".agents/scripts/preparar.sh"]
+        with exclusive(self.program / ".preparacion.lock"):
+            attempt = subprocess.run(
+                command, cwd=self.program, capture_output=True, timeout=20,
+                env=dict(os.environ, HOME=str(self.profile), USERPROFILE=str(self.profile)),
+            )
+        self.assertNotEqual(attempt.returncode, 0)
+        self.assertIn(b"otra prepara", attempt.stderr.lower())
+        self.assertFalse((self.program / ".venv").exists())
+        self.assertFalse((self.profile / ".margen").exists())
+
     def test_diagnostic_waits_for_active_writer_and_does_not_remove_lock(self):
         self.prepare(self.program)
         root = self.profile / ".margen"
