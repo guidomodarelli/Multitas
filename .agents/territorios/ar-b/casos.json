@@ -1,5 +1,8 @@
 [
-  {"autoridad":"faltas","municipio":"Ejemplo","conducta":"velocidad","alcance":"descargo","notificacion":null},
-  {"autoridad":"jait","conducta":"semaforo","alcance":"descargo","notificacion":"2026-10-07"},
-  {"autoridad":"jait","conducta":"otra","alcance":"analisis","notificacion":null}
+  {"autoridad":"faltas","municipio":"General Pueyrredón","conducta":"velocidad","alcance":"descargo","notificacion":null,"esperado":true},
+  {"autoridad":"faltas","municipio":"Mar del Plata","conducta":"semaforo","alcance":"descargo","notificacion":null,"esperado":true},
+  {"autoridad":"jait","sede":"jait-la-plata","conducta":"semaforo","alcance":"descargo","notificacion":"2026-10-07","esperado":true},
+  {"autoridad":"jait","sede":"jait-la-plata","conducta":"otra","alcance":"analisis","notificacion":null,"esperado":true},
+  {"autoridad":"faltas","municipio":"Municipio inventado","conducta":"velocidad","alcance":"analisis","notificacion":null,"esperado":false},
+  {"autoridad":"faltas","municipio":"Tortuguitas","conducta":"velocidad","alcance":"analisis","notificacion":null,"esperado":false}
 ]

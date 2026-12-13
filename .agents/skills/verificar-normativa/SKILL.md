@@ -5,7 +5,7 @@ description: Verifica en fuentes oficiales (InfoLEG, Normas GBA) el texto litera
 
 # Verificar normativa
 
-Antes de aplicar criterios locales, resolver la competencia de **cada** acta según `.agents/rules/alcance.md`. Los criterios bonaerenses de esta guía requieren cobertura de `ar-b`.
+Antes de aplicar criterios locales, resolver la competencia de **cada** acta según `.agents/rules/alcance.md`. Los criterios bonaerenses de esta guía requieren cobertura de `ar-b`. Para la Ciudad Autónoma de Buenos Aires (`ar-c`), reemplazar esas guías por `territorios/ar-c/reglas.md`, `plantilla-descargo.md`, `argumentos.md` y `fuentes.md`: destinatario Controlador Administrativo de Faltas, domicilio legal en la Ciudad y dirección electrónica (Ley 1217, art. 16), estructura I a V. Nunca mezclar fórmulas, normas o calendarios de las dos jurisdicciones.
 
 Aplica la regla `.agents/rules/verificacion-normativa.md`. Los comandos se ejecutan desde la raíz del proyecto.
 

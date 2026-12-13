@@ -16,6 +16,7 @@ PRIVATE = ".privado"
 RETENTION_JOURNAL = "jornadas.json"
 BACKUP_STATUS = "respaldos.json"
 PBA = "ar-b"
+CABA = "ar-c"
 PROCEDURE = "descargo"
 DOCUMENT_ONLY = "documental"
 CONTROL_FILE = "control.json"
@@ -23,3 +24,6 @@ ACTIVE = "en-preparacion"
 CLOSED = {"resuelto", "archivado"}
 STATES = {ACTIVE, "presentado", "pendiente-resolucion", "en-recurso", *CLOSED}
 STAGES = {"recibido", "pendiente-documentacion", "analisis", "redaccion", "revision", "listo"}
+# Claves exclusivas del bloque de seguimiento del contrato territorial. Un análisis nuevo incompleto
+# nunca cae en el control histórico bonaerense.
+CONTRACT_KEYS = frozenset({"territorio", "esquema", "alcance", "etapa", "autoridad", "procedimiento", "sede"})

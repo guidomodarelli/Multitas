@@ -8,13 +8,14 @@ from pathlib import Path
 
 from soporte import PROJECT_ROOT, load_script, require_modules
 from motor.storage import Workspace, configuration, digest, inside, read_json, workspace, write_json
-from motor.territories import catalog, coverage, select
+from motor.territories import RESOURCE_KEYS, catalog, coverage, select
 
 EVIDENCE = dict(
     territorio="ar-b",
     autoridad="jait",
-    emisor="Emisor de ejemplo",
-    juzgado="Juzgado sintético",
+    sede="jait-la-plata",
+    emisor="Emisor de ejemplo, Provincia de Buenos Aires",
+    juzgado="Juzgado Administrativo de Infracciones de Tránsito sintético",
     tipo_infraccion="velocidad",
     documento_competencia="aviso.pdf",
     pagina_competencia=1,
@@ -26,14 +27,14 @@ def fictitious_modules(root):
     """Dar a cada jurisdicción un recurso distinto para detectar cruces al cambiar el orden."""
     for identifier in ("ar-prueba", "ar-otra"):
         path = root / "territorios" / identifier / "modulo.json"
-        document = catalog()["ar-b"]
+        document = {key: value for key, value in catalog()["ar-b"].items() if not key.startswith("_")}
         document.update(
             id=identifier,
             estado="validado",
             nombre="Ficticio",
             alcances=[dict(autoridad=identifier, procedimiento="descargo", conductas=["test"])],
         )
-        document["recursos"] = dict.fromkeys(document["recursos"], identifier + ".txt")
+        document["recursos"] = dict.fromkeys(RESOURCE_KEYS, identifier + ".txt")
         (root / (identifier + ".txt")).write_text("Fuente de " + identifier, encoding="utf-8")
         write_json(path, document)
     return catalog(root)
@@ -44,9 +45,10 @@ class TerritoryTest(unittest.TestCase):
         modules = catalog()
         for case in read_json(PROJECT_ROOT / ".agents/territorios/ar-b/casos.json"):
             result = select(modules, {**EVIDENCE, **case, "tipo_infraccion": case["conducta"]})
-            self.assertTrue(result.available)
-            self.assertEqual(result.status, "compatible")
-            self.assertEqual(result.module, "ar-b")
+            self.assertEqual(result.available, case["esperado"], case)
+            if case["esperado"]:
+                self.assertEqual(result.status, "validado")
+                self.assertEqual(result.module, "ar-b")
         for changed in (
             {"territorio": "ar-c"},
             {"conflicto_normativo": "dos regímenes"},

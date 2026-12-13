@@ -1,0 +1,490 @@
+"""Cobertura territorial de CABA (#9) y de los 135 partidos bonaerenses (#10 y #37), con datos sintéticos."""
+
+import copy
+import shutil
+import tempfile
+import unittest
+from datetime import date
+from pathlib import Path
+
+from soporte import PROJECT_ROOT, load_script
+from motor import municipios, ordenanzas
+from motor.constants import CABA, PBA
+from motor.dominios import for_territory
+from motor.presentacion import instructions
+from motor.storage import read_json, write_json
+from motor.strategy import strategy_errors
+from motor.territories import catalog, coverage, jurisdiction, select
+
+calcular_plazo = load_script(".agents/skills/calcular-plazos/scripts/calcular_plazo.py", "calcular_plazo_cobertura")
+verificar_escritos = load_script(".agents/scripts/verificar_escritos.py", "verificar_escritos_cobertura")
+
+PBA_FALTAS = dict(
+    territorio=PBA,
+    autoridad="faltas",
+    emisor="Municipalidad de General Pueyrredón",
+    juzgado="Juzgado de Faltas N° 1 de General Pueyrredón, Provincia de Buenos Aires",
+    municipio="General Pueyrredón",
+    tipo_infraccion="velocidad",
+    documento_competencia="notificacion.pdf",
+    pagina_competencia=1,
+    evidencia_competencia="Citación ante el Juzgado de Faltas",
+)
+PBA_JAIT = dict(
+    PBA_FALTAS,
+    autoridad="jait",
+    municipio="",
+    sede="jait-mar-del-plata",
+    emisor="Policía de Seguridad Vial, Provincia de Buenos Aires",
+    juzgado="Juzgado Administrativo de Infracciones de Tránsito Provincial Mar del Plata",
+    evidencia_competencia="Radicación ante el Juzgado Administrativo de Infracciones (Ley 13.927)",
+)
+CABA_UACF = dict(
+    territorio=CABA,
+    autoridad="uacf",
+    sede="uacf-caba",
+    procedimiento="audiencia",
+    emisor="Gobierno de la Ciudad Autónoma de Buenos Aires",
+    juzgado="Unidad Administrativa de Control de Faltas",
+    tipo_infraccion="estacionamiento",
+    documento_competencia="notificacion.pdf",
+    pagina_competencia=2,
+    evidencia_competencia="Citación ante el Controlador Administrativo de Faltas, Ley 1217",
+)
+FAKE_SOURCE = "https://normas.gba.gob.ar/documentos/sintetico.html"
+ORDINANCE = dict(
+    partido="06357",
+    conducta="velocidad",
+    organismo="Concejo Deliberante sintético",
+    norma="Ordenanza sintética 1/2020",
+    articulo="3",
+    url=FAKE_SOURCE,
+    texto="Velocidad máxima urbana de 40 km/h",
+    vigencia_desde="2020-01-01",
+    vigencia_hasta="2025-12-31",
+    consulta="2026-12-13",
+)
+MODIFIED = dict(ORDINANCE, norma="Ordenanza sintética 9/2026", texto="Velocidad máxima urbana de 30 km/h", vigencia_desde="2026-01-01", vigencia_hasta=None)
+
+
+def copy_resources(root):
+    """Copia aislada de los recursos para probar retiros y suspensiones sin tocar el proyecto."""
+    shutil.copytree(PROJECT_ROOT / ".agents" / "territorios", root / "territorios")
+    for module in ("ar-b", "ar-c"):
+        for path in read_json(root / "territorios" / module / "modulo.json")["recursos"].values():
+            target = root / path
+            if not target.exists():
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(PROJECT_ROOT / ".agents" / path, target)
+    return catalog(root)
+
+
+class ReconocimientoDePartidos(unittest.TestCase):
+    """#37, tarea 1: registro oficial de partidos y reconocimiento sin adjudicar competencia."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.modules = catalog()
+        cls.registry = cls.modules[PBA]["_partidos"]
+        cls.organs = {item["id"]: item for item in cls.modules[PBA]["_organos"]["organos"]}
+
+    def test_error_reproducido_municipio_inventado_no_habilita(self):
+        result = coverage(self.modules, PBA, "faltas", "velocidad", "Municipio inventado")
+        self.assertFalse(result.available)
+        self.assertEqual(result.status, "documental")
+        self.assertIn("Partido no identificado", result.reason)
+
+    def test_registro_completo_135_partidos_una_sola_vez(self):
+        partidos = self.registry["partidos"]
+        self.assertEqual(len(partidos), 135)
+        self.assertEqual(len({item["id"] for item in partidos}), 135)
+        self.assertEqual(len({item["slug"] for item in partidos}), 135)
+        for item in partidos:
+            self.assertTrue(item["id"].startswith("06") and len(item["id"]) == 5)
+            self.assertTrue(item["localidades"], item["nombre"])
+
+    def test_cada_partido_se_reconoce_y_su_circuito_municipal_sigue_al_organo(self):
+        """Parametrizado por partido: reconocimiento, estado del órgano y bloqueo de los no acreditados."""
+        faltas = {item["partido"]: item for item in self.organs.values() if item["autoridad"] == "faltas"}
+        self.assertEqual(len(faltas), 135)
+        for item in self.registry["partidos"]:
+            with self.subTest(partido=item["nombre"]):
+                resolution = municipios.resolve(self.registry, item["nombre"], partido_only=True)
+                self.assertEqual(resolution.partido, item["id"])
+                organ = faltas[item["id"]]
+                fields = dict(PBA_FALTAS, municipio=item["nombre"], juzgado=f"Juzgado de Faltas de {item['nombre']}")
+                decision = select(self.modules, fields)
+                ambiguous = municipios.resolve(self.registry, item["nombre"]).kind == municipios.AMBIGUOUS
+                if organ["estado"] == "acreditado" and not ambiguous:
+                    self.assertTrue(decision.available, decision.reason)
+                    self.assertEqual((decision.partido, decision.organo), (item["id"], organ["id"]))
+                    insufficient = select(self.modules, dict(fields, pagina_competencia=""))
+                    self.assertFalse(insufficient.available)
+                else:
+                    self.assertFalse(decision.available)
+                    self.assertEqual(decision.status, "documental")
+                    if not ambiguous:
+                        self.assertIn("sin acreditar", decision.reason)
+
+    def test_mar_del_plata_vincula_general_pueyrredon_sin_adjudicar_competencia(self):
+        resolution = municipios.resolve(self.registry, "Mar del Plata")
+        self.assertEqual(resolution.kind, municipios.BY_LOCALITY)
+        self.assertEqual(resolution.names, ("General Pueyrredón",))
+        self.assertIn("No acredita", resolution.reason)
+        for variant in ("General Pueyrredon", "Gral. Pueyrredón", "General Pueyrredón"):
+            self.assertEqual(municipios.resolve(self.registry, variant).partido, resolution.partido)
+        without_evidence = dict(PBA_FALTAS, municipio="Mar del Plata", juzgado="", evidencia_competencia="")
+        self.assertFalse(select(self.modules, without_evidence).available)
+
+    def test_nombres_ambiguos_o_desconocidos_quedan_en_analisis_documental(self):
+        for name in ("Tortuguitas", "Malvinas Argentinas", "San Martín", "Buenos Aires", ""):
+            with self.subTest(name=name):
+                result = coverage(self.modules, PBA, "faltas", "velocidad", name)
+                self.assertFalse(result.available)
+                self.assertEqual(result.status, "documental")
+        self.assertEqual(municipios.resolve(self.registry, "Tortuguitas").kind, municipios.AMBIGUOUS)
+
+    def test_registro_rechaza_omisiones_y_variantes_cruzadas(self):
+        broken = copy.deepcopy(self.registry)
+        broken["partidos"].pop()
+        with self.assertRaises(ValueError):
+            municipios.validate(broken)
+        crossed = copy.deepcopy(self.registry)
+        crossed["partidos"][0]["variantes"].append(crossed["partidos"][1]["nombre"])
+        with self.assertRaises(ValueError):
+            municipios.validate(crossed)
+
+    def test_registro_generado_desde_fuentes_sinteticas(self):
+        tool = load_script(".agents/scripts/registro_partidos.py", "registro_partidos_prueba")
+        html = '<div id="esquinatodos">' + "".join(
+            f'<div title="{name}"> <input onclick="openCity(event, \'p{index}\', \'a\')"></div>'
+            for index, name in enumerate(("Nueve de Julio", "Azul"))
+        ) + "owl-carousel" + "".join(f'<div id="p{index}"><a href="https://sitio{index}.gob.ar">x</a></div>' for index in range(2))
+        directory = tool.parse_directory(html)
+        self.assertEqual([item["nombre"] for item in directory], ["Nueve de Julio", "Azul"])
+        departments = [{"id": "06588", "nombre": "9 de Julio"}, {"id": "06049", "nombre": "Azul"}]
+        with self.assertRaisesRegex(ValueError, "135"):
+            tool.build(directory, departments, [], "2026-12-13")
+        with self.assertRaisesRegex(ValueError, "repetido"):
+            tool.build(directory * 2, departments, [], "2026-12-13")
+
+
+class OrganosYProcedimientos(unittest.TestCase):
+    """#10 y #37: mismo lugar con órganos distintos, circuitos provinciales y presentación."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.modules = catalog()
+
+    def test_mismo_lugar_juzgado_municipal_y_provincial_conservan_su_organo(self):
+        municipal = select(self.modules, PBA_FALTAS)
+        provincial = select(self.modules, dict(PBA_JAIT, municipio="General Pueyrredón"))
+        self.assertTrue(municipal.available and provincial.available)
+        self.assertEqual(municipal.organo, "faltas-general-pueyrredon")
+        self.assertEqual(provincial.organo, "jait-mar-del-plata")
+        mixed = select(self.modules, dict(PBA_FALTAS, autoridad_acta="faltas", autoridad_notificacion="jait"))
+        self.assertFalse(mixed.available)
+        self.assertIn("autoridades distintas", mixed.reason)
+
+    def test_circuito_provincial_no_exige_municipio_pero_si_sede_acreditada(self):
+        self.assertTrue(select(self.modules, PBA_JAIT).available)
+        self.assertFalse(select(self.modules, dict(PBA_JAIT, sede="jait-inventada")).available)
+        self.assertFalse(select(self.modules, dict(PBA_JAIT, municipio="Municipio inventado")).available)
+        assigned = {item["id"]: item for item in self.modules[PBA]["_organos"]["organos"]}["jait-mar-del-plata"]
+        self.assertIn("06357", assigned["partidos_asignados"])
+
+    def test_instrucciones_de_presentacion_separadas_y_sin_envio(self):
+        municipal = instructions(PBA_FALTAS, self.modules)
+        self.assertTrue(municipal["disponible"])
+        self.assertIn("correo electrónico", municipal["canales"][0])
+        self.assertIn("no envía", municipal["aviso"])
+        self.assertIn("constancia", municipal["sin_acreditar"])
+        provincial = instructions(PBA_JAIT, self.modules)
+        self.assertTrue(provincial["fuente"].startswith("https://www.gba.gob.ar/"))
+        blocked = instructions(dict(PBA_FALTAS, municipio="Municipio inventado"), self.modules)
+        self.assertFalse(blocked["disponible"])
+
+    def test_registro_de_equipo_favorable_y_desfavorable(self):
+        review = {
+            "defensas": [
+                dict(id="d1", cargo="velocidad", hecho="h", pagina=1, prueba="p", objecion="o", solidez="media",
+                     decision="incluir", motivo="m", seccion="V", fuente=FAKE_SOURCE, supuesto="sin-verificacion")
+            ],
+            "fuentes": [{"url": FAKE_SOURCE}],
+            "pedidos": [{"defensa": "d1"}],
+            "senalizacion": {"estado": "sin-dato"},
+        }
+        text = "## V. Fundamentos"
+        favorable_to_defense = dict(review, control_equipo={"estado": "vencido"})
+        self.assertEqual(list(strategy_errors(text, {"tipo_infraccion": "velocidad"}, favorable_to_defense)), [])
+        adverse = dict(review, control_equipo={"estado": "compatible"})
+        self.assertIn(
+            "Hay un certificado compatible. Descartar la alegación de verificación inexistente.",
+            list(strategy_errors(text, {"tipo_infraccion": "velocidad"}, adverse)),
+        )
+
+
+class Ordenanzas(unittest.TestCase):
+    """#37, tarea 2: cotejo por partido, conducta y fecha, con suspensión acotada."""
+
+    def test_version_aplicable_por_fecha_y_sin_completar_con_otro_partido(self):
+        entries = ordenanzas.validate([ORDINANCE, MODIFIED])
+        self.assertEqual(ordenanzas.applicable(entries, "06357", "velocidad", date(2024, 5, 1))[0]["norma"], ORDINANCE["norma"])
+        self.assertEqual(ordenanzas.applicable(entries, "06357", "velocidad", date(2026, 5, 1))[0]["norma"], MODIFIED["norma"])
+        entry, reason = ordenanzas.applicable(entries, "06441", "velocidad", date(2026, 5, 1))
+        self.assertIsNone(entry)
+        self.assertIn("No hay una norma local", reason)
+        overlapping = dict(MODIFIED, vigencia_desde="2025-06-01")
+        self.assertIsNone(ordenanzas.applicable([ORDINANCE, overlapping], "06357", "velocidad", date(2025, 7, 1))[0])
+        with self.assertRaises(ValueError):
+            ordenanzas.validate([dict(ORDINANCE, url="http://inseguro")])
+
+    def test_cotejo_favorable_texto_distinto_y_fuente_caida(self):
+        page = "<p>Artículo 3: Velocidad máxima urbana de 30 km/h</p>"
+
+        def offline(url):
+            raise OSError("sin conexión")
+
+        self.assertEqual(ordenanzas.verify(MODIFIED, lambda url: page).estado, ordenanzas.VERIFIED)
+        self.assertEqual(ordenanzas.verify(ORDINANCE, lambda url: page).estado, ordenanzas.DIFFERENT)
+        self.assertEqual(ordenanzas.verify(MODIFIED, offline).estado, ordenanzas.UNREACHABLE)
+        missing = ordenanzas.check_case([MODIFIED], "06357", "velocidad", date(2019, 1, 1), lambda url: page)
+        self.assertEqual(missing.estado, ordenanzas.NOT_FOUND)
+
+    def test_suspension_afecta_solo_la_combinacion_y_se_levanta_al_verificar(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            copy_resources(root)
+            path = root / "territorios/ar-b/organos.json"
+            failed = ordenanzas.Check("06357", "velocidad", ordenanzas.UNREACHABLE, "Fuente inaccesible.", "Ordenanza sintética")
+            write_json(path, ordenanzas.apply_suspensions(read_json(path), [failed]))
+            modules = catalog(root)
+            speed = select(modules, PBA_FALTAS)
+            self.assertFalse(speed.available)
+            self.assertEqual(speed.status, "suspendido")
+            self.assertTrue(select(modules, dict(PBA_FALTAS, tipo_infraccion="semaforo")).available)
+            self.assertTrue(select(modules, dict(PBA_FALTAS, municipio="La Plata", juzgado="Juzgado de Faltas N° 4 de La Plata")).available)
+            recovered = ordenanzas.Check("06357", "velocidad", ordenanzas.VERIFIED, "Texto cotejado.")
+            write_json(path, ordenanzas.apply_suspensions(read_json(path), [recovered]))
+            self.assertTrue(select(catalog(root), PBA_FALTAS).available)
+
+
+class Calendarios(unittest.TestCase):
+    """#37, tarea 3, y #9: asuetos por sede y calendario propio de la Ciudad."""
+
+    def setUp(self):
+        holidays = calcular_plazo.load_holidays(2026)
+        self.loader = lambda year: holidays if year == 2026 else {}
+
+    def calendar(self, office):
+        return calcular_plazo.NonWorkingDays((), self.loader, office=office)
+
+    def test_dos_sedes_misma_fecha_inicial_calendarios_distintos(self):
+        start = date(2026, 12, 14)
+        azul = calcular_plazo.compute_deadline(start, 3, "habiles", self.calendar("jait-azul"))[0]
+        mar_del_plata = calcular_plazo.compute_deadline(start, 3, "habiles", self.calendar("jait-mar-del-plata"))[0]
+        general = calcular_plazo.compute_deadline(start, 3, "habiles", self.calendar("general"))[0]
+        self.assertEqual((azul, mar_del_plata, general), (date(2026, 12, 18), date(2026, 12, 17), date(2026, 12, 17)))
+
+    def test_mismo_calendario_en_ambos_tramos_y_exclusion_solo_de_la_sede(self):
+        calendar = self.calendar("jait-azul")
+        scenarios = calcular_plazo.compare_pba(date(2026, 11, 10), None, calendar)
+        business = [row for row in scenarios if row[0] == "habiles"][0]
+        second = calcular_plazo.compute_deadline(business[1], 15, "habiles", calendar)[0]
+        self.assertEqual(second, business[2])
+        self.assertIn(date(2026, 12, 16), calendar.extra_excluded)
+        self.assertNotIn(date(2026, 12, 16), self.calendar("jait-la-plata").extra_excluded)
+        self.assertIn("asueto provincial", calendar.extra_excluded[date(2026, 12, 16)])
+
+    def test_sede_sin_registro_o_con_fuente_invalida_no_se_supone(self):
+        with self.assertRaises(ValueError):
+            self.calendar("jait-inexistente")
+
+    def test_ciudad_no_usa_el_calendario_bonaerense(self):
+        control, limits = calcular_plazo.city_control(date(2026, 12, 1))
+        self.assertEqual(control, date(2027, 1, 10))
+        self.assertTrue(any("5 días" in limit for limit in limits))
+        self.assertNotIn("ar-c", read_json(PROJECT_ROOT / ".agents/skills/calcular-plazos/references/asuetos-pba.json"))
+
+
+class Ciudad(unittest.TestCase):
+    """#9: selección por órgano, procedimientos distintos y validador propio."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.modules = catalog()
+
+    def test_acta_de_ciudad_con_titular_de_provincia_y_supuesto_inverso(self):
+        city = dict(CABA_UACF, domicilio_titular="Quilmes, Provincia de Buenos Aires", dominio="AA000AA")
+        decision = select(self.modules, city)
+        self.assertTrue(decision.available)
+        self.assertEqual(decision.module, CABA)
+        self.assertFalse(select(self.modules, dict(city, territorio=PBA)).available)
+        province = dict(PBA_FALTAS, domicilio_titular="Palermo, Ciudad Autónoma de Buenos Aires")
+        self.assertEqual(select(self.modules, province).module, PBA)
+        wrong = select(self.modules, dict(province, territorio=CABA, autoridad="uacf", sede="uacf-caba", procedimiento="audiencia"))
+        self.assertFalse(wrong.available)
+        self.assertIn("Provincia de Buenos Aires", wrong.reason)
+
+    def test_documento_que_solo_dice_buenos_aires_pide_aclaracion(self):
+        vague = dict(CABA_UACF, emisor="Buenos Aires", juzgado="Juzgado de tránsito", evidencia_competencia="Buenos Aires")
+        territory, reason = jurisdiction(vague)
+        self.assertEqual(territory, "")
+        self.assertIn("Pedir la notificación", reason)
+        self.assertFalse(select(self.modules, vague).available)
+        both = dict(CABA_UACF, evidencia_competencia="Juzgado de Faltas de la Provincia de Buenos Aires y Controlador Administrativo")
+        self.assertIn("la Ciudad y la Provincia", select(self.modules, both).reason)
+
+    def test_dos_procedimientos_para_la_misma_conducta(self):
+        hearing = instructions(CABA_UACF, self.modules)
+        self.assertTrue(hearing["disponible"])
+        self.assertIn("50 %", hearing["advertencia"])
+        self.assertEqual(hearing["organo"], "Unidad Administrativa de Control de Faltas")
+        judicial = dict(CABA_UACF, autoridad="pcyf", sede="pcyf-caba", procedimiento="juzgamiento",
+                        juzgado="Justicia Penal, Contravencional y de Faltas")
+        result = select(self.modules, judicial)
+        self.assertFalse(result.available)
+        self.assertIn("Fuera de alcance", result.reason)
+        self.assertFalse(instructions(judicial, self.modules)["disponible"])
+
+    def test_combinaciones_ofrecidas_suficiente_e_impedimento_critico(self):
+        offered = [dict(CABA_UACF, tipo_infraccion=charge) for charge in ("estacionamiento", "semaforo")]
+        offered += [dict(PBA_FALTAS, tipo_infraccion=charge) for charge in ("velocidad", "semaforo", "estacionamiento")]
+        offered += [dict(PBA_JAIT, tipo_infraccion=charge) for charge in ("velocidad", "semaforo")]
+        impediments = {
+            "otra jurisdicción": lambda fields: dict(fields, territorio=PBA if fields["territorio"] == CABA else CABA),
+            "dato contradictorio": lambda fields: dict(fields, conflicto_competencia="acta y aviso difieren"),
+            "página sin identificar": lambda fields: dict(fields, pagina_competencia="primera"),
+            "falta el órgano": lambda fields: dict(fields, juzgado=""),
+        }
+        for fields in offered:
+            with self.subTest(territorio=fields["territorio"], autoridad=fields["autoridad"], conducta=fields["tipo_infraccion"]):
+                self.assertTrue(select(self.modules, fields).available)
+                for name, change in impediments.items():
+                    self.assertFalse(select(self.modules, change(fields)).available, name)
+        speed = select(self.modules, dict(CABA_UACF, tipo_infraccion="velocidad"))
+        self.assertFalse(speed.available)
+        self.assertIn("cinemómetros", speed.reason)
+
+    def test_casos_de_referencia_de_ambos_modulos(self):
+        for module, base in ((PBA, PBA_FALTAS), (CABA, CABA_UACF)):
+            for case in read_json(PROJECT_ROOT / f".agents/territorios/{module}/casos.json"):
+                fields = dict(base, **{key: value for key, value in case.items() if key not in ("conducta", "esperado", "notificacion")})
+                fields["tipo_infraccion"] = case["conducta"]
+                if case["autoridad"] == "jait":
+                    fields.update(emisor=PBA_JAIT["emisor"], juzgado="Juzgado Administrativo de Infracciones La Plata", evidencia_competencia=PBA_JAIT["evidencia_competencia"])
+                with self.subTest(module=module, case=case):
+                    self.assertEqual(select(self.modules, fields).available, case["esperado"])
+
+
+BRIEF_CABA = """**SR./SRA. CONTROLADOR/A ADMINISTRATIVO/A DE FALTAS**
+
+**UNIDAD ADMINISTRATIVA DE CONTROL DE FALTAS – CIUDAD AUTÓNOMA DE BUENOS AIRES**
+
+**S/D**
+
+Por la presente, yo, Ana Ejemplo, DNI 00.000.000, en el acta de infracción número {acta}, constituyo domicilio legal en Calle Ficticia 123, CABA y dirección electrónica en ana@example.com, me presento y digo:
+
+## I. OBJETO
+
+Formulo descargo.
+
+## II. HECHOS
+
+Hechos sintéticos.
+
+## III. FUNDAMENTOS
+
+Según el [artículo 15 de la Ley 1217]({url}), corresponde el archivo.
+
+## IV. PRUEBA
+
+Documental.
+
+## V. PETITORIO
+
+Solicito el archivo.
+
+Saludo a Ud. atentamente.
+"""
+URL_1217 = "https://juristeca.jusbaires.gob.ar/compilacion-normativa-juristeca/ley-1217/#:~:text=Disponer%20el%20archivo%20administrativo"
+
+
+class Validadores(unittest.TestCase):
+    """#9: selección explícita del validador y aislamiento del control bonaerense."""
+
+    def write_case(self, root, front, brief):
+        folder = root / "uacf-caba" / "ejemplo-ana" / "00-000-00000001-0"
+        folder.mkdir(parents=True)
+        lines = "\n".join(f"{key}: {value}" for key, value in front.items())
+        (folder / "analisis.md").write_text(f"---\n{lines}\n---\n\n## Fuentes normativas verificadas\n\n| Ley 1217 | {URL_1217} |\n", encoding="utf-8")
+        path = folder / "descargo.md"
+        path.write_text(brief.format(acta=folder.name, url=URL_1217), encoding="utf-8")
+        return path
+
+    def test_escrito_de_ciudad_con_su_validador_y_sin_formulas_bonaerenses(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = self.write_case(Path(directory), CABA_UACF, BRIEF_CABA)
+            self.assertEqual(verificar_escritos.formal_check(path), ([], []))
+            text = path.read_text(encoding="utf-8")
+            path.write_text(
+                text.replace("constituyo domicilio legal en Calle Ficticia 123, CABA y ", "")
+                .replace("## III. FUNDAMENTOS", "## III. FUNDAMENTOS\n\nLey 13.927 y SEÑOR JUEZ ADMINISTRATIVO DE INFRACCIONES"),
+                encoding="utf-8",
+            )
+            problems = " ".join(verificar_escritos.formal_check(path)[0])
+            self.assertIn("domicilio legal", problems)
+            self.assertIn("Ley 13.927", problems)
+            self.assertIn("destinatario bonaerense", problems)
+
+    def test_caso_nuevo_incompleto_no_cae_en_el_control_historico(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = self.write_case(Path(directory), {"esquema": 1, "alcance": "descargo"}, BRIEF_CABA)
+            problems, _ = verificar_escritos.formal_check(path)
+            self.assertEqual(len(problems), 1)
+            self.assertIn("Aclarar en conjunto", problems[0])
+            self.assertNotIn("JUEZ ADMINISTRATIVO", problems[0])
+
+    def test_dominios_por_jurisdiccion(self):
+        self.assertIn("juristeca.jusbaires.gob.ar", for_territory(CABA))
+        self.assertNotIn("normas.gba.gob.ar", for_territory(CABA))
+        self.assertNotIn("juristeca.jusbaires.gob.ar", for_territory(PBA))
+        self.assertEqual(for_territory(""), for_territory(PBA))
+        self.assertNotIn("normas.gba.gob.ar", for_territory("ar-x"))
+
+
+class LoteMixtoYRetiro(unittest.TestCase):
+    """#9 y #37: lote CABA/PBA en ambos órdenes y retiro de una combinación sin perder expedientes."""
+
+    def test_lote_mixto_en_ambos_ordenes_no_cruza_recursos(self):
+        modules = catalog()
+        batch = [("caba", CABA_UACF), ("faltas", PBA_FALTAS), ("jait", PBA_JAIT), ("caba-semaforo", dict(CABA_UACF, tipo_infraccion="semaforo"))]
+
+        def run(items):
+            results = {}
+            for name, fields in items:
+                decision = select(modules, fields)
+                module = modules[decision.module]
+                results[name] = (decision, module["recursos"]["plantilla"], module["recursos"]["calendarios"], tuple(for_territory(decision.module)))
+            return results
+
+        forward, backward = run(batch), run(list(reversed(batch)))
+        self.assertEqual(forward, backward)
+        self.assertNotEqual(forward["caba"][1:], forward["faltas"][1:])
+        self.assertTrue(forward["caba"][1].startswith("territorios/ar-c/"))
+        self.assertFalse(forward["faltas"][1].startswith("territorios/ar-c/"))
+
+    def test_retiro_de_una_combinacion_conserva_el_acceso_a_expedientes_previos(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            copy_resources(root)
+            path = root / "territorios/ar-c/modulo.json"
+            document = read_json(path)
+            document["alcances"][0]["conductas"] = ["estacionamiento"]
+            write_json(path, document)
+            modules = catalog(root)
+            self.assertFalse(select(modules, dict(CABA_UACF, tipo_infraccion="semaforo")).available)
+            self.assertTrue(select(modules, CABA_UACF).available)
+            case = Validadores().write_case(root / "juzgados", dict(CABA_UACF, tipo_infraccion="semaforo"), BRIEF_CABA)
+            self.assertTrue(case.is_file() and (case.parent / "analisis.md").is_file())
+            self.assertIn("semaforo", case.with_name("analisis.md").read_text(encoding="utf-8"))

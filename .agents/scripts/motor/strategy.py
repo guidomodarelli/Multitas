@@ -14,7 +14,7 @@ SOURCE_FIELDS = ("norma", "articulo", "cuerpo", "version", "consulta", "url", "t
 ARGUMENT_FIELDS = ("id", "cargo", "hecho", "pagina", "prueba", "objecion", "solidez", "decision", "motivo")
 
 
-def citation_errors(text, analysis, review):
+def citation_errors(text, analysis, review, domains=OFFICIAL_DOMAINS):
     """Exigir la URL completa, el artículo, la decisión temporal y el contraste del texto."""
     sources = review.get("fuentes", [])
     urls = set(MARKDOWN_LINK_URL_PATTERN.findall(text))
@@ -35,7 +35,7 @@ def citation_errors(text, analysis, review):
             yield f"La fuente {number} está pendiente de verificación."
         url = source["url"]
         parts = urlsplit(url)
-        if parts.hostname not in OFFICIAL_DOMAINS or parts.username or parts.scheme != "https":
+        if parts.hostname not in domains or parts.username or parts.scheme != "https":
             yield f"Fuente {number} sin origen oficial seguro."
         if not any(url in line.split() for line in table.splitlines() if line.startswith("|")):
             yield f"Falta el enlace preciso de la fuente {number} en la tabla."

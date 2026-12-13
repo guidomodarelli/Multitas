@@ -17,6 +17,7 @@ def execute(arguments=None):
     commands = parser.add_subparsers(dest="operation", required=True)
     commands.add_parser("ubicacion")
     commands.add_parser("alcance").add_argument("analysis", type=Path)
+    commands.add_parser("presentacion").add_argument("analysis", type=Path)
     for operation in ("huella", "aprobar"):
         commands.add_parser(operation).add_argument("file", type=Path)
     batch = commands.add_parser("lote")
@@ -194,6 +195,10 @@ def execute(arguments=None):
     if options.operation == "aprobar":
         with exclusive(workspace().private / "escritura.lock"):
             return approve(options.file)
+    if options.operation == "presentacion":
+        from motor.presentacion import instructions
+
+        return instructions(read_front_matter(options.analysis))
     return asdict(select(catalog(), read_front_matter(options.analysis)))
 
 

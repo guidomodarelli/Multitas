@@ -1,0 +1,6 @@
+[
+  {"autoridad":"uacf","sede":"uacf-caba","conducta":"estacionamiento","procedimiento":"audiencia","alcance":"descargo","esperado":true},
+  {"autoridad":"uacf","sede":"uacf-caba","conducta":"semaforo","procedimiento":"audiencia","alcance":"descargo","esperado":true},
+  {"autoridad":"uacf","sede":"uacf-caba","conducta":"velocidad","procedimiento":"audiencia","alcance":"analisis","esperado":false},
+  {"autoridad":"pcyf","sede":"pcyf-caba","conducta":"estacionamiento","procedimiento":"juzgamiento","alcance":"analisis","esperado":false}
+]

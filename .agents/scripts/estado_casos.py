@@ -26,7 +26,7 @@ import sys
 from datetime import date, timedelta
 
 from motor.constants import ACTIVE as ACTIVE_STATE, ANALYSIS as ANALYSIS_FILE_NAME, PROGRAM as PROJECT_ROOT
-from motor.constants import BRIEF, CLOSED, PBA, STAGES, STATES
+from motor.constants import BRIEF, CLOSED, CONTRACT_KEYS, PBA, STAGES, STATES
 from motor.territories import catalog, select
 from motor.storage import inside, read_front_matter, workspace
 
@@ -117,7 +117,7 @@ def collect_cases(include_all, cases_directory=None, *, selected=None):
         if state in {"pendiente-resolucion", "presentado", "en-recurso"}:
             deadline_fields = (("vencimiento_recurso", "recurso"),)
         notification = data.get("fecha_notificacion" if state == ACTIVE_STATE else "fecha_notificacion_resolucion")
-        if "territorio" in data or "esquema" in data:
+        if CONTRACT_KEYS & data.keys():
             decision = select(catalog(), data)
             if not decision.available or decision.module != PBA:
                 issues.append(decision.reason)

@@ -4,9 +4,12 @@ acta:
 titular:
 dni:
 dominio:
-territorio:
-municipio:
-autoridad:
+territorio:                       # ar-b (Provincia) o ar-c (Ciudad), según el órgano documentado, nunca el domicilio
+municipio:                        # partido del órgano municipal; vacío en circuitos provinciales o de la Ciudad
+autoridad:                        # faltas | jait | uacf | pcyf
+autoridad_acta:                   # órgano que indica el acta
+autoridad_notificacion:           # órgano que indica la notificación
+sede:                             # identificador del órgano (jait-la-plata, uacf-caba); faltas lo toma del partido
 emisor:
 juzgado:
 documento_competencia:

@@ -1,0 +1,42 @@
+{
+  "esquema": 1,
+  "consulta": "2026-12-13",
+  "responsable": "Agente, con revisión documental aprobada por el titular (issue #39)",
+  "proxima_revision": "2027-03-13",
+  "criterio": "La UACF es la instancia obligatoria previa. La Justicia Penal, Contravencional y de Faltas interviene solo si se pide el pase dentro de los 5 días.",
+  "organos": [
+    {
+      "id": "uacf-caba",
+      "autoridad": "uacf",
+      "nombre": "Unidad Administrativa de Control de Faltas",
+      "estado": "acreditado",
+      "motivo": "",
+      "sedes": [{"nombre": "Dirección General de Administración de Infracciones", "domicilio": "Av. Regimiento de Patricios 65", "horario": "Lunes a viernes de 8 a 19.30 h"}],
+      "fuentes": [
+        {"organismo": "Ley 1217, art. 14", "url": "https://juristeca.jusbaires.gob.ar/compilacion-normativa-juristeca/ley-1217/#:~:text=instancias%20administrativas%20obligatorias", "consulta": "2026-12-13", "texto": "instancias administrativas obligatorias y previas"},
+        {"organismo": "GCBA, Ministerio de Justicia", "url": "https://buenosaires.gob.ar/tramites/turnos-para-resolver-infracciones", "consulta": "2026-12-13", "texto": "Turnos para resolver infracciones"}
+      ],
+      "presentacion": {
+        "canales": ["Audiencia virtual por videollamada, con turno pedido por Boti", "Audiencia presencial con turno"],
+        "adjuntos": ["DNI vigente, frente y dorso", "Cédula verde o azul", "El escrito de descargo y la prueba documental, para entregar en la audiencia"],
+        "horarios": "Lunes a viernes de 8 a 19.30 h",
+        "formatos": "El descargo puede ser oral o escrito (Ley 1217, art. 19)",
+        "advertencia": "Pedir la audiencia hace perder el 50 % de descuento del pago voluntario y resuelve todas las actas asociadas al DNI o al dominio.",
+        "fuente": "https://buenosaires.gob.ar/tramites/turnos-para-resolver-infracciones",
+        "consulta": "2026-12-13"
+      },
+      "suspendidas": {}
+    },
+    {
+      "id": "pcyf-caba",
+      "autoridad": "pcyf",
+      "nombre": "Justicia Penal, Contravencional y de Faltas",
+      "estado": "pendiente",
+      "motivo": "Fuera de alcance: el juzgamiento judicial tiene su propio procedimiento (Ley 1217, Título II).",
+      "sedes": [],
+      "fuentes": [{"organismo": "Ley 1217, arts. 24 y 25", "url": "https://juristeca.jusbaires.gob.ar/compilacion-normativa-juristeca/ley-1217/#:~:text=Derechos%20del%2Fla%20infractor", "consulta": "2026-12-13", "texto": "pase de las actuaciones"}],
+      "presentacion": {},
+      "suspendidas": {}
+    }
+  ]
+}

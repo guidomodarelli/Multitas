@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from datetime import date, datetime, timezone
 
 from .constants import ANALYSIS, BRIEF, CASES, CONTROL_FILE, SCHEMA
+from .dominios import for_territory
 from .strategy import citation_errors, strategy_errors
 from .storage import digest, inside, read_front_matter, read_json, write_json
 
@@ -168,7 +169,9 @@ def delivery_findings(path):
             yield Finding("El escrito cambió o falta su huella.", action="Repetir la segunda lectura.")
         yield from compare_identity(path, text, fields, data)
         yield from check_petitions(text, data)
-        for error in citation_errors(text, analysis.read_text(encoding="utf-8"), data):
+        for error in citation_errors(
+            text, analysis.read_text(encoding="utf-8"), data, for_territory(fields.get("territorio"))
+        ):
             yield Finding(error, "fuentes")
         for error in strategy_errors(text, fields, data):
             yield Finding(error, "defensas")

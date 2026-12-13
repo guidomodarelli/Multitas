@@ -10,7 +10,7 @@ CASE_PATH_DEPTH = 5  # juzgados/<juzgado>/<persona>/<acta>/<archivo>
 DELIVERABLE_EXTENSION = ".md"
 # Mantener sincronizados con la tabla de patrones de AGENTS.md y con .agents/rules/organizacion-casos.md.
 CASE_LEVEL_PATTERNS = (
-    ("<juzgado>", re.compile(r"^(faltas|jait)(-[0-9]+)?-[a-z0-9]+(-[a-z0-9]+)*$")),
+    ("<juzgado>", re.compile(r"^(faltas|jait|uacf|pcyf)(-[0-9]+)?-[a-z0-9]+(-[a-z0-9]+)*$")),
     ("<persona>", re.compile(r"^[a-z]+(-[a-z]+)+$")),
     ("<acta>", re.compile(r"^[0-9]+(-[0-9]+)+$")),
 )

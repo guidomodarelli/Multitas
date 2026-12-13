@@ -19,6 +19,8 @@ Los patrones exactos (regex) de cada nivel están en la tabla **"Rutas y nombres
 - **Juzgado: `<tipo>-<número>-<partido>`; si el documento no indica número, `<tipo>-<partido>`.** Es el juzgado donde radica la causa según la notificación. No se repite la palabra "juzgado", porque ya está en la carpeta raíz. Tipos:
   - `faltas`: Juzgado de Faltas Municipal. Por ejemplo, "Juzgado de Faltas Municipal N° 3" de Avellaneda corresponde a `faltas-3-avellaneda`.
   - `jait`: Juzgado Administrativo de Infracciones de Tránsito provincial. Por ejemplo, `jait-1-la-plata`.
+  - `uacf`: Unidad Administrativa de Control de Faltas de la Ciudad Autónoma de Buenos Aires, instancia del Controlador Administrativo de Faltas. Por ejemplo, `uacf-caba`.
+  - `pcyf`: Justicia Penal, Contravencional y de Faltas de la Ciudad, si se pidió el pase. Por ejemplo, `pcyf-caba`. Ese circuito está fuera de alcance para redactar.
   - Para otro tipo de juzgado, usar una abreviatura corta y clara, y agregarla a esta lista.
   - No inventar el número del juzgado: omitirlo cuando no esté informado (por ejemplo, `jait-azul`). Si tampoco se puede identificar la autoridad de juzgamiento de un caso nuevo, consultarla al usuario con la herramienta de preguntas y esperar su respuesta, sin deducirla solo del lugar de la infracción. El archivo por identificar indicado abajo se limita a documentación existente de casos ya resueltos.
 - **Persona: `<apellido>-<primer nombre>`.** Es la persona a quien se le imputa el acta. Por ejemplo, "Ana María Ejemplo" corresponde a `ejemplo-ana`. Si ya existe otra persona con el mismo apellido y primer nombre en ese juzgado, agregar el segundo nombre o la inicial (`ejemplo-ana-m`).

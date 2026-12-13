@@ -20,7 +20,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from motor.constants import ANALYSIS, BRIEF as DESCARGO_FILE_NAME, PROGRAM as PROJECT_ROOT
+from motor.constants import CONTRACT_KEYS, ANALYSIS, BRIEF as DESCARGO_FILE_NAME, PROGRAM as PROJECT_ROOT
 from motor.pba import check_descargo as check_pba
 from motor.review import Finding, delivery_findings, export_warnings
 from motor.storage import read_front_matter, workspace
@@ -28,17 +28,26 @@ from motor.territories import catalog, select
 
 
 
+def validators():
+    """Validador de forma por módulo. La selección es explícita: un módulo sin entrada no se controla."""
+    from motor.caba import check_descargo as check_caba
+    from motor.constants import CABA, PBA
+
+    return {PBA: check_pba, CABA: check_caba}
+
+
 def formal_check(path):
     """Los escritos anteriores al contrato territorial conservan su control original."""
     analysis = path.with_name(ANALYSIS)
     fields = read_front_matter(analysis) if analysis.is_file() else {}
-    if "territorio" in fields or "esquema" in fields or (PROJECT_ROOT / "instalacion.json").exists():
+    if CONTRACT_KEYS & fields.keys() or (PROJECT_ROOT / "instalacion.json").exists():
         decision = select(catalog(), fields)
         if not decision.available:
             return [decision.reason], []
-        from motor.constants import PBA
-        if decision.module != PBA:
+        validator = validators().get(decision.module)
+        if not validator:
             return ["Falta el validador de escritos para el territorio elegido."], []
+        return validator(path)
     return check_pba(path)
 
 

@@ -2,6 +2,8 @@
 
 URL verificadas de las normas que se usan con frecuencia. Para otras normas, usar solo InfoLEG (`servicios.infoleg.gob.ar` o `argentina.gob.ar/normativa`) o Normas GBA (`normas.gba.gob.ar`).
 
+Estas fuentes corresponden a la Provincia de Buenos Aires (`ar-b`) y a las normas nacionales. Para la Ciudad Autónoma de Buenos Aires (`ar-c`) usar `territorios/ar-c/fuentes.md`, con el texto consolidado de Juristeca (`juristeca.jusbaires.gob.ar`) y las páginas de `buenosaires.gob.ar`. Una norma de una jurisdicción nunca completa el vacío de la otra.
+
 | Norma | Fuente oficial |
 |---|---|
 | Constitución Nacional | https://servicios.infoleg.gob.ar/infolegInternet/anexos/0-4999/804/norma.htm |
