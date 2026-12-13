@@ -21,8 +21,20 @@ esac
 if [ -L .venv ]; then echo "Se encontró un enlace en el lugar del entorno privado." >&2; exit 1; fi
 temporary=$(mktemp -d)
 trap 'rm -r -- "$temporary"' EXIT
+# Reservar espacio para la descarga y la extracción de uv antes de tocar el entorno.
+minimum_kib=131072
+for directory in "$temporary" . "$HOME"; do
+  available=$(df -Pk "$directory" | awk 'END {print $4}')
+  if [ "$available" -lt "$minimum_kib" ]; then
+    echo "Falta espacio para preparar el entorno. Liberá espacio y volvé a intentar." >&2
+    exit 1
+  fi
+done
 archive="uv-$target.tar.gz"
-curl -fsSL --retry 2 "https://github.com/astral-sh/uv/releases/download/$version/$archive" -o "$temporary/$archive"
+curl -fsSL --retry 2 "https://github.com/astral-sh/uv/releases/download/$version/$archive" -o "$temporary/$archive" || {
+  echo "No se pudo descargar uv. Revisá la conexión y el espacio disponible antes de reintentar." >&2
+  exit 1
+}
 (cd "$temporary" && echo "$checksum  $archive" | shasum -a 256 -c - >&2)
 tar -xzf "$temporary/$archive" -C "$temporary" "uv-$target/uv"
 tool="$temporary/uv-$target/uv"

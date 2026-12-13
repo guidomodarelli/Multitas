@@ -20,8 +20,8 @@ $created = @()
 $profiles = @{}
 try {
     New-Item -ItemType Directory -Path $stage | Out-Null
-    Copy-Item "$env:RUNNER_TEMP\ensayo\programas\*" -Destination $stage -Recurse
-    Copy-Item "$PSScriptRoot\perfil_windows.py" -Destination $stage
+    Copy-Item (Join-Path $env:RUNNER_TEMP "$env:ZIP_PROJECT.zip") -Destination "$stage\entrega.zip"
+    Copy-Item "$PSScriptRoot\cuenta-zip.ps1" -Destination $stage
     foreach ($account in $accounts) {
         $secret = ConvertTo-SecureString ("Aa1!" + [guid]::NewGuid().ToString('N')) -AsPlainText -Force
         $user = New-LocalUser -Name $account -Password $secret -AccountExpires (Get-Date).AddHours(1)
@@ -34,13 +34,13 @@ try {
         if ($result -ne 0) { throw "No se pudo inicializar el perfil descartable (HRESULT $result)" }
         $profiles[$account] = [pscredential]::new("$env:COMPUTERNAME\$account", $secret)
     }
-    foreach ($action in 'instalar', 'comprobar') {
+    foreach ($action in 'preparar', 'comprobar') {
         foreach ($index in 0, 1) {
             $account = $accounts[$index]
             $other = $accounts[1 - $index]
             $diagnostic = Join-Path $env:RUNNER_TEMP "error-$action-$index.txt"
-            $process = Start-Process -FilePath "$stage\lector\runtime\python.exe" -WorkingDirectory $stage `
-                -ArgumentList "-I -B perfil_windows.py $action $account $other" -Credential $profiles[$account] `
+            $process = Start-Process -FilePath "$PSHOME\pwsh.exe" -WorkingDirectory $stage `
+                -ArgumentList "-NoProfile -NonInteractive -File cuenta-zip.ps1 $action $account $other" -Credential $profiles[$account] `
                 -LoadUserProfile -PassThru -Wait -RedirectStandardError $diagnostic
             if ($process.ExitCode -ne 0) {
                 Get-Content $diagnostic | Where-Object { $_ -match '^ENSAYO:|^[A-Za-z]+Error:' } |

@@ -11,6 +11,13 @@ try {
         throw 'Se encontro un enlace en el lugar del entorno privado.'
     }
     New-Item -ItemType Directory -Path $Temporary | Out-Null
+    $MinimumBytes = 128MB
+    foreach ($Directory in @($Temporary, (Get-Location).Path, $env:USERPROFILE)) {
+        $Volume = [IO.Path]::GetPathRoot($Directory)
+        if ($Volume -match '^[A-Za-z]:' -and [IO.DriveInfo]::new($Volume).AvailableFreeSpace -lt $MinimumBytes) {
+            throw 'Falta espacio para preparar el entorno. Libera espacio y volve a intentar.'
+        }
+    }
     $Archive = Join-Path $Temporary 'uv.zip'
     $Url = "https://github.com/astral-sh/uv/releases/download/$Version/uv-x86_64-pc-windows-msvc.zip"
     Invoke-WebRequest -UseBasicParsing -Uri $Url -OutFile $Archive
