@@ -96,13 +96,17 @@ def check_case(entries, partido, conducta, day, fetch=download):
 
 
 def apply_suspensions(organs, checks):
-    """Suspender en el registro de órganos solo las combinaciones cuyo cotejo falló, y levantar las verificadas."""
-    by_partido = {}
+    """Suspender en el registro de órganos solo las combinaciones cuyo cotejo falló, y levantar las verificadas.
+
+    `check.partido` identifica el partido (órganos municipales) o el id del órgano (sedes provinciales
+    y órganos de la Ciudad, que no dependen de un partido).
+    """
+    by_key = {}
     for item in organs["organos"]:
-        if item.get("partido"):
-            by_partido.setdefault(item["partido"], []).append(item)
+        for key in {item.get("partido"), item["id"]} - {None, ""}:
+            by_key.setdefault(key, []).append(item)
     for check in checks:
-        for organ in by_partido.get(check.partido, []):
+        for organ in by_key.get(check.partido, []):
             suspended = organ.setdefault("suspendidas", {})
             if check.estado == VERIFIED:
                 suspended.pop(check.conducta, None)

@@ -75,6 +75,11 @@ jobs:
               & .\.venv\Scripts\python.exe -I -B .agents/scripts/biblioteca_windows.py
               if ($LASTEXITCODE -ne 0) { throw 'No se pudo repetir la preparación de la biblioteca local.' }
               & .\.venv\Scripts\python.exe -B "$env:GITHUB_WORKSPACE/.agents/tests/ensayo_zip.py" --reabrir
+              if ($LASTEXITCODE -ne 0) { throw 'Falló el recorrido del proyecto en Windows.' }
+              New-Item -ItemType Directory -Force .agents\tests | Out-Null
+              Copy-Item "$env:GITHUB_WORKSPACE/.agents/tests/test_cobertura.py", "$env:GITHUB_WORKSPACE/.agents/tests/soporte.py" .agents\tests
+              & .\.venv\Scripts\python.exe -B "$env:GITHUB_WORKSPACE/.agents/tests/ensayo_cobertura.py"
+              if ($LASTEXITCODE -ne 0) { throw 'Fallaron las pruebas de cobertura sobre el ZIP descomprimido.' }
             }
             if ($LASTEXITCODE -ne 0) { throw 'Falló el recorrido del proyecto en Windows.' }
             Pop-Location
@@ -97,6 +102,9 @@ jobs:
               .venv/bin/python -B "$GITHUB_WORKSPACE/.agents/tests/ensayo_zip.py"
             else
               .venv/bin/python -B "$GITHUB_WORKSPACE/.agents/tests/ensayo_zip.py" --reabrir
+              mkdir -p .agents/tests
+              cp "$GITHUB_WORKSPACE/.agents/tests/test_cobertura.py" "$GITHUB_WORKSPACE/.agents/tests/soporte.py" .agents/tests/
+              .venv/bin/python -B "$GITHUB_WORKSPACE/.agents/tests/ensayo_cobertura.py"
             fi
           done
 
