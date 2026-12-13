@@ -7,10 +7,25 @@ cd "$(dirname "$0")/../.."
 lock=.preparacion.lock
 if [ -L "$lock" ]; then echo "El bloqueo de preparación no puede ser un enlace." >&2; exit 1; fi
 exec 9>>"$lock"
-perl -MFcntl=:flock -e '
-  open my $lock, ">&=9" or die "No se pudo abrir el bloqueo de preparación.\n";
-  flock($lock, LOCK_EX | LOCK_NB) or die "Ya hay otra preparación en esta carpeta. Reintentá al terminar.\n";
-'
+if command -v flock >/dev/null 2>&1; then
+  flock -n 9 || { echo "Ya hay otra preparación en esta carpeta. Reintentá al terminar." >&2; exit 1; }
+elif command -v perl >/dev/null 2>&1; then
+  perl -MFcntl=:flock -e '
+    open my $lock, ">&=9" or die "No se pudo abrir el bloqueo de preparación.\n";
+    flock($lock, LOCK_EX | LOCK_NB) or die "Ya hay otra preparación en esta carpeta. Reintentá al terminar.\n";
+  '
+else
+  echo "Falta una herramienta de bloqueo. Prepará flock o Perl antes de reintentar." >&2
+  exit 1
+fi
+if command -v sha256sum >/dev/null 2>&1; then
+  verifier=(sha256sum)
+elif command -v shasum >/dev/null 2>&1; then
+  verifier=(shasum -a 256)
+else
+  echo "Falta sha256sum o shasum. No se descargó ninguna herramienta." >&2
+  exit 1
+fi
 version=0.13.12
 case "$(uname -s)-$(uname -m)" in
   Darwin-arm64)
@@ -43,7 +58,7 @@ curl -fsSL --retry 2 "https://github.com/astral-sh/uv/releases/download/$version
   echo "No se pudo descargar uv. Revisá la conexión y el espacio disponible antes de reintentar." >&2
   exit 1
 }
-(cd "$temporary" && echo "$checksum  $archive" | shasum -a 256 -c - >&2)
+(cd "$temporary" && echo "$checksum  $archive" | "${verifier[@]}" -c - >&2)
 tar -xzf "$temporary/$archive" -C "$temporary" "uv-$target/uv"
 tool="$temporary/uv-$target/uv"
 export UV_NO_CONFIG=1

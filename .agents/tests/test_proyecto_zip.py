@@ -1,6 +1,7 @@
 """Pruebas del único artefacto entregable, en perfiles descartables."""
 import json
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -94,6 +95,22 @@ class ProjectZipTest(unittest.TestCase):
         self.assertIn(b"otra prepara", attempt.stderr.lower())
         self.assertFalse((self.program / ".venv").exists())
         self.assertFalse((self.profile / ".margen").exists())
+
+    @unittest.skipUnless(sys.platform == "linux" and shutil.which("flock") and shutil.which("sha256sum"),
+                         "Entorno mínimo de Linux con util-linux y coreutils")
+    def test_preparation_without_perl_still_respects_existing_lock(self):
+        tools = self.root / "herramientas"
+        tools.mkdir()
+        for name in ("dirname", "flock", "sha256sum", "uname", "mktemp", "rm", "df", "awk"):
+            (tools / name).symlink_to(shutil.which(name))
+        with exclusive(self.program / ".preparacion.lock"):
+            attempt = subprocess.run(
+                [shutil.which("bash"), ".agents/scripts/preparar.sh"], cwd=self.program,
+                env=dict(os.environ, PATH=str(tools)), capture_output=True, timeout=10,
+            )
+        self.assertNotEqual(attempt.returncode, 0)
+        self.assertIn(b"otra prepara", attempt.stderr.lower())
+        self.assertFalse((self.program / ".venv").exists())
 
     def test_diagnostic_waits_for_active_writer_and_does_not_remove_lock(self):
         self.prepare(self.program)

@@ -137,7 +137,7 @@
   },
   ".agents/scripts/preparar.sh": {
     "origen": ".agents/distribucion/cliente/preparar.sh",
-    "sha256": "0d9a1621bc0181a20fd3a67e8b347a7d879bfb5cfb009c165d8204e7450ea93c"
+    "sha256": "e09b0e2e119ad3b40c9bccaf556e3f1b0e9fb477676e8c2acdc38e21de6c2aa3"
   },
   ".agents/scripts/verificar_escritos.py": {
     "origen": ".agents/scripts/verificar_escritos.py",
