@@ -211,6 +211,9 @@ def select(modules, fields):
     documented = {fields.get(key) for key in ("autoridad_acta", "autoridad_notificacion")} - {None, ""}
     if len(documented) > 1:
         return Decision(DOCUMENT_ONLY, "El acta y la notificación indican autoridades distintas. Pedir la constancia que aclare la radicación.")
+    known = {scope["autoridad"] for module in modules.values() for scope in module.get("alcances", [])}
+    if documented & known and fields["autoridad"] not in documented:
+        return Decision(DOCUMENT_ONLY, "La autoridad elegida no coincide con la que indican el acta y la notificación. Corregir el tipo de autoridad.")
     if fields.get("conflicto_competencia") or fields.get("conflicto_normativo"):
         return Decision(DOCUMENT_ONLY, "Resolver la contradicción documentada antes de continuar.")
     for charge in fields["tipo_infraccion"].split(","):

@@ -506,6 +506,16 @@ class HallazgosDeRevision(unittest.TestCase):
         self.assertNotIn("gonzaleschaves.gob.ar", case_domains(modules, dict(chaves, municipio="Municipio inventado")))
         self.assertEqual(case_domains(modules, CABA_UACF), for_territory(CABA))
 
+    def test_autoridad_elegida_distinta_de_la_documentada_queda_documental(self):
+        modules = catalog()
+        documented = dict(PBA_JAIT, autoridad_acta="jait", autoridad_notificacion="jait")
+        self.assertTrue(select(modules, documented).available)
+        wrong = dict(documented, autoridad="faltas", municipio="General Pueyrredón")
+        decision = select(modules, wrong)
+        self.assertFalse(decision.available)
+        self.assertIn("no coincide con la que indican", decision.reason)
+        self.assertFalse(instructions(wrong, modules)["disponible"])
+
     def test_sede_provincial_con_asiento_en_la_ciudad_sigue_siendo_provincial(self):
         lomas = dict(PBA_JAIT, sede="jait-lomas-de-zamora", juzgado="Juzgado Provincial Lomas de Zamora (asiento CABA)")
         self.assertEqual(jurisdiction(lomas)[0], PBA)

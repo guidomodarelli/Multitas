@@ -153,7 +153,7 @@
   },
   ".agents/scripts/motor/territories.py": {
     "origen": ".agents/scripts/motor/territories.py",
-    "sha256": "4eb0bf84f4142b7b97a1ebb3bbd075e6654fe06dffa1c18b82982195b3d97d8f"
+    "sha256": "1e3c38e969e5065a86d0ed851065853d19d6c0e3ad11edbe4689c1c2f676b76a"
   },
   ".agents/scripts/motor/word.py": {
     "origen": ".agents/scripts/motor/word.py",
@@ -181,7 +181,7 @@
   },
   ".agents/skills/analizar-acta/assets/plantilla-analisis.md": {
     "origen": ".agents/skills/analizar-acta/assets/plantilla-analisis.md",
-    "sha256": "d5c82fbb6a94c7874a5d1c0c8d3c009e023b3d54ed2a9c88c316494f8fd8e5b3"
+    "sha256": "e8e23bc592653c8a3ab6650158d0caa0ce006ba5fe2d2bb8850970aed404295b"
   },
   ".agents/skills/analizar-acta/scripts/extraer_acta.py": {
     "origen": ".agents/skills/analizar-acta/scripts/extraer_acta.py",
