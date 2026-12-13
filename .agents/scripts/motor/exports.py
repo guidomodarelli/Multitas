@@ -48,6 +48,17 @@ def text_blocks(root):
             fragments.append(text)
 
 
+def closing_blocks(root):
+    """Párrafos de cierre: los que siguen al último pedido del petitorio, cualquiera sea la jurisdicción.
+
+    En la Provincia son «A la espera de una resolución favorable…» y el saludo; en la Ciudad, solo el
+    saludo. Sin lista de pedidos, el último párrafo del documento.
+    """
+    items = root.xpath("(//li)[last()]")
+    paragraphs = items[0].xpath("following::p") if items else root.xpath("(//p)[last()]")
+    return [paragraph.text_content() for paragraph in paragraphs if paragraph.text_content().strip()]
+
+
 def validate(path, root):
     expected = {item.get("href") for item in root.iter("a")}
     if path.suffix == ".pdf":
@@ -57,9 +68,8 @@ def validate(path, root):
                 raise ValueError("Hay una página en blanco. Corregir la maquetación.")
             links = {link["uri"] for page in document for link in page.get_links() if link.get("uri")}
             actual = "\n".join(pages)
-            if "Saludo a Ud." in actual and "A la espera de una resolución favorable" not in " ".join(
-                pages[-1].split()
-            ):
+            last_page = clean(pages[-1])
+            if any(clean(block) not in last_page for block in closing_blocks(root)):
                 raise ValueError("El cierre quedó dividido. Ajustar la última página.")
             for page in pages[:-1]:
                 if any(

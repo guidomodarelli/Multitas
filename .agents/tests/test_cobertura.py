@@ -599,6 +599,36 @@ class EntregaDeLaCiudad(unittest.TestCase):
             self.assertEqual(verificar_escritos.formal_check(path), ([], []))
             self.assertEqual([str(item) for item in delivery_findings(path)], [])
 
+    def test_escrito_completo_de_la_ciudad_se_exporta_sin_borrador(self):
+        from motor.exports import closing_blocks, export, pdf_engine
+        from lxml import html
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = write_full_caba_case(Path(directory))
+            for format_name in ("pdf", "docx"):
+                result = export(path.parent, format_name)
+                self.assertEqual(result["pendientes"], [])
+                self.assertEqual(result["archivo"], f"descargo.{format_name}")
+            root = html.fragment_fromstring(pdf_engine().render_html(path.read_text(encoding="utf-8")), create_parent="main")
+            self.assertEqual(closing_blocks(root), ["Saludo a Ud. atentamente."])
+
+    def test_cierre_partido_entre_paginas_se_sigue_rechazando(self):
+        import pymupdf
+        from lxml import html
+        from motor.exports import validate
+
+        root = html.fragment_fromstring(
+            "<ol><li>Pido el archivo.</li></ol><p>A la espera de una resolución favorable a lo solicitado.</p>"
+            "<p>Saludo a Ud. Atentamente</p>", create_parent="main")
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "partido.pdf"
+            with pymupdf.open() as document:
+                document.new_page().insert_text((72, 72), "1. Pido el archivo. A la espera de una resolución favorable a lo solicitado.")
+                document.new_page().insert_text((72, 72), "Saludo a Ud. Atentamente")
+                document.save(output)
+            with self.assertRaisesRegex(ValueError, "cierre quedó dividido"):
+                validate(output, root)
+
     def test_sin_domicilio_legal_la_entrega_lo_exige(self):
         with tempfile.TemporaryDirectory() as directory:
             path = write_full_caba_case(Path(directory))
