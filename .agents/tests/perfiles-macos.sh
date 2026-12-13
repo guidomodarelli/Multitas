@@ -17,14 +17,14 @@ for account in nobody _www; do
     unzip -q ../entrega.zip
     cd "$ZIP_PROJECT"
     bash .agents/scripts/preparar.sh
-    id -u > "$HOME/.margen/datos/juzgados/prueba.txt"
+    id -u > "$HOME/.multitas/datos/juzgados/prueba.txt"
   '
 done
 for account in nobody _www; do
   other=nobody
   if [ "$account" = nobody ]; then other=_www; fi
   sudo -n -u "$account" env -i HOME="$base/$account" PATH=/usr/bin:/bin bash -euc '
-    marker=.margen/datos/juzgados/prueba.txt
+    marker=.multitas/datos/juzgados/prueba.txt
     test "$(cat "$HOME/$marker")" = "$(id -u)"
     if LC_ALL=C cat "$1/$marker" >/dev/null 2>"$HOME/denegado"; then exit 1; fi
     grep -q "Permission denied" "$HOME/denegado"

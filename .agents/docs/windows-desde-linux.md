@@ -1,10 +1,10 @@
-# Probar Margen en Windows desde Linux
+# Probar Multitas en Windows desde Linux
 
 Guía interna para Claude Code y Codex. Conservar la máquina del ensayo del 12/12/2026. No borrarla, reinstalarla ni sobrescribir su disco, sus variables de firmware o su TPM. Para una primera instalación en blanco usar otra carpeta. Mantener los discos, las credenciales de laboratorio, las claves y las capturas fuera de Git.
 
 ## Reabrir la VM existente
 
-En el lanzador de aplicaciones de Linux buscar «Windows 11 — Ensayo de Margen». Desde una terminal de Linux se puede abrir con estos comandos.
+En el lanzador de aplicaciones de Linux buscar «Windows 11 — Ensayo de Margen» (la VM del 12/12/2026 conserva el nombre anterior del producto en su lanzador y en su carpeta). Desde una terminal de Linux se puede abrir con estos comandos.
 
 ```bash
 cd ~/.local/share/margen-ensayo/windows-DsJzwjdh
@@ -14,7 +14,7 @@ cd ~/.local/share/margen-ensayo/windows-DsJzwjdh
 Para control sin ventana ejecutar en su lugar lo siguiente desde esa misma carpeta.
 
 ```bash
-systemd-run --user --unit="margen-windows-$(date +%s)" --working-directory="$PWD" \
+systemd-run --user --unit="multitas-windows-$(date +%s)" --working-directory="$PWD" \
   --property=UMask=0077 "$PWD/maquina.sh"
 python control.py query-status query-kvm
 python control.py foto
@@ -48,11 +48,11 @@ cp entorno/usr/share/edk2/x64/OVMF_VARS.4m.fd variables.fd
 
 3. Si se prepara en otro host Arch, obtener las URL y las huellas con `pacman -Sp --print-format '%n %l %h' qemu-system-x86 qemu-img edk2-ovmf swtpm libisoburn qemu-ui-gtk`. Incluir las dependencias del host. Comprobar cada descarga con `sha256sum -c` antes de extraer. La VM original guarda las listas y el procedimiento en `paquetes.txt`, `graficos.txt` e `instalar.sh`. Su `entorno.sh` configura PATH, LD_LIBRARY_PATH y QEMU_MODULE_DIR dentro del proceso.
 4. Descargar [Windows 11 Enterprise de evaluación](https://www.microsoft.com/es-es/evalcenter/download-windows-11-enterprise) x64 en español como `windows.iso` en la carpeta nueva. Se puede reutilizar la ISO local comprobando primero `(cd "$original" && sha256sum -c windows.sha256)` y copiándola con `cp --reflink=auto "$original/windows.iso" .`. Esa suma local detecta cambios posteriores a la descarga. Para una ISO nueva cotejar con la referencia que publique Microsoft.
-5. Verificar la firma del boletín del canal y la huella del ejecutable según [distribución](distribucion.md). Copiar únicamente el instalador a `medio/Margen.exe`. No montar el repositorio, perfiles personales ni carpetas de expedientes. Crear el CD y arrancar.
+5. Comprobar la huella del ZIP según [distribución](distribucion.md). Copiar únicamente `Multitas-<versión>.zip` a `medio/`. No montar el repositorio, perfiles personales ni carpetas de expedientes. Crear el CD y arrancar.
 
 ```bash
-xorriso -as mkisofs -J -r -V MARGEN -o margen.iso medio
-systemd-run --user --unit="margen-instalacion-$(date +%s)" --working-directory="$PWD" \
+xorriso -as mkisofs -J -r -V MULTITAS -o multitas.iso medio
+systemd-run --user --unit="multitas-instalacion-$(date +%s)" --working-directory="$PWD" \
   --property=UMask=0077 "$PWD/maquina.sh" instalacion
 sleep 3
 python control.py query-kvm tecla=spc esperar=2 foto
@@ -65,6 +65,5 @@ python control.py query-kvm tecla=spc esperar=2 foto
 
 - Distinguir primera instalación, nueva cuenta y actualización. Una cuenta vacía en un sistema ya utilizado no acredita por sí sola una máquina limpia. El ejecutor de Actions tiene herramientas de desarrollo.
 - Para sustituir el medio con la máquina encendida crear otra ISO de nombre nuevo y usar `python control.py 'hmp=change pruebas nuevo.iso raw read-only' 'hmp=info block'`. No modificar un medio ya montado. Para controles independientes usar `control.iso` y los auxiliares `Antes.cmd` y `Despues.cmd`. La letra del CD puede variar.
-- Registrar edición, compilación, arquitectura, espacio, permisos, ausencia de instalación previa, Git, Python y paquetes de Store. Descartar alias vacíos. Después probar por doble clic el instalador, «Instalar y comprobar», el acceso directo y «Crear ejemplo». Comprobar el PDF y los permisos desde ambas cuentas según [el piloto](piloto.md).
-- Si falla el arranque, extraer el paquete verificado en una carpeta temporal y ejecutar allí `runtime\\python.exe -I -B .agents\\scripts\\escritorio.py --comprobar`. Guardar el error recortado. En 1.8.1 faltaba `msvcp140.dll` para PyMuPDF. La prueba diferencial cambió de código 1 a `MARGEN_OK` con código 0 al agregar solo esa DLL en la copia temporal. No copiar bibliotecas a System32. Repetir con el instalador reconstruido.
+- Registrar edición, compilación, arquitectura, espacio, permisos, Git, Python y paquetes de Store. Descartar alias vacíos. Después descomprimir el ZIP en una carpeta personal y seguir el [ensayo de la entrega](ensayo-zip.md). Comprobar el PDF y los permisos desde ambas cuentas según [el piloto](piloto.md).
 - Guardar huellas, versiones, capturas recortadas, pasos y resultados fuera del repositorio. Registrar evidencia depurada en la issue. No acreditar conversaciones con IA, aprobación del cliente ni otros ejercicios que no se ejecutaron.

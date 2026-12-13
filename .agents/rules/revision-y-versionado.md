@@ -2,7 +2,7 @@
 
 ## Autorización permanente
 
-El usuario otorga autorización completa y permanente para hacer **commit y push de los cambios solicitados en este proyecto**, al repositorio configurado `https://github.com/guidomodarelli/Redaccion-de-actas`. Esta autorización se aplica en Claude Code y Codex, a los turnos actuales y futuros, hasta que el usuario la revoque o limite. Incluye cambios pequeños, organización de archivos, escritos, análisis, reglas, skills, scripts y `AGENTS.md`.
+El usuario otorga autorización completa y permanente para hacer **commit y push de los cambios solicitados en este proyecto**, al repositorio configurado `https://github.com/guidomodarelli/Multitas`. Esta autorización se aplica en Claude Code y Codex, a los turnos actuales y futuros, hasta que el usuario la revoque o limite. Incluye cambios pequeños, organización de archivos, escritos, análisis, reglas, skills, scripts y `AGENTS.md`.
 
 - **El versionado al cierre está automatizado en los hooks de Claude Code y Codex.** La revisión del usuario no condiciona la ejecución.
 - No pedir autorización para hacer commit ni push: ni con la herramienta de preguntas, ni en texto, ni como requisito de revisión previa del usuario.
