@@ -89,7 +89,7 @@
   },
   ".agents/scripts/motor/exports.py": {
     "origen": ".agents/scripts/motor/exports.py",
-    "sha256": "81a79099414ee527b20315d1c09f990d71abc08a18fdb7c5720f4a55d82ba15d"
+    "sha256": "88cd2b17433aa8d25bc2f3bd91242df0ed8dc3ae00e963e23ebc8f0b2fa10e0f"
   },
   ".agents/scripts/motor/extractions.py": {
     "origen": ".agents/scripts/motor/extractions.py",
@@ -137,7 +137,7 @@
   },
   ".agents/scripts/motor/review.py": {
     "origen": ".agents/scripts/motor/review.py",
-    "sha256": "183e12c518831aef71866716c85eb082ed6555f2a7ae164441581ed6713e5a97"
+    "sha256": "780c93ec7f404f550f92fd1107512ba6f5d99ff3f578567fbe939e66f691dcd9"
   },
   ".agents/scripts/motor/storage.py": {
     "origen": ".agents/scripts/motor/storage.py",

@@ -75,7 +75,7 @@ def compare_identity(path, text, fields, review):
         else:
             document = inside(path.parent, name)
         if (
-            (not shared and document.parent != path.parent)
+            (not shared and document.parent != path.parent.resolve())
             or document.name in (BRIEF, ANALYSIS, CONTROL_FILE)
             or not document.is_file()
             or digest(document) != checksum

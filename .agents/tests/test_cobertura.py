@@ -726,6 +726,19 @@ class EntregaDeLaCiudad(unittest.TestCase):
             self.assertEqual(verificar_escritos.formal_check(path), ([], []))
             self.assertEqual([str(item) for item in delivery_findings(path)], [])
 
+    def test_escrito_bajo_una_carpeta_enlazada_pasa_la_entrega(self):
+        # En macOS la carpeta temporal está bajo /var, un enlace a /private/var; en Windows puede llegar con nombre corto.
+        with tempfile.TemporaryDirectory() as directory:
+            real = Path(directory) / "real"
+            real.mkdir()
+            link = Path(directory) / "enlace"
+            try:
+                link.symlink_to(real, target_is_directory=True)
+            except OSError as error:
+                self.skipTest(f"El sistema no permite crear enlaces: {error}")
+            path = write_full_caba_case(link)
+            self.assertEqual([str(item) for item in delivery_findings(path)], [])
+
     def test_escrito_completo_de_la_ciudad_se_exporta_sin_borrador(self):
         from motor.exports import closing_blocks, export, pdf_engine
         from lxml import html
