@@ -1,6 +1,6 @@
 # Fuentes oficiales de la Ciudad Autónoma de Buenos Aires (módulo ar-c)
 
-Consulta: 13/12/2026. Revisión documental del agente aprobada por el titular (issue #39). No es un dictamen de abogado matriculado. Próxima revisión: 13/03/2027.
+Consulta: 13/12/2026. Revisión documental automatizada del agente aprobada por el titular (issue #39). No es un dictamen de abogado matriculado. Próxima revisión: 13/03/2027.
 
 El Boletín Oficial de la Ciudad (`boletinoficial.buenosaires.gob.ar`) cortó la conexión en todas las consultas. Se usó el texto consolidado al 29/02/2024 (Ley 6.764, quinta actualización del Digesto) que publica Juristeca, del Poder Judicial de la Ciudad. Para la Ley 1217 se cotejó además el PDF del Digesto de 2018, que es una versión anterior con otra numeración. Citar siempre la versión consolidada y su fecha.
 

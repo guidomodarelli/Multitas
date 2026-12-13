@@ -1,6 +1,6 @@
 # Matriz de cobertura territorial
 
-Generada con `python .agents/scripts/matriz_cobertura.py`. Consulta de fuentes: 2026-12-13. Próxima revisión: 2027-03-13. Responsable: Agente, con revisión documental aprobada por el titular (issue #39).
+Generada con `python .agents/scripts/matriz_cobertura.py`. Consulta de fuentes: 2026-12-13. Próxima revisión: 2027-03-13. Responsable: Revisión documental automatizada del agente aprobada por el titular (issue #39).
 
 La revisión es documental y la hizo el agente con fuentes oficiales, por decisión del titular (issue #39). No es un dictamen de un abogado matriculado. Solo se ofrece para redactar lo marcado como «validada». Lo demás admite análisis documental.
 

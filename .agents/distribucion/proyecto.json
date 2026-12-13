@@ -1,7 +1,7 @@
 {
   ".agents/docs/cobertura.md": {
     "origen": ".agents/docs/cobertura.md",
-    "sha256": "2bebb6c5d0c084e17bf33646d126d6170f0e63333473fc42b1880416cfe5e6e0"
+    "sha256": "cfc62c1565dd6dfdf93f5aaecb397e94680042f84c0bdfe35132201a2e373418"
   },
   ".agents/docs/datos.md": {
     "origen": ".agents/docs/datos.md",
@@ -265,11 +265,11 @@
   },
   ".agents/territorios/ar-b/modulo.json": {
     "origen": ".agents/territorios/ar-b/modulo.json",
-    "sha256": "f0ee47f944f992a35ec4b0c6b1acebfdfb10824c91bf1c4d081870c67d177a15"
+    "sha256": "3e372fda97326e0932ee780a607de6de0f7f14ae5decb354555688d34a955492"
   },
   ".agents/territorios/ar-b/organos.json": {
     "origen": ".agents/territorios/ar-b/organos.json",
-    "sha256": "7b35f8c5393aecd5921e4d6e53a16656c5012d4d861b691b568bfe9cd943adfd"
+    "sha256": "c99812441cf5e2279da5440e83685398cf3436aac3c982ec9e6319ff20541980"
   },
   ".agents/territorios/ar-b/partidos.json": {
     "origen": ".agents/territorios/ar-b/partidos.json",
@@ -289,15 +289,15 @@
   },
   ".agents/territorios/ar-c/fuentes.md": {
     "origen": ".agents/territorios/ar-c/fuentes.md",
-    "sha256": "0c61a3040906a54f81c7f2a4a60509da9da5b4a16544e4e1385d335aee2802de"
+    "sha256": "174cd22d84d4034e635adff5bed963510b66266fa550b615179661cd59fe7449"
   },
   ".agents/territorios/ar-c/modulo.json": {
     "origen": ".agents/territorios/ar-c/modulo.json",
-    "sha256": "175ffa205406671091c4854eaa364da01ecb4031b072da3fbc789928f378a3c0"
+    "sha256": "bd5671c9fcbf76c5a892c6270e432f1f0db0fda9a1d9c1d213b5d315cbc7c837"
   },
   ".agents/territorios/ar-c/organos.json": {
     "origen": ".agents/territorios/ar-c/organos.json",
-    "sha256": "341f7962fc20087c1d7f7d09e21ad42da856460a2c2e77b690afafc03499de39"
+    "sha256": "c452331dfe2ae65c74cae3f9249771cd21d15d6d96e6e32d27c345334c537fbd"
   },
   ".agents/territorios/ar-c/plantilla-descargo.md": {
     "origen": ".agents/territorios/ar-c/plantilla-descargo.md",

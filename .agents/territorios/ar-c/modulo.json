@@ -25,5 +25,5 @@
     {"ambito": "nacional", "criterio": "Usar normas nacionales solo si se acredita su aplicación en la Ciudad. No completar con normas bonaerenses."},
     {"ambito": "local", "criterio": "Leyes 1217, 451 y 2148 y DNU 1510/97, en el texto consolidado al 29/02/2024 publicado por Juristeca del Poder Judicial de la Ciudad."}
   ],
-  "revision": {"responsable": "Agente, con revisión documental aprobada por el titular (issue #39)", "consulta": "2026-12-13", "proxima": "2027-03-13", "vigilar": ["Ley 7017 (2026), puntos", "Prescripción, Ley 451 art. 15", "Calendario de días inhábiles de la Ciudad", "Página de turnos para resolver infracciones"]}
+  "revision": {"responsable": "Revisión documental automatizada del agente aprobada por el titular (issue #39)", "consulta": "2026-12-13", "proxima": "2027-03-13", "vigilar": ["Ley 7017 (2026), puntos", "Prescripción, Ley 451 art. 15", "Calendario de días inhábiles de la Ciudad", "Página de turnos para resolver infracciones"]}
 }

@@ -876,6 +876,31 @@ class LoteMixtoYRetiro(unittest.TestCase):
             self.assertIn("semaforo", case.with_name("analisis.md").read_text(encoding="utf-8"))
 
 
+class PautaJuridica(unittest.TestCase):
+    """#39: la revisión de las fuentes es del agente, aprobada por el titular, nunca de un abogado."""
+
+    PHRASE = "Revisión documental automatizada del agente aprobada por el titular (issue #39)"
+
+    def test_cada_registro_identifica_la_revision_del_agente(self):
+        import json
+
+        territories = PROJECT_ROOT / ".agents" / "territorios"
+        records = {
+            "ar-b/modulo.json": json.loads((territories / "ar-b" / "modulo.json").read_text(encoding="utf-8"))["revision"]["responsable"],
+            "ar-b/organos.json": json.loads((territories / "ar-b" / "organos.json").read_text(encoding="utf-8"))["responsable"],
+            "ar-c/modulo.json": json.loads((territories / "ar-c" / "modulo.json").read_text(encoding="utf-8"))["revision"]["responsable"],
+            "ar-c/organos.json": json.loads((territories / "ar-c" / "organos.json").read_text(encoding="utf-8"))["responsable"],
+        }
+        for name, responsible in records.items():
+            with self.subTest(registro=name):
+                self.assertEqual(responsible, self.PHRASE)
+        for name in ("ar-c/fuentes.md",):
+            text = (territories / name).read_text(encoding="utf-8")
+            self.assertIn(self.PHRASE, text)
+            self.assertIn("No es un dictamen de abogado", text)
+        self.assertIn(self.PHRASE, (PROJECT_ROOT / ".agents" / "docs" / "cobertura.md").read_text(encoding="utf-8"))
+
+
 class MatrizDeCobertura(unittest.TestCase):
     """#10: matriz publicada al día y prioridad de ampliación sin datos de demanda inventados."""
 
