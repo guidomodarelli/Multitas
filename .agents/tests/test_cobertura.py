@@ -649,6 +649,21 @@ class EntregaDeLaCiudad(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "cierre quedó dividido"):
                 validate(output, root)
 
+    def test_analisis_sin_saludo_no_exige_cierre_en_la_ultima_pagina(self):
+        import pymupdf
+        from lxml import html
+        from motor.exports import validate
+
+        root = html.fragment_fromstring(
+            "<ul><li>Nota interna.</li></ul><p>Fuente uno verificada.</p><p>Fuente dos verificada.</p>", create_parent="main")
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "analisis.pdf"
+            with pymupdf.open() as document:
+                document.new_page().insert_text((72, 72), "Nota interna. Fuente uno verificada.")
+                document.new_page().insert_text((72, 72), "Fuente dos verificada.")
+                document.save(output)
+            self.assertEqual(validate(output, root), 0)
+
     def test_sin_domicilio_legal_la_entrega_lo_exige(self):
         with tempfile.TemporaryDirectory() as directory:
             path = write_full_caba_case(Path(directory))

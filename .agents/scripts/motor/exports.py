@@ -20,6 +20,7 @@ FORMATS = {"pdf", "docx"}
 ATTACHMENTS = {".pdf", ".png", ".jpg", ".jpeg"}
 DRAFT = "BORRADOR · PENDIENTE DE REVISIÓN · NO PRESENTAR"
 TEXT_BLOCKS = {"p", "li", "h1", "h2", "h3", "td", "th"}
+SALUTATION = "Saludo a Ud."
 
 
 def pdf_engine():
@@ -69,7 +70,9 @@ def validate(path, root):
             links = {link["uri"] for page in document for link in page.get_links() if link.get("uri")}
             actual = "\n".join(pages)
             last_page = clean(pages[-1])
-            if any(clean(block) not in last_page for block in closing_blocks(root)):
+            closing = closing_blocks(root)
+            # Solo los escritos cierran con el saludo: un análisis no tiene cierre que mantener unido.
+            if any(SALUTATION in block for block in closing) and any(clean(block) not in last_page for block in closing):
                 raise ValueError("El cierre quedó dividido. Ajustar la última página.")
             for page in pages[:-1]:
                 if any(
