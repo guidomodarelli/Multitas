@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from zipfile import ZipFile
 
@@ -12,9 +13,14 @@ from soporte import load_script, require_modules
 
 require_modules("cryptography", "pymupdf", "docx", "markdown", "PIL")
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+from cryptography.exceptions import InvalidSignature
+from motor.locking import BusyError, exclusive
 from motor.storage import digest
 
 project = load_script(".agents/distribucion/proyecto.py", "proyecto_zip")
+
+
+preflight = load_script(".agents/distribucion/verificar_zip.py", "control_zip")
 
 
 class ProjectZipTest(unittest.TestCase):
@@ -44,6 +50,88 @@ class ProjectZipTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0 if success else 1, result.stderr)
         if success:
             self.assertEqual(json.loads(result.stdout)["actas"], 1)
+
+    def test_before_extraction_rejects_wrong_hash_key_module_and_resource(self):
+        key = self.key.public_key().public_bytes_raw()
+        info = json.loads((self.program / ".agents/proyecto.json").read_bytes())
+
+        def verify(archive, expected, trusted=key, modules=info["modulos"]):
+            return preflight.verify_zip(archive, expected, trusted, info["motor"], modules)
+
+        original = digest(self.archive)
+        self.assertEqual(verify(self.archive, original), info)
+        with self.assertRaisesRegex(ValueError, "huella externa"):
+            verify(self.archive, "0" * 64)
+        with self.assertRaises(InvalidSignature):
+            verify(self.archive, original, Ed25519PrivateKey.generate().public_key().public_bytes_raw())
+        with self.assertRaisesRegex(ValueError, "incompatibles"):
+            verify(self.archive, original, modules={"ar-b": "0.0.0"})
+        modified = self.root / "cambio.zip"
+        with ZipFile(self.archive) as source, ZipFile(modified, "x") as target:
+            for entry in source.infolist():
+                content = source.read(entry)
+                if entry.filename.endswith("/AGENTS.md"):
+                    content += b"cambio"
+                target.writestr(entry, content)
+        with self.assertRaisesRegex(ValueError, "contenido"):
+            verify(modified, digest(modified))
+        with ZipFile(modified, "a") as target:
+            target.writestr(self.program.name + "/ajeno.py", "raise SystemExit(1)")
+        with self.assertRaises(ValueError):
+            verify(modified, digest(modified))
+
+    def test_diagnostic_waits_for_active_writer_and_does_not_remove_lock(self):
+        self.prepare(self.program)
+        root = self.profile / ".margen"
+        lock = root / "datos/.privado/escritura.lock"
+        original = lock.stat()
+        with exclusive(lock):
+            process = subprocess.Popen(
+                [sys.executable, "-B", ".agents/scripts/comprobar.py"],
+                cwd=self.program, env=dict(os.environ, HOME=str(self.profile), USERPROFILE=str(self.profile)),
+                stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+            )
+            self.addCleanup(self.stop_process, process)
+            deadline = time.monotonic() + 20
+            while time.monotonic() < deadline and process.poll() is None:
+                try:
+                    with exclusive(root / "preparacion.lock"):
+                        pass
+                except BusyError:
+                    break
+                time.sleep(0.05)
+            else:
+                self.fail("El diagnóstico no esperó el bloqueo de escritura.")
+            time.sleep(0.25)
+            self.assertIsNone(process.poll())
+        output, errors = process.communicate(timeout=20)
+        self.assertEqual(process.returncode, 0, errors)
+        self.assertEqual(json.loads(output)["actas"], 1)
+        self.assertTrue(os.path.samestat(original, lock.stat()))
+
+    @staticmethod
+    def stop_process(process):
+        if process.poll() is None:
+            process.kill()
+        process.communicate()
+
+    def test_detects_previous_installation_without_importing_or_modifying_it(self):
+        base = self.profile / ("Library/Application Support" if sys.platform == "darwin" else ".local/share")
+        if os.name == "nt":
+            base = self.profile / "AppData/Local"
+        previous = base / "Margen/configuracion.json"
+        previous.parent.mkdir(parents=True)
+        previous.write_bytes(b"original")
+        environment = dict(os.environ, HOME=str(self.profile), USERPROFILE=str(self.profile), LOCALAPPDATA=str(base))
+        result = subprocess.check_output(
+            [sys.executable, "-B", ".agents/scripts/comprobar.py"], cwd=self.program, env=environment, timeout=40,
+        )
+        info = json.loads(result)
+        self.assertTrue(info["instalacion_anterior"])
+        self.assertIsNone(info["ultima_consulta"])
+        self.assertEqual(previous.read_bytes(), b"original")
+        self.assertNotIn(str(self.profile), result.decode())
+        self.assertFalse(any((self.profile / ".margen/datos/juzgados").iterdir()))
 
     def test_only_clean_project_without_application_or_development_files(self):
         files = {path.relative_to(self.program).as_posix() for path in self.program.rglob("*") if path.is_file()}
