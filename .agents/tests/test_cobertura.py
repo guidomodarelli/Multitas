@@ -237,14 +237,35 @@ class OrganosYProcedimientos(unittest.TestCase):
         self.assertIn("Ley 13.927, art. 35, inc. g", result["base_legal"]["norma"])
         self.assertIn("constancia", result["sin_acreditar"])
 
-    def test_datos_de_otro_tramite_no_se_muestran_como_requisitos_del_descargo(self):
-        # Las fichas de San Miguel son de actas por ordenanzas, no de tránsito: su plazo de 5 días no aplica.
+    def test_datos_de_otro_tramite_se_muestran_aparte_con_advertencia(self):
+        # Las fichas de San Miguel son de actas por ordenanzas: su plazo de 5 días se muestra, pero no como requisito acreditado.
         for municipio in ("San Miguel", "Tigre", "San Nicolás"):
             with self.subTest(municipio=municipio):
                 result = instructions(dict(PBA_FALTAS, municipio=municipio, juzgado=f"Juzgado de Faltas de {municipio}"), self.modules)
                 self.assertTrue(result["disponible"])
                 self.assertIn("adjuntos", result["sin_acreditar"])
-                self.assertNotIn("5 días", json.dumps(result, ensure_ascii=False))
+                self.assertIn("adjuntos", result["sin_confirmar"])
+                self.assertIn("advertencia", result["sin_confirmar"])
+                self.assertNotIn("5 días", json.dumps({key: value for key, value in result.items() if key != "sin_confirmar"}, ensure_ascii=False))
+        san_miguel = instructions(dict(PBA_FALTAS, municipio="San Miguel", juzgado="Juzgado de Faltas de San Miguel"), self.modules)
+        self.assertIn("Presentarse dentro de los 5 días hábiles de recibida el acta", san_miguel["sin_confirmar"]["requisitos"])
+
+    def test_ningun_dato_oficial_de_presentacion_se_descarta(self):
+        # Decisión del titular: un dato de contacto o de otro trámite queda como opción sin confirmar, nunca se borra.
+        published = {
+            "faltas-vicente-lopez": "tribunal.faltas@vicentelopez.gov.ar",
+            "faltas-dolores": "2245508233",
+            "faltas-lobos": "2227 612387",
+            "faltas-lanus": "Box Mesa General de Entradas del CAV",
+            "faltas-pinamar": "Avenida Shaw N° 87",
+            "faltas-san-fernando": "Turnos Juzgado de Faltas",
+        }
+        organs = {organ["id"]: organ for organ in self.modules[PBA]["_organos"]["organos"]}
+        for organ_id, text in published.items():
+            with self.subTest(organo=organ_id):
+                channel = organs[organ_id]["presentacion"]
+                shown = channel.get("canales", []) + channel.get("sin_confirmar", {}).get("canales", [])
+                self.assertTrue(any(text in item for item in shown), text)
 
     def test_canales_son_solo_medios_para_presentar_el_descargo(self):
         import re
@@ -264,9 +285,11 @@ class OrganosYProcedimientos(unittest.TestCase):
                         self.assertRegex(channel, filing)
         lezama = instructions(dict(PBA_FALTAS, municipio="Lezama", juzgado="Juzgado de Faltas de Lezama"), self.modules)
         self.assertEqual(lezama["canales"], ["Presencial en Hipólito Yrigoyen 311, tel. (02242)-432694"])
-        self.assertIn("juzgadofaltaslezama@gmail.com", " ".join(lezama["contactos"]))
+        self.assertIn("juzgadofaltaslezama@gmail.com", " ".join(lezama["sin_confirmar"]["canales"]))
+        self.assertIn("confirmarlos con el juzgado", lezama["sin_confirmar"]["advertencia"])
         result = instructions(dict(PBA_FALTAS, municipio="Vicente López", juzgado="Tribunal de Faltas de Vicente López"), self.modules)
         self.assertEqual(result["canales"], ["Presencial en el Tribunal de Faltas, Pelliza 1401, Vicente López"])
+        self.assertIn("También en la Municipalidad (Av. Maipú 2609) o delegaciones", result["sin_confirmar"]["canales"])
 
     def test_registro_de_equipo_favorable_y_desfavorable(self):
         review = {
