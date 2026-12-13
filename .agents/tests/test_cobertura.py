@@ -358,10 +358,30 @@ class Ciudad(unittest.TestCase):
         self.assertIn("Fuera de alcance", result.reason)
         self.assertFalse(instructions(judicial, self.modules)["disponible"])
 
+    def offered_combinations(self):
+        """Todas las combinaciones que el catálogo habilita para redactar, derivadas de los registros."""
+        combinations = []
+        for scope in self.modules[CABA]["alcances"]:
+            if scope.get("estado", self.modules[CABA]["estado"]) == "validado":
+                combinations += [dict(CABA_UACF, tipo_infraccion=charge) for charge in scope["conductas"]]
+        registry = {item["id"]: item for item in self.modules[PBA]["_partidos"]["partidos"]}
+        charges = {scope["autoridad"]: scope["conductas"] for scope in self.modules[PBA]["alcances"]}
+        for organ in self.modules[PBA]["_organos"]["organos"]:
+            if organ["estado"] != "acreditado":
+                continue
+            if organ["autoridad"] == "jait":
+                base = dict(PBA_JAIT, sede=organ["id"], juzgado=organ["nombre"])
+            else:
+                name = registry[organ["partido"]]["nombre"]
+                if municipios.resolve(self.modules[PBA]["_partidos"], name).kind == municipios.AMBIGUOUS:
+                    continue
+                base = dict(PBA_FALTAS, municipio=name, juzgado=f"Juzgado de Faltas de {name}")
+            combinations += [dict(base, tipo_infraccion=charge) for charge in charges[organ["autoridad"]]]
+        return combinations
+
     def test_combinaciones_ofrecidas_suficiente_e_impedimento_critico(self):
-        offered = [dict(CABA_UACF, tipo_infraccion=charge) for charge in ("estacionamiento", "semaforo")]
-        offered += [dict(PBA_FALTAS, tipo_infraccion=charge) for charge in ("velocidad", "semaforo", "estacionamiento")]
-        offered += [dict(PBA_JAIT, tipo_infraccion=charge) for charge in ("velocidad", "semaforo")]
+        offered = self.offered_combinations()
+        self.assertGreater(len(offered), 700)
         impediments = {
             "otra jurisdicción": lambda fields: dict(fields, territorio=PBA if fields["territorio"] == CABA else CABA),
             "dato contradictorio": lambda fields: dict(fields, conflicto_competencia="acta y aviso difieren"),
@@ -369,8 +389,8 @@ class Ciudad(unittest.TestCase):
             "falta el órgano": lambda fields: dict(fields, juzgado=""),
         }
         for fields in offered:
-            with self.subTest(territorio=fields["territorio"], autoridad=fields["autoridad"], conducta=fields["tipo_infraccion"]):
-                self.assertTrue(select(self.modules, fields).available)
+            with self.subTest(territorio=fields["territorio"], organo=fields.get("municipio") or fields.get("sede"), conducta=fields["tipo_infraccion"]):
+                self.assertTrue(select(self.modules, fields).available, select(self.modules, fields).reason)
                 for name, change in impediments.items():
                     self.assertFalse(select(self.modules, change(fields)).available, name)
         speed = select(self.modules, dict(CABA_UACF, tipo_infraccion="velocidad"))
