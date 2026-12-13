@@ -192,7 +192,7 @@ def bundle(folder, name, selected, preview=True):
         for index in (space.private / "lotes").glob("*.json"):
             for item in read_json(index).get("documentos", []):
                 if item.get("destino") and len(item.get("asociaciones", {})) > 1:
-                    if inside(space.root, item["destino"]).parent == folder:
+                    if inside(space.root, item["destino"]).parent == folder.resolve():
                         shared.add(Path(item["destino"]).name)
     if not selected or len(set(selected)) != len(selected):
         raise ValueError("Elegí adjuntos individuales sin repeticiones.")
