@@ -4879,18 +4879,7 @@
           "Correo: juzgadodefaltas@msm.gov.ar; teléfono 6091-7100 int. 6142"
         ],
         "horarios": "Lunes a viernes de 8 a 14 hs, sin turno previo (guía de trámites); otra página del municipio dice lunes a sábados de 8:00 a 14:00 hs",
-        "requisitos": [
-          "Presentarse dentro de los 5 días hábiles de recibida el acta",
-          "Formular el descargo con la prueba que se pueda aportar en la audiencia con el juez",
-          "Empresa: presentar poder"
-        ],
-        "adjuntos": [
-          "Documento de identidad del titular (original)",
-          "Descargo con pruebas adjuntas (documentación, constancias, fotos, videos)",
-          "Copia del acta de infracción y/o cédula de notificación"
-        ],
-        "constancia": "Solo 'Constancia de Cancelación de la multa, por pago de la misma' (no hay constancia de presentación)",
-        "observaciones": "IMPORTANTE: las fichas de msm.gov.ar describen actas por ordenanzas municipales (comercio, obras públicas y particulares, arbolado, nocturnidad, etc.), no tránsito; el listado provincial asigna a este juzgado ('Municipal de Faltas N° 4', Sarmiento 1513) el domicilio y horario 8:00 a 14:00. Aplicar los requisitos a tránsito sería inferencia. Contradicción de horario: lunes a sábados vs lunes a viernes. Otro mail con distinta capitalización en la ficha: JuzgadodeFaltas@msm.gov.ar.",
+        "observaciones": "IMPORTANTE: las fichas de msm.gov.ar describen actas por ordenanzas municipales (comercio, obras públicas y particulares, arbolado, nocturnidad, etc.), no tránsito; el listado provincial asigna a este juzgado ('Municipal de Faltas N° 4', Sarmiento 1513) el domicilio y horario 8:00 a 14:00. Aplicar los requisitos a tránsito sería inferencia. Contradicción de horario: lunes a sábados vs lunes a viernes. Otro mail con distinta capitalización en la ficha: JuzgadodeFaltas@msm.gov.ar. Los requisitos o adjuntos de esa página no se cargan porque la fuente no los vincula con el descargo de tránsito.",
         "fuente": "https://www.msm.gov.ar/juzgado-de-faltas-2/",
         "consulta": "2026-12-13",
         "fuentes": [
@@ -4971,10 +4960,7 @@
           "Presencial en la sede: Av. Pte. Illia 1130 (tel. (+54) 336-4489100)"
         ],
         "horarios": "De lunes a viernes de 07:00 a 14:30 (sábados y domingos de 11:00 a 16:00 según el trámite de recuperación de vehículo)",
-        "adjuntos": [
-          "Solo para recuperar un vehículo retenido o removido: imagen de frente y reverso del DNI, de la licencia de conducir, de la tarjeta verde y del seguro vigente; pagar la boleta; si no es titular, Formulario 08 certificado o DNI del titular"
-        ],
-        "observaciones": "Contradicción de domicilio: sannicolas.gob.ar (Libre Multa) dice 'Tenes multa, por favor acercate al Juzgado de faltas en Savio 22'; sannicolasciudad.gob.ar e infraccionesba dicen Av. Illia 1130. Los trámites online publicados (libre deuda, recuperación de vehículo) no incluyen descargo; los adjuntos son solo del trámite de vehículos.",
+        "observaciones": "Contradicción de domicilio: sannicolas.gob.ar (Libre Multa) dice 'Tenes multa, por favor acercate al Juzgado de faltas en Savio 22'; sannicolasciudad.gob.ar e infraccionesba dicen Av. Illia 1130. Los trámites online publicados (libre deuda, recuperación de vehículo) no incluyen descargo; los adjuntos son solo del trámite de vehículos. Los requisitos o adjuntos de esa página no se cargan porque la fuente no los vincula con el descargo de tránsito.",
         "fuente": "https://www.sannicolasciudad.gob.ar/tramites/juzgado-de-faltas/recuperacion-de-vehiculo-por-retencion-y-o-remocion",
         "consulta": "2026-12-13",
         "fuentes": [
@@ -5185,16 +5171,7 @@
           "WhatsApp 11 2747-4852; correo subsecretariadefaltas@tigre.gob.ar (publicado en el listado provincial); teléfono 4512-4250"
         ],
         "horarios": "De lunes a viernes de 8 a 14 hs",
-        "requisitos": [
-          "Pueden presentarse el titular de dominio o el infractor identificado en el acta"
-        ],
-        "adjuntos": [
-          "DNI (sin excepción)",
-          "Cédula verde",
-          "Comprobante de póliza de seguro",
-          "Comprobante de VTV"
-        ],
-        "observaciones": "La página tigre.gob.ar/tramites/faltas no dice 'descargo': describe 'atención y juzgamiento' de infracciones de tránsito y lista horarios, quiénes pueden presentarse y documentación en un bloque que sigue al curso de reeducación vial, por lo que la documentación podría aplicar a ese bloque. El WhatsApp aparece en el mismo bloque.",
+        "observaciones": "La página tigre.gob.ar/tramites/faltas no dice 'descargo': describe 'atención y juzgamiento' de infracciones de tránsito y lista horarios, quiénes pueden presentarse y documentación en un bloque que sigue al curso de reeducación vial, por lo que la documentación podría aplicar a ese bloque. El WhatsApp aparece en el mismo bloque. Los requisitos o adjuntos de esa página no se cargan porque la fuente no los vincula con el descargo de tránsito.",
         "fuente": "https://www.tigre.gob.ar/tramites/faltas",
         "consulta": "2026-12-13",
         "fuentes": [

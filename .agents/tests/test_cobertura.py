@@ -1,6 +1,7 @@
 """Cobertura territorial de CABA (#9) y de los 135 partidos bonaerenses (#10 y #37), con datos sintéticos."""
 
 import copy
+import json
 import shutil
 import tempfile
 import unittest
@@ -235,6 +236,15 @@ class OrganosYProcedimientos(unittest.TestCase):
         self.assertIn("Mitre 1995", result["canales"][0])
         self.assertIn("Ley 13.927, art. 35, inc. g", result["base_legal"]["norma"])
         self.assertIn("constancia", result["sin_acreditar"])
+
+    def test_datos_de_otro_tramite_no_se_muestran_como_requisitos_del_descargo(self):
+        # Las fichas de San Miguel son de actas por ordenanzas, no de tránsito: su plazo de 5 días no aplica.
+        for municipio in ("San Miguel", "Tigre", "San Nicolás"):
+            with self.subTest(municipio=municipio):
+                result = instructions(dict(PBA_FALTAS, municipio=municipio, juzgado=f"Juzgado de Faltas de {municipio}"), self.modules)
+                self.assertTrue(result["disponible"])
+                self.assertIn("adjuntos", result["sin_acreditar"])
+                self.assertNotIn("5 días", json.dumps(result, ensure_ascii=False))
 
     def test_registro_de_equipo_favorable_y_desfavorable(self):
         review = {
