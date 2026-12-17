@@ -1,10 +1,13 @@
 """Tests del cálculo de plazos y de la actualización de feriados (skill calcular-plazos)."""
+import io
 import json
+from contextlib import redirect_stdout
 import tempfile
 import unittest
 import urllib.error
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
+from unittest.mock import patch
 
 from soporte import load_script
 
@@ -129,6 +132,56 @@ class ComputeDeadlineTest(unittest.TestCase):
         for kind in ("habiles", "corridos"):
             with self.subTest(tipo=kind), self.assertRaises(calcular_plazo.MissingHolidaysError):
                 calcular_plazo.compute_deadline(date(2026, 12, 30), 2, kind, days)
+
+
+class DvePerfectionTest(unittest.TestCase):
+    def setUp(self):
+        self.calendar = calcular_plazo.NonWorkingDays(holiday_loader=lambda year: HOLIDAYS_2026)
+
+    def test_next_business_day_from_weekday_and_weekend(self):
+        for available, expected in (
+            (date(2026, 8, 13), date(2026, 8, 14)),
+            (date(2026, 8, 15), date(2026, 8, 18)),
+        ):
+            with self.subTest(available=available):
+                self.assertEqual(calcular_plazo.dve_perfection(available, self.calendar), expected)
+
+    def test_outage_of_24_hours_postpones_to_monday_or_next_business_day(self):
+        outage = (datetime(2026, 8, 13, 15), datetime(2026, 8, 14, 15))
+        self.assertEqual(
+            calcular_plazo.dve_perfection(date(2026, 8, 13), self.calendar, outage),
+            date(2026, 8, 18),
+        )
+
+    def test_short_outage_or_outage_after_perfection_does_not_postpone(self):
+        for outage in (
+            (datetime(2026, 8, 13, 15), datetime(2026, 8, 14, 14, 59)),
+            (datetime(2026, 8, 14, 1), datetime(2026, 8, 15, 2)),
+        ):
+            with self.subTest(outage=outage):
+                self.assertEqual(
+                    calcular_plazo.dve_perfection(date(2026, 8, 13), self.calendar, outage),
+                    date(2026, 8, 14),
+                )
+
+    def test_rehabilitation_on_monday_uses_the_following_monday(self):
+        outage = (datetime(2026, 8, 13, 15), datetime(2026, 8, 17, 9))
+        self.assertEqual(calcular_plazo.dve_perfection(date(2026, 8, 13), self.calendar, outage), date(2026, 8, 24))
+
+    def test_cli_does_not_confirm_missing_high_or_conflicting_system_date(self):
+        shared = ["--dve-disponibilidad", "13/08/2026", "--sede", "general"]
+        corroborated = ["--dve-constancia", "--dve-alta", "10/08/2026", "--dve-fecha-sistema", "14/08/2026"]
+        for evidence, expected in (
+            ([], "falta acreditar el alta"),
+            (corroborated, "Perfeccionamiento del DVE corroborado"),
+            (corroborated[:-1] + ["18/08/2026"], "el cálculo difiere"),
+            (corroborated + ["--dve-caida-pendiente"], "Fecha de control del DVE"),
+        ):
+            with self.subTest(evidence=evidence), patch.object(
+                calcular_plazo, "load_holidays", return_value=HOLIDAYS_2026
+            ), redirect_stdout(io.StringIO()) as output:
+                self.assertEqual(calcular_plazo.main(shared + evidence), 0)
+                self.assertIn(expected, output.getvalue())
 
 
 class OfficialHolidaysTest(unittest.TestCase):

@@ -72,13 +72,15 @@ Paso previo a `redactar-descargo`. Los comandos se ejecutan desde la raíz del p
    - fecha de emisión y fecha de notificación, y medio de notificación;
    - plazo y vía para presentar el descargo.
 
-   Marcar con **[FALTA]** cada dato que el acta debería tener y no tiene: son insumo directo para la nulidad. Si un dato relevante no figura en los documentos y el usuario puede aportarlo, consultarlo según el paso 4 y registrar el origen de la respuesta. La información aportada no subsana ni borra las omisiones del acta. No inventar datos; usar `[COMPLETAR: …]` solo para datos que sigan pendientes después de la consulta.
+   Aplicar la [guía de cotejo de notificación, acta y prueba por cargo](references/cotejo-acta.md). Completar las tablas internas de notificaciones, nueve controles del acta, titularidad a la fecha del hecho, atribución fotográfica y congruencia por cargo. La misma plantilla sirve en Ciudad con los requisitos de su propio módulo. Resolver primero la atribución a la persona y al vehículo.
+
+   Marcar con **[FALTA]** cada dato exigible que no figure en la pieza examinada. Registrar su relevancia y si puede cotejarse con otras constancias del expediente. Si un dato relevante no figura en los documentos y el usuario puede aportarlo, consultarlo según el paso 4 y registrar el origen de la respuesta. La información aportada no subsana ni borra las omisiones del acta. No inventar datos; usar `[COMPLETAR: …]` solo para datos que sigan pendientes después de la consulta.
 
    **En actas de velocidad, controlar siempre los registros oficiales del cinemómetro** con `.agents/skills/verificar-normativa/references/control-cinemometros.md`. Completar la tabla con las coincidencias y discrepancias de marca, modelo, serie, instalación y sentido, los certificados y sus vigencias al hecho. Incorporar resultados que respalden la regularidad del equipo y las limitaciones de cobertura histórica, además de posibles defectos; no convertir una fila ausente en inexistencia de verificación.
 
    **En actas de velocidad, revisar la máxima aplicable y la señalización** con `.agents/skills/verificar-normativa/references/senalizacion.md`. Buscar evidencia fechada y estimar la anticipación cuando haya datos suficientes; registrar también las limitaciones y la información insuficiente, sin presumir ausencia de cartel ni exigir 500 metros a todos los equipos.
 
-7. **Calcular los plazos** con la skill `calcular-plazos` y la norma verificada (por ejemplo, el art. 35 inc. G del Decreto 532/09 y el art. 35 inc. g de la Ley 13.927). Comparar el cómputo correcto con el que informa la notificación, y si la fecha de recepción es desconocida, preguntarla al usuario según el paso 4. Si tras la consulta sigue sin conocerse, dejarla como `[COMPLETAR]` y no dar un vencimiento por confirmado. Verificar el calendario de la sede en ambos tramos. Ante hipótesis de pago y descargo bonaerenses de 30 y 15 días, aplicar la comparación conjunta de la skill `calcular-plazos` con la recepción y el cupón disponibles. Registrar las fechas y los vencimientos confirmados en el bloque de seguimiento del comienzo de `analisis.md` (ver `organizacion-casos.md`); lo que no se conoce queda vacío, con el motivo en `observaciones`.
+7. **Calcular los plazos** con la skill `calcular-plazos` y la norma verificada (por ejemplo, el art. 35 inc. G del Decreto 532/09 y el art. 35 inc. g de la Ley 13.927). Comparar el cómputo con el documento. Distinguir despacho inicial, fecha fehaciente y emplazamiento. Si se alega Domicilio Vial Electrónico bonaerense, usar el modo DVE de esa skill y su fecha acreditada de perfeccionamiento. Si no consta la fecha necesaria, pedir al usuario la constancia concreta que pueda aclararla, según el paso 4. Si tras la consulta sigue sin conocerse, dejarla como `[COMPLETAR]` y no dar un vencimiento por confirmado. Verificar el calendario de la sede en ambos tramos. Ante hipótesis de pago y descargo bonaerenses de 30 y 15 días, aplicar la comparación conjunta de la skill `calcular-plazos` con la recepción y el cupón disponibles. Registrar las fechas y los vencimientos confirmados en el bloque de seguimiento del comienzo de `analisis.md` (ver `organizacion-casos.md`); lo que no se conoce queda vacío, con el motivo en `observaciones`.
 
 8. **Listar los vicios** ordenados de más fuerte a más débil, cada uno con el dato concreto del acta que lo sustenta.
 
@@ -89,7 +91,7 @@ Paso previo a `redactar-descargo`. Los comandos se ejecutan desde la raíz del p
 ## Señales que conviene revisar siempre
 
 - Campos del formulario impresos pero vacíos: vencimiento de la verificación del equipo, legajo, cargo, código de juzgado.
-- Firma del agente: si es una imagen repetida en varias partes del documento, es un facsímil y no una firma digital.
+- Firma del agente: si se ve la misma imagen en distintas piezas, consignar que la copia muestra una representación gráfica. Cotejar en el original si también contiene una firma digital verificable.
 - Fecha de creación del PDF (metadatos) posterior a la fecha de emisión declarada.
 - Casilleros contradictorios en una constatación automática, como "No identif.: NO" sin que nadie haya detenido el vehículo.
 - Datos erróneos: tipo de vehículo, domicilio sin número, número de acta trunco.

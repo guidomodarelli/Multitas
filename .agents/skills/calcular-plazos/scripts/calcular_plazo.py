@@ -25,7 +25,7 @@ import re
 import sys
 import urllib.error
 import urllib.request
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, time, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
@@ -69,6 +69,13 @@ def parse_date(text):
         return datetime.strptime(text.strip(), DATE_FORMAT).date()
     except ValueError as parse_error:
         raise argparse.ArgumentTypeError(f"fecha inválida '{text}': usar DD/MM/AAAA") from parse_error
+
+
+def parse_local_datetime(text):
+    try:
+        return datetime.strptime(text.strip(), f"{DATE_FORMAT} %H:%M")
+    except ValueError as error:
+        raise argparse.ArgumentTypeError("usar DD/MM/AAAA HH:MM en hora local") from error
 
 
 def format_date(day):
@@ -248,6 +255,63 @@ def compute_deadline(start, days, kind, non_working_days):
     return current, skipped, moved
 
 
+def dve_perfection(available, calendar, outage=None):
+    """Fecha de perfeccionamiento conforme al Anexo II de la Resolución 125/2023."""
+    ordinary = compute_deadline(available, 1, BUSINESS_DAYS, calendar)[0]
+    if outage is None:
+        return ordinary
+
+    started, restored = outage
+    if restored <= started:
+        raise ValueError("La rehabilitación del DVE debe ser posterior al inicio de la caída.")
+    if (
+        restored - started < timedelta(hours=24)
+        or started > datetime.combine(ordinary, time.min)
+        or restored <= datetime.combine(available, time.min)
+    ):
+        return ordinary
+
+    # El primer lunes debe ser posterior al día de rehabilitación.
+    monday = restored.date() + timedelta(days=7 - restored.weekday())
+    while not calendar.is_business_day(monday):
+        monday += timedelta(days=1)
+    return monday
+
+
+def print_dve(options, calendar, warnings):
+    perfection = dve_perfection(options.dve_disponibilidad, calendar, options.dve_caida)
+    pending = []
+    if options.dve_alta is None:
+        pending.append("falta acreditar el alta del destinatario en el DVE")
+    elif options.dve_alta > options.dve_disponibilidad:
+        pending.append("el alta documentada es posterior a la disponibilidad")
+    if not options.dve_constancia:
+        pending.append("falta acreditar el destinatario y el instrumento íntegro vinculado a la actuación")
+    if options.dve_fecha_sistema != perfection:
+        pending.append(
+            f"el sistema informa {format_date(options.dve_fecha_sistema)} y el cálculo difiere"
+            if options.dve_fecha_sistema else "falta la fecha de perfeccionamiento que informa el sistema"
+        )
+    if options.dve_caida_pendiente:
+        pending.append("quedó pendiente determinar el efecto de una caída del DVE")
+    if options.dve_caida:
+        started, restored = options.dve_caida
+        if started.date() < options.dve_disponibilidad == restored.date():
+            pending.append("cotejar las horas de rehabilitación y de puesta a disposición en la misma fecha")
+    control_end = max(perfection, options.dve_fecha_sistema or perfection)
+    for day, reason in sorted(unconfirmed_closures(options.sede).items()):
+        if options.dve_disponibilidad < day <= control_end and day not in calendar.extra_excluded:
+            pending.append(f"cierre local pendiente el {format_date(day)}: {reason}")
+    if warnings:
+        pending.append("se usó un calendario guardado que no se pudo actualizar")
+
+    print(f"Disponibilidad en DVE: {format_date(options.dve_disponibilidad)}.")
+    label = "Fecha de control del DVE" if pending else "Perfeccionamiento del DVE corroborado"
+    print(f"{label}: {format_date(perfection)}, 00:00.")
+    for reason in pending:
+        print(f"Pendiente: {reason}.")
+
+
 def compare_pba(received, coupon, calendar):
     """Comparar hipótesis del art. 35 sin elegir el régimen ni confirmar vencimientos."""
     if coupon and coupon < received:
@@ -304,7 +368,26 @@ def main(arguments=None):
     parser.add_argument("--cupon", type=parse_date, help="Fecha impresa del cupón, solo para comparar.")
     parser.add_argument("--excluir", default="", help="Asuetos o días inhábiles locales, separados por coma (DD/MM/AAAA).")
     parser.add_argument("--actualizar", type=int, metavar="AÑO", help="Solo descarga y guarda los feriados oficiales de ese año.")
+    dve = parser.add_argument_group("Domicilio Vial Electrónico bonaerense")
+    dve.add_argument("--dve-disponibilidad", type=parse_date, help="Puesta a disposición del acto, DD/MM/AAAA.")
+    dve.add_argument("--dve-alta", type=parse_date, help="Fecha de alta acreditada del destinatario, DD/MM/AAAA.")
+    dve.add_argument("--dve-fecha-sistema", type=parse_date, help="Perfeccionamiento informado por el DVE, DD/MM/AAAA.")
+    dve.add_argument("--dve-constancia", action="store_true", help="Destinatario y acto íntegro vinculados y acreditados.")
+    outage = dve.add_mutually_exclusive_group()
+    outage.add_argument("--dve-caida", type=parse_local_datetime, nargs=2, metavar=("INICIO", "REHABILITACIÓN"))
+    outage.add_argument("--dve-caida-pendiente", action="store_true", help="Indisponibilidad con efecto por aclarar.")
     options = parser.parse_args(arguments)
+    if options.dve_disponibilidad:
+        if (
+            options.territorio != "ar-b" or not options.sede or options.desde or options.comparar_pba
+            or options.dias is not None or options.tipo or options.actualizar is not None
+        ):
+            parser.error("--dve-disponibilidad requiere --sede bonaerense y un cálculo independiente.")
+    elif any((
+        options.dve_alta, options.dve_fecha_sistema, options.dve_constancia,
+        options.dve_caida, options.dve_caida_pendiente,
+    )):
+        parser.error("Las opciones de evidencia DVE requieren --dve-disponibilidad.")
     if options.cupon and not options.comparar_pba:
         parser.error("--cupon requiere --comparar-pba")
     if options.comparar_pba and (not options.desde or not options.sede or options.actualizar is not None
@@ -325,11 +408,16 @@ def main(arguments=None):
             holidays = load_holidays(options.actualizar, force_refresh=True, warnings=warnings)
             print(f"Feriados oficiales de {options.actualizar} actualizados: {len(holidays)} días inhábiles.")
         else:
-            if not options.comparar_pba and (options.desde is None or options.dias is None or options.tipo is None):
+            if not (options.comparar_pba or options.dve_disponibilidad) and (
+                options.desde is None or options.dias is None or options.tipo is None
+            ):
                 parser.error("--desde, --dias y --tipo son obligatorios para calcular un plazo")
             extra = [parse_date(text) for text in options.excluir.split(",") if text.strip()]
             loader = lambda year: load_holidays(year, warnings=warnings)  # noqa: E731 (carga con los avisos de esta ejecución)
             calendar = NonWorkingDays(extra, loader, office=options.sede)
+            if options.dve_disponibilidad:
+                print_dve(options, calendar, warnings)
+                return 0
             if options.comparar_pba:
                 print_comparison(options.desde, options.cupon, calendar)
                 return 0

@@ -33,7 +33,7 @@
   },
   ".agents/rules/redaccion-escrito.md": {
     "origen": ".agents/rules/redaccion-escrito.md",
-    "sha256": "0baa0316c52592031386fd9c8ebb5d512b0d1d925937ed44042ffd46de0c977d"
+    "sha256": "8a7acca125a40e50d5a073ee7bef8fa32aecbc66c92b24a263a934d81437a942"
   },
   ".agents/rules/verificacion-normativa.md": {
     "origen": ".agents/rules/verificacion-normativa.md",
@@ -177,11 +177,15 @@
   },
   ".agents/skills/analizar-acta/SKILL.md": {
     "origen": ".agents/skills/analizar-acta/SKILL.md",
-    "sha256": "b1eb05abcc95ee4cbef72c6a4810f74240899f51ed1260226a6a039039808019"
+    "sha256": "5cb2129abc32da0160e5fc07d73eb9dddfc408e6193e13f7f5caf3b36ba6b37b"
   },
   ".agents/skills/analizar-acta/assets/plantilla-analisis.md": {
     "origen": ".agents/skills/analizar-acta/assets/plantilla-analisis.md",
-    "sha256": "e8e23bc592653c8a3ab6650158d0caa0ce006ba5fe2d2bb8850970aed404295b"
+    "sha256": "270b0cb60cb8a72a0ba83fb65b83ba0ff3d56a012ed7172e0574d892e26964dc"
+  },
+  ".agents/skills/analizar-acta/references/cotejo-acta.md": {
+    "origen": ".agents/skills/analizar-acta/references/cotejo-acta.md",
+    "sha256": "9b7e8342ef7116a29d3e83f41d83df681d71d5430a956aa1a854476a666b303a"
   },
   ".agents/skills/analizar-acta/scripts/extraer_acta.py": {
     "origen": ".agents/skills/analizar-acta/scripts/extraer_acta.py",
@@ -193,7 +197,7 @@
   },
   ".agents/skills/calcular-plazos/SKILL.md": {
     "origen": ".agents/skills/calcular-plazos/SKILL.md",
-    "sha256": "b3158221bc012b7ac173ee2899dd99ce7fd5037030caf8c8d76ddd6aef6cedd7"
+    "sha256": "196b82989144718b2d6f2507d7998b19f584055bd020e1fdc1adb9042b1029c6"
   },
   ".agents/skills/calcular-plazos/references/asuetos-pba.json": {
     "origen": ".agents/skills/calcular-plazos/references/asuetos-pba.json",
@@ -209,7 +213,7 @@
   },
   ".agents/skills/calcular-plazos/scripts/calcular_plazo.py": {
     "origen": ".agents/skills/calcular-plazos/scripts/calcular_plazo.py",
-    "sha256": "4c7e42ef765c9b79b11949e756b41d09a72b62aac2c712ad73d594a03c8c6171"
+    "sha256": "869a7c893b822ebc26b1a9b62836425a8de3b6f504b1c111f2b121b1d4cdbcd4"
   },
   ".agents/skills/generar-pdf/SKILL.md": {
     "origen": ".agents/skills/generar-pdf/SKILL.md",
@@ -225,7 +229,7 @@
   },
   ".agents/skills/redactar-descargo/SKILL.md": {
     "origen": ".agents/skills/redactar-descargo/SKILL.md",
-    "sha256": "b3aeb6bdec2435722fe0b3ae99290314ca3071343ccdce3dd7234a2c653394ac"
+    "sha256": "b11e7d26d15e640c18a5a38fdc0f9f428ac9dcac49ccdb87e1631a93e3018317"
   },
   ".agents/skills/redactar-descargo/assets/plantilla-descargo.md": {
     "origen": ".agents/skills/redactar-descargo/assets/plantilla-descargo.md",
@@ -237,7 +241,7 @@
   },
   ".agents/skills/revisar-descargo/SKILL.md": {
     "origen": ".agents/skills/revisar-descargo/SKILL.md",
-    "sha256": "685922ab61788d5537ec5ba0b858d1fce6fc9b42d63d8bc39f45a4aea8ecea24"
+    "sha256": "087c4acd2718f481946621bd4c33016f905144f9052056e4ff8c928687ef0335"
   },
   ".agents/skills/verificar-normativa/SKILL.md": {
     "origen": ".agents/skills/verificar-normativa/SKILL.md",
@@ -249,7 +253,7 @@
   },
   ".agents/skills/verificar-normativa/references/fuentes-oficiales.md": {
     "origen": ".agents/skills/verificar-normativa/references/fuentes-oficiales.md",
-    "sha256": "d05b0abdcbb71c3e156c9601b6edaaa83be95ab657b50093dcfd7868bf3a2911"
+    "sha256": "acdd9d8e67da0832631ec25a4d524b122325c1d2f05307165ed5ea4823ddba13"
   },
   ".agents/skills/verificar-normativa/references/senalizacion.md": {
     "origen": ".agents/skills/verificar-normativa/references/senalizacion.md",
@@ -309,7 +313,7 @@
   },
   ".agents/territorios/ar-c/reglas.md": {
     "origen": ".agents/territorios/ar-c/reglas.md",
-    "sha256": "3929db9610a35ba3da9ac8b32b2e2c16a6a14fd6d712fcbd5dd723e61eb5fa44"
+    "sha256": "7b563bf5cbee10c86c0868aca71219c6e32a275c85e4e000aff5ba0444686bca"
   },
   ".claude/skills/analizar-acta/SKILL.md": {
     "origen": ".claude/skills/analizar-acta/SKILL.md",

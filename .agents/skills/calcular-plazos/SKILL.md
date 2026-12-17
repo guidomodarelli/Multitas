@@ -37,6 +37,19 @@ Si la fecha impresa y la recepción conducen a resultados distintos, aplicar `al
 
 Si hay cómputos alternativos por datos o criterios que siguen sin resolverse, distinguir cada hipótesis, su fuente y qué permitiría confirmarla. Registrar los escenarios en el análisis y la fecha más temprana de control con su salvedad en `observaciones`. Dejar vacío el vencimiento afectado (`vencimiento_pago_voluntario`, `vencimiento_descargo` o `vencimiento_recurso`) hasta verificar las premisas que permitan elegir un cómputo. Mantener las otras fechas comprobadas. Evitar presentar una hipótesis como vencimiento cierto o afirmar que la presentación está en plazo sin fundamento.
 
+## Control de despacho y Domicilio Vial Electrónico bonaerense
+
+- Para el despacho inicial del art. 35 inc. g de la Ley 13.927, usar la fecha del hecho con `--dias 60 --tipo habiles` y el calendario acreditado. Comparar el resultado con la constancia de despacho vinculada al acta. Dejar separado el control de recepción y emplazamiento.
+- Si la plataforma DVE es el medio de la diligencia, usar la fecha de puesta a disposición y el calendario administrativo. El cálculo ordinario toma el día hábil inmediato posterior, a las 00:00. Si una indisponibilidad acreditada de al menos 24 horas afectó ese cómputo, usar el primer lunes posterior a la rehabilitación y, si es inhábil administrativo, el siguiente hábil. Verificar el supuesto y el texto aplicable antes de usar el resultado. [Resolución 125/2023, Anexo II, capítulo I, puntos 6–8 y capítulo III, punto 2](https://normas.gba.gob.ar/anexos/descargar/LVNEewB6.pdf#page=2)
+
+```bash
+python .agents/skills/calcular-plazos/scripts/calcular_plazo.py --dve-disponibilidad <DD/MM/AAAA> --sede <sede> [--excluir <fechas>] [--dve-alta <DD/MM/AAAA>] [--dve-fecha-sistema <DD/MM/AAAA>] [--dve-constancia]
+```
+
+- Pasar `--dve-constancia` solo si el original del sistema identifica al destinatario y a la actuación y acompaña el instrumento íntegro. Agregar `--dve-alta` con fecha acreditada y `--dve-fecha-sistema` con la fecha de perfeccionamiento que el sistema informa. Un correo de cortesía o una captura sin acto vinculado no acredita esas premisas.
+- Para una caída documentada agregar `--dve-caida <DD/MM/AAAA HH:MM inicio> <DD/MM/AAAA HH:MM rehabilitación>`, con cada fecha y hora entre comillas y en hora administrativa local. Si ocurrió una indisponibilidad posiblemente relevante y falta precisar alguno de los dos extremos o su relación con la actuación, usar `--dve-caida-pendiente` para conservar el cómputo ordinario solo como referencia. Si hay episodios sucesivos, determinar y documentar su efecto antes de confirmar una fecha.
+- El modo DVE comprueba la fecha del acto electrónico y señala discrepancias o premisas faltantes. Registrar las constancias en el análisis. Para usar la fecha en `--desde`, primero resolver las salvedades y confirmar qué acto inicia el plazo bajo análisis. La fecha de lectura y el correo de cortesía quedan separados. Si el expediente es de CABA, usar sus propios criterios.
+
 ## Feriados oficiales (se actualizan solos)
 
 - **Fuente:** el JSON oficial que usa `https://www.argentina.gob.ar/feriados`, en `https://www.argentina.gob.ar/sites/default/files/holidays-<año>-es.json`. No hace falta cargarlos a mano.

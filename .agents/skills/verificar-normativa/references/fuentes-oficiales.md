@@ -13,6 +13,8 @@ Estas fuentes corresponden a la Provincia de Buenos Aires (`ar-b`) y a las norma
 | Ley 24.449 (texto actualizado) | https://servicios.infoleg.gob.ar/infolegInternet/anexos/0-4999/818/texact.htm |
 | Decreto 779/95, Anexo 1 (reglamentación de la Ley 24.449) | https://servicios.infoleg.gob.ar/infolegInternet/anexos/30000-34999/30389/texactdto779-1995-anexo1.htm |
 | Ley 13.927 PBA (texto actualizado) | https://normas.gba.gob.ar/documentos/62v1DFL6.html |
+| Resolución 125/2023 PBA (Domicilio Vial Electrónico), ficha y Anexo II | https://normas.gba.gob.ar/ar-b/resolucion/2023/125/362518 · https://normas.gba.gob.ar/anexos/descargar/LVNEewB6.pdf#page=2 |
+| Resolución 1082/2019 PBA (Acta Única y formulario de notificación) | https://normas.gba.gob.ar/documentos/BgANXwc3.pdf |
 | Ley 15.402 PBA (alcohol cero y modificación del régimen sancionatorio) | https://normas.gba.gob.ar/documentos/7NZ8XKFk.html |
 | Código Penal (Ley 11.179, texto actualizado) | https://www.argentina.gob.ar/normativa/nacional/ley-11179-16546/actualizacion |
 | Decreto 532/09 PBA (texto actualizado; incluye el Anexo V con el nomenclador de infracciones) | https://normas.gba.gob.ar/documentos/6RALZtnb.html |

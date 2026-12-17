@@ -75,6 +75,49 @@ observaciones: <qué falta y primera fecha de control si hay escenarios alternat
 |---|---|---|
 | | | |
 
+### Notificaciones en la etapa del descargo
+
+<Registrar una fila por actuación. Distinguir noticia informal, diligencia acreditada y comparecencia. Si una fecha del DVE queda en discusión, anotar aquí sus hipótesis y dejar vacío el campo confirmado en el seguimiento.>
+
+| Actuación y medio | Acta, destinatario, domicilio y contenido | Documento/página e identificador común | Despacho o disponibilidad | Entrega, receptor o perfeccionamiento | Resultado, perjuicio concreto y oportunidad efectivamente ejercida |
+|---|---|---|---|---|---|
+| Aviso inicial | | | | | |
+| Emplazamiento para descargo, si corresponde | | | | | |
+
+Para DVE registrar alta, instrumento íntegro y destinatario, disponibilidad, fecha que informa el sistema, fecha calculada, calendario y, si corresponde, prueba del inicio y rehabilitación de la caída. Identificar aparte el correo de cortesía.
+
+### Cotejo del acta y sus anexos
+
+| Control | Documento, página y campo exacto (original, copia o ampliación) | Resultado y efecto en la defensa |
+|---|---|---|
+| Medición y circunstancias | | |
+| Atribución del evento | | |
+| Identidad y datos esenciales | | |
+| Equipo | | |
+| Imagen y dominio | | |
+| Operador | | |
+| Autoridad y firma | | |
+| Figura imputada | | |
+| Coherencia entre piezas | | |
+
+### Titularidad, custodia y conductor a la fecha del hecho
+
+| Dominio y fecha del hecho | Imputado, titular histórico y titular actual | Transferencia, denuncia de venta o custodia | Conductor y respaldo de la identificación | Documento/página, personería si aplica y efecto |
+|---|---|---|---|---|
+| | | | | |
+
+### Atribución fotográfica por cargo
+
+| Cargo y evento | Archivo/página y cuadro original, recorte y hora | Carril, zona o línea de detención | Vehículo, dominio o fase y posición | Resultado, limitación y cotejo útil |
+|---|---|---|---|---|
+| | | | | |
+
+### Congruencia entre conducta, figura y unidades fijas
+
+| Cargo y conducta literal | Qué acredita la prueba | Norma, inciso, anexo y escala aplicable al hecho | UF imputadas y documento · pesos, cupón, gastos y beneficio por separado | Diferencia documentada y efecto |
+|---|---|---|---|---|
+| | | | | |
+
 ## 2. Vicios detectados (de más fuerte a más débil)
 
 1. **<Vicio>:** <dato concreto del acta> (<norma verificada>).

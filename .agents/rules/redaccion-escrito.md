@@ -76,8 +76,8 @@ Por ejemplo: "en la causa de referencia a acta de infracción número 00-000-000
 - **II. Nulidad del procedimiento.** Vicios formales del acta frente a los requisitos de la Ley 24.449, la Ley 13.927, el Decreto 532/09 y el Decreto-Ley 8751/77 (art. 38). Pueden ser la omisión de requisitos esenciales, la falta de firma o de identificación del agente, o datos erróneos o incompletos. Explicar por qué cada vicio es esencial y no subsanable.
 - **III. Afectación del debido proceso y del derecho de defensa (art. 18 CN).** Conectarla con el art. 15 de la Constitución provincial, el art. 8 de la CADH y el principio de inocencia, que también rige en el derecho administrativo sancionador.
 - **IV. Deficiencias de la notificación.** Analizar:
-  - si se respetó el plazo legal entre la constatación y la notificación;
-  - el medio usado y si la recepción está acreditada;
+  - si se respetó el plazo de despacho del aviso inicial y qué constancia acredita, por separado, la diligencia y el emplazamiento para el descargo;
+  - el medio usado, identificación del acto y destinatario, domicilio, despacho y recepción o perfeccionamiento electrónico, y el perjuicio defensivo concreto cuando corresponda;
   - si la notificación trae el contenido mínimo: la imagen o prueba de la infracción, los datos del equipo y la información sobre cómo defenderse;
   - si los plazos informados para el pago voluntario y el descargo se computan como manda la norma.
 - **V. Falta de acreditación de la legalidad de la constatación.** Revisar:
@@ -108,7 +108,7 @@ Por ejemplo: "en la causa de referencia a acta de infracción número 00-000-000
 
 ## Correspondencia con el análisis interno
 
-Conservar la matriz por cargo en el análisis. Revisar en ambos sentidos la correspondencia de cada defensa con los fundamentos del escrito y los pedidos de fondo. No presentar como argumento una ficha que quedó descartada. El pedido puede reunir apoyos compatibles sin duplicarse.
+Conservar la matriz por cargo en el análisis. Trazar a ella el cotejo de identidad y responsabilidad a la fecha del hecho, atribución del original fotográfico y congruencia entre la conducta, la figura imputada y la escala aplicable. Revisar en ambos sentidos la correspondencia de cada defensa con los fundamentos del escrito y los pedidos de fondo. No presentar como argumento una ficha que quedó descartada. El pedido puede reunir apoyos compatibles sin duplicarse.
 
 ## Calidad
 
